@@ -1315,7 +1315,79 @@ async def once(exe: list[str], work: Path) -> None:
   NOTES["log"] = window.noise()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile, once)}
+async def reacts(exe: list[str], work: Path) -> None:
+  """Does the window take a click and keys every time after it came back from minimized?"""
+  import ctypes
+  from ctypes import wintypes
+
+  file = work / "Reagiert.xknx"
+  window = App(exe, work / "home", web=False)
+  window.start()
+  async with window.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+  await asyncio.sleep(2)
+  window.stop()
+  user = ctypes.windll.user32
+  for f in ("FindWindowW", "GetForegroundWindow", "WindowFromPoint"):
+    getattr(user, f).restype = ctypes.c_void_p
+  user.WindowFromPoint.argtypes = [wintypes.POINT]
+  user.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+  user.GetWindowTextW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
+  user.GetClassNameW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
+
+  def title(hwnd: int | None) -> str:
+    text, kind = ctypes.create_unicode_buffer(200), ctypes.create_unicode_buffer(200)
+    user.GetWindowTextW(hwnd, text, 200)
+    user.GetClassNameW(hwnd, kind, 200)
+    return f"{text.value} [{kind.value}]"
+
+  window.start(str(file))
+  await name_of(window)
+  await asyncio.sleep(3)
+  lost = 0
+  for nr in range(45):
+    how = ("never minimized", "minimized before", "minimized before, screenshot between")[nr // 15]
+    hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
+    if nr >= 15:
+      user.ShowWindow(hwnd, 6)
+      time.sleep(1)
+      user.ShowWindow(hwnd, 9)
+      time.sleep(1.5)
+      press(0x09)
+      time.sleep(0.5)
+      await name_of(window)
+    if nr >= 30:
+      screenshot(work / "between.png")
+    front = title(user.GetForegroundWindow())
+    click(955, 88)
+    after = title(user.GetForegroundWindow())
+    there = title(user.WindowFromPoint(wintypes.POINT(955, 88)))
+    press(0x11, 0x41)
+    word = f"n{nr}"
+    for letter in word:
+      press(ord(letter.upper()))
+    time.sleep(0.4)
+    press(0x09)
+    time.sleep(0.8)
+    got = await name_of(window)
+    ok = got == word
+    detail = {"typed": word, "stored": got, "in front before": front, "in front after the click": after, "at the point": there}
+    if not ok:
+      lost += 1
+      screenshot(work / f"lost-{nr}.png")
+      click(955, 88)
+      press(0x11, 0x41)
+      press(ord("Z"))
+      press(0x09)
+      time.sleep(0.8)
+      detail["a second try"] = await name_of(window)
+    check(f"{nr} {how}", ok, detail)
+  window.stop()
+  NOTES["lost"] = lost
+  NOTES["log"] = window.noise()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile, once, reacts)}
 
 
 def main() -> int:
