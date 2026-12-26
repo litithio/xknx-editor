@@ -36,6 +36,7 @@ _UI_MODULES = {
     "editor_gui.web.wake",
     "editor_gui.web.wake_frame",
     "editor_gui.window_title",
+    "editor_gui.zoom",
     # Plugin views and dialogs that live alongside their services.
     "editor_gui.plugins.bus_diagram.canvas",
     "editor_gui.plugins.bus_diagram.links_view",

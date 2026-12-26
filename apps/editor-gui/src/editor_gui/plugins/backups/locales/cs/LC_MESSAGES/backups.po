@@ -148,6 +148,12 @@ msgstr "Obnovování zálohy…"
 msgid "Project restored to its state of {created}"
 msgstr "Projekt obnoven do stavu z {created}"
 
+msgid "{count} device holds something other than this state and needs a download."
+msgid_plural "{count} devices hold something other than this state and need a download."
+msgstr[0] "{count} zařízení obsahuje něco jiného než tento stav a je třeba ho naprogramovat."
+msgstr[1] "{count} zařízení obsahují něco jiného než tento stav a je třeba je naprogramovat."
+msgstr[2] "{count} zařízení obsahuje něco jiného než tento stav a je třeba je naprogramovat."
+
 msgid "The backup could not be restored: {error}"
 msgstr "Zálohu se nepodařilo obnovit: {error}"
 
@@ -195,6 +201,9 @@ msgstr "Projekt {name} nelze otevřít. Jeho místní kopie je poškozená."
 
 msgid "The project file {name} no longer exists."
 msgstr "Soubor projektu {name} již neexistuje."
+
+msgid "The project file {name} cannot be accessed. Its drive or server may be unavailable, or you may lack permission for its folder."
+msgstr "K souboru projektu {name} nelze získat přístup. Jednotka nebo server možná nejsou dostupné, nebo nemáte oprávnění k přístupu ke složce."
 
 msgid "The project {name} could not be opened. The reason is in the log."
 msgstr "Projekt {name} nelze otevřít. Důvod je uveden v protokolu."

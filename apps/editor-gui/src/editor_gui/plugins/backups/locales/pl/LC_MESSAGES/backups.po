@@ -148,6 +148,12 @@ msgstr "Przywracanie kopii zapasowej…"
 msgid "Project restored to its state of {created}"
 msgstr "Przywrócono projekt do stanu z {created}"
 
+msgid "{count} device holds something other than this state and needs a download."
+msgid_plural "{count} devices hold something other than this state and need a download."
+msgstr[0] "{count} urządzenie zawiera coś innego niż ten stan i wymaga zaprogramowania."
+msgstr[1] "{count} urządzenia zawierają coś innego niż ten stan i wymagają zaprogramowania."
+msgstr[2] "{count} urządzeń zawiera coś innego niż ten stan i wymaga zaprogramowania."
+
 msgid "The backup could not be restored: {error}"
 msgstr "Nie można przywrócić kopii zapasowej: {error}"
 
@@ -195,6 +201,9 @@ msgstr "Nie można otworzyć projektu {name}. Jego kopia lokalna jest uszkodzona
 
 msgid "The project file {name} no longer exists."
 msgstr "Plik projektu {name} już nie istnieje."
+
+msgid "The project file {name} cannot be accessed. Its drive or server may be unavailable, or you may lack permission for its folder."
+msgstr "Nie można uzyskać dostępu do pliku projektu {name}. Dysk lub serwer może być niedostępny albo nie masz uprawnień do folderu."
 
 msgid "The project {name} could not be opened. The reason is in the log."
 msgstr "Nie można otworzyć projektu {name}. Przyczyna jest podana w dzienniku."

@@ -231,24 +231,29 @@ class BackupsPlugin:
 
     def offer_restore(self, path: str, closed: Path | None = None) -> None:
         """Say in a dialog that the project file ``path`` could not be opened or no longer exists,
-        and offer its newest backup if there is one. ``closed`` is the project that was closed for
-        it. Any thread."""
+        and offer its newest backup if there is one, but not for a file that cannot be accessed:
+        a backup cannot be put there either. ``closed`` is the project that was closed for it.
+        Any thread."""
         file = self._api.project.opened_file(Path(path))
 
         def look() -> None:
+            problem = self._api.project.why_not_opened(file)
             reason = {
                 "missing": M.MISSING_TEXT,
+                "inaccessible": S.INACCESSIBLE_TEXT,
                 "damaged": S.DAMAGED_TEXT,
                 "damaged copy": S.COPY_DAMAGED_TEXT,
                 "other": S.NOT_OPENED_TEXT,
-            }[self._api.project.why_not_opened(file)]
-            found = self._service.backups_of_file(file)
-            texts = [
-                reason.format(name=file.name),
-                S.DAMAGED_OFFER.format(created=when(found[0].info.created))
-                if found
-                else S.NO_BACKUP_OF_FILE,
-            ]
+            }[problem]
+            texts = [reason.format(name=file.name)]
+            found: list[Backup] = []
+            if problem != "inaccessible":
+                found = self._service.backups_of_file(file)
+                texts.append(
+                    S.DAMAGED_OFFER.format(created=when(found[0].info.created))
+                    if found
+                    else S.NO_BACKUP_OF_FILE
+                )
             if closed is not None:
                 texts.append(S.PROJECT_CLOSED.format(name=closed.name))
 
@@ -545,7 +550,7 @@ class BackupsPlugin:
 
         def work() -> None:
             try:
-                self._service.restore(backup, password)
+                devices = self._service.restore(backup, password)
             except (ProjectPasswordRequired, InvalidProjectPassword):
                 self._on_ui(lambda: self._ask_password(backup, password is not None))
                 return
@@ -554,6 +559,8 @@ class BackupsPlugin:
                 self._on_ui(lambda: self._warn(text))
                 return
             text = S.RESTORED.format(created=when(backup.info.created))
+            if count := len(devices):
+                text += f"\n{S.RESTORED_DEVICES(count).format(count=count)}"
             self._on_ui(lambda: self._notify(text))
 
         self._in_list(S.PROGRESS_RESTORE, work)

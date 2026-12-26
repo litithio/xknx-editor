@@ -148,6 +148,12 @@ msgstr "Восстановление резервной копии…"
 msgid "Project restored to its state of {created}"
 msgstr "Проект восстановлен в состояние на {created}"
 
+msgid "{count} device holds something other than this state and needs a download."
+msgid_plural "{count} devices hold something other than this state and need a download."
+msgstr[0] "{count} устройство содержит не то, что в этом состоянии, и его нужно запрограммировать."
+msgstr[1] "{count} устройства содержат не то, что в этом состоянии, и их нужно запрограммировать."
+msgstr[2] "{count} устройств содержат не то, что в этом состоянии, и их нужно запрограммировать."
+
 msgid "The backup could not be restored: {error}"
 msgstr "Не удалось восстановить резервную копию: {error}"
 
@@ -195,6 +201,9 @@ msgstr "Не удалось открыть проект {name}. Его лока�
 
 msgid "The project file {name} no longer exists."
 msgstr "Файл проекта {name} больше не существует."
+
+msgid "The project file {name} cannot be accessed. Its drive or server may be unavailable, or you may lack permission for its folder."
+msgstr "Нет доступа к файлу проекта {name}. Возможно, диск или сервер недоступен либо у вас нет прав на доступ к папке."
 
 msgid "The project {name} could not be opened. The reason is in the log."
 msgstr "Не удалось открыть проект {name}. Причина указана в журнале."

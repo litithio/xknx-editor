@@ -148,6 +148,11 @@ msgstr "Gjenoppretter sikkerhetskopien…"
 msgid "Project restored to its state of {created}"
 msgstr "Prosjektet er gjenopprettet til tilstanden fra {created}"
 
+msgid "{count} device holds something other than this state and needs a download."
+msgid_plural "{count} devices hold something other than this state and need a download."
+msgstr[0] "{count} enhet inneholder noe annet enn denne tilstanden og må programmeres."
+msgstr[1] "{count} enheter inneholder noe annet enn denne tilstanden og må programmeres."
+
 msgid "The backup could not be restored: {error}"
 msgstr "Sikkerhetskopien kunne ikke gjenopprettes: {error}"
 
@@ -195,6 +200,9 @@ msgstr "Prosjektet {name} kunne ikke åpnes. Den lokale kopien av det er skadet.
 
 msgid "The project file {name} no longer exists."
 msgstr "Prosjektfilen {name} finnes ikke lenger."
+
+msgid "The project file {name} cannot be accessed. Its drive or server may be unavailable, or you may lack permission for its folder."
+msgstr "Får ikke tilgang til prosjektfilen {name}. Stasjonen eller serveren er kanskje ikke tilgjengelig, eller du mangler kanskje tilgangsrettigheter til mappen."
 
 msgid "The project {name} could not be opened. The reason is in the log."
 msgstr "Prosjektet {name} kunne ikke åpnes. Årsaken står i loggen."

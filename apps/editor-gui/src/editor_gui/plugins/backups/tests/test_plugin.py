@@ -50,6 +50,7 @@ from editor_gui.plugins.project.tests._damage import (
     damaged_text,
     undecodable_schema,
 )
+from editor_gui.plugins.project.tests._no_access import HOW, no_access
 from editor_gui.settings_model import Setting
 from editor_gui.strings import S as app_strings
 from editor_gui.widgets import dialog
@@ -248,6 +249,31 @@ def test_restore_after_confirming(env: Env) -> None:
     assert len(env.notes) == 2
 
 
+@pytest.mark.parametrize(
+    ("devices", "told"),
+    [
+        ((), ""),
+        (
+            (7,),
+            "\n1 device holds something other than this state and needs a download.",
+        ),
+        (
+            (7, 9),
+            "\n2 devices hold something other than this state and need a download.",
+        ),
+    ],
+)
+def test_a_restore_tells_how_many_devices_need_a_download(
+    env: Env, monkeypatch: pytest.MonkeyPatch, devices: tuple[int, ...], told: str
+) -> None:
+    backup = env.backup()
+    env.notes.clear()
+    monkeypatch.setattr(env.plugin.service, "restore", lambda *_args: devices)
+    env.plugin._restore(backup, None)  # pyright: ignore[reportPrivateUsage]
+    restored = S.RESTORED.format(created=when(backup.info.created))
+    assert env.notes == [restored + told]
+
+
 def test_restore_asks_for_the_password_the_project_had(env: Env) -> None:
     env.project.set_project_password("old")
     backup = env.backup()
@@ -413,6 +439,25 @@ def test_a_project_without_a_backup_is_told_in_a_dialog(env: Env, state: str) ->
     assert not env.shown(popup)
     assert env.opened == []
     assert env.notes == env.warnings == []
+
+
+@pytest.mark.parametrize("how", HOW)
+def test_no_backup_is_offered_for_a_file_that_cannot_be_accessed(
+    env: Env, how: str
+) -> None:
+    home = env.path.with_name("share") / "home.xknx"
+    home.parent.mkdir()
+    env.project.new(home)
+    env.backup()
+    env.project.close()
+    with no_access(home.parent, how):
+        # Neither that it no longer exists nor that it has no backup.
+        assert _offered(env, home) == S.INACCESSIBLE_TEXT.format(name="home.xknx")
+    popup = f"{S.DAMAGED_TITLE}###backup_damaged"
+    assert env.shown(popup)
+    env.frames(key=imgui.Key.escape)
+    assert not env.shown(popup)
+    assert env.opened == env.warnings == []
 
 
 @pytest.mark.parametrize("on_drive", [True, False])
@@ -1082,8 +1127,9 @@ def test_exiting_asks_about_a_restore_and_an_export(
     backup = env.backup()
     release = threading.Event()
 
-    def wait(*_args: object) -> None:
+    def wait(*_args: object) -> tuple[int, ...]:
         release.wait(30)
+        return ()
 
     monkeypatch.setattr(env.plugin.service, "restore", wait)
     monkeypatch.setattr(env.plugin.service, "export", wait)

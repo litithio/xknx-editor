@@ -229,6 +229,14 @@ class BackupStrings:
     def RESTORED(self) -> str:
         return _("Project restored to its state of {created}")
 
+    def RESTORED_DEVICES(self, count: int) -> str:
+        """After ``RESTORED``: how many devices no longer hold what the project says now."""
+        return _.plural(
+            "{count} device holds something other than this state and needs a download.",
+            "{count} devices hold something other than this state and need a download.",
+            count,
+        )
+
     @property
     def RESTORE_FAILED(self) -> str:
         return _("The backup could not be restored: {error}")
@@ -290,6 +298,13 @@ class BackupStrings:
     @property
     def COPY_DAMAGED_TEXT(self) -> str:
         return _("The project {name} could not be opened. Its local copy is damaged.")
+
+    @property
+    def INACCESSIBLE_TEXT(self) -> str:
+        return _(
+            "The project file {name} cannot be accessed. Its drive or server may be unavailable, "
+            "or you may lack permission for its folder."
+        )
 
     @property
     def NOT_OPENED_TEXT(self) -> str:

@@ -2065,10 +2065,6 @@ class ProjectStrings:
     def TOOLS_SELECTED_COUNT(self) -> str:
         return _("{sel} of {total} selected")
 
-    @property
-    def TOOLS_SHIFT_INVALID(self) -> str:
-        return _("(out of range)")
-
     def TOOLS_SHIFT_COUNT(self, count: int) -> str:
         return _.plural(
             "{count} address will change",

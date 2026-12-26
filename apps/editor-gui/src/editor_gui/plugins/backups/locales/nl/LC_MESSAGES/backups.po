@@ -148,6 +148,11 @@ msgstr "Back-up wordt hersteld…"
 msgid "Project restored to its state of {created}"
 msgstr "Project hersteld naar de stand van {created}"
 
+msgid "{count} device holds something other than this state and needs a download."
+msgid_plural "{count} devices hold something other than this state and need a download."
+msgstr[0] "{count} apparaat bevat iets anders dan deze stand en moet worden geprogrammeerd."
+msgstr[1] "{count} apparaten bevatten iets anders dan deze stand en moeten worden geprogrammeerd."
+
 msgid "The backup could not be restored: {error}"
 msgstr "De back-up kon niet worden hersteld: {error}"
 
@@ -195,6 +200,9 @@ msgstr "Het project {name} kon niet worden geopend. De lokale kopie ervan is bes
 
 msgid "The project file {name} no longer exists."
 msgstr "Het projectbestand {name} bestaat niet meer."
+
+msgid "The project file {name} cannot be accessed. Its drive or server may be unavailable, or you may lack permission for its folder."
+msgstr "Het projectbestand {name} is niet toegankelijk. Mogelijk is het station of de server niet beschikbaar of hebt u geen toegangsrechten voor de map."
 
 msgid "The project {name} could not be opened. The reason is in the log."
 msgstr "Het project {name} kon niet worden geopend. De reden staat in het logboek."

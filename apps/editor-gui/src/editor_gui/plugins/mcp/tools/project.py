@@ -1974,6 +1974,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                 else:
                     reason = {
                         "missing": "The file does not exist.",
+                        "inaccessible": "The file cannot be accessed.",
                         "damaged": "The file is damaged or is not a project file.",
                         "damaged copy": "The editor's local copy of it is damaged.",
                         "other": "The reason is in the editor's log.",
