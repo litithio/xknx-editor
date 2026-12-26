@@ -65,7 +65,13 @@ from xknxeditor.proj.core.bus_load import (
     shown_current,
 )
 from xknxeditor.proj.core.bus_load import total as bus_total
-from xknxeditor.proj.core.carry_loaded import Carried, carry_loaded
+from xknxeditor.proj.core.carry_keys import carry_keys
+from xknxeditor.proj.core.carry_loaded import (
+    Carried,
+    Knowledge,
+    LostKey,
+    carry_loaded,
+)
 from xknxeditor.proj.core.compact import (
     CompactResult,
     analyse_compaction,
@@ -238,6 +244,7 @@ from xknxeditor.proj.core.ip_settings import (
 )
 from xknxeditor.proj.core.knxproj_export import relidref
 from xknxeditor.proj.core.loaded_keys import (
+    KEY_NAMES,
     SECURITY_SUBTREES,
     set_unconfirmed_keys,
     unconfirmed_keys,
@@ -1183,6 +1190,25 @@ def _individual_address(device: Device) -> int | None:
     return (line.area.address << 12) | (line.address << 8) | device.address
 
 
+def _cipher_of(
+    session: Session, password: str | None, other: _Open
+) -> ProjectCipher | None:
+    """The cipher of the project in ``session``, which has ``password`` or that of the ``other``
+    one; None when it is not protected."""
+    salt, check = session.query(Project.password_salt, Project.password_check).one()
+    if not salt:
+        return None
+    # The key takes a moment to derive.
+    if other.cipher is not None and other.cipher.verify(check or ""):
+        return other.cipher
+    if not password:
+        raise ProjectPasswordRequired("the project is password-protected")
+    cipher = ProjectCipher.derive(password, salt)
+    if not cipher.verify(check or ""):
+        raise InvalidProjectPassword("wrong project password")
+    return cipher
+
+
 def _sequence_timestamp() -> str:
     """The current UTC time in the form of ``<Security @SequenceNumberTimestamp>``."""
     now = datetime.datetime.now(datetime.UTC)
@@ -1462,26 +1488,70 @@ class ProjectService:
             reading.fetchone()
             source.backup(target)
 
-    def carry_loaded_state(self, project_id: str, restored: Path) -> Carried:
+    def carry_loaded_state(
+        self, project_id: str, restored: Path, password: str | None = None
+    ) -> Carried:
         """Take what the devices hold from the open project over into the project file
         ``restored``, a backup that is to replace it and is not open: what was loaded since the
-        backup was made counts there as not loaded (see :mod:`.carry_loaded`). The open project is
-        only read."""
+        backup was made counts there as not loaded (see :mod:`.carry_loaded`), and the KNX Secure
+        keys and serial numbers of the devices are kept (see :mod:`.carry_keys`). ``password`` is
+        that of ``restored``, needed when it is not the open project's. The open project is only
+        read."""
+        with self._restoring(project_id, restored, password) as (target, current, two):
+            backup, now = Knowledge(target), Knowledge(current)
+            carried = carry_loaded(target, current, backup, now)
+            lost, protected = carry_keys(target, current, backup, now, *two)
+            target.commit()
+        return replace(carried, lost_keys=tuple(lost), protected=protected)
+
+    def keys_lost_by(
+        self, project_id: str, restored: Path, password: str | None = None
+    ) -> tuple[LostKey, ...]:
+        """The devices of the open project whose KNX Secure key would be lost with
+        :meth:`carry_loaded_state`, as ``restored`` does not have the device. Nothing is
+        changed."""
+        self._state(project_id).store.require_same_password()
+        stored = Device.extra_subtrees.cast(String)
+        with_key = or_(*(stored.contains(name) for name in KEY_NAMES))
+        if (
+            not self._state(project_id)
+            .session.query(Device.id)
+            .filter(with_key)
+            .first()
+        ):
+            return ()
+        with self._restoring(project_id, restored, password) as (target, current, two):
+            backup, now = Knowledge(target), Knowledge(current)
+            return tuple(carry_keys(target, current, backup, now, *two)[0])
+
+    @contextlib.contextmanager
+    def _restoring(
+        self, project_id: str, restored: Path, password: str | None
+    ) -> Generator[
+        tuple[Session, Session, tuple[ProjectCipher | None, ProjectCipher | None]]
+    ]:
+        """The project file ``restored`` and the open project, each to be read on its own, with
+        their ciphers. What is not committed is dropped."""
         if not restored.is_file() or restored.stat().st_size == 0:
             raise FileNotFoundError(f"{restored} is missing or empty, not a project")
+        state = self._state(project_id)
+        # Else its keys could not be read any more, nor those sealed here.
+        state.store.require_same_password()
         engine = make_engine(url_for(restored))
         try:
             with (
                 Session(engine) as target,
                 # Through the open connection: another file can be at the project's path now.
                 # Closing it leaves the connection as it is.
-                Session(self._state(project_id).session.connection()) as current,
+                Session(state.session.connection()) as current,
             ):
-                carried = carry_loaded(target, current)
-                target.commit()
+                yield (
+                    target,
+                    current,
+                    (_cipher_of(target, password, state), state.cipher),
+                )
         finally:
             engine.dispose()
-        return carried
 
     def file_in_place(self, project_id: str) -> bool:
         """Whether the open project's file is still at its path: not renamed, moved or deleted,
