@@ -1186,7 +1186,63 @@ async def restore(exe: list[str], work: Path) -> None:
   NOTES["log"] = window.noise()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore)}
+async def meanwhile(exe: list[str], work: Path) -> None:
+  """A name is being typed while an MCP client works, with the window shown and minimized."""
+  import ctypes
+
+  file = work / "Neben.xknx"
+  window = App(exe, work / "home", web=False)
+  window.start()
+  async with window.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+  await asyncio.sleep(2)
+  window.stop()
+  user = ctypes.windll.user32
+  user.FindWindowW.restype = ctypes.c_void_p
+  user.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+  window.start(str(file))
+  await name_of(window)
+  await asyncio.sleep(3)
+  calls = {
+    "nothing": None,
+    "reading": ("project_status", {}),
+    "new group address": ("project_create_group_address", {"name": "nebenbei"}),
+    "backup": ("backup_create", {"comment": "nebenbei"}),
+    "export": ("project_export_knxproj", {"dest": str(work / "neben.knxproj")}),
+  }
+  nr = 0
+  for small in (False, True):
+    for what, tool in calls.items():
+      for _ in range(2):
+        nr += 1
+        word = f"t{nr}"
+        click(955, 88)
+        press(0x11, 0x41)
+        for letter in word:
+          press(ord(letter.upper()))
+        time.sleep(0.4)
+        hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
+        if small:
+          user.ShowWindow(hwnd, 6)
+          time.sleep(1.5)
+        if tool:
+          async with window.client() as c:
+            await good(c, tool[0], **tool[1])
+        time.sleep(1)
+        if small:
+          user.ShowWindow(hwnd, 9)
+          time.sleep(1.5)
+        screenshot(work / f"{nr}-{what.replace(' ', '-')}{'-small' if small else ''}.png")
+        at_once = await name_of(window)
+        press(0x09)
+        time.sleep(1)
+        got = await name_of(window)
+        check(f"{'minimized' if small else 'shown'}, {what}: typed text kept", got == word, {"typed": word, "stored before Tab": at_once, "after Tab": got})
+  window.stop()
+  NOTES["log"] = window.noise()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile)}
 
 
 def main() -> int:

@@ -8,100 +8,32 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        id: setup-python
-        with:
-          python-version: "3.13"
-      - run: echo "UV_PYTHON=${{ steps.setup-python.outputs.python-path }}" >> "$GITHUB_ENV"
-        shell: bash
-      - uses: astral-sh/setup-uv@v10.0.1
-        with:
-          enable-cache: true
-      - run: uv sync --all-packages
-      - name: Prebuild ETS export helpers
-        continue-on-error: true
-        run: uv run python scripts/build_ets_helpers.py
-      - name: Package with PyInstaller
-        working-directory: apps/editor-gui
-        run: uv run --package xknxeditor-gui --with pyinstaller --with typer pyinstaller --noconfirm --clean xknx-editor.spec
-      - name: Overlay python.org's official OpenSSL into the bundle
-        shell: pwsh
-        working-directory: apps/editor-gui
-        run: |
-          $ErrorActionPreference = "Stop"
-          $pyver = (uv run --package xknxeditor-gui python -c "import platform;print(platform.python_version())").Trim()
-          $embed = "python-$pyver-embed-amd64.zip"
-          curl.exe -fL -o $embed "https://www.python.org/ftp/python/$pyver/$embed"
-          Expand-Archive -Force $embed -DestinationPath embed_openssl
-          foreach ($n in "libcrypto-3.dll","libssl-3.dll") { Copy-Item "embed_openssl\$n" "dist\XKNX-Editor\_internal\$n" -Force }
-      - name: Bundle Mesa software OpenGL
-        shell: pwsh
-        working-directory: apps/editor-gui
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference = "Stop"
-          $rel = Invoke-RestMethod "https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest" -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "xknx-editor-ci" }
-          $asset = $rel.assets | Where-Object { $_.name -match "release-mingw\.7z$" } | Select-Object -First 1
-          if (-not $asset) { throw "no release-mingw.7z asset in mesa-dist-win latest release" }
-          curl.exe -fL -o mesa.7z $asset.browser_download_url
-          7z x mesa.7z -omesa_extract | Out-Null
-          $og = Get-ChildItem mesa_extract -Recurse -Filter opengl32.dll | Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1
-          New-Item -ItemType Directory -Force -Path mesa | Out-Null
-          foreach ($n in "opengl32.dll","libgallium_wgl.dll") { Copy-Item (Join-Path $og.DirectoryName $n) "mesa\" -Force }
-      - name: Build installer
-        shell: pwsh
-        working-directory: apps/editor-gui
-        run: ./packaging/windows/build_installer.ps1 -Arch x64 -SourceDir dist\XKNX-Editor -MesaDir mesa -OutputDir .
-      - name: Pack
-        shell: pwsh
-        working-directory: apps/editor-gui
-        run: |
-          Compress-Archive -Path dist\XKNX-Editor -DestinationPath portable.zip
-          Copy-Item "mesa\*.dll","packaging\windows\software_gl.marker" "dist\XKNX-Editor\" -Force
-          Compress-Archive -Path dist\XKNX-Editor -DestinationPath portable-softwaregl.zip
-      - uses: actions/upload-artifact@v7
-        with:
-          name: packages
-          retention-days: 3
-          if-no-files-found: error
-          path: |
-            apps/editor-gui/portable.zip
-            apps/editor-gui/portable-softwaregl.zip
-            apps/editor-gui/XKNX-Editor-windows-installer-x64.exe
-
   package:
-    name: Package (${{ matrix.scenario }}, ${{ matrix.renderer }})
-    needs: build
+    name: Package (${{ matrix.scenario }}, ${{ matrix.run }})
     runs-on: windows-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        scenario: [restore, minimized, typed, window]
-        renderer: [opengl, dx11]
-        exclude:
-          - {scenario: typed, renderer: dx11}
-          - {scenario: window, renderer: dx11}
+        scenario: [meanwhile]
+        # The package of 1596, and one without its last commit (and without the newest of 1572)
+        run: ['51953731209', '51933780063']
     env:
       PYTHONUTF8: "1"
-      XKNX_RENDERER: ${{ matrix.renderer }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.0.1
         with:
           enable-cache: true
       - run: uv sync --all-packages
-      - uses: actions/download-artifact@v7
-        with:
-          name: packages
-          path: packages-built
+      - name: The package of an earlier run
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download ${{ matrix.run }} -R ${{ github.repository }} -n packages -D packages-built
       - name: Long paths off, as on a normal PC
         shell: pwsh
         run: |
@@ -127,13 +59,10 @@ jobs:
           }
           uv run --no-sync python windows_test/run.py $s $exe C:\work
           exit $LASTEXITCODE
-      - name: Tests of the pull request
-        if: always() && matrix.scenario == 'restore' && matrix.renderer == 'opengl'
-        run: uv run --no-sync pytest -q -n 4 apps/editor-gui/src/editor_gui/tests/test_minimized_window.py apps/editor-gui/src/editor_gui/tests/test_close_while_typing.py apps/editor-gui/src/editor_gui/tests/test_save_shortcut.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: result-${{ matrix.scenario }}-${{ matrix.renderer }}
+          name: result-${{ matrix.scenario }}-${{ matrix.run }}
           retention-days: 7
           path: |
             C:\work\*.json
