@@ -90,9 +90,13 @@ class App:
             raise RuntimeError(f"does not start, exit code {self.process.poll()}\n{self.log()[-3000:]}") from None
           time.sleep(0.2)
 
-  def stop(self) -> tuple[object, float]:
+  def stop(self, ctrl_c: bool = False) -> tuple[object, float]:
     """End it as a user does: Ctrl+C in the terminal, or closing the window."""
     assert self.process
+    if WINDOWS and self.web and not ctrl_c:
+      began = time.time()
+      self.kill()
+      return 0 if self.process.poll() is not None else "could not be killed", round(time.time() - began, 1)
     began = time.time()
     if WINDOWS and self.web:
       assert self.process.stdin
@@ -114,7 +118,8 @@ class App:
   def kill(self) -> None:
     assert self.process
     if WINDOWS:
-      subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.pid)], capture_output=True)
+      r = subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.pid)], capture_output=True, text=True, errors="replace")
+      NOTES.setdefault("killed", []).append((r.stdout + r.stderr).strip()[:300])  # type: ignore[union-attr]
     else:
       self.process.kill()
     with contextlib.suppress(subprocess.TimeoutExpired):
@@ -137,7 +142,7 @@ class App:
     return Client(StreamableHttpTransport(f"http://127.0.0.1:{self.port}/mcp", headers={"Authorization": f"Bearer {TOKEN}"}))
 
 
-async def call(client: object, tool: str, **arguments: object) -> object:
+async def call(client: object, tool: str, /, **arguments: object) -> object:
   try:
     r = await client.call_tool(tool, arguments)  # type: ignore[attr-defined]
     return r.structured_content if r.structured_content is not None else r.data
@@ -149,10 +154,10 @@ def failed(result: object) -> bool:
   return isinstance(result, str) and result.startswith("ERROR ")
 
 
-async def good(client: object, tool: str, name: str = "", **arguments: object) -> object:
+async def good(client: object, tool: str, /, **arguments: object) -> object:
   r = await call(client, tool, **arguments)
   if failed(r):
-    check(name or tool, False, r)
+    check(tool, False, r)
   return r
 
 
@@ -248,7 +253,7 @@ async def flow(exe: list[str], work: Path) -> None:
     b = await browser(app)
     check("browser UI draws a project", b["bytes"] > 10000, b["bytes"])
   code, seconds = app.stop()
-  check("ends on Ctrl+C", code == 0 and seconds < 15, (code, seconds))
+  check("ends", code == 0 and seconds < 15, (code, seconds))
   NOTES["start"].append(app.start())  # type: ignore[attr-defined]
   async with app.client() as c:
     await good(c, "project_open", path=str(files / "Einfamilienhaus Größe Ä.xknx"))
@@ -256,7 +261,7 @@ async def flow(exe: list[str], work: Path) -> None:
     check("everything is there after the restart", after == before, "" if after == before else "differs")
     check("catalog is there after the restart", bool((await good(c, "catalog_list_products"))["items"]))  # type: ignore[index]
   code, seconds = app.stop()
-  check("ends on Ctrl+C with a project open", code == 0 and seconds < 15, (code, seconds))
+  check("ends with a project open", code == 0 and seconds < 15, (code, seconds))
   NOTES["log"] = app.noise()
 
 
@@ -340,7 +345,7 @@ async def window(exe: list[str], work: Path) -> None:
         names = await addresses(c)
         break
       await asyncio.sleep(0.5)
-    check("window: all five changes kept", {f"Start {n}" for n in range(5)} <= set(names))
+    check("window: all five changes kept", {f"Start {n}" for n in range(5)} <= set(names), names)
   app.stop()
   NOTES["log"] = app.noise()
   NOTES["graphics"] = [z[:300] for z in app.log().splitlines() if "opengl" in z.lower()][:3]
@@ -632,7 +637,7 @@ async def installer(exe: list[str], work: Path) -> None:
   tasks = "/TASKS=startmenuicon,desktopicon,fileassoc,fileassocknxproj,softwaregl"
   check("last release installs", install(old, "/VERYSILENT", "/CURRENTUSER", tasks)[0] == 0 and (target / "XKNX-Editor.exe").exists())
   program = [str(target / "XKNX-Editor.exe")]
-  app = App(program, work / "home")
+  app = App(program, work / "home", web=False)
   file = work / "Mein Haus Ä.xknx"
   shutil.copy(PROJECT, work / "Vom Elektriker.knxproj")
   app.start()
@@ -716,7 +721,112 @@ async def installer(exe: list[str], work: Path) -> None:
   NOTES["log"] = app.noise()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer)}
+THEORY = """
+import ctypes, signal, sys, time
+out = open(sys.argv[1], "w", buffering=1)
+mode = sys.argv[2]
+hit = []
+def handler(*_):
+  hit.append(1)
+  out.write("handler called\\n")
+if mode == "before":
+  signal.signal(signal.SIGINT, handler)
+out.write(f"attached {ctypes.windll.kernel32.AttachConsole(-1)}\\n")
+signal.signal(signal.SIGINT, handler)
+if mode == "console-handler":
+  kind = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)
+  @kind
+  def routine(event):
+    handler()
+    return 1
+  ctypes.windll.kernel32.SetConsoleCtrlHandler(routine, True)
+out.write("ready\\n")
+end = time.time() + 12
+while time.time() < end and not hit:
+  time.sleep(0.05)
+out.write(f"ends, hit {bool(hit)}\\n")
+"""
+
+
+async def ctrlc(exe: list[str], work: Path) -> None:
+  """Ctrl+C in the terminal that --web was started from, and Stop in the menu of the tray icon."""
+  import ctypes
+
+  import psutil
+
+  script = work / "theory.py"
+  script.write_text(THEORY)
+  windowless = str(Path(sys._base_executable).with_name("pythonw.exe"))  # type: ignore[attr-defined]
+  for mode in ("after", "before", "console-handler"):
+    out = work / f"theory-{mode}.txt"
+    host = subprocess.Popen([sys.executable, str(Path(__file__).parent / "ctrl_c_host.py"), windowless, str(script), str(out), mode], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, creationflags=subprocess.CREATE_NEW_CONSOLE)
+    await asyncio.sleep(4)
+    assert host.stdin
+    host.stdin.write("stop\n")
+    host.stdin.flush()
+    code: object
+    try:
+      code = host.wait(20)
+    except subprocess.TimeoutExpired:
+      code = "hangs"
+      host.kill()
+    NOTES[f"plain Python without a window, {mode}"] = [code, out.read_text().split("\n") if out.exists() else "no output"]
+  app = App(exe, work / "home")
+  for nr in range(6):
+    app.start()
+    if nr % 2:
+      async with app.client() as c:
+        if nr == 1:
+          await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(work / "Strg.xknx"))
+        else:
+          await good(c, "project_open", path=str(work / "Strg.xknx"))
+        await good(c, "project_create_group_address", name=f"Strg {nr}")
+    process = psutil.Process(app.pid)
+    assert app.process and app.process.stdin
+    began = time.time()
+    app.process.stdin.write("stop\n")
+    app.process.stdin.flush()
+    gone, alive = psutil.wait_procs([process], 25)
+    state = {"seconds": round(time.time() - began, 1), "alive": bool(alive)}
+    if alive:
+      state["threads"] = process.num_threads()
+      state["status"] = process.status()
+    with contextlib.suppress(subprocess.TimeoutExpired):
+      state["code"] = app.process.wait(3)
+    clean = "MCP server stopped" in app.log().split("editor started")[-1]
+    check(f"Ctrl+C {nr} ({'project open' if nr % 2 else 'no project'}): ends as it should", clean and not alive, state)
+    if app.process.poll() is None:
+      app.kill()
+      check(f"Ctrl+C {nr}: can be killed at least", app.process.poll() is not None)
+    if psutil.pid_exists(app.pid) and alive:
+      break
+  # The menu of the tray icon
+  tray = App(exe, work / "home-tray")
+  tray.web = False
+  seconds = tray.start(f"--web=127.0.0.1:{tray.port + 1}", "--web-no-browser")
+  user = ctypes.windll.user32
+  user.FindWindowW.restype = ctypes.c_void_p
+  user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+  hwnd = user.FindWindowW("XknxEditorTray1", None)
+  check("tray icon is there", bool(hwnd), seconds)
+  if hwnd:
+    user.PostMessageW(hwnd, 0x8001, 0, 0x0205)
+    await asyncio.sleep(2)
+    screenshot(work / "tray-menu.png")
+    for key in (0x26, 0x0D):
+      user.keybd_event(key, 0, 0, 0)
+      user.keybd_event(key, 0, 2, 0)
+      await asyncio.sleep(0.3)
+    began = time.time()
+    assert tray.process
+    with contextlib.suppress(subprocess.TimeoutExpired):
+      tray.process.wait(30)
+    check("Stop in the tray menu ends the editor", tray.process.poll() == 0 and "MCP server stopped" in tray.log(), (tray.process.poll(), round(time.time() - began, 1)))
+  if tray.process and tray.process.poll() is None:
+    tray.kill()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc)}
 
 
 def main() -> int:

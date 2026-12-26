@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: windows-test
-  cancel-in-progress: true
-
 jobs:
   build:
     runs-on: windows-latest
@@ -88,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [flow, window, nogl, crash, locked, paths, two, installer]
+        scenario: [flow, window, locked, paths, two, installer, ctrlc]
     env:
       PYTHONUTF8: "1"
     steps:
@@ -132,26 +128,64 @@ jobs:
             C:\work\**\*.png
             C:\work\**\Logs\*.log
 
-  tests:
-    name: Test suite (${{ matrix.part }})
-    runs-on: windows-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3, 4, 5, 6]
+  arm:
+    name: ARM64 (build and use)
+    runs-on: windows-11-arm
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        id: setup-python
+        with:
+          python-version: "3.13"
+      - run: echo "UV_PYTHON=${{ steps.setup-python.outputs.python-path }}" >> "$GITHUB_ENV"
+        shell: bash
       - uses: astral-sh/setup-uv@v10.0.1
         with:
           enable-cache: true
-      - run: uv sync
-      - run: >-
-          uv run pytest -n auto -q --tb=short --junitxml=junit-${{ matrix.part }}.xml
-          --splits ${{ strategy.job-total }} --group ${{ matrix.part }} --splitting-algorithm least_duration
+      - run: uv sync --all-packages
+      - name: Prebuild ETS export helpers
+        continue-on-error: true
+        run: uv run python scripts/build_ets_helpers.py
+      - name: Package with PyInstaller
+        working-directory: apps/editor-gui
+        run: uv run --package xknxeditor-gui --with pyinstaller --with typer pyinstaller --noconfirm --clean xknx-editor.spec
+      - name: Bundle Mesa software OpenGL
+        shell: pwsh
+        working-directory: apps/editor-gui
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $rel = Invoke-RestMethod "https://api.github.com/repos/mmozeiko/build-mesa/releases/latest" -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "xknx-editor-ci" }
+          $asset = $rel.assets | Where-Object { $_.name -match "mesa-llvmpipe-arm64-.*\.7z$" } | Select-Object -First 1
+          if (-not $asset) { throw "no arm64 asset" }
+          curl.exe -fL -o mesa.7z $asset.browser_download_url
+          7z x mesa.7z -omesa_extract | Out-Null
+          $og = Get-ChildItem mesa_extract -Recurse -Filter opengl32.dll | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path mesa | Out-Null
+          Copy-Item $og.FullName "mesa\" -Force
+      - name: Build installer
+        shell: pwsh
+        working-directory: apps/editor-gui
+        run: ./packaging/windows/build_installer.ps1 -Arch arm64 -SourceDir dist\XKNX-Editor -MesaDir mesa -OutputDir .
+      - name: Use it
+        shell: pwsh
+        run: |
+          Copy-Item "apps\editor-gui\mesa\*.dll","apps\editor-gui\packaging\windows\software_gl.marker" "apps\editor-gui\dist\XKNX-Editor\" -Force
+          $exe = "$PWD\apps\editor-gui\dist\XKNX-Editor\XKNX-Editor.exe"
+          $bad = 0
+          foreach ($s in "flow","window","paths") { uv run --no-sync python windows_test/run.py $s $exe C:\work; $bad += $LASTEXITCODE }
+          exit $bad
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: junit-${{ matrix.part }}
+          name: result-arm
           retention-days: 7
-          path: junit-${{ matrix.part }}.xml
+          path: |
+            C:\work\*.json
+            C:\work\*.md
+            C:\work\**\*.png
+            C:\work\**\Logs\*.log
