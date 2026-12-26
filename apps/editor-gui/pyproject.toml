@@ -5,6 +5,8 @@ description = "XKNX Editor - KNX project editor"
 license = "GPL-2.0-only"
 requires-python = ">=3.13"
 dependencies = [
+    "anyio>=4",
+    "certifi",
     "darkdetect>=0.8.0",
     "dbus-fast>=5.2.0; sys_platform == 'linux'",
     "fastmcp>=4.2.6",
@@ -12,11 +14,13 @@ dependencies = [
     "httpx>=0.28.1",
     "ifaddr>=0.2.0",
     "imgui-bundle>=1.93.0",
+    "mcp>=2.3.0",
     "numpy>=2.5.5",
     "pillow>=13.0",
     "platformdirs>=4.14.8",
     "psutil>=7",
     "pyobjc-framework-cocoa>=13.1; sys_platform == 'darwin'",
+    "pydantic>=2",
     "pypdf>=7.4.2",
     "python-multipart>=0.0.37",
     "sqlalchemy>=2.1.9",
@@ -34,6 +38,8 @@ dependencies = [
     "xknxeditor-proj",
     "xknxeditor-recover",
     "xknxeditor-vendor",
+    # The same range as in xknxeditor-proj, see there.
+    "xknxproject>=3.12.0,<3.13",
 ]
 
 [project.scripts]

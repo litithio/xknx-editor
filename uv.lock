@@ -2152,6 +2152,8 @@ requires-dist = [
 name = "xknxeditor-gui"
 source = { editable = "apps/editor-gui" }
 dependencies = [
+    { name = "anyio" },
+    { name = "certifi" },
     { name = "darkdetect" },
     { name = "dbus-fast", marker = "sys_platform == 'linux'" },
     { name = "fastmcp" },
@@ -2159,10 +2161,12 @@ dependencies = [
     { name = "httpx" },
     { name = "ifaddr" },
     { name = "imgui-bundle" },
+    { name = "mcp" },
     { name = "numpy" },
     { name = "pillow" },
     { name = "platformdirs" },
     { name = "psutil" },
+    { name = "pydantic" },
     { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'" },
     { name = "pypdf" },
     { name = "python-multipart" },
@@ -2181,6 +2185,7 @@ dependencies = [
     { name = "xknxeditor-proj" },
     { name = "xknxeditor-recover" },
     { name = "xknxeditor-vendor" },
+    { name = "xknxproject" },
 ]
 
 [package.optional-dependencies]
@@ -2192,6 +2197,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "anyio", specifier = ">=4" },
+    { name = "certifi" },
     { name = "darkdetect", specifier = ">=0.8.0" },
     { name = "dbus-fast", marker = "sys_platform == 'linux'", specifier = ">=5.2.0" },
     { name = "fastmcp", specifier = ">=4.2.6" },
@@ -2199,10 +2206,12 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "ifaddr", specifier = ">=0.2.0" },
     { name = "imgui-bundle", specifier = ">=1.93.0" },
+    { name = "mcp", specifier = ">=2.3.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pillow", specifier = ">=13.0" },
     { name = "platformdirs", specifier = ">=4.14.8" },
     { name = "psutil", specifier = ">=7" },
+    { name = "pydantic", specifier = ">=2" },
     { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'", specifier = ">=13.1" },
     { name = "pypdf", specifier = ">=7.4.2" },
     { name = "pyright", marker = "extra == 'dev'" },
@@ -2224,6 +2233,7 @@ requires-dist = [
     { name = "xknxeditor-proj", editable = "packages/proj" },
     { name = "xknxeditor-recover", editable = "packages/recover" },
     { name = "xknxeditor-vendor", editable = "packages/vendor" },
+    { name = "xknxproject", specifier = ">=3.12.0,<3.13" },
 ]
 provides-extras = ["dev"]
 
@@ -2319,6 +2329,7 @@ dependencies = [
     { name = "tzdata" },
     { name = "tzlocal" },
     { name = "xknxeditor-namespaces" },
+    { name = "xsdata" },
 ]
 
 [package.metadata]
@@ -2329,6 +2340,7 @@ requires-dist = [
     { name = "tzdata" },
     { name = "tzlocal" },
     { name = "xknxeditor-namespaces", editable = "packages/namespaces" },
+    { name = "xsdata", specifier = ">=24.0" },
 ]
 
 [[package]]
@@ -2339,6 +2351,7 @@ dependencies = [
     { name = "cryptography" },
     { name = "pyzipper" },
     { name = "sqlalchemy" },
+    { name = "striprtf" },
     { name = "xknxeditor-namespaces" },
     { name = "xknxproject" },
 ]
@@ -2348,6 +2361,7 @@ requires-dist = [
     { name = "cryptography", specifier = ">=51.0.1" },
     { name = "pyzipper", specifier = ">=0.3.6" },
     { name = "sqlalchemy", specifier = ">=2.0.0" },
+    { name = "striprtf" },
     { name = "xknxeditor-namespaces", editable = "packages/namespaces" },
     { name = "xknxproject", specifier = ">=3.12.0,<3.13" },
 ]
