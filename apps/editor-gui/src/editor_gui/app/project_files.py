@@ -11,7 +11,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from editor_gui import file_dialogs
 from editor_gui.app._declared import Declared
 from editor_gui.app.background import device_progress
-from editor_gui.app.export_signing import _keep_popup_open  # pyright: ignore[reportPrivateUsage]
 from editor_gui.app.lifecycle import _any_popup_open  # pyright: ignore[reportPrivateUsage]
 from editor_gui.file_names import file_name
 from editor_gui.instances import others, same_file, with_project
@@ -37,6 +36,7 @@ from editor_gui.widgets.dialog import (
     dialog_buttons,
     end_dialog,
     focus_when_appearing,
+    keep_dialog_open,
 )
 from editor_gui.widgets.fonts import heading
 from editor_gui.widgets.limited_text import limited_input
@@ -239,7 +239,7 @@ class ProjectFilesMixin(Declared):
             return
         # Don't steal the stage from another modal — the action of a prior confirmation may have
         # opened one (e.g. Export opens the MyKnx sign prompt).
-        if not _keep_popup_open(S.OVERWRITE_TITLE):
+        if not keep_dialog_open(S.OVERWRITE_TITLE):
             return
         if not begin_dialog(S.OVERWRITE_TITLE, width=QUESTION_WIDTH):
             return
