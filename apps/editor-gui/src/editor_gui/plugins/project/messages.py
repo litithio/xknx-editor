@@ -1364,6 +1364,10 @@ class ProjectMessages:
         return _("Western European (ISO 8859-15)")
 
     @property
+    def RECOVERED_GROUP_OBJECTS(self) -> str:
+        return _("Group Objects")
+
+    @property
     def EDITOR_TAB_GROUP_OBJECTS(self) -> str:
         return _("Group Objects ({count})")
 
@@ -1958,7 +1962,7 @@ class ProjectMessages:
 
     @property
     def CONFIGURE_PARAMETERS(self) -> str:
-        return _("Parameters ({count})")
+        return _("Parameters")
 
     @property
     def MEMORY_READ(self) -> str:
