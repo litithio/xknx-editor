@@ -2738,6 +2738,13 @@ class ProjectMessages:
         )
 
     @property
+    def KEY_REQUIRED(self) -> str:
+        return _(
+            "The device only answers with KNX Secure, and no key is known for it. Load the "
+            "keyring that has its key, then start the operation again."
+        )
+
+    @property
     def BACKBONE_KEY_NOT_WRITTEN(self) -> str:
         return _(
             "The key of the secured IP backbone is only given to a secured device. Add the "
