@@ -1734,6 +1734,8 @@ SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, t
 
 def watch_cpu(to: Path) -> None:
   """Every second: which programs use the processor, and how long the disk was busy."""
+  import psutil
+
   known: dict[int, psutil.Process] = {}
   with to.open("w", encoding="utf-8", buffering=1) as out:
     while True:
