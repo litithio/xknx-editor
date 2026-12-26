@@ -10,8 +10,10 @@ from sqlalchemy.types import TypeDecorator
 
 _TAG = "tag:"
 
-#: The uses ETS 6.4 offers for a room (``mac:Room`` in its ontology) and their ids in the master
-#: data. Buildings and floors have uses of their own, most of them not in the master data.
+#: The uses ETS 6.4 offers for a room and their ids in the master data. ETS takes them from
+#: ``mac:Room`` in https://update.knx.org/data/Semantics/ontology/v2/ontology.ttl (the ontology
+#: at schema.knx.org has other tags). Buildings and floors have uses of their own, most of them
+#: not in the master data.
 LOCATION_USAGES = {
     "tag:kitchen": "SU-1",
     "tag:bedroom": "SU-2",
