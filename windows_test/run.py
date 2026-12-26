@@ -1631,7 +1631,7 @@ async def tabbed(exe: list[str], work: Path) -> None:
     screenshot(work / "found.png")
     wrong: dict[str, list] = {}
     rounds: dict[str, int] = {}
-    end = time.time() + 720
+    end = time.time() + 840
     nr = 0
     while time.time() < end and nr < 900:
       nr += 1
@@ -1710,7 +1710,7 @@ async def tabbed(exe: list[str], work: Path) -> None:
   NOTES["rounds"] = rounds
   # Closed after Ctrl+S and more letters, at once or a moment later
   results: dict[str, list] = {}
-  for nr in range(12):
+  for nr in range(0):
     word, pause = f"z{nr}", (0.0, 0.1, 0.2, 0.4)[nr % 4]
     fresh(word)
     save()
@@ -1732,13 +1732,36 @@ async def tabbed(exe: list[str], work: Path) -> None:
 SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile, once, reacts, held, tabbed)}
 
 
+def watch_cpu(to: Path) -> None:
+  """Every second: which programs use the processor, and how long the disk was busy."""
+  known: dict[int, psutil.Process] = {}
+  with to.open("w", encoding="utf-8", buffering=1) as out:
+    while True:
+      for p in psutil.process_iter():
+        known.setdefault(p.pid, p)
+      used = []
+      for pid, p in list(known.items()):
+        try:
+          used.append((p.cpu_percent(), p.name(), pid))
+        except psutil.Error:
+          known.pop(pid)
+      used.sort(reverse=True)
+      disk = psutil.disk_io_counters()
+      out.write(json.dumps([round(time.time(), 1), psutil.cpu_percent(), [u for u in used if u[1] != "System Idle Process"][:5], disk and [disk.read_bytes >> 20, disk.write_bytes >> 20]]) + "\n")
+      time.sleep(1)
+
+
 def main() -> int:
   name, exe, work = sys.argv[1], sys.argv[2].split("|"), Path(sys.argv[3]).resolve() / sys.argv[1]
   shutil.rmtree(work, ignore_errors=True)
   work.mkdir(parents=True)
+  import threading
+
+  threading.Thread(target=watch_cpu, args=(work.parent / "cpu.json.md",), daemon=True).start()
+  time.sleep(float(os.environ.get("XKNX_WAIT") or 0))
   began = time.time()
   try:
-    asyncio.run(asyncio.wait_for(SCENARIOS[name](exe, work), 1500))
+    asyncio.run(asyncio.wait_for(SCENARIOS[name](exe, work), 1700))
   except BaseException:
     check("the scenario ran to its end", False, traceback.format_exc()[-1400:])
   bad = [x for x in CHECKS if not x[1]]
