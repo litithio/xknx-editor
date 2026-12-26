@@ -3,6 +3,7 @@ import os
 import threading
 import time
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -499,6 +500,9 @@ class WiringMixin(Declared):
             run_background=self._run_bg,
             run_short=self._run_short,
             after_background=self._after_bg,
+            after_open_edit=partial(self._after_open_edit, resumable=True),
+            resume_open_edit=self._resume_open_edit,
+            drop_open_edit=self._drop_open_edit,
             can_run_background=self._can_run_bg,
             request_project_password=self._ask_project_password,
             request_vd_password=self._ask_vd_password,
