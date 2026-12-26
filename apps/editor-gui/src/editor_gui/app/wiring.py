@@ -53,6 +53,8 @@ from editor_gui.plugins.home_assistant.plugin import (
 )
 from editor_gui.plugins.keyring import KeyringPlugin
 from editor_gui.plugins.logger import LoggerPlugin
+from editor_gui.plugins.mcp import McpServerPlugin
+from editor_gui.plugins.mcp.settings import McpSettings
 from editor_gui.plugins.monitor import MonitorPlugin
 from editor_gui.plugins.project import ProjectPlugin
 from editor_gui.plugins.project.local_copy import Choice, LocalCopyConflict
@@ -488,8 +490,6 @@ class WiringMixin(Declared):
 
         settings = SettingsModel(self._settings_pages)
         hooks = RuntimeHooks(
-            browser_files=lambda: web.active_hub,
-            settings=settings,
             host_link=active_host_link,
             wake=wake_frame,
             wake_for_request=wake_for_request,
@@ -511,12 +511,7 @@ class WiringMixin(Declared):
         rt = build_runtime(
             catalog_path,
             hooks,
-            options=RuntimeOptions(
-                home_assistant=options.home_assistant,
-                managed_mcp=(options.mcp_host or "127.0.0.1", options.mcp_port)
-                if options.mcp_port is not None
-                else None,
-            ),
+            options=RuntimeOptions(home_assistant=options.home_assistant),
         )
         self._catalog_service = rt.api.catalog
         self._project_service = rt.project
@@ -533,7 +528,17 @@ class WiringMixin(Declared):
         self._operations = rt.operations
         self._master_info = rt.master_info
         self._runtime = rt
-        self._mcp_config = rt.mcp_settings
+        self._mcp_config = McpSettings(
+            managed_endpoint=(options.mcp_host or "127.0.0.1", options.mcp_port)
+            if options.mcp_port is not None
+            else None,
+        )
+        self._mcp = McpServerPlugin.attach(
+            rt,
+            self._mcp_config,
+            settings=settings,
+            browser_files=lambda: web.active_hub,
+        )
         self._frame_work = rt.frame_work()
         project = self._project_service
         self._late_views = LateViews(
@@ -743,7 +748,7 @@ class WiringMixin(Declared):
         self._keep_awake.hold(False)
         # Stop the MCP server first so in-flight tool calls stop before the bus loop and project they
         # depend on are torn down.
-        self._runtime.mcp.stop()
+        self._mcp.stop()
         self._catalog_plugin.stop_alternative()
         self._connection_session.shutdown()
         self._catalog_service.stop_filling()
