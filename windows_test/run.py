@@ -1,0 +1,750 @@
+"""Drives a packaged XKNX Editor on Windows through its MCP server and browser UI, without a bus.
+
+  python windows_test/run.py <scenario> <XKNX-Editor.exe> <work folder>
+
+Each scenario writes <work folder>/<scenario>.json and a summary; the exit code tells whether all
+checks passed. Only the sample files of this repository are used."""
+
+import asyncio
+import contextlib
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from collections.abc import Callable
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import urlopen
+
+ROOT = Path(__file__).parent.parent
+PRODUCT = ROOT / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
+PROJECT = ROOT / "packages/proj/tests/fixtures/xknx_test_project_no_password.knxproj"
+WINDOWS = sys.platform == "win32"
+TOKEN, PASSWORD = "windows-test-token", "only-a-test"
+CHECKS: list[tuple[str, bool, str]] = []
+NOTES: dict[str, object] = {}
+
+
+def check(name: str, ok: bool, detail: object = "") -> bool:
+  CHECKS.append((name, bool(ok), str(detail)[:1500]))
+  print(("ok   " if ok else "FAIL ") + name + (f"  [{str(detail)[:600]}]" if detail != "" else ""), flush=True)
+  return bool(ok)
+
+
+class App:
+  """One editor with a data folder of its own. ``web`` serves the browser UI, else a window opens."""
+
+  count = 0
+  all: list["App"] = []
+
+  def __init__(self, exe: list[str], home: Path, *, web: bool = True) -> None:
+    App.count += 1
+    App.all.append(self)
+    self.exe, self.home, self.web = exe, home, web
+    self.port = 18800 + 100 * list(SCENARIOS).index(sys.argv[1]) + 10 * App.count
+    self.process: subprocess.Popen | None = None
+    self.pid = 0
+    home.mkdir(parents=True, exist_ok=True)
+    data = home / "xknx-editor/xknx-editor" if WINDOWS else home / "Library/Application Support/xknx-editor"
+    self.data = data
+    data.mkdir(parents=True, exist_ok=True)
+    (data / "mcp.json").write_text(json.dumps({"host": "127.0.0.1", "port": str(self.port), "token": TOKEN, "running": True}))
+
+  def start(self, *extra: str, wait: bool = True) -> float:
+    began = time.time()
+    env = {**os.environ, "XKNX_WEB_PASSWORD": PASSWORD}
+    env.update({"WIN_PD_OVERRIDE_LOCAL_APPDATA": str(self.home)} if WINDOWS else {"HOME": str(self.home)})
+    command = [*self.exe, "--no-connect", "--no-bus-writes", "--new-instance", *extra]
+    if self.web:
+      command += [f"--web=127.0.0.1:{self.port + 1}", "--web-no-browser", "--web-no-tray"]
+    if WINDOWS and self.web:
+      command = [sys.executable, str(Path(__file__).parent / "ctrl_c_host.py"), *command]
+      self.process = subprocess.Popen(command, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, creationflags=subprocess.CREATE_NEW_CONSOLE)
+      assert self.process.stdout
+      self.pid = int(self.process.stdout.readline())
+    else:
+      self.process = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+      self.pid = self.process.pid
+    if wait:
+      self.ready(began)
+    return round(time.time() - began, 1)
+
+  def ready(self, began: float, limit: float = 180) -> None:
+    urls = [f"http://127.0.0.1:{self.port}/mcp"] + ([f"http://127.0.0.1:{self.port + 1}/"] if self.web else [])
+    for url in urls:
+      while True:
+        try:
+          urlopen(url, timeout=3)
+          break
+        except HTTPError:
+          break
+        except OSError:
+          assert self.process
+          if self.process.poll() is not None or time.time() - began > limit:
+            raise RuntimeError(f"does not start, exit code {self.process.poll()}\n{self.log()[-3000:]}") from None
+          time.sleep(0.2)
+
+  def stop(self) -> tuple[object, float]:
+    """End it as a user does: Ctrl+C in the terminal, or closing the window."""
+    assert self.process
+    began = time.time()
+    if WINDOWS and self.web:
+      assert self.process.stdin
+      with contextlib.suppress(OSError):
+        self.process.stdin.write("stop\n")
+        self.process.stdin.flush()
+    elif WINDOWS:
+      r = subprocess.run(["taskkill", "/PID", str(self.pid)], capture_output=True, text=True, errors="replace")
+      NOTES.setdefault("taskkill", []).append((r.stdout + r.stderr).strip())  # type: ignore[union-attr]
+    else:
+      self.process.terminate()
+    try:
+      code: object = self.process.wait(60)
+    except subprocess.TimeoutExpired:
+      code = "had to be killed"
+      self.kill()
+    return code, round(time.time() - began, 1)
+
+  def kill(self) -> None:
+    assert self.process
+    if WINDOWS:
+      subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.pid)], capture_output=True)
+    else:
+      self.process.kill()
+    with contextlib.suppress(subprocess.TimeoutExpired):
+      self.process.wait(20)
+
+  def log(self) -> str:
+    folder = self.data / "Logs" if WINDOWS else self.home / "Library/Logs/xknx-editor"
+    files = sorted(folder.glob("*.log"), key=lambda p: p.stat().st_mtime) if folder.exists() else []
+    text = "\n".join(p.read_text("utf-8", "replace") for p in files)
+    return re.sub(r"\x1b\[[0-9;]*m", "", text)
+
+  def noise(self) -> list[str]:
+    lines = [z[:300] for z in self.log().splitlines() if re.search(r"\[(warning|error|critical)|Traceback|Error:|Fatal|access violation", z)]
+    return sorted({re.sub(r"^\S*\d\d:\d\d:\d\d\S*\s*", "", z) for z in lines})
+
+  def client(self):  # noqa: ANN201
+    from fastmcp import Client
+    from fastmcp.client.transports import StreamableHttpTransport
+
+    return Client(StreamableHttpTransport(f"http://127.0.0.1:{self.port}/mcp", headers={"Authorization": f"Bearer {TOKEN}"}))
+
+
+async def call(client: object, tool: str, **arguments: object) -> object:
+  try:
+    r = await client.call_tool(tool, arguments)  # type: ignore[attr-defined]
+    return r.structured_content if r.structured_content is not None else r.data
+  except Exception as e:
+    return f"ERROR {type(e).__name__} {e}"[:900]
+
+
+def failed(result: object) -> bool:
+  return isinstance(result, str) and result.startswith("ERROR ")
+
+
+async def good(client: object, tool: str, name: str = "", **arguments: object) -> object:
+  r = await call(client, tool, **arguments)
+  if failed(r):
+    check(name or tool, False, r)
+  return r
+
+
+async def addresses(client: object) -> list[str]:
+  r = await good(client, "project_list_group_addresses")
+  return [x["name"] for x in r["items"]] if isinstance(r, dict) else []  # type: ignore[index]
+
+
+async def everything(client: object) -> dict:
+  out: dict = {"addresses": sorted(await addresses(client))}
+  devices = await good(client, "project_list_devices")
+  for d in devices["items"] if isinstance(devices, dict) else []:  # type: ignore[index]
+    n = d["node_id"]
+    out[str(n)] = [await good(client, t, node_id=n) for t in ("project_list_parameters", "project_list_com_objects")]
+  return out
+
+
+async def browser(app: App) -> dict:
+  import httpx
+  import websockets
+
+  at = f"127.0.0.1:{app.port + 1}"
+  async with httpx.AsyncClient(base_url=f"http://{at}") as c:
+    wrong = (await c.post("/login", data={"password": "wrong"}, headers={"Origin": f"http://{at}"})).status_code
+    right = (await c.post("/login", data={"password": PASSWORD}, headers={"Origin": f"http://{at}"})).status_code
+    cookie = "; ".join(f"{k}={v}" for k, v in c.cookies.items())
+    page = await c.get("/")
+    files = {p: (await c.get(p)).status_code for p in sorted(set(re.findall(r'(?:src|href)="(/?[^"#:]+)"', page.text)))}
+  size = 0
+  async with websockets.connect(f"ws://{at}/ws", additional_headers={"Cookie": cookie}, origin=f"http://{at}", max_size=None) as ws:
+    await ws.send(json.dumps([{"t": "size", "w": 1600, "h": 1000, "r": 1, "z": 1}]))
+    end = time.time() + 4
+    while time.time() < end:
+      try:
+        size += len(await asyncio.wait_for(ws.recv(), end - time.time()))
+      except TimeoutError:
+        break
+  return {"wrong": wrong, "right": right, "page": page.status_code, "files": files, "bytes": size}
+
+
+async def flow(exe: list[str], work: Path) -> None:
+  """A working day: import a product, plan, back up, export, import, restart. Folder with spaces and umlauts."""
+  app = App(exe, work / "Benutzer Jörg Müßig")
+  files = work / "Häuser & Söhne (Test) 100%"
+  files.mkdir(parents=True)
+  shutil.copy(PRODUCT, files / "Tür Öffner.knxprod")
+  shutil.copy(PROJECT, files / "Prüf Projekt.knxproj")
+  NOTES["start"] = [app.start()]
+  before: dict = {}
+  async with app.client() as c:
+    for page in (await good(c, "settings_get", query="language"))["pages"]:  # type: ignore[index]
+      for s in page["settings"]:
+        if "language" in s["key"] and s.get("choices"):
+          german = next(v["value"] for v in s["choices"] if str(v["value"]).startswith("de"))
+          await good(c, "settings_set", key=s["key"], value=german)
+    b = await browser(app)
+    check("browser UI signs in, draws and serves its files", b["wrong"] != 200 and b["right"] < 400 and b["page"] == 200 and b["bytes"] > 10000 and set(b["files"].values()) == {200}, b)
+    r = await good(c, "catalog_import_product", path=str(files / "Tür Öffner.knxprod"))
+    products = await good(c, "catalog_list_products")
+    check("product imported", bool(products["items"]), r)  # type: ignore[index]
+    await good(c, "project_new", path=str(files / "Einfamilienhaus Größe Ä.xknx"))
+    for p in products["items"][:2] * 2:  # type: ignore[index]
+      await good(c, "project_add_device", product_ref_id=p["product_ref_id"], hardware2program_ref_id=p["hardware2program_ref_id"])
+    for name, dpt in (("Licht Küche ÄÖÜß", "1.001"), ("Temperatur °C", "9.001"), ("Szene 日本", None)):
+      await good(c, "project_create_group_address", name=name, dpt=dpt)
+    changed = 0
+    for d in (await good(c, "project_list_devices"))["items"]:  # type: ignore[index]
+      n = d["node_id"]
+      parameters = await good(c, "project_list_parameters", node_id=n)
+      for p in [q for q in parameters["items"] if q.get("access") == "READ_WRITE" and q["widget"]["type"] == "enum"][:8]:  # type: ignore[index]
+        changed += not failed(await call(c, "project_set_parameter", node_id=n, parameter_ref_id=p["ref_id"], value="0" if p["value"] == "1" else "1"))
+      objects = await good(c, "project_list_com_objects", node_id=n)
+      for o in objects["items"][:2]:  # type: ignore[index]
+        await good(c, "project_link_com_object", node_id=n, com_object_ref_id=o.get("com_object_ref_id") or o.get("ref_id"), group_address="0/0/1")
+    check("parameters changed", changed > 0, changed)
+    before = await everything(c)
+    await good(c, "backup_create", comment="Größe")
+    listed = await good(c, "backup_list")
+    check("backup listed", "Größe" in json.dumps(listed, ensure_ascii=False), str(listed)[:300])
+    for tool, name in (("project_export_group_addresses", "Gruppen Ä.csv"), ("project_export_group_addresses", "Gruppen Ä.xml"), ("project_export_knxproj", "Ausgabe Ö.knxproj")):
+      extra = {"file_format": "csv"} if name.endswith("csv") else {}
+      r = await good(c, tool, dest=str(files / name), **extra)
+      check(f"{tool} {name}", (files / name).exists() and (files / name).stat().st_size > 100, r)
+      r = await call(c, tool, dest=str(files / name), **extra)
+      check(f"{tool} {name} over the existing file", not failed(r), r)
+    NOTES["csv start"] = (files / "Gruppen Ä.csv").read_bytes()[:200].hex() if (files / "Gruppen Ä.csv").exists() else ""
+    await good(c, "catalog_export_knxprod", hardware2program_ref_id=products["items"][0]["hardware2program_ref_id"], dest=str(files / "Katalog Ü.knxprod"))  # type: ignore[index]
+    await good(c, "project_import_knxproj", source=str(files / "Ausgabe Ö.knxproj"), dest=str(files / "Wieder.xknx"))
+    check("own export read back", sorted(await addresses(c)) == before["addresses"])
+    r = await good(c, "project_import_knxproj", source=str(files / "Prüf Projekt.knxproj"), dest=str(files / "Fremd.xknx"))
+    check("sample project imported", len(await addresses(c)) > 3, r)
+    await good(c, "project_open", path=str(files / "Einfamilienhaus Größe Ä.xknx"))
+    b = await browser(app)
+    check("browser UI draws a project", b["bytes"] > 10000, b["bytes"])
+  code, seconds = app.stop()
+  check("ends on Ctrl+C", code == 0 and seconds < 15, (code, seconds))
+  NOTES["start"].append(app.start())  # type: ignore[attr-defined]
+  async with app.client() as c:
+    await good(c, "project_open", path=str(files / "Einfamilienhaus Größe Ä.xknx"))
+    after = await everything(c)
+    check("everything is there after the restart", after == before, "" if after == before else "differs")
+    check("catalog is there after the restart", bool((await good(c, "catalog_list_products"))["items"]))  # type: ignore[index]
+  code, seconds = app.stop()
+  check("ends on Ctrl+C with a project open", code == 0 and seconds < 15, (code, seconds))
+  NOTES["log"] = app.noise()
+
+
+def windows_of(pid: int) -> list[str]:
+  import ctypes
+  from ctypes import wintypes
+
+  found: list[str] = []
+  user = ctypes.windll.user32
+
+  @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+  def each(hwnd: int, _: int) -> bool:
+    owner = wintypes.DWORD()
+    user.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+    if owner.value == pid and user.IsWindowVisible(hwnd):
+      text = ctypes.create_unicode_buffer(4000)
+      user.GetWindowTextW(hwnd, text, 4000)
+      found.append(text.value)
+      children: list[str] = []
+
+      @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+      def child(h: int, _: int) -> bool:
+        t = ctypes.create_unicode_buffer(4000)
+        user.GetWindowTextW(h, t, 4000)
+        if t.value:
+          children.append(t.value)
+        return True
+
+      user.EnumChildWindows(hwnd, child, 0)
+      found.extend("  " + t for t in children)
+    return True
+
+  user.EnumWindows(each, 0)
+  return found
+
+
+def screenshot(to: Path) -> None:
+  if not WINDOWS:
+    return
+  script = (
+    "Add-Type -AssemblyName System.Windows.Forms,System.Drawing;"
+    "$b=[System.Windows.Forms.SystemInformation]::VirtualScreen;"
+    "$i=New-Object System.Drawing.Bitmap $b.Width,$b.Height;"
+    "$g=[System.Drawing.Graphics]::FromImage($i);$g.CopyFromScreen($b.Left,$b.Top,0,0,$i.Size);"
+    f"$i.Save('{to}')"
+  )
+  r = subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True, text=True, errors="replace")
+  if r.returncode or not to.exists():
+    print("no screenshot:", r.stderr[-400:])
+
+
+async def window(exe: list[str], work: Path) -> None:
+  """The real window (software OpenGL): opens, works, closes with its close button, five times."""
+  app = App(exe, work / "home", web=False)
+  file = work / "Fenster Ä.xknx"
+  for nr in range(5):
+    # From the second start on as Explorer does it: the project as argument.
+    seconds = app.start(*([str(file)] if nr else []))
+    async with app.client() as c:
+      if nr == 0:
+        await good(c, "catalog_import_product", path=str(PRODUCT))
+        await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+      status = await good(c, "project_status")
+      for _ in range(40):
+        if isinstance(status, dict) and status.get("open"):
+          break
+        await asyncio.sleep(0.5)
+        status = await good(c, "project_status")
+      check(f"window start {nr}: project open", isinstance(status, dict) and bool(status.get("open")), str(status)[:300])
+      await good(c, "project_create_group_address", name=f"Start {nr}")
+    await asyncio.sleep(4)
+    check(f"window start {nr}: ready in {seconds} s, window shown", bool(windows_of(app.pid)) if WINDOWS else True, windows_of(app.pid) if WINDOWS else "")
+    screenshot(work / f"window-{nr}.png")
+    code, took = app.stop()
+    check(f"window start {nr}: closes by its close button", code == 0 and took < 20, (code, took))
+  app.start(str(file))
+  async with app.client() as c:
+    names: list[str] = []
+    for _ in range(40):
+      if (await good(c, "project_status")).get("open"):  # type: ignore[union-attr]
+        names = await addresses(c)
+        break
+      await asyncio.sleep(0.5)
+    check("window: all five changes kept", {f"Start {n}" for n in range(5)} <= set(names))
+  app.stop()
+  NOTES["log"] = app.noise()
+  NOTES["graphics"] = [z[:300] for z in app.log().splitlines() if "opengl" in z.lower()][:3]
+
+
+async def nogl(exe: list[str], work: Path) -> None:
+  """The normal package on a PC without a usable OpenGL driver: must say so, not vanish."""
+  app = App(exe, work / "home", web=False)
+  app.start(wait=False)
+  await asyncio.sleep(25)
+  shown = windows_of(app.pid) if WINDOWS else []
+  screenshot(work / "nogl.png")
+  assert app.process
+  NOTES["shown"], NOTES["exit"], NOTES["log"] = shown, app.process.poll(), app.noise()
+  check("says why there is no window, or shows one", bool(shown), shown)
+  app.kill()
+
+
+async def crash(exe: list[str], work: Path) -> None:
+  """The process is killed at random moments while changes, backups and exports run."""
+  rng = random.Random(20261226)
+  app = App(exe, work / "home")
+  file = work / "Absturz.xknx"
+  promised: list[str] = []
+  for nr in range(20):
+    app.start()
+    async with app.client() as c:
+      if nr == 0:
+        await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+      else:
+        r = await call(c, "project_open", path=str(file))
+        if not check(f"round {nr}: opens after the kill", not failed(r), r if failed(r) else ""):
+          break
+        names = await addresses(c)
+        missing = [n for n in promised if n not in names]
+        check(f"round {nr}: every confirmed change is there", not missing, (len(missing), missing[:6]) if missing else "")
+        r = await call(c, "backup_list")
+        check(f"round {nr}: backups readable", not failed(r), r if failed(r) else "")
+    delay = rng.uniform(0.2, 4)
+    killer = threading.Timer(delay, app.kill)
+
+    async def work_on(nr: int = nr) -> None:
+      async with app.client() as c:
+        for i in range(10000):
+          name = f"R{nr} N{i}"
+          r = await asyncio.wait_for(c.call_tool("project_create_group_address", {"name": name}), 20)
+          if r.is_error:
+            return
+          promised.append(name)
+          if i % 7 == 3:
+            await asyncio.wait_for(c.call_tool("backup_create", {"comment": name}), 20)
+          if i % 7 == 5:
+            await asyncio.wait_for(c.call_tool("project_export_knxproj", {"dest": str(work / "Absturz.knxproj")}), 20)
+
+    killer.start()
+    with contextlib.suppress(BaseException):
+      await work_on()
+    killer.join()
+  NOTES["confirmed changes"] = len(promised)
+  NOTES["left behind"] = sorted(str(p.relative_to(work)) for p in work.rglob("*") if re.search(r"tmp|partial|journal|writeback", p.name))[:40]
+  NOTES["log"] = app.noise()
+
+
+def lock(path: Path, share: int) -> Callable[[], None]:
+  """Hold ``path`` open as another Windows program does (share 0: nobody else, 1: others may read)."""
+  import ctypes
+  from ctypes import wintypes
+
+  k = ctypes.WinDLL("kernel32", use_last_error=True)
+  k.CreateFileW.restype = wintypes.HANDLE
+  k.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+  k.CloseHandle.argtypes = [wintypes.HANDLE]
+  handle = k.CreateFileW(str(path), 0x80000000, share, None, 3, 0, None)
+  if handle == ctypes.c_void_p(-1).value:
+    raise ctypes.WinError(ctypes.get_last_error())
+  return lambda: k.CloseHandle(handle)
+
+
+async def locked(exe: list[str], work: Path) -> None:
+  """Files that other programs hold open: Excel, a virus scanner, a sync client."""
+  app = App(exe, work / "home")
+  file = work / "Gesperrt.xknx"
+  app.start()
+  async with app.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+    for tool, name in (("project_export_group_addresses", "offen in Excel.csv"), ("project_export_knxproj", "offen.knxproj")):
+      dest = work / name
+      extra = {"file_format": "csv"} if name.endswith("csv") else {}
+      await good(c, tool, dest=str(dest), **extra)
+      old = dest.read_bytes()
+      for share, who in ((1, "reader"), (0, "exclusive")):
+        free = lock(dest, share)
+        r = await call(c, tool, dest=str(dest), **extra)
+        free()
+        check(f"{tool} onto a file held open ({who}): says so", failed(r), r)
+        check(f"{tool} onto a file held open ({who}): old file kept", dest.read_bytes() == old)
+      r = await call(c, tool, dest=str(dest), **extra)
+      check(f"{tool}: works once the file is free", not failed(r), r if failed(r) else "")
+    # A scanner that opens the project for moments, all the time
+    halt = threading.Event()
+    held = [0]
+
+    def scan(share: int) -> None:
+      while not halt.is_set():
+        for p in (file, Path(f"{file}-journal")):
+          with contextlib.suppress(OSError):
+            free = lock(p, share)
+            held[0] += 1
+            time.sleep(0.03)
+            free()
+        time.sleep(0.02)
+
+    for share, who in ((7, "scanner, shares everything"), (3, "reader without delete sharing"), (1, "reader without write sharing"), (0, "exclusive for moments")):
+      halt.clear()
+      held[0] = 0
+      thread = threading.Thread(target=scan, args=(share,), daemon=True)
+      thread.start()
+      told, problems = [], []
+      for i in range(60):
+        r = await call(c, "project_create_group_address", name=f"S{share} N{i}")
+        (problems if failed(r) else told).append(f"S{share} N{i}" if not failed(r) else str(r))
+      halt.set()
+      thread.join()
+      names = await addresses(c)
+      check(f"changes while a {who} is at the project ({held[0]} times)", not problems, f"{len(problems)} of 60: {problems[:2]}" if problems else "")
+      check(f"  no confirmed change lost ({who})", all(n in names for n in told))
+      check(f"  nothing shown that was refused ({who})", sum(n.startswith(f"S{share} ") for n in names) == len(told))
+      check(f"  one more change afterwards ({who})", not failed(await call(c, "project_create_group_address", name=f"S{share} danach")))
+    # Opening a project another program holds
+    await good(c, "project_close")
+    for share in (1, 0):
+      free = lock(file, share)
+      r = await call(c, "project_open", path=str(file))
+      free()
+      NOTES[f"open while held, share {share}"] = str(r)[:500]
+      await call(c, "project_close")
+    r = await call(c, "project_open", path=str(file))
+    check("opens once it is free", not failed(r), r if failed(r) else "")
+    # Write-protected file
+    await good(c, "project_close")
+    subprocess.run(["attrib", "+R", str(file)], check=True)
+    r = await call(c, "project_open", path=str(file))
+    r2 = await call(c, "project_create_group_address", name="schreibgeschützt")
+    NOTES["write-protected"] = [str(r)[:400], str(r2)[:400]]
+    check("a change to a write-protected project is refused", failed(r) or failed(r2), r2)
+    await call(c, "project_close")
+    subprocess.run(["attrib", "-R", str(file)], check=True)
+    # The whole folder disappears (USB stick pulled) is not possible while files are open on Windows
+  # Settings held open while the editor writes them
+  settings = [p for p in app.data.glob("*.json") if p.name != "mcp.json"]
+  NOTES["settings files"] = [p.name for p in settings]
+  async with app.client() as c:
+    frees = [lock(p, 1) for p in settings]
+    r = await call(c, "settings_set", key="language", value="de")
+    for free in frees:
+      free()
+    r2 = await call(c, "settings_set", key="language", value="fr")
+    NOTES["settings while held"] = [str(r)[:400], str(r2)[:400]]
+    check("settings can be changed once the file is free", not failed(r2), r2 if failed(r2) else "")
+  code, seconds = app.stop()
+  check("ends", code == 0, (code, seconds))
+  app.start()
+  async with app.client() as c:
+    r = await call(c, "settings_get", query="language")
+    check("the last setting is kept", '"fr"' in json.dumps(r), str(r)[:300])
+  app.stop()
+  NOTES["log"] = app.noise()
+
+
+async def paths(exe: list[str], work: Path) -> None:
+  """Long paths, odd names, network drives, a second drive letter."""
+  app = App(exe, work / "home")
+  app.start()
+  # Files at a path beyond 260 characters cannot be reached by the test itself without the prefix.
+  long = lambda p: Path("\\\\?\\" + str(p)) if WINDOWS else p  # noqa: E731
+  async with app.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(work / "Quelle.xknx"))
+    for length in (200, 230, 245, 252, 258, 262, 300):
+      folder = work / "lang" / str(length)
+      while len(str(folder)) < length - 60:
+        folder = folder / "Ordner mit langem Namen"[: max(3, length - 50 - len(str(folder)))]
+      long(folder).mkdir(parents=True, exist_ok=True)
+      name = "P" + "x" * (length - len(str(folder)) - 7) + ".xknx"
+      file = folder / name
+      r = await call(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+      steps = {"import": r}
+      if not failed(r):
+        steps["change"] = await call(c, "project_create_group_address", name="lang")
+        steps["backup"] = await call(c, "backup_create", comment="lang")
+        steps["knxproj"] = await call(c, "project_export_knxproj", dest=str(file.with_suffix(".knxproj")))
+        steps["csv"] = await call(c, "project_export_group_addresses", file_format="csv", dest=str(file.with_suffix(".csv")))
+        await call(c, "project_close")
+        steps["open"] = await call(c, "project_open", path=str(file))
+        steps["kept"] = "ok" if "lang" in await addresses(c) else "ERROR change missing"
+      bad = {k: str(v)[:250] for k, v in steps.items() if failed(v)}
+      NOTES[f"path of {len(str(file))} characters"] = bad or "all works"
+    for name in ("Haus. .xknx", "CON.xknx", "Haus%20Nord.xknx", "Haus #1 [neu] {alt}; Ä’s.xknx", "ÄÖÜ 日本語 😀.xknx", "a:b.xknx", 'x"y.xknx'):
+      r = await call(c, "project_new", path=str(work / name))
+      r2 = r if failed(r) else await call(c, "project_create_group_address", name="x")
+      real = [p.name for p in work.iterdir()]
+      NOTES[f"name {name}"] = [str(r)[:250], "file there" if name in real else "NO FILE OF THIS NAME", str(r2)[:120] if failed(r2) else "change ok"]
+    if WINDOWS:
+      drive = str(work)[0]
+      share = f"\\\\localhost\\{drive}$" + str(work)[2:]
+      used = subprocess.run(["net", "use", "Q:", f"\\\\localhost\\{drive}$"], capture_output=True, text=True, errors="replace")
+      NOTES["net use"] = (used.stdout + used.stderr).strip()
+      subprocess.run(["subst", "R:", str(work)], check=False)
+      for where, base in (("network path", Path(share)), ("network drive", Path("Q:" + str(work)[2:])), ("subst drive", Path("R:\\"))):
+        file = base / f"{where}.xknx"
+        r = await call(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+        r1 = await call(c, "project_create_group_address", name="Netz")
+        r2 = await call(c, "backup_create", comment="Netz")
+        r3 = await call(c, "project_close")
+        await asyncio.sleep(1)
+        r4 = await call(c, "project_open", path=str(file))
+        names = await addresses(c)
+        bad = [str(x)[:300] for x in (r, r1, r2, r3, r4) if failed(x)]
+        check(f"project on a {where}", not bad and "Netz" in names and (work / file.name).exists(), bad)
+        await call(c, "project_close")
+      # The network goes away while a project is open
+      await good(c, "project_open", path=str(Path("Q:" + str(work)[2:]) / "network drive.xknx"))
+      subprocess.run(["net", "use", "Q:", "/delete", "/y"], capture_output=True)
+      r = await call(c, "project_create_group_address", name="ohne Netz")
+      r2 = await call(c, "project_close")
+      NOTES["network drive gone"] = [str(r)[:300], str(r2)[:400]]
+      subprocess.run(["net", "use", "Q:", f"\\\\localhost\\{drive}$"], capture_output=True)
+      r = await call(c, "project_open", path=str(Path("Q:" + str(work)[2:]) / "network drive.xknx"))
+      check("change made without the network is there again", not failed(r) and "ohne Netz" in await addresses(c), str(r)[:300])
+  code, seconds = app.stop()
+  check("ends", code == 0, (code, seconds))
+  NOTES["log"] = app.noise()
+
+
+async def two(exe: list[str], work: Path) -> None:
+  """Two editors of one user (one data folder), and the same project in both."""
+  first = App(exe, work / "home")
+  second = App(exe, work / "home")
+  file = work / "Zwei.xknx"
+  (first.data / "mcp.json").write_text(json.dumps({"host": "127.0.0.1", "port": str(first.port), "token": TOKEN, "running": True}))
+  first.start()
+  async with first.client() as a:
+    await good(a, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+    (second.data / "mcp.json").write_text(json.dumps({"host": "127.0.0.1", "port": str(second.port), "token": TOKEN, "running": True}))
+    second.start()
+    async with second.client() as b:
+      r = await call(b, "project_open", path=str(file))
+      NOTES["second editor opens the same project"] = str(r)[:600]
+      told: list[str] = []
+      if not failed(r):
+
+        async def many(c: object, who: str) -> None:
+          for i in range(40):
+            if not failed(await call(c, "project_create_group_address", name=f"{who}{i}")):
+              told.append(f"{who}{i}")
+
+        await asyncio.gather(many(a, "A"), many(b, "B"))
+      # Both import the same product into the one catalog
+      r1, r2 = await asyncio.gather(*(call(c, "catalog_import_product", path=str(PRODUCT)) for c in (a, b)))
+      check("both import the same product at the same time", not failed(r1) and not failed(r2), [str(r1)[:300], str(r2)[:300]])
+  check("the second ends", second.stop()[0] == 0)
+  first.kill()
+  (first.data / "mcp.json").write_text(json.dumps({"host": "127.0.0.1", "port": str(first.port), "token": TOKEN, "running": True}))
+  first.start()
+  async with first.client() as a:
+    r = await call(a, "project_open", path=str(file))
+    names = await addresses(a)
+    check("project of both opens, every confirmed change is there", not failed(r) and all(n in names for n in told), [str(r)[:200], len(told), [n for n in told if n not in names][:5]])
+  first.stop()
+  NOTES["log"] = first.noise()
+
+
+def install(setup: str, *arguments: str) -> tuple[int, float]:
+  began = time.time()
+  r = subprocess.run([setup, "/SUPPRESSMSGBOXES", "/NORESTART", *arguments], timeout=600)
+  return r.returncode, round(time.time() - began, 1)
+
+
+def editors() -> list[int]:
+  import psutil
+
+  return [p.pid for p in psutil.process_iter(["name"]) if p.info["name"] == "XKNX-Editor.exe"]
+
+
+async def installer(exe: list[str], work: Path) -> None:
+  """Update of the last release with the new installer, as the app does it itself, then uninstall.
+  ``exe``: the old installer and the new one."""
+  old, new = exe
+  target = Path(os.environ["LOCALAPPDATA"]) / "Programs/XKNX Editor"
+  tasks = "/TASKS=startmenuicon,desktopicon,fileassoc,fileassocknxproj,softwaregl"
+  check("last release installs", install(old, "/VERYSILENT", "/CURRENTUSER", tasks)[0] == 0 and (target / "XKNX-Editor.exe").exists())
+  program = [str(target / "XKNX-Editor.exe")]
+  app = App(program, work / "home")
+  file = work / "Mein Haus Ä.xknx"
+  shutil.copy(PROJECT, work / "Vom Elektriker.knxproj")
+  app.start()
+  async with app.client() as c:
+    await good(c, "catalog_import_product", path=str(PRODUCT))
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+    await good(c, "project_create_group_address", name="aus der alten Version")
+    await good(c, "backup_create", comment="alt")
+    before = await everything(c)
+    NOTES["old version"] = str(await call(c, "project_status"))[:300]
+  check("last release ends", app.stop()[0] == 0)
+  # The update while the window is open with the project, with the arguments of self_update.py
+  shown = App(program, work / "home", web=False)
+  shown.port = app.port
+  shown.start(str(file))
+  await asyncio.sleep(5)
+  NOTES["update"] = install(new, "/SILENT", "/CLOSEAPPLICATIONS", "/CURRENTUSER", "/RELAUNCH=1", f"/OPEN={file}")
+  check("update installs over the running editor", NOTES["update"][0] == 0, NOTES["update"])  # type: ignore[index]
+  assert shown.process
+  check("old editor was closed", shown.process.poll() is not None, shown.process.poll())
+  await asyncio.sleep(1)
+  try:
+    shown.process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(400)"])
+    shown.ready(time.time(), 90)
+    async with shown.client() as c:
+      status: object = None
+      for _ in range(60):
+        status = await call(c, "project_status")
+        if isinstance(status, dict) and status.get("open"):
+          break
+        await asyncio.sleep(0.5)
+      check("new version started by itself with the project", isinstance(status, dict) and bool(status.get("open")), str(status)[:300])
+      after = await everything(c)
+      check("addresses are the same after the update", after["addresses"] == before["addresses"])
+      gone = [k for k in before if k not in after]
+      check("devices are the same after the update", not gone, gone)
+      check("catalog is there after the update", bool((await good(c, "catalog_list_products"))["items"]))  # type: ignore[index]
+      check("backup is there after the update", '"alt"' in json.dumps(await good(c, "backup_list")))
+      check("the project can be changed", not failed(await good(c, "project_create_group_address", name="aus der neuen Version")))
+  except Exception as e:
+    check("new version started by itself with the project", False, e)
+  screenshot(work / "after-update.png")
+  shown.process.kill()
+  for pid in editors():
+    subprocess.run(["taskkill", "/PID", str(pid)], capture_output=True)
+  for _ in range(40):
+    if not editors():
+      break
+    await asyncio.sleep(0.5)
+  check("closes", not editors())
+  # A double click in Explorer
+  os.environ["WIN_PD_OVERRIDE_LOCAL_APPDATA"] = str(work / "home")
+  for name in ("Mein Haus Ä.xknx", "Vom Elektriker.knxproj"):
+    os.startfile(work / name)  # type: ignore[attr-defined]
+    shown.process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(400)"])
+    try:
+      shown.ready(time.time(), 60)
+      await asyncio.sleep(10)
+      async with shown.client() as c:
+        status = await call(c, "project_status")
+      if name.endswith(".xknx"):
+        check(f"double click on {name}", isinstance(status, dict) and bool(status.get("open")), str(status)[:300])
+      else:
+        NOTES["double click on .knxproj"] = str(status)[:300]
+        check("double click on a .knxproj shows a window", any(windows_of(p) for p in editors()))
+    except Exception as e:
+      check(f"double click on {name}", False, e)
+    screenshot(work / f"double-click{Path(name).suffix}.png")
+    shown.process.kill()
+    for pid in editors():
+      subprocess.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
+    await asyncio.sleep(2)
+  remover = next(target.glob("unins*.exe"))
+  code = install(str(remover), "/VERYSILENT")
+  await asyncio.sleep(5)
+  left = [str(p.relative_to(target)) for p in target.rglob("*")][:20] if target.exists() else []
+  check("uninstalls and leaves nothing behind", code[0] == 0 and not left, (code, left))
+  check("projects are kept", file.exists())
+  r = subprocess.run(["reg", "query", r"HKCU\Software\Classes\.xknx", "/ve"], capture_output=True, text=True, errors="replace")
+  check("file association is removed", "XKNXEditor" not in r.stdout, r.stdout)
+  NOTES["log"] = app.noise()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer)}
+
+
+def main() -> int:
+  name, exe, work = sys.argv[1], sys.argv[2].split("|"), Path(sys.argv[3]).resolve() / sys.argv[1]
+  shutil.rmtree(work, ignore_errors=True)
+  work.mkdir(parents=True)
+  began = time.time()
+  try:
+    asyncio.run(asyncio.wait_for(SCENARIOS[name](exe, work), 1500))
+  except BaseException:
+    check("the scenario ran to its end", False, traceback.format_exc()[-1400:])
+  bad = [x for x in CHECKS if not x[1]]
+  text = [f"## {name}: {len(CHECKS) - len(bad)} ok, {len(bad)} failed ({time.time() - began:.0f} s)", ""]
+  text += [f"- FAIL {n}: `{d}`" for n, _, d in bad] + ["", "```json", json.dumps(NOTES, indent=1, ensure_ascii=False), "```", ""]
+  (work.parent / f"{name}.json").write_text(json.dumps({"checks": CHECKS, "notes": NOTES}, indent=1, ensure_ascii=False), "utf-8")
+  (work.parent / f"{name}.md").write_text("\n".join(text), "utf-8")
+  sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+  print("\n".join(text), flush=True)
+  if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+    with open(summary, "a", encoding="utf-8") as f:
+      f.write("\n".join(text) + "\n")
+  # Nothing this test started stays behind.
+  for app in App.all:
+    if app.process and app.process.poll() is None:
+      app.kill()
+  sys.stdout.flush()
+  os._exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+  main()
