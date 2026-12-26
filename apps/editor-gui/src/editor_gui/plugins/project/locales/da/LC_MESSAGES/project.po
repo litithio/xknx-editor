@@ -1538,6 +1538,9 @@ msgstr "Ingen forbindelse til bussen."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Parameterværdien kan ikke indstilles, fordi valideringen mislykkedes."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Ikke gemt: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Handlinger"
 
@@ -3578,6 +3581,11 @@ msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} adresse ændres"
 msgstr[1] "{count} adresser ændres"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "{count} af dem er skjult af filteret"
+msgstr[1] "{count} af dem er skjult af filteret"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

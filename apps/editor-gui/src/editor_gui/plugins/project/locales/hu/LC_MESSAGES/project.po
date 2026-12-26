@@ -953,6 +953,9 @@ msgstr "Nincs kapcsolat a busszal."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "A paraméterérték nem állítható be, mert az ellenőrzés sikertelen."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Nincs mentve: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Műveletek"
 
@@ -3605,6 +3608,11 @@ msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} cím megváltozik"
 msgstr[1] "{count} cím megváltozik"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "Ebből {count} címet elrejt a szűrő"
+msgstr[1] "Ebből {count} címet elrejt a szűrő"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

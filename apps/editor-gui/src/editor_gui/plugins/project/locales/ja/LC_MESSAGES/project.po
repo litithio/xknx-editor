@@ -1532,6 +1532,9 @@ msgstr "バスに接続されていません。"
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "検証に失敗したため、パラメータ値を設定できません。"
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "保存されていません: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "操作"
 
@@ -3535,6 +3538,10 @@ msgstr[0] "{count} 個のコピーを作成しました"
 msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} 件のアドレスが変更されます"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "うち {count} 件はフィルターで非表示です"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

@@ -1538,6 +1538,9 @@ msgstr "Bus bağlantısı yok."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Doğrulama başarısız olduğu için parametre değeri ayarlanamıyor."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Kaydedilmedi: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "İşlemler"
 
@@ -3578,6 +3581,11 @@ msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} adres değişecek"
 msgstr[1] "{count} adres değişecek"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "Bunlardan {count} tanesi filtre tarafından gizleniyor"
+msgstr[1] "Bunlardan {count} tanesi filtre tarafından gizleniyor"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

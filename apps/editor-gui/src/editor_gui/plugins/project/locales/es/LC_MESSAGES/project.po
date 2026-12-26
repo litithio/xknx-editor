@@ -1542,6 +1542,9 @@ msgstr "Sin conexión con el bus."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "No puede definirse el valor en los parámetros porque la validación ha fallado."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "No guardado: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Operaciones"
 
@@ -3619,6 +3622,12 @@ msgid_plural "{count} addresses will change"
 msgstr[0] "Cambiará {count} dirección"
 msgstr[1] "Cambiarán {count} de direcciones"
 msgstr[2] "Cambiarán {count} direcciones"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "El filtro oculta {count} de ellas"
+msgstr[1] "El filtro oculta {count} de ellas"
+msgstr[2] "El filtro oculta {count} de ellas"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

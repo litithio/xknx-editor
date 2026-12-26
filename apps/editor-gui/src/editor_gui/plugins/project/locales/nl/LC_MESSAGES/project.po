@@ -594,6 +594,9 @@ msgstr "Geen verbinding met de bus."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "De parameterwaarde kan niet worden ingesteld, omdat de validatie is mislukt."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Niet opgeslagen: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Bewerkingen"
 
@@ -3607,6 +3610,11 @@ msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} adres wordt gewijzigd"
 msgstr[1] "{count} adressen worden gewijzigd"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "{count} daarvan is verborgen door het filter"
+msgstr[1] "{count} daarvan zijn verborgen door het filter"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

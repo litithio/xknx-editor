@@ -1538,6 +1538,9 @@ msgstr "Ei yhteyttä väylään."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Parametriarvoa ei voi asettaa, koska vahvistus epäonnistui."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Ei tallennettu: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Toiminnot"
 
@@ -3578,6 +3581,11 @@ msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} osoite muuttuu"
 msgstr[1] "{count} osoitetta muuttuu"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "Suodatin piilottaa niistä {count}"
+msgstr[1] "Suodatin piilottaa niistä {count}"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

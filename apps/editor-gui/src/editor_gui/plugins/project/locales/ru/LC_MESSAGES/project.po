@@ -1542,6 +1542,9 @@ msgstr "Нет подключения к шине."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Невозможно задать значение параметра в связи со сбоем проверки."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Не сохранено: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Операции"
 
@@ -3619,6 +3622,12 @@ msgid_plural "{count} addresses will change"
 msgstr[0] "Будет изменён {count} адрес"
 msgstr[1] "Будут изменены {count} адреса"
 msgstr[2] "Будет изменено {count} адресов"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "Из них скрыт фильтром: {count}"
+msgstr[1] "Из них скрыто фильтром: {count}"
+msgstr[2] "Из них скрыто фильтром: {count}"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"

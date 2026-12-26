@@ -961,6 +961,9 @@ msgstr "Ni povezave z vodilom."
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Vrednosti parametra ni mogoče nastaviti, ker preverjanje ni uspelo."
 
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Ni shranjeno: {parameter}: {reason}"
+
 msgid "Operations"
 msgstr "Operacije"
 
@@ -3687,6 +3690,13 @@ msgstr[0] "{count} naslov se bo spremenil"
 msgstr[1] "{count} naslova se bosta spremenila"
 msgstr[2] "{count} naslovi se bodo spremenili"
 msgstr[3] "{count} naslovov se bo spremenilo"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "Filter skriva {count} od njih"
+msgstr[1] "Filter skriva {count} od njih"
+msgstr[2] "Filter skriva {count} od njih"
+msgstr[3] "Filter skriva {count} od njih"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"
