@@ -4,8 +4,6 @@ from editor_gui.plugins.base.registry import (
     Panel,
     PanelDefinition,
     Plugin,
-    PluginFactory,
-    PluginRegistry,
     Service,
 )
 
@@ -16,7 +14,5 @@ __all__ = [
     "PanelDefinition",
     "Plugin",
     "PluginAPI",
-    "PluginFactory",
-    "PluginRegistry",
     "Service",
 ]
