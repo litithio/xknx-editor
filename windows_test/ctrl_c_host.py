@@ -11,7 +11,12 @@ def main() -> int:
   print(app.pid, flush=True)
 
   def stop() -> None:
-    sys.stdin.readline()
+    if sys.stdin.readline().strip() == "close":
+      kernel, user = ctypes.windll.kernel32, ctypes.windll.user32
+      kernel.GetConsoleWindow.restype = ctypes.c_void_p
+      user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+      user.PostMessageW(kernel.GetConsoleWindow(), 0x10, 0, 0)
+      return
     ctypes.windll.kernel32.SetConsoleCtrlHandler(None, True)
     ctypes.windll.kernel32.GenerateConsoleCtrlEvent(0, 0)
 

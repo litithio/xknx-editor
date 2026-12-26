@@ -652,6 +652,7 @@ async def installer(exe: list[str], work: Path) -> None:
   # The update while the window is open with the project, with the arguments of self_update.py
   shown = App(program, work / "home", web=False)
   shown.port = app.port
+  (shown.data / "mcp.json").write_text(json.dumps({"host": "127.0.0.1", "port": str(app.port), "token": TOKEN, "running": True}))
   shown.start(str(file))
   await asyncio.sleep(5)
   NOTES["update"] = install(new, "/SILENT", "/CLOSEAPPLICATIONS", "/CURRENTUSER", "/RELAUNCH=1", f"/OPEN={file}")
@@ -800,6 +801,18 @@ async def ctrlc(exe: list[str], work: Path) -> None:
       check(f"Ctrl+C {nr}: can be killed at least", app.process.poll() is not None)
     if psutil.pid_exists(app.pid) and alive:
       break
+  # The terminal window is closed
+  app.start()
+  async with app.client() as c:
+    await call(c, "project_open", path=str(work / "Strg.xknx"))
+  assert app.process and app.process.stdin
+  began = time.time()
+  app.process.stdin.write("close\n")
+  app.process.stdin.flush()
+  gone, alive = psutil.wait_procs([psutil.Process(app.pid)], 20)
+  NOTES["terminal closed"] = {"seconds": round(time.time() - began, 1), "alive": bool(alive), "clean": "MCP server stopped" in app.log().split("editor started")[-1]}
+  if alive:
+    app.kill()
   # The menu of the tray icon
   tray = App(exe, work / "home-tray")
   tray.web = False
