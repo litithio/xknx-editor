@@ -101,6 +101,16 @@ if TYPE_CHECKING:
     from editor_gui.main import KnxGuiApp
 
 
+__all__ = [
+    "PROJECT_S",
+    "WiringMixin",
+    "configure_app_window",
+    "create_dockable_windows",
+    "load_myknx_oauth_credentials",
+    "wake_for_request",
+]
+
+
 def wake_for_request() -> None:
     """Draw the next frame now, of the idle window or the browser UI: another thread queued work
     for the main thread, e.g. the end of a download, which the next one waits for."""

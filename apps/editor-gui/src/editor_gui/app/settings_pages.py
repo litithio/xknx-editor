@@ -51,6 +51,13 @@ from editor_gui.widgets.dpi import px
 from editor_gui.widgets.icon_button import text_with_copy_button
 from editor_gui.widgets.parameter_widgets import set_highlight_changes
 
+__all__ = [
+    "BACKUPS_SETTINGS_PAGE",
+    "CONNECTION_SETTINGS_PAGE",
+    "HOME_ASSISTANT_SETTINGS_PAGE",
+    "SettingsPagesMixin",
+]
+
 # The page of the Settings window with the MCP server.
 _MCP_SETTINGS_PAGE = "mcp"
 
