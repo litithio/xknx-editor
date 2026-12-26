@@ -645,6 +645,22 @@ msgstr "Najdene naprave DALI in njihove dodelitve"
 msgid "Line and individual address"
 msgstr "Linija in fizični naslov"
 
+msgid "Line and individual address: the building part has no \"{setting}\", set it in the \"{tab}\" tab"
+msgstr "Linija in fizični naslov: del stavbe nima nastavitve »{setting}«, nastavite jo na zavihku »{tab}«"
+
+msgid "Individual address: the line has no free one"
+msgstr "Fizični naslov: linija nima prostega"
+
+msgid "Device without product data"
+msgstr "Naprava brez podatkov izdelka"
+
+msgid "{names} and {count} more device"
+msgid_plural "{names} and {count} more devices"
+msgstr[0] "{names} in še {count} naprava"
+msgstr[1] "{names} in še {count} napravi"
+msgstr[2] "{names} in še {count} naprave"
+msgstr[3] "{names} in še {count} naprav"
+
 msgid "Not copied: {items}"
 msgstr "Ni kopirano: {items}"
 
@@ -944,6 +960,9 @@ msgstr "Ni povezave z vodilom."
 
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Vrednosti parametra ni mogoče nastaviti, ker preverjanje ni uspelo."
+
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Ni shranjeno: {parameter}: {reason}"
 
 msgid "Operations"
 msgstr "Operacije"
@@ -3671,6 +3690,13 @@ msgstr[0] "{count} naslov se bo spremenil"
 msgstr[1] "{count} naslova se bosta spremenila"
 msgstr[2] "{count} naslovi se bodo spremenili"
 msgstr[3] "{count} naslovov se bo spremenilo"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "Filter skriva {count} od njih"
+msgstr[1] "Filter skriva {count} od njih"
+msgstr[2] "Filter skriva {count} od njih"
+msgstr[3] "Filter skriva {count} od njih"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"
@@ -6462,6 +6488,9 @@ msgstr "Naslov {address} že uporablja druga naprava. Eni od njiju dodelite drug
 
 msgid "The device answered none of the keys known for it. Check that it is the right device, and that its device certificate in the project or the loaded keyring belongs to it."
 msgstr "Naprava ni odgovorila na nobenega od znanih ključev. Preverite, ali je to prava naprava in ali ji pripada njen certifikat naprave v projektu ali naložena zbirka ključev."
+
+msgid "The device only answers with KNX Secure, and no key is known for it. Load the keyring that has its key, then start the operation again."
+msgstr "Naprava odgovarja samo prek KNX Secure in zanjo ni znan noben ključ. Naložite zbirko ključev, ki vsebuje njen ključ, in nato znova zaženite postopek."
 
 msgid "The key of the secured IP backbone is only given to a secured device. Add the device certificate of this device to the project, then download it completely."
 msgstr "Ključ zaščitene hrbtenice IP dobi le zaščitena naprava. Dodajte certifikat te naprave v projekt in jo nato v celoti programirajte."

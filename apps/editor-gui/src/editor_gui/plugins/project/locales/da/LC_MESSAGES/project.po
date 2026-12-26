@@ -289,6 +289,20 @@ msgstr "Fundne DALI-enheder og deres tildelinger"
 msgid "Line and individual address"
 msgstr "Linje og individuel adresse"
 
+msgid "Line and individual address: the building part has no \"{setting}\", set it in the \"{tab}\" tab"
+msgstr "Linje og individuel adresse: bygningsafsnittet har ingen \"{setting}\", angiv den på fanen \"{tab}\""
+
+msgid "Individual address: the line has no free one"
+msgstr "Individuel adresse: linjen har ingen ledig"
+
+msgid "Device without product data"
+msgstr "Enhed uden produktdata"
+
+msgid "{names} and {count} more device"
+msgid_plural "{names} and {count} more devices"
+msgstr[0] "{names} og {count} enhed mere"
+msgstr[1] "{names} og {count} enheder mere"
+
 msgid "Not copied: {items}"
 msgstr "Ikke kopieret: {items}"
 
@@ -1523,6 +1537,9 @@ msgstr "Ingen forbindelse til bussen."
 
 msgid "Parameter value cannot be set, because validation failed."
 msgstr "Parameterværdien kan ikke indstilles, fordi valideringen mislykkedes."
+
+msgid "Not saved: {parameter}: {reason}"
+msgstr "Ikke gemt: {parameter}: {reason}"
 
 msgid "Operations"
 msgstr "Handlinger"
@@ -3564,6 +3581,11 @@ msgid "{count} address will change"
 msgid_plural "{count} addresses will change"
 msgstr[0] "{count} adresse ændres"
 msgstr[1] "{count} adresser ændres"
+
+msgid "{count} of them is hidden by the filter"
+msgid_plural "{count} of them are hidden by the filter"
+msgstr[0] "{count} af dem er skjult af filteret"
+msgstr[1] "{count} af dem er skjult af filteret"
 
 msgid "Shifted {count} address"
 msgid_plural "Shifted {count} addresses"
@@ -6289,6 +6311,9 @@ msgstr "En anden enhed bruger allerede adressen {address}. Giv en af de to en an
 
 msgid "The device answered none of the keys known for it. Check that it is the right device, and that its device certificate in the project or the loaded keyring belongs to it."
 msgstr "Enheden svarede ikke på nogen af de kendte nøgler. Kontrollér, at det er den rigtige enhed, og at dens enhedscertifikat i projektet eller den indlæste nøglering hører til den."
+
+msgid "The device only answers with KNX Secure, and no key is known for it. Load the keyring that has its key, then start the operation again."
+msgstr "Enheden svarer kun med KNX Secure, og der kendes ingen nøgle til den. Indlæs den nøglering, der indeholder dens nøgle, og start handlingen igen."
 
 msgid "The key of the secured IP backbone is only given to a secured device. Add the device certificate of this device to the project, then download it completely."
 msgstr "Nøglen til den sikrede IP-backbone gives kun til en sikret enhed. Føj enhedscertifikatet for denne enhed til projektet, og programmér den derefter fuldstændigt."
