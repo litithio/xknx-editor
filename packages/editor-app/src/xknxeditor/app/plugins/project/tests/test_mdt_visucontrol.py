@@ -11,19 +11,21 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins import mdt
-from xknxeditor.vendor.mdt.visucontrol import Configuration, pack_json
-
-from .mdt_visucontrol import (
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins import mdt
+from xknxeditor.app.plugins.project.tests.mdt_visucontrol import (
     APP_ID,
     BLOB_SIZE,
     configuration,
     item,
     visucontrol_application,
 )
-from .test_mdt_service import add_application_device, add_device
-from .test_mdt_service import project as project
+from xknxeditor.app.plugins.project.tests.test_mdt_service import (
+    add_application_device,
+    add_device,
+)
+from xknxeditor.app.plugins.project.tests.test_mdt_service import project as project
+from xknxeditor.vendor.mdt.visucontrol import Configuration, pack_json
 
 
 @pytest.fixture(autouse=True)

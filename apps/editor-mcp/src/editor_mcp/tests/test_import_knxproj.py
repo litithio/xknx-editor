@@ -12,12 +12,11 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from packages.proj.tests.project_model_fixture import knxproj_fixture, knxproj_variant
 from xknxeditor.proj.core import knxproj_import
-
-from .test_server import _build_ctx, _data
 
 
 @pytest.fixture
@@ -128,7 +127,7 @@ async def test_edits_while_the_window_imports_are_refused(
 async def test_mcp_switches_update_open_recent(
     client: Client[Any], tmp_path: Path
 ) -> None:
-    from editor_gui.settings import load_settings
+    from xknxeditor.app.settings import load_settings
 
     first = str(tmp_path / "A.xknx")
     second = str(tmp_path / "B.xknx")

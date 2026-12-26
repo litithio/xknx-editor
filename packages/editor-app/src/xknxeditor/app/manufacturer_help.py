@@ -8,8 +8,8 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-from editor_gui.cache import cache_dir
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.cache import cache_dir
+from xknxeditor.app.plugins.project.messages import S
 
 
 @dataclass(frozen=True)

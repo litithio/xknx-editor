@@ -11,10 +11,10 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod.parser_v2.ui import UiNode, UiParameter, UiParameterBlock, UiTab
 
 _APP_ID = "M-0008_A-7072-21-5CC3-O000A"
@@ -151,7 +151,7 @@ def test_blob_change_and_undo_refresh_device_data(tmp_path: Path) -> None:
 
 
 def test_linking_reuses_object_lookups_until_devices_change(tmp_path: Path) -> None:
-    from editor_gui.device import ComObject
+    from xknxeditor.app.device import ComObject
 
     scans = 0
 
@@ -354,9 +354,10 @@ def test_history_step_that_leaves_devices_alone_does_not_check_them(
 
 
 def test_device_name_reaches_the_group_addresses_panel(tmp_path: Path) -> None:
-    from editor_gui.plugins.mcp.tests.test_server import _build_ctx
-    from editor_gui.plugins.project.operations_service import OperationsService
+    from editor_mcp.tests.test_server import _build_ctx
+
     from editor_gui.plugins.project.plugin import ProjectPlugin
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
 
     proj, (a, _b) = _project(tmp_path)
     try:
@@ -411,7 +412,7 @@ def test_undo_of_a_step_that_also_moves_a_device_checks_the_devices(
 def test_history_of_a_name_reaches_a_device_without_its_application(
     tmp_path: Path,
 ) -> None:
-    from editor_gui.plugins.catalog.tests.test_delete_product import (
+    from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
         _project_with_device,
     )
 
@@ -434,9 +435,10 @@ def test_history_of_a_name_reaches_a_device_without_its_application(
 def test_the_plugin_keeps_nothing_of_a_closed_project(tmp_path: Path) -> None:
     """Its devices are freed with the applications they hold, and the help and pictures of its
     products, which grow with every product looked at."""
-    from editor_gui.plugins.mcp.tests.test_server import _build_ctx
-    from editor_gui.plugins.project.operations_service import OperationsService
+    from editor_mcp.tests.test_server import _build_ctx
+
     from editor_gui.plugins.project.plugin import ProjectPlugin
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
     from xknxeditor.prod.baggage import Baggages
 
     proj, (a, _b) = _project(tmp_path)

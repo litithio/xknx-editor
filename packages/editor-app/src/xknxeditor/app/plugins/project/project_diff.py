@@ -26,8 +26,8 @@ from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from concurrent.futures import Future
 from dataclasses import dataclass, field, replace
 
-from editor_gui.float_format import same_number
-from editor_gui.plugins.project.project_items import (
+from xknxeditor.app.float_format import same_number
+from xknxeditor.app.plugins.project.project_items import (
     Element,
     Item,
     Matcher,

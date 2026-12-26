@@ -8,9 +8,8 @@ from pathlib import Path
 
 from fastmcp import Client
 
+from editor_mcp.tests.test_server import _build, _data
 from xknxeditor.prod.application import parse_application_xml
-
-from .test_server import _build, _data
 
 _APP = "M-00FA_A-0007-01-0000"
 _ENABLED = f"{_APP}_P-1_R-1"

@@ -8,7 +8,7 @@ proprietary constants, never shipped: they are read at runtime from the user's o
 
 from __future__ import annotations
 
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj import default_myknx_dll_path, extract_oauth_credentials
 
 _NAME = "myknx_oauth"

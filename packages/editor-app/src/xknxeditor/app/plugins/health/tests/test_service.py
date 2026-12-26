@@ -8,17 +8,17 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.device import ComObjectFlags
-from editor_gui.plugins.health.messages import S
-from editor_gui.plugins.health.service import Finding, HealthService, Severity
-from editor_gui.plugins.project.commissioning import pending_download_text
-from editor_gui.plugins.project.service_mixins.downloads import (
+from xknxeditor.app.device import ComObjectFlags
+from xknxeditor.app.plugins.health.messages import S
+from xknxeditor.app.plugins.health.service import Finding, HealthService, Severity
+from xknxeditor.app.plugins.project.commissioning import pending_download_text
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
     RouterWithoutSecuredRouting,
 )
-from editor_gui.plugins.project.service_mixins.group_links import (
+from xknxeditor.app.plugins.project.service_mixins.group_links import (
     CouplerWithoutFilterTable,
 )
-from editor_gui.plugins.project.service_mixins.security import OutgrownTables
+from xknxeditor.app.plugins.project.service_mixins.security import OutgrownTables
 from xknxeditor.proj.core.addressing import GroupAddressStyle, parse_ga
 from xknxeditor.proj.core.service import DeviceLinkInfo
 

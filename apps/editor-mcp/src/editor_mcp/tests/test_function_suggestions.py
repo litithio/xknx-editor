@@ -10,15 +10,16 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.concurrency import MainThreadExecutor
-from editor_gui.device import Device as EditorDevice
-from editor_gui.plugins.backups.store import BackupError
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as PROJECT_S
-from editor_gui.plugins.project.project_model import ProjectModelSnapshot
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.space_text import default_function_name
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.device import Device as EditorDevice
+from xknxeditor.app.plugins.backups.store import BackupError
+from xknxeditor.app.plugins.project.messages import S as PROJECT_S
+from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.space_text import default_function_name
 from xknxeditor.proj.core.service import FunctionCandidate
 from xknxeditor.proj.models import (
     ComObject,
@@ -27,8 +28,6 @@ from xknxeditor.proj.models import (
     GroupAddress,
     Segment,
 )
-
-from .test_server import _FIXTURE, _build, _build_ctx, _data
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

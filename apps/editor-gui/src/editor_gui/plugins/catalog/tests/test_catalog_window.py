@@ -9,14 +9,14 @@ from pathlib import Path
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.catalog.messages import S as M
-from editor_gui.plugins.catalog.online_catalog import (
+from editor_gui.plugins.catalog.strings import S
+from editor_gui.widgets.strings import S as WIDGET_S
+from xknxeditor.app.plugins.catalog.messages import S as M
+from xknxeditor.app.plugins.catalog.online_catalog import (
     OnlineCatalogError,
     OnlineCatalogHTTPError,
 )
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.catalog.strings import S
-from editor_gui.widgets.strings import S as WIDGET_S
+from xknxeditor.app.plugins.catalog.service import CatalogService
 
 from ._catalog_window import (
     BLACK,

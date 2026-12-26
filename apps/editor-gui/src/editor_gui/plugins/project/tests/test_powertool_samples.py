@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from editor_gui.plugin_providers.powertool import PROVIDER
 from packages.download.tests.test_prepared import MAPPING, master
 from packages.vendor.tests.powertool_fixtures import open_archive
+from xknxeditor.app.plugin_providers.powertool import PROVIDER
 from xknxeditor.download.download import prepared_controls
 from xknxeditor.namespaces.intermediate.ld_ctrl_rel_segment_t import LdCtrlRelSegment
 from xknxeditor.namespaces.intermediate.ld_ctrl_write_prop_t import LdCtrlWriteProp
@@ -117,8 +117,8 @@ def test_preparation_logs_flags_and_sizes_without_parameter_values(
 ):
     from dataclasses import replace
 
-    from editor_gui.plugin_providers.powertool import configuration
-    from editor_gui.plugins.logger.service import LogService
+    from xknxeditor.app.plugin_providers.powertool import configuration
+    from xknxeditor.app.plugins.logger.service import LogService
     from xknxeditor.vendor.powertool.project_blob import PLUGIN_BLOB_NAME
 
     project, nid, _ = flag_project(tmp_path, monkeypatch, None, False)
@@ -129,7 +129,7 @@ def test_preparation_logs_flags_and_sizes_without_parameter_values(
     channels[2] = ChannelConfig("blind_rocker")
     config = replace(config, channels=tuple(channels))
     monkeypatch.setattr(
-        "editor_gui.plugin_providers.powertool.configuration", lambda _: config
+        "xknxeditor.app.plugin_providers.powertool.configuration", lambda _: config
     )
     before = project.device_binary_data(device, PLUGIN_BLOB_NAME)
     cursor = project.cursor

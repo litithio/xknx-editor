@@ -27,7 +27,7 @@ from typing import Any, cast
 
 import psutil
 
-from editor_gui.ports import bind_port
+from xknxeditor.app.ports import bind_port
 
 logger = logging.getLogger(__name__)
 
@@ -73,7 +73,7 @@ def same_file(a: str, b: str) -> bool:
 
 
 def _folder() -> Path:
-    from editor_gui.settings import config_dir
+    from xknxeditor.app.settings import config_dir
 
     return config_dir() / "instances"
 

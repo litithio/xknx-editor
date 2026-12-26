@@ -16,15 +16,15 @@ from pathlib import Path
 
 import pytest
 
-import editor_gui.settings as app_settings
-from editor_gui.device import Device
-from editor_gui.plugin_providers import gira_lkext as lkext
-from editor_gui.plugin_providers import provider_for
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
-from editor_gui.plugins.project.service import ProjectService
+import xknxeditor.app.settings as app_settings
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugin_providers import gira_lkext as lkext
+from xknxeditor.app.plugin_providers import provider_for
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj import export_knxproj
 from xknxeditor.vendor.lkext.x19 import parse_hex, read_x19
 
@@ -223,7 +223,7 @@ async def test_recovery_gives_the_device_its_configuration_back(
         pytest.skip("Optional compiler output is not installed")
     from types import SimpleNamespace
 
-    from editor_gui.plugins.recover.service import RecoverService
+    from xknxeditor.app.plugins.recover.service import RecoverService
     from xknxeditor.vendor.lkext.smartsensor import recover
 
     proj, _folder = project

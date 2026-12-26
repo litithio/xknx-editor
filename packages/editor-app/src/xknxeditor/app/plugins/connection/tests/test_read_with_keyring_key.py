@@ -14,9 +14,9 @@ from xknx.management import management
 from xknx.telegram import IndividualAddress
 from xknx.telegram.apci import DeviceDescriptorRead, SecureAPDU
 
-from editor_gui.device_info import DeviceInfo
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.connection.tests.secured_device import SecuredDevice
+from xknxeditor.app.device_info import DeviceInfo
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.tests.secured_device import SecuredDevice
 from xknxeditor.download import management_transport, secure_session
 from xknxeditor.download.data_secure import (
     DeviceSecurity,

@@ -39,7 +39,7 @@ from xknx.io.tunnel import TCPTunnel, UDPTunnel
 from xknx.knxip import ConnectRequestInformation, ErrorCode, TunnellingLayer
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 
-from editor_gui.plugins.connection.discovery import DEFAULT_GATEWAY_PORT
+from xknxeditor.app.plugins.connection.discovery import DEFAULT_GATEWAY_PORT
 
 # cEMI message code of L_Busmon.ind.
 L_BUSMON_IND = 0x2B

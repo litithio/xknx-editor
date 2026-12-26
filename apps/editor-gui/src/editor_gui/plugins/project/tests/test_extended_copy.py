@@ -12,11 +12,12 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.catalog.tests.test_delete_product import _APP_ID, _fixture
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.extended_copy import (
+from editor_gui.plugins.project.plugin import ProjectPlugin
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import _APP_ID, _fixture
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.extended_copy import (
     AddressOption,
     ExtendedCopyOptions,
     Extension,
@@ -26,9 +27,8 @@ from editor_gui.plugins.project.extended_copy import (
     RenameOptions,
     Renaming,
 )
-from editor_gui.plugins.project.paste import PasteError
-from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.paste import PasteError
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.medium import MEDIUM_TP
 from xknxeditor.proj.models import GroupAddress, GroupRange
@@ -660,9 +660,11 @@ def test_the_options_are_remembered_per_group_address_style(
     proj: ProjectService, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     stored: dict[str, Any] = {}
-    monkeypatch.setattr("editor_gui.settings.load_settings", lambda _name: dict(stored))
     monkeypatch.setattr(
-        "editor_gui.settings.save_settings",
+        "xknxeditor.app.settings.load_settings", lambda _name: dict(stored)
+    )
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.save_settings",
         lambda _name, data: stored.update(data),
     )
     plugin = _plugin(proj)

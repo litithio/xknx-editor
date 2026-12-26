@@ -10,16 +10,16 @@ from pathlib import Path
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import group_addresses
 from editor_gui.plugins.project.ui import topology as topology_ui
 from editor_gui.plugins.project.ui.group_addresses import GroupAddressesPanel
 from editor_gui.plugins.project.ui.topology import Area, Line, Segment, TopologyPanel
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
 
 from ._clicks import Clicks
 
@@ -146,7 +146,7 @@ def test_a_device_moves_to_another_line_or_segment(
         return real_item(label, *args)  # type: ignore[arg-type]
 
     monkeypatch.setattr(imgui, "menu_item", menu_item)
-    from editor_gui.device import UnloadedDevice
+    from xknxeditor.app.device import UnloadedDevice
 
     device = UnloadedDevice(7, "", "Product", "1.1.5", None)
     panel = TopologyPanel(

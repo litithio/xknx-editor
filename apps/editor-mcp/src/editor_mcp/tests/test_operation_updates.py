@@ -12,10 +12,14 @@ import pytest
 from fastmcp import Client
 from mcp.client.subscriptions import ResourceUpdated, Subscription
 
-from editor_gui.plugins.mcp.tools.operations import OPERATIONS_URI
-
-from .test_operations import _devices, _item, _setup
-from .test_server import _FIXTURE, _build_ctx, _build_project_plugin, _data
+from editor_mcp.tests.test_operations import _devices, _item, _setup
+from editor_mcp.tests.test_server import (
+    _FIXTURE,
+    _build_ctx,
+    _build_project_plugin,
+    _data,
+)
+from editor_mcp.tools.operations import OPERATIONS_URI
 
 
 async def _updated(stream: Subscription) -> None:
@@ -30,7 +34,7 @@ async def _read(client: Client) -> dict[str, Any]:
 
 
 async def test_operations_resource_without_project_panel(tmp_path: Path) -> None:
-    from editor_gui.plugins.mcp.server import build_server
+    from editor_mcp.server import build_server
 
     ctx = _build_ctx(tmp_path)
     service = ctx.api.operations
@@ -105,9 +109,10 @@ async def test_live_operations(tmp_path: Path) -> None:
 async def test_status_tracks_the_dispatched_target(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, download: bool
 ) -> None:
-    from editor_gui.plugins.mcp.server import build_server
-    from editor_gui.plugins.project.program_queue import OperationState
     from editor_gui.plugins.project.ui.program_queue import operation_status
+
+    from editor_mcp.server import build_server
+    from xknxeditor.app.plugins.project.program_queue import OperationState
     from xknxeditor.download.scope import DownloadScope
 
     ctx = _build_ctx(tmp_path)
@@ -160,9 +165,8 @@ async def test_status_tracks_the_dispatched_target(
 
 
 async def test_stop_with_an_open_http_subscription(tmp_path: Path) -> None:
-    from editor_gui.plugins.mcp.plugin import McpServerPlugin
-
-    from .test_plugin_lifecycle import _wait
+    from editor_mcp.plugin import McpServerPlugin
+    from editor_mcp.tests.test_plugin_lifecycle import _wait
 
     ctx = _build_ctx(tmp_path)
     project = _build_project_plugin(ctx.api)
@@ -202,8 +206,8 @@ async def test_stop_with_an_open_http_subscription(tmp_path: Path) -> None:
 async def test_bus_release_advances_queue_without_rendering(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.concurrency import MainThreadExecutor
-    from editor_gui.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.concurrency import MainThreadExecutor
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
 
     ctx = _build_ctx(tmp_path)
     wakes: list[bool] = []
@@ -250,9 +254,9 @@ async def test_bus_release_advances_queue_without_rendering(
 async def test_download_prompt_wakes_main_thread(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, prompt: str
 ) -> None:
-    from editor_gui.concurrency import MainThreadExecutor
-    from editor_gui.plugins.mcp.server import build_server
-    from editor_gui.plugins.project.messages import S
+    from editor_mcp.server import build_server
+    from xknxeditor.app.concurrency import MainThreadExecutor
+    from xknxeditor.app.plugins.project.messages import S
     from xknxeditor.download.scope import DownloadScope
 
     ctx = _build_ctx(tmp_path)

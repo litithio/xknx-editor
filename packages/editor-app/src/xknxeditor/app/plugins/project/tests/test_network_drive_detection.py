@@ -9,8 +9,8 @@ from typing import cast
 
 import pytest
 
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins import project_file
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins import project_file
 
 # The kernel writes a space, tab, line feed and backslash in a path as an octal escape.
 MOUNTINFO = r"""22 1 8:1 / / rw,relatime shared:1 - ext4 /dev/sda1 rw

@@ -10,15 +10,17 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device_info import serial_to_project
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.connection.service import (
     ConnectionService,
     DeviceCertificateRequired,
 )
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import DownloadTarget, QueueItem
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import DownloadTarget, QueueItem
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.download.scope import DownloadScope
 from xknxeditor.prod.registry import ApplicationFacts

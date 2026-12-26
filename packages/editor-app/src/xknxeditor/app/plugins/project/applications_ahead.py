@@ -2,7 +2,7 @@
 one is selected: the device then shows at once.
 
 Only what fits: the applications in memory together take at most half of what they may (see
-``editor_gui.memory_use``), none is dropped for it, and with little memory free none is loaded
+``xknxeditor.app.memory_use``), none is dropped for it, and with little memory free none is loaded
 ahead. Each application is loaded once per opened project, so nothing goes on calculating."""
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ from collections.abc import Callable, Iterable
 
 import structlog
 
-from editor_gui.device import Device
-from editor_gui.memory_use import MemoryUse, available_memory, memory_use
+from xknxeditor.app.device import Device
+from xknxeditor.app.memory_use import MemoryUse, available_memory, memory_use
 from xknxeditor.prod import Application
 from xknxeditor.prod.application import load_ahead, resident_budget
 

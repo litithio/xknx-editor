@@ -23,18 +23,25 @@ from xknx.telegram.apci import (
     PropertyValueRead,
 )
 
-from editor_gui.plugins.connection.usb import ObservableUSBInterfaceThreaded, UsbTarget
-from editor_gui.plugins.connection.xknx_usb import (
+from xknxeditor.app.plugins.connection.tests.conftest import (
+    FakeHIDModule,
+    FakeInterface,
+    make_emi_interface,
+    until,
+)
+from xknxeditor.app.plugins.connection.usb import (
+    ObservableUSBInterfaceThreaded,
+    UsbTarget,
+)
+from xknxeditor.app.plugins.connection.xknx_usb import (
     USBTunnel,
 )
-from editor_gui.plugins.connection.xknx_usb import tunnel as usb_tunnel
-from editor_gui.plugins.connection.xknx_usb.const import EMIID, DeviceFeature
-from editor_gui.plugins.connection.xknx_usb.frame import USBTransferFrame
-from editor_gui.plugins.connection.xknx_usb.transport_layer import (
+from xknxeditor.app.plugins.connection.xknx_usb import tunnel as usb_tunnel
+from xknxeditor.app.plugins.connection.xknx_usb.const import EMIID, DeviceFeature
+from xknxeditor.app.plugins.connection.xknx_usb.frame import USBTransferFrame
+from xknxeditor.app.plugins.connection.xknx_usb.transport_layer import (
     TransportLayerMapping,
 )
-
-from .conftest import FakeHIDModule, FakeInterface, make_emi_interface, until
 
 _DEVICE = IndividualAddress("1.0.2")
 _TOOL = IndividualAddress("1.0.2")

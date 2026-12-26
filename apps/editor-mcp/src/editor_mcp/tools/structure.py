@@ -15,12 +15,10 @@ from uuid import uuid4
 from fastmcp.exceptions import ToolError
 from pydantic import BaseModel, ConfigDict
 
-from editor_gui.device import com_object_display_name
-from editor_gui.plugins.backups.store import BackupError
-from editor_gui.plugins.mcp.context import McpContext, make_tool, require_project
-from editor_gui.plugins.mcp.full_tables import outgrown_tables
-from editor_gui.plugins.mcp.loaded_keys import removed_loaded_keys
-from editor_gui.plugins.mcp.tools.project import (
+from editor_mcp.context import McpContext, make_tool, require_project
+from editor_mcp.full_tables import outgrown_tables
+from editor_mcp.loaded_keys import removed_loaded_keys
+from editor_mcp.tools.project import (
     Name,
     NumberAllocation,
     check_datapoint_type,
@@ -29,18 +27,25 @@ from editor_gui.plugins.mcp.tools.project import (
     require_group_address_id,
     unsecured_ids,
 )
-from editor_gui.plugins.project.messages import S as PROJECT_S
-from editor_gui.plugins.project.paste import (
+from xknxeditor.app.device import com_object_display_name
+from xknxeditor.app.plugins.backups.store import BackupError
+from xknxeditor.app.plugins.project.messages import S as PROJECT_S
+from xknxeditor.app.plugins.project.paste import (
     PasteError,
     PasteKind,
     PasteTarget,
     TargetKind,
     paste_error_text,
 )
-from editor_gui.plugins.project.service_mixins.functions import FunctionPreviewOutdated
-from editor_gui.plugins.project.service_mixins.plugin_copy import OnLost, told_per_copy
-from editor_gui.plugins.project.service_mixins.security import SecurityTablesFull
-from editor_gui.plugins.project.space_text import default_function_name
+from xknxeditor.app.plugins.project.service_mixins.functions import (
+    FunctionPreviewOutdated,
+)
+from xknxeditor.app.plugins.project.service_mixins.plugin_copy import (
+    OnLost,
+    told_per_copy,
+)
+from xknxeditor.app.plugins.project.service_mixins.security import SecurityTablesFull
+from xknxeditor.app.plugins.project.space_text import default_function_name
 from xknxeditor.proj.core.function_preview import (
     ChosenObject,
     FunctionRequest,
@@ -60,8 +65,8 @@ from xknxeditor.proj.core.paste import (
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.project.function_search import FunctionSearch
-    from editor_gui.plugins.project.service import ProjectService, RemovedLink
+    from xknxeditor.app.plugins.project.function_search import FunctionSearch
+    from xknxeditor.app.plugins.project.service import ProjectService, RemovedLink
     from xknxeditor.proj.core.function_preview import FunctionPreview
     from xknxeditor.proj.core.service import FunctionCandidate, GroupRangeInfo
 

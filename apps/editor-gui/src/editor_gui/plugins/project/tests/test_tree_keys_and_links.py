@@ -12,12 +12,6 @@ from unittest.mock import patch
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.paste import PasteError, PasteTarget, paste_error_text
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import (
     add_dialog,
@@ -34,6 +28,16 @@ from editor_gui.plugins.project.ui.paste_special import (
 )
 from editor_gui.plugins.project.ui.spaces import SpacesPanel
 from editor_gui.plugins.project.ui.tree_drag import Dragged
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.paste import (
+    PasteError,
+    PasteTarget,
+    paste_error_text,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.paste import PasteOptions
 

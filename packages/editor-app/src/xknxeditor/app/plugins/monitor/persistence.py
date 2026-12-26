@@ -14,14 +14,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
-from editor_gui.plugins.backups.store import project_folder
-from editor_gui.plugins.monitor.messages import S
-from editor_gui.plugins.monitor.records import LogState, MonitorRecord, TelegramLog
-from editor_gui.plugins.monitor.xmlio import document, export_row, import_xml
-from editor_gui.settings import config_dir, load_settings, save_settings
+from xknxeditor.app.plugins.backups.store import project_folder
+from xknxeditor.app.plugins.monitor.messages import S
+from xknxeditor.app.plugins.monitor.records import LogState, MonitorRecord, TelegramLog
+from xknxeditor.app.plugins.monitor.xmlio import document, export_row, import_xml
+from xknxeditor.app.settings import config_dir, load_settings, save_settings
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger, PluginAPI
+    from xknxeditor.app.plugins.base import Logger, PluginAPI
 
 _MB = 1024 * 1024
 # A write in the background pauses after this many records for this long (seconds). Python runs one

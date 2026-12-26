@@ -17,8 +17,8 @@ from typing import Any
 
 import pytest
 
-from editor_gui import local_time, regional
-from editor_gui.local_time import (
+from xknxeditor.app import local_time, regional
+from xknxeditor.app.local_time import (
     date_text,
     date_time_text,
     parse_stamp,
@@ -26,7 +26,7 @@ from editor_gui.local_time import (
     stamp_text,
     time_text,
 )
-from editor_gui.regional import RegionalFormat, without_seconds
+from xknxeditor.app.regional import RegionalFormat, without_seconds
 from xknxeditor.prod.script.compat import runtime
 
 EVENING = datetime.datetime(2024, 2, 29, 20, 5, 3)

@@ -2,7 +2,7 @@
 shows it in brackets after the version.
 
 A build stores it in the package (:data:`COMMIT_FILE`: written by the wheel's build hook,
-``apps/editor-gui/hatch_build.py``, and by the frozen app's spec); an editor run from a checkout
+``packages/editor-app/hatch_build.py``, and by the frozen app's spec); an editor run from a checkout
 asks git."""
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ import sys
 from functools import cache
 from pathlib import Path
 
-from editor_gui import __version__
+from xknxeditor.app import __version__
 
 COMMIT_FILE = "_commit.txt"
 

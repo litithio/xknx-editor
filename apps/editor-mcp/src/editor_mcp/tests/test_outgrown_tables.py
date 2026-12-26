@@ -7,10 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests.test_bulk_undo import _interface
 from editor_gui.plugins.project.tests.test_outgrown_tables import (
     Site,
@@ -23,9 +19,14 @@ from editor_gui.plugins.project.tests.test_sending_address import (
     _TableLimits,
 )
 from editor_gui.plugins.project.tests.test_tunnel_group_addresses import with_tunnels
+from fastmcp import Client
 
-from .test_security_tables_full import _server
-from .test_server import _data
+from editor_mcp.tests.test_security_tables_full import _server
+from editor_mcp.tests.test_server import _data
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
 
 _KEY = "security_tables_too_small"
 

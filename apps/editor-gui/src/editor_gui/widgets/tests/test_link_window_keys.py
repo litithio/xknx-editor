@@ -11,9 +11,9 @@ import pytest
 from imgui_bundle import imgui
 from imgui_bundle.imgui import internal
 
-from editor_gui.device import ComObject, Device
 from editor_gui.widgets import group_objects_widgets as widgets
 from editor_gui.widgets.strings import S
+from xknxeditor.app.device import ComObject, Device
 
 from .test_link_window_rows import _OBJECT, _TYPES, _Window
 from .test_link_window_rows import _context as _context

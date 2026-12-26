@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace
 
-from editor_gui.dpt_formats import (
+from xknxeditor.app.dpt_formats import (
     BitFormat,
     CompositeFormat,
     EnumFormat,

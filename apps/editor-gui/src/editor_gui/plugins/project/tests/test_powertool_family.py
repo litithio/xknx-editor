@@ -2,13 +2,13 @@
 
 import pytest
 
-from editor_gui.plugin_params import collect_from_device, mapping_for_device
-from editor_gui.plugin_providers.powertool import PROVIDER
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
 from packages.vendor.tests.powertool_fixtures import open_archive
+from xknxeditor.app.plugin_params import collect_from_device, mapping_for_device
+from xknxeditor.app.plugin_providers.powertool import PROVIDER
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.powertool import BLOB_NAME
 from xknxeditor.vendor.powertool.family_codec import PROFILES
@@ -118,8 +118,8 @@ def test_saved_family_edit_undo_and_reopen(tmp_path, monkeypatch, case, profile)
 def test_normal_presence_detector_parameters_use_standard_path(
     tmp_path, monkeypatch, number
 ):
-    from editor_gui.device import collect_ui_parameters
-    from editor_gui.plugin_providers import provider_for
+    from xknxeditor.app.device import collect_ui_parameters
+    from xknxeditor.app.plugin_providers import provider_for
     from xknxeditor.download.image import build_image
 
     with open_archive("host-products.zip") as archive:
@@ -155,7 +155,7 @@ def test_normal_presence_detector_parameters_use_standard_path(
 def test_family_noop_and_invalid_configuration_block(
     tmp_path, monkeypatch, case, profile
 ):
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     project, node_id = family_project(tmp_path, monkeypatch, case, profile)
     device = current(project, node_id)
@@ -235,8 +235,8 @@ async def test_family_uses_normal_programming_path(
 ):
     from unittest.mock import AsyncMock
 
-    from editor_gui import programming
-    from editor_gui.device_plugins import download_needs_plugin_confirmation
+    from xknxeditor.app import programming
+    from xknxeditor.app.device_plugins import download_needs_plugin_confirmation
 
     project, node_id = family_project(tmp_path, monkeypatch, case, profile)
     device = current(project, node_id)
@@ -294,7 +294,7 @@ def test_native_address_programming_needs_no_image(
 ):
     from unittest.mock import Mock
 
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
     from xknxeditor.download.scope import DownloadScope
 
     project, node_id = family_project(tmp_path, monkeypatch, "DI-3", "ObjektRTR")

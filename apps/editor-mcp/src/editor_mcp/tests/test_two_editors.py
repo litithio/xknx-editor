@@ -15,14 +15,13 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui import instances
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app import instances
+from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.download.errors import PartialDownloadError
 from xknxeditor.proj.core.service import DeviceKeys
-
-from .test_server import _FIXTURE, _build_ctx, _data
 
 
 def _other_editor(folder: Path, project: Path) -> instances.Registry:

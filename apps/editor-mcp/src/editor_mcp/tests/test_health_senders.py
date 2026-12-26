@@ -5,9 +5,8 @@ from pathlib import Path
 
 from fastmcp import Client
 
-from editor_gui.plugins.health.service import HealthService
-
-from .test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.health.service import HealthService
 
 
 async def test_health_follows_flag_edits_and_undo(tmp_path: Path) -> None:

@@ -7,12 +7,12 @@ import datetime
 
 import pytest
 
-from editor_gui import local_time
-from editor_gui.plugins.logger.service import LogRecord
-from editor_gui.plugins.monitor.formatting import date_text, sample_text, time_text
-from editor_gui.plugins.monitor.records import TICKS_PER_SECOND
-from editor_gui.plugins.monitor.service import LiveValue
-from editor_gui.regional import RegionalFormat
+from xknxeditor.app import local_time
+from xknxeditor.app.plugins.logger.service import LogRecord
+from xknxeditor.app.plugins.monitor.formatting import date_text, sample_text, time_text
+from xknxeditor.app.plugins.monitor.records import TICKS_PER_SECOND
+from xknxeditor.app.plugins.monitor.service import LiveValue
+from xknxeditor.app.regional import RegionalFormat
 
 US = RegionalFormat(short_date="M/d/yyyy", long_time="h:mm:ss tt", short_time="h:mm tt")
 MOMENT = datetime.datetime(2026, 10, 12, 19, 41, 18, 824_000)

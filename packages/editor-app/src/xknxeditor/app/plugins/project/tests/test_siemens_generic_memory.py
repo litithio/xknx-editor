@@ -9,13 +9,13 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugin_providers.siemens_generic import sources
-from editor_gui.plugins.project.operations_service import OperationsService
 from packages.vendor.tests.test_siemens_generic_download import (
     DESCRIPTION_ID,
     application_xml,
     description_xml,
 )
+from xknxeditor.app.plugin_providers.siemens_generic import sources
+from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.siemens_generic.configuration import default_config
 

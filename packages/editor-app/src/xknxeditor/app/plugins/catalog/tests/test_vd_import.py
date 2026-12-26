@@ -9,11 +9,10 @@ from pathlib import Path
 import pytest
 
 import xknxeditor.prod.vd as vd
-from editor_gui.plugins.catalog import service as catalog_service
-from editor_gui.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog import service as catalog_service
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
 from xknxeditor.prod.errors import ArchiveError
-
-from .test_delete_product import _fixture
 
 
 def _vd_zip() -> bytes:
@@ -35,7 +34,7 @@ def converted(monkeypatch: pytest.MonkeyPatch) -> list[tuple[bytes, bytes]]:
 
     monkeypatch.setattr(vd, "vd_to_knxprod", convert)
     monkeypatch.setattr(
-        "editor_gui.master_data.master_xml_bytes", lambda: b"<KNX master/>"
+        "xknxeditor.app.master_data.master_xml_bytes", lambda: b"<KNX master/>"
     )
     return calls
 
@@ -80,7 +79,7 @@ def test_a_database_with_its_directory_first_is_converted(
 
 
 def test_missing_master_data_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("editor_gui.master_data.master_xml_bytes", lambda: None)
+    monkeypatch.setattr("xknxeditor.app.master_data.master_xml_bytes", lambda: None)
     with pytest.raises(ArchiveError, match="master data unavailable"):
         catalog_service._as_knxprod(_vd_zip())  # pyright: ignore[reportPrivateUsage]
 

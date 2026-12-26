@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.catalog.service import CatalogService
     from xknxeditor.catalog import ProductSummary
     from xknxeditor.prod.master import MasterData
     from xknxeditor.recover import AppId

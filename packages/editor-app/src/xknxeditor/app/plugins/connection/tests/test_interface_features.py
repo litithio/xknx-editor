@@ -27,8 +27,8 @@ from xknx.knxip import (
     TunnellingFeatureType,
 )
 
-from editor_gui.plugins.connection import interface
-from editor_gui.plugins.connection.interface import (
+from xknxeditor.app.plugins.connection import interface
+from xknxeditor.app.plugins.connection.interface import (
     STANDARD_FRAME_APDU_LENGTH,
     interface_apdu_limit,
     read_device_management_max_apdu_length,

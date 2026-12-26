@@ -25,7 +25,7 @@ from xknx.profile.const import (
     ResourceObjectType,
 )
 
-from editor_gui.device import flag_letter, object_size_text
+from xknxeditor.app.device import flag_letter, object_size_text
 from xknxeditor.download.errors import DownloadError, MemoryReadNotAnswered
 from xknxeditor.download.load_state import LoadState
 
@@ -34,7 +34,7 @@ if TYPE_CHECKING:
 
     from xknx import XKNX
 
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.download import DeviceProgrammer
     from xknxeditor.download.data_secure import DeviceSecurity
     from xknxeditor.download.programmer import BusConnection, ConnectionManager

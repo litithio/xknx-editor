@@ -12,14 +12,14 @@ import pytest
 from xknx.io.connection import ConnectionType
 from xknx.io.gateway_scanner import GatewayDescriptor
 
-from editor_gui.plugins.connection import controller
-from editor_gui.plugins.connection import session as session_module
-from editor_gui.plugins.connection.discovery import DEFAULT_CONTROLLER_IP
-from editor_gui.plugins.connection.ip_server import IpServerSettings
-from editor_gui.plugins.connection.service import ConnectionService, ConnectionState
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.connection.usb import UsbTarget
-from editor_gui.plugins.connection.xknx_usb import USBDeviceInfo
+from xknxeditor.app.plugins.connection import controller
+from xknxeditor.app.plugins.connection import session as session_module
+from xknxeditor.app.plugins.connection.discovery import DEFAULT_CONTROLLER_IP
+from xknxeditor.app.plugins.connection.ip_server import IpServerSettings
+from xknxeditor.app.plugins.connection.service import ConnectionService, ConnectionState
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.connection.usb import UsbTarget
+from xknxeditor.app.plugins.connection.xknx_usb import USBDeviceInfo
 
 
 @pytest.fixture

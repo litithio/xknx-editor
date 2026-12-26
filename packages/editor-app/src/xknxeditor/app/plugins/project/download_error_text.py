@@ -13,9 +13,9 @@ from xknx.exceptions import (
     ManagementConnectionTimeout,
 )
 
-from editor_gui.device_info import serial_text
-from editor_gui.plugins.connection.lost_connection import connection_lost
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.device_info import serial_text
+from xknxeditor.app.plugins.connection.lost_connection import connection_lost
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.download.communication_path import (
     CommunicationPathError,
     SecureSystemBroadcastBlocked,

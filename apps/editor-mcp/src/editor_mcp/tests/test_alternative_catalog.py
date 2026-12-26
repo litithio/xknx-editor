@@ -10,23 +10,24 @@ import httpx
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.catalog.alternative import (
+from editor_mcp.context import _redact_args
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.catalog.alternative import (
     AlternativeCatalogClient,
     AlternativeSettings,
 )
-from editor_gui.plugins.catalog.tests.test_alternative import index
-from editor_gui.plugins.mcp.context import _redact_args
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.catalog.tests.test_alternative import index
 
 
 async def test_search_import_settings_and_annotations(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
     monkeypatch.setattr(
-        "editor_gui.plugins.catalog.alternative.time.sleep", lambda _seconds: None
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
+    monkeypatch.setattr(
+        "xknxeditor.app.plugins.catalog.alternative.time.sleep", lambda _seconds: None
     )
     data = _FIXTURE.read_bytes()
     requests: list[str] = []
@@ -112,15 +113,17 @@ async def test_a_product_database_is_converted_and_imported(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     import xknxeditor.prod.vd as vd
-    from editor_gui.plugins.catalog.tests.test_alternative import vd_entry
-    from editor_gui.plugins.catalog.tests.test_vd_import import _vd_zip
+    from xknxeditor.app.plugins.catalog.tests.test_alternative import vd_entry
+    from xknxeditor.app.plugins.catalog.tests.test_vd_import import _vd_zip
 
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
     monkeypatch.setattr(
-        "editor_gui.plugins.catalog.alternative.time.sleep", lambda _seconds: None
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
     )
     monkeypatch.setattr(
-        "editor_gui.master_data.master_xml_bytes", lambda: b"<KNX master/>"
+        "xknxeditor.app.plugins.catalog.alternative.time.sleep", lambda _seconds: None
+    )
+    monkeypatch.setattr(
+        "xknxeditor.app.master_data.master_xml_bytes", lambda: b"<KNX master/>"
     )
     converted: list[bytes] = []
 
@@ -170,7 +173,9 @@ async def test_a_product_database_is_converted_and_imported(
 async def test_download_without_account_points_to_register(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     data = _FIXTURE.read_bytes()
 
     def serve(r: httpx.Request) -> httpx.Response:

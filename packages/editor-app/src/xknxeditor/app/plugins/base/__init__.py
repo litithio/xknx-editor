@@ -1,6 +1,6 @@
-from editor_gui.plugins.base.api import API_VERSION, PluginAPI
-from editor_gui.plugins.base.logger import Logger
-from editor_gui.plugins.base.registry import (
+from xknxeditor.app.plugins.base.api import API_VERSION, PluginAPI
+from xknxeditor.app.plugins.base.logger import Logger
+from xknxeditor.app.plugins.base.registry import (
     Panel,
     PanelDefinition,
     Plugin,

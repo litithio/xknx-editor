@@ -6,7 +6,7 @@ import pytest
 from xknx.exceptions import CouldNotParseCEMI, UnsupportedCEMIMessage
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.plugins.connection.busmonitor import (
     build_busmon_ind,
     encode_rf,
     encode_tp1,
@@ -14,11 +14,10 @@ from editor_gui.plugins.connection.busmonitor import (
     parse_rf_frame,
     rf_crc,
 )
-from editor_gui.plugins.monitor.formatting import COLUMN_INDEX, format_cells
-from editor_gui.plugins.monitor.frames import decode_cemi
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-
-from .test_formatting import _index
+from xknxeditor.app.plugins.monitor.formatting import COLUMN_INDEX, format_cells
+from xknxeditor.app.plugins.monitor.frames import decode_cemi
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.tests.test_formatting import _index
 
 DOMAIN_ADDRESS = bytes.fromhex("00fa12345678")
 

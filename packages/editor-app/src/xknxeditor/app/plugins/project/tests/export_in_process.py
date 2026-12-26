@@ -7,8 +7,8 @@ import sys
 from functools import partial
 from pathlib import Path
 
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.project.knxproj_manufacturer import catalog_export_sources
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.project.knxproj_manufacturer import catalog_export_sources
 from xknxeditor.proj import export_knxproj
 
 

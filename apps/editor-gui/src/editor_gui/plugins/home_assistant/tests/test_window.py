@@ -15,25 +15,25 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui import host
-from editor_gui import settings as app_settings
 from editor_gui.host import HostOptions
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.home_assistant.messages import S as M
 from editor_gui.plugins.home_assistant.plugin import HomeAssistantPlugin
-from editor_gui.plugins.home_assistant.service import (
+from editor_gui.plugins.home_assistant.strings import S
+from editor_gui.plugins.home_assistant.tests.screen import Screen
+from editor_gui.strings import S as app_strings
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.integrations.home_assistant.messages import S as M
+from xknxeditor.app.integrations.home_assistant.service import (
     CREATED_BY,
     HomeAssistantService,
     LinkState,
 )
-from editor_gui.plugins.home_assistant.strings import S
-from editor_gui.plugins.home_assistant.tests.screen import Screen
-from editor_gui.plugins.home_assistant.tests.test_service import _Link  # pyright: ignore[reportPrivateUsage]
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.project_model import BuiltProjectModel
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.strings import S as app_strings
+from xknxeditor.app.integrations.home_assistant.tests.test_service import _Link  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.project_model import BuiltProjectModel
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.service import SpaceInfo
 
 _OTHER = {"name": "Old House", "guid": "other", "tool_version": "Other Tool 6.3"}

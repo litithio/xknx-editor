@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from editor_gui.plugins.backups.store import (
+from xknxeditor.app.plugins.backups.store import (
     check_project_file,
     project_damage,
     snapshot,

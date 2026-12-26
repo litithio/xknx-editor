@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind, TelegramLog
+from xknxeditor.app.plugins.monitor.records import (
+    MonitorRecord,
+    RecordKind,
+    TelegramLog,
+)
 
 RAW = bytes.fromhex("2900BCE0102F1820010081")
 

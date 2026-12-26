@@ -10,12 +10,16 @@ from unittest.mock import Mock
 
 import pytest
 
-from editor_gui.plugin_blob_readers.dali_backup import apply_edit, gc16, parse_device
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugin_blob_readers.dali_backup import (
+    apply_edit,
+    gc16,
+    parse_device,
+)
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.dali.backup_store import BackupStore, dump_backup_store
 from xknxeditor.dali.model import EcgAssignment
 from xknxeditor.dali.project_persistence import patch_assignments_in_blob
@@ -178,7 +182,7 @@ def test_description_edit_sets_the_parameter_of_its_channel_in_one_step(
 def test_edit_of_current_blob_parses_once_and_guards_against_newer_edits(
     gateway, monkeypatch
 ):
-    from editor_gui.plugin_blob_readers import dali_backup
+    from xknxeditor.app.plugin_blob_readers import dali_backup
 
     project, node = gateway
     device = project.find_device_by_node_id(node)

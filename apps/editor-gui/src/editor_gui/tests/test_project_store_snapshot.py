@@ -11,10 +11,11 @@ from xml.etree import ElementTree as ET
 import pytest
 from sqlalchemy.orm import Session
 
-from editor_gui import export_snapshot, main, running_tasks
-from editor_gui.concurrency import MainThreadExecutor
-from editor_gui.plugins.backups.store import BackupError
+from editor_gui import main
 from editor_gui.tests.app_patch import NoDevices, patch_app_global
+from xknxeditor.app import export_snapshot, running_tasks
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.plugins.backups.store import BackupError
 from xknxeditor.proj.core.packed_members import PackedMembers
 from xknxeditor.proj.core.project_store import StoreFormat
 from xknxeditor.proj.db import make_engine, url_for

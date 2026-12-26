@@ -7,14 +7,14 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from editor_gui.plugins.project.tests.test_gira_gateway import add_device
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.gira_gateway import configuration
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tests.test_server import _build_ctx
-from editor_gui.plugins.project.program_queue import QueueItem
-from editor_gui.plugins.project.tests.test_gira_gateway import add_device
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx
+from xknxeditor.app.gira_gateway import configuration
+from xknxeditor.app.plugins.project.program_queue import QueueItem
 
 
 async def data(client: Client, tool: str, **arguments: Any) -> dict[str, Any]:
@@ -25,8 +25,9 @@ async def data(client: Client, tool: str, **arguments: Any) -> dict[str, Any]:
 async def test_r3_tools_share_xml_transactions_and_reject_tw_fields(
     tmp_path: Path,
 ) -> None:
-    from editor_gui.gira_gateway import export_xml
     from editor_gui.plugins.project.tests.test_gira_gateway import r3_application
+
+    from xknxeditor.app.gira_gateway import export_xml
 
     ctx = _build_ctx(tmp_path)
     ctx.api.project.new(tmp_path / "r3.xknx")
@@ -90,9 +91,10 @@ async def test_r3_tools_share_xml_transactions_and_reject_tw_fields(
 
 
 async def test_r3_app_bus_operation_uses_the_selected_profile(tmp_path: Path) -> None:
-    from editor_gui.gira_gateway import prepare_bus_operation
     from editor_gui.plugins.project.tests.test_gira_gateway import r3_application
+
     from packages.dali.tests.test_gira_gateway import Programmer
+    from xknxeditor.app.gira_gateway import prepare_bus_operation
     from xknxeditor.dali.profiles import GIRA_R3
 
     ctx = _build_ctx(tmp_path)
@@ -106,7 +108,7 @@ async def test_r3_app_bus_operation_uses_the_selected_profile(tmp_path: Path) ->
 
 
 async def test_report_and_xml_tools_share_gui_export(tmp_path: Path) -> None:
-    from editor_gui.gira_gateway import export_report, export_xml
+    from xknxeditor.app.gira_gateway import export_report, export_xml
 
     ctx = _build_ctx(tmp_path)
     ctx.api.project.new(tmp_path / "p.xknx")
@@ -125,7 +127,7 @@ async def test_report_and_xml_tools_share_gui_export(tmp_path: Path) -> None:
 
 
 async def test_session_update_and_stop_reach_the_shared_session(tmp_path: Path) -> None:
-    from editor_gui.gira_gateway import start_selection_test
+    from xknxeditor.app.gira_gateway import start_selection_test
 
     ctx = _build_ctx(tmp_path)
     ctx.api.project.new(tmp_path / "p.xknx")
@@ -394,8 +396,8 @@ async def test_scene_bus_readback_uses_common_transaction_and_stale_guard(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from editor_gui.gira_gateway import edit_configuration
-    from editor_gui.plugins.mcp.tools import gira_dali
+    from editor_mcp.tools import gira_dali
+    from xknxeditor.app.gira_gateway import edit_configuration
     from xknxeditor.dali.gira_gateway_model import GiraGatewaySceneValue
 
     ctx = _build_ctx(tmp_path)
@@ -444,7 +446,7 @@ async def test_scene_bus_readback_uses_common_transaction_and_stale_guard(
 async def test_help_tool_returns_imported_file_or_availability(tmp_path, monkeypatch):
     from zipfile import ZipFile
 
-    from editor_gui import i18n, manufacturer_help
+    from xknxeditor.app import i18n, manufacturer_help
 
     ctx = _build_ctx(tmp_path)
     ctx.api.project.new(tmp_path / "p.xknx")
@@ -482,8 +484,9 @@ async def test_r3_scene_bus_result_omits_colour_and_saves_one_undo_step(
 ) -> None:
     from dataclasses import replace
 
-    from editor_gui.plugins.mcp.tools import gira_dali
     from editor_gui.plugins.project.tests.test_gira_gateway import r3_application
+
+    from editor_mcp.tools import gira_dali
     from xknxeditor.dali.gira_gateway_model import read_scene
 
     ctx = _build_ctx(tmp_path)
@@ -519,8 +522,9 @@ async def test_r3_scene_bus_result_omits_colour_and_saves_one_undo_step(
 
 
 async def test_classic_tools_batch_ranges_xml_and_undo(tmp_path: Path) -> None:
-    from editor_gui.gira_gateway import discovery_callback
     from editor_gui.plugins.project.tests.test_gira_classic import add_classic
+
+    from xknxeditor.app.gira_gateway import discovery_callback
 
     ctx = _build_ctx(tmp_path)
     ctx.api.project.new(tmp_path / "classic.xknx")
@@ -647,10 +651,12 @@ async def test_classic_rejected_options_reach_client_without_changes(
 async def test_a_hager_gateway_opens_its_french_help(tmp_path, monkeypatch) -> None:
     from zipfile import ZipFile
 
-    from editor_gui import manufacturer_help, strings
+    from editor_gui import strings
     from editor_gui.plugins.project.tests.test_gira_gateway import (
         synthetic_application,
     )
+
+    from xknxeditor.app import manufacturer_help
     from xknxeditor.dali.profiles import gira_gateway_profile
 
     hager = gira_gateway_profile("M-0009_A-C020-13-D343-O000A")

@@ -10,12 +10,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client, FastMCP
-from imgui_bundle import imgui
-
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.smarttouch import parameter_rows
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.smarttouch_window import (
     GATE,
@@ -35,9 +29,14 @@ from editor_gui.plugins.project.tests.smarttouch_window import (
 )
 from editor_gui.plugins.project.tests.test_smarttouch_panel import FileDialog
 from editor_gui.plugins.project.ui import smarttouch as ui
-from xknxeditor.vendor.smarttouch import ROOT
+from fastmcp import Client, FastMCP
+from imgui_bundle import imgui
 
-from .test_server import _build_ctx, _data  # pyright: ignore[reportPrivateUsage]
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.smarttouch import parameter_rows
+from xknxeditor.vendor.smarttouch import ROOT
 
 
 @dataclass

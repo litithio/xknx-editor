@@ -13,11 +13,11 @@ from typing import Any
 import pytest
 
 from editor_gui import file_dialogs
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.program_queue import OperationState
 from editor_gui.plugins.project.strings import S
 from editor_gui.strings import get_locale, set_locale
 from packages.vendor.tests.test_mdt_firmware import metadata_archive
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.program_queue import OperationState
 from xknxeditor.vendor.mdt.firmware import FirmwareInfo
 
 from ._mdt_firmware_bus import (

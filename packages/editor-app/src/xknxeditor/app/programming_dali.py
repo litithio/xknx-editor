@@ -20,8 +20,8 @@ from xml.etree import ElementTree as ET
 from xknx import XKNX
 from xknx.telegram import IndividualAddress
 
-from editor_gui.canceled_operation import CanceledWithHint, gira_lock_hint
-from editor_gui.identifying import Identifies
+from xknxeditor.app.canceled_operation import CanceledWithHint, gira_lock_hint
+from xknxeditor.app.identifying import Identifies
 from xknxeditor.dali import MdtDaliCommissioner, MdtDaliConnection, profile_for
 from xknxeditor.dali.connection import Programmer
 from xknxeditor.dali.gira_model import is_gira_dali
@@ -34,8 +34,8 @@ from xknxeditor.download import DeviceProgrammer, DeviceSecurity, negotiated_apd
 from xknxeditor.download.session import apdu_overhead, management_session
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.dali import DaliBusState, EcgAssignment, Scene
     from xknxeditor.dali.configuration import Configuration
     from xknxeditor.dali.model import Template
@@ -372,7 +372,7 @@ def complete_dali_configuration(
     channel: int = 0,
 ) -> None:
     """Mark exactly the programmed snapshot synchronized, keeping newer edits untouched."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
     from xknxeditor.dali.profiles import backup_blob_name
     from xknxeditor.dali.project_persistence import patch_assignments
 
@@ -431,7 +431,7 @@ class GuardedDaliOperation:
 
     def validate_device(self, current: Device) -> None:
         """Reject a queued plan whose project, target or saved configuration changed."""
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
         from xknxeditor.dali.profiles import backup_blob_name
 
         profile = profile_for(self.device.app.id if self.device.app else None)
@@ -468,8 +468,8 @@ def prepare_dali_replacement(
     device: Device, channel: int = 0
 ) -> PreparedDaliReplacement:
     """Prepare replacement and refresh physical records without changing planned settings."""
-    from editor_gui.plugin_blob_readers.dali_backup import e64pro
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
+    from xknxeditor.app.plugins.project.messages import S
     from xknxeditor.dali.backup_store import backup_store_element
     from xknxeditor.dali.profiles import backup_blob_name
     from xknxeditor.dali.project_persistence import build_backup_store
@@ -556,7 +556,7 @@ def finish_dali_replacement(
     data: bytes,
 ) -> None:
     """Save exactly the replaced gateway's readback as one undo step."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     current = project.find_device_by_node_id(device.node_id)
     if current is None:
@@ -583,8 +583,8 @@ def prepare_workspace_operation(
     """Use one validated operation plan for the GUI and MCP workspace."""
     from dataclasses import asdict
 
-    from editor_gui.plugin_blob_readers.dali_backup import e64pro
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
+    from xknxeditor.app.plugins.project.messages import S
     from xknxeditor.dali.configuration import (
         COLOR_FUNCTIONS,
         COLOR_TYPES,
@@ -872,7 +872,7 @@ def finish_workspace_operation(
     result: dict[str, Any],
 ) -> dict[str, Any]:
     """Apply readback on the project thread after a successful bus operation."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     if project.generation != generation:
         raise ValueError(S.E64_CONFIGURATION_CHANGED)

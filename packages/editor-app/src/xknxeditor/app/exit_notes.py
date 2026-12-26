@@ -18,7 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal, cast
 
-from editor_gui.settings import save_settings, settings_file
+from xknxeditor.app.settings import save_settings, settings_file
 
 _FOLDER = "exit_notes"
 
@@ -121,8 +121,8 @@ def seen(note: ExitNote) -> None:
 def text(note: ExitNote) -> str:
     """What ``note`` tells the user, with what to do."""
     # The packages of both plugins import this module.
-    from editor_gui.plugins.backups.messages import S as BACKUP_S
-    from editor_gui.plugins.project.messages import S as PROJECT_S
+    from xknxeditor.app.plugins.backups.messages import S as BACKUP_S
+    from xknxeditor.app.plugins.project.messages import S as PROJECT_S
 
     if note.kind == "conflict":
         return PROJECT_S.LOCAL_COPY_CONFLICT.format(home=note.project)

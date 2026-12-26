@@ -2,9 +2,9 @@
 
 from unittest.mock import ANY, patch
 
-from editor_gui.device import ComObject, ComObjectFlags
-from editor_gui.dpt import DPT_UNKNOWN
 from editor_gui.plugins.project.ui import mass_linker
+from xknxeditor.app.device import ComObject, ComObjectFlags
+from xknxeditor.app.dpt import DPT_UNKNOWN
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.service import GroupAddressInfo, GroupRangeInfo
 

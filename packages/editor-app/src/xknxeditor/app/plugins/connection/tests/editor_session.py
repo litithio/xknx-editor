@@ -1,7 +1,7 @@
 """A connection wired as at editor startup, without a window."""
 
-from editor_gui.plugins.base import PluginAPI
-from editor_gui.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.base import PluginAPI
+from xknxeditor.app.plugins.connection.session import ConnectionSession
 
 
 def editor_session(

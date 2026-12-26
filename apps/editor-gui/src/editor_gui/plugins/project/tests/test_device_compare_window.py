@@ -14,26 +14,26 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-from imgui_bundle import imgui
-
-from editor_gui.parameter_search import value_display
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tests.test_server import (
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import (
     _FIXTURE,
     _build_ctx,
     _build_project_plugin,
     _data,
 )
-from editor_gui.plugins.project.device_diff import (
+from fastmcp import Client
+from imgui_bundle import imgui
+
+from editor_gui.plugins.project.ui import device_compare
+from editor_gui.plugins.project.ui.device_compare import DeviceComparePanel
+from xknxeditor.app.parameter_search import value_display
+from xknxeditor.app.plugins.project.device_diff import (
     DeviceDiffResult,
     DiffRow,
     walk_parameters,
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.ui import device_compare
-from editor_gui.plugins.project.ui.device_compare import DeviceComparePanel
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import application as residency
 
 _NAME = "7072-21-5CC3"

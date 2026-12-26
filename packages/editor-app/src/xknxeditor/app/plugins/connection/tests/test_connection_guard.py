@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from editor_gui.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.service import ConnectionService
 
 
 class _FakeLogger:

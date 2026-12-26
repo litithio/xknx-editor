@@ -10,9 +10,9 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui.plugins.project.loaded_key_text import loaded_key_text
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import spaces, topology
+from xknxeditor.app.plugins.project.messages import S as M
 
 from . import test_project_switch
 from ._clicks import Clicks

@@ -8,7 +8,7 @@ from pathlib import Path
 import platformdirs
 import pytest
 
-from editor_gui.settings import config_dir
+from xknxeditor.app.settings import config_dir
 
 
 def _in_temp_folder(folder: Path) -> bool:
@@ -26,7 +26,7 @@ def test_the_data_folder_is_never_the_users(monkeypatch: pytest.MonkeyPatch) -> 
 
 
 def test_a_process_a_test_starts_has_the_same_data_folder() -> None:
-    code = "from editor_gui.settings import config_dir; print(config_dir())"
+    code = "from xknxeditor.app.settings import config_dir; print(config_dir())"
     result = subprocess.run(
         [sys.executable, "-c", code],
         capture_output=True,

@@ -12,22 +12,21 @@ from fastmcp import Client
 from xknx.knxip.knxip_enum import KNXMedium
 from xknx.telegram import IndividualAddress
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection.ip_server import IpServerSettings, OpenTunnel
-from editor_gui.plugins.connection.service import ConnectionService, ConnectionState
-from editor_gui.plugins.connection.tests.editor_session import editor_session
-from editor_gui.plugins.connection.usb import UsbTarget
-from editor_gui.plugins.connection.xknx_usb import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection.ip_server import IpServerSettings, OpenTunnel
+from xknxeditor.app.plugins.connection.service import ConnectionService, ConnectionState
+from xknxeditor.app.plugins.connection.tests.editor_session import editor_session
+from xknxeditor.app.plugins.connection.usb import UsbTarget
+from xknxeditor.app.plugins.connection.xknx_usb import (
     USBDeviceInfo,
     USBInterfaceInfo,
 )
-from editor_gui.plugins.connection.xknx_usb.const import (
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     EMIID,
     SupportedEMIType,
 )
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx, _data
 
 _DEVICE = USBDeviceInfo(
     vendor_id=0x16DE,
@@ -433,7 +432,7 @@ async def test_switching_local_device_access(tmp_path: Path) -> None:
 async def test_no_group_telegrams_through_local_device_access(tmp_path: Path) -> None:
     from xknx import XKNX
 
-    from editor_gui.plugins.connection.service import LocalDevice
+    from xknxeditor.app.plugins.connection.service import LocalDevice
 
     ctx = _build_ctx(tmp_path)
     ctx.api.connection.set_connection(XKNX(), None)

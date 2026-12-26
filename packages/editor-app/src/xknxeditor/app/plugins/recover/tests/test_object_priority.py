@@ -8,11 +8,13 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
-from editor_gui.programming import download_image
+from xknxeditor.app.device import ComObject, Device
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.programming import download_image
 from xknxeditor.recover import RecoveredDevice, RecoveredParameters
 from xknxeditor.recover.tables_decode import (
     DecodedLink,

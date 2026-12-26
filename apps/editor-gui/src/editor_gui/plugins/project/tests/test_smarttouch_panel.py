@@ -11,18 +11,18 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.smarttouch import error_text, parameter_rows
 from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.tests.test_smarttouch import (
-    current,
-    project_with,
-    synthetic_app,
-)
 from editor_gui.plugins.project.ui import smarttouch as ui
 from editor_gui.plugins.project.ui.smarttouch import SmartTouchPanel
 from editor_gui.strings import set_locale
 from packages.vendor.tests.smarttouch_fixtures import product
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.smarttouch import error_text, parameter_rows
+from xknxeditor.app.plugins.project.tests.test_smarttouch import (
+    current,
+    project_with,
+    synthetic_app,
+)
 from xknxeditor.namespaces.intermediate import Access
 from xknxeditor.prod.parser_v2.ui import UiNode, UiParameterBlock, UiTab
 from xknxeditor.vendor.smarttouch import ROOT, SmartTouchError

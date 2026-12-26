@@ -5,10 +5,9 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from xknxeditor.prod import parse_application_xml
-
-from .test_server import _build_ctx, _data
 
 
 async def test_unset_module_field_edit_read_only_and_undo(tmp_path, monkeypatch):

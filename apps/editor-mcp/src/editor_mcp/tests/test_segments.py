@@ -11,11 +11,10 @@ from fastmcp import Client
 from xknx.io.gateway_scanner import GatewayDescriptor
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection import controller
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as PROJECT_S
-
-from .test_server import _FIXTURE, _build, _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from xknxeditor.app.plugins.connection import controller
+from xknxeditor.app.plugins.project.messages import S as PROJECT_S
 
 
 async def _line(client: Client, address: str) -> dict[str, Any]:

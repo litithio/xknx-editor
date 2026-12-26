@@ -12,34 +12,34 @@ from fastmcp.exceptions import ToolError
 from xknx.exceptions import CouldNotParseAddress
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from editor_gui.dpt_fields import CompoundType, compound_type
-from editor_gui.dpt_formats import DptFormat, cached_master_formats
-from editor_gui.plugins.connection.write_guard import protected_reason
-from editor_gui.plugins.mcp.compound_values import decode_value, encode_value
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.compound_values import decode_value, encode_value
+from editor_mcp.context import (
     McpContext,
     ProjectBusyError,
     make_tool,
     no_connection,
 )
-from editor_gui.plugins.monitor.address_filter import (
+from xknxeditor.app.dpt_fields import CompoundType, compound_type
+from xknxeditor.app.dpt_formats import DptFormat, cached_master_formats
+from xknxeditor.app.plugins.connection.write_guard import protected_reason
+from xknxeditor.app.plugins.monitor.address_filter import (
     AddressFilter,
     AddressFilters,
     AddressKind,
 )
-from editor_gui.plugins.monitor.formatting import (
+from xknxeditor.app.plugins.monitor.formatting import (
     decoded_value,
     raw_value_text,
     with_unit,
 )
-from editor_gui.plugins.monitor.records import ticks_to_datetime
-from editor_gui.plugins.monitor.service import MonitorKind
-from editor_gui.regional import regional_format
+from xknxeditor.app.plugins.monitor.records import ticks_to_datetime
+from xknxeditor.app.plugins.monitor.service import MonitorKind
+from xknxeditor.app.regional import regional_format
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.monitor.service import LiveValue
+    from xknxeditor.app.plugins.monitor.service import LiveValue
 
 
 def _raw(address: str) -> int | None:

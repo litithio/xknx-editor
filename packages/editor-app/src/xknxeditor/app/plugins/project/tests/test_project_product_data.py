@@ -13,11 +13,11 @@ from pathlib import Path
 
 import pytest
 
-import editor_gui.master_data
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+import xknxeditor.app.master_data
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.manufacturer_xml import merge_members
 from xknxeditor.proj.core.product_data import unzip_members, zip_members
 from xknxeditor.proj.core.service import ProjectService as CoreProjectService
@@ -40,7 +40,7 @@ def _master_data(monkeypatch: pytest.MonkeyPatch) -> None:
     """The app's master data without a download: the fixture product's own."""
     with zipfile.ZipFile(_fixture()) as zf:
         master = zf.read("knx_master.xml")
-    monkeypatch.setattr(editor_gui.master_data, "master_xml_bytes", lambda: master)
+    monkeypatch.setattr(xknxeditor.app.master_data, "master_xml_bytes", lambda: master)
 
 
 def _service(catalog: CatalogService) -> ProjectService:
@@ -213,7 +213,7 @@ def test_the_catalog_gets_the_same_as_from_product_data_packed_again(
     members: dict[str, bytes] = {}
     for data in rows:
         members = merge_members(members, unzip_members(data))
-    master = editor_gui.master_data.master_xml_bytes()
+    master = xknxeditor.app.master_data.master_xml_bytes()
     assert master is not None
     for folder in ("other", "expected"):
         (tmp_path / folder).mkdir()
@@ -320,7 +320,7 @@ def test_without_master_data_the_devices_stay_unloaded(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     path, device_id, _program = _project_with_device(tmp_path)
-    monkeypatch.setattr(editor_gui.master_data, "master_xml_bytes", lambda: None)
+    monkeypatch.setattr(xknxeditor.app.master_data, "master_xml_bytes", lambda: None)
 
     proj = _service(CatalogService(tmp_path / "other.xknxcatalog"))
     proj.open(path)

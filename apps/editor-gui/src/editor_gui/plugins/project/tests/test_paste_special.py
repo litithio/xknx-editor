@@ -10,16 +10,16 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.paste import PasteKind, PasteTarget
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import group_addresses, paste_special, spaces
 from editor_gui.plugins.project.ui.group_addresses import GroupAddressesPanel
 from editor_gui.plugins.project.ui.paste_special import PasteSpecialDialog
 from editor_gui.plugins.project.ui.tree_drag import Dragged
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.paste import PasteKind, PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.paste import Allocation, GroupAddressCopy, PasteOptions
 

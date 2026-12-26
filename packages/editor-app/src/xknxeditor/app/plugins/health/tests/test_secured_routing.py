@@ -10,24 +10,26 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.csv_file import separator
-from editor_gui.device import Device, UnloadedDevice
-from editor_gui.plugins.health.messages import S
-from editor_gui.plugins.health.service import (
+from xknxeditor.app.csv_file import separator
+from xknxeditor.app.device import Device, UnloadedDevice
+from xknxeditor.app.plugins.health.messages import S
+from xknxeditor.app.plugins.health.service import (
     CHECK_ROUTER_WITHOUT_SECURED_ROUTING,
     Finding,
     HealthService,
     Severity,
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._couplers import add, open_project, segment_of
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._couplers import add, open_project, segment_of
 
 
 @pytest.fixture
 def project(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> Iterator[ProjectService]:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     proj = open_project(tmp_path)
     proj.set_project_password("secret")
     area = next(a for a in proj.get_areas() if a.area_number == 1)

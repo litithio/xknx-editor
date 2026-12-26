@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui import memory_cap_cache, settings
-from editor_gui.memory_cap_cache import learned_memory_cap, note_download
+from xknxeditor.app import memory_cap_cache, settings
+from xknxeditor.app.memory_cap_cache import learned_memory_cap, note_download
 
 _APP = "M-0083_A-0012-34-ABCD"
 _LINE_1 = "IpTunneling 192.0.2.1:3671 > 1.0 > 1.1.0 > 1.1"

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from importlib.metadata import entry_points
 from typing import ClassVar, Protocol
 
-from editor_gui.plugins.base.api import PluginAPI
+from xknxeditor.app.plugins.base.api import PluginAPI
 
 
 class Panel(Protocol):

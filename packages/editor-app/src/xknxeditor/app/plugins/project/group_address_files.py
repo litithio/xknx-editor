@@ -9,9 +9,9 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, NamedTuple
 
-from editor_gui.i18n import in_locale
-from editor_gui.languages import LANGUAGES
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.i18n import in_locale
+from xknxeditor.app.languages import LANGUAGES
+from xknxeditor.app.plugins.project.messages import S
 
 if TYPE_CHECKING:
     from xknxeditor.proj.core.ga_export import CsvColumn, CsvHeadings

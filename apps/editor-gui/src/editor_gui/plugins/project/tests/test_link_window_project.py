@@ -10,10 +10,10 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui import settings
-from editor_gui.settings import load_settings, save_settings
 from editor_gui.widgets import group_objects_widgets
 from editor_gui.widgets.strings import S as WIDGET_S
+from xknxeditor.app import settings
+from xknxeditor.app.settings import load_settings, save_settings
 
 from ._tree_user import KEY
 from .test_object_drop import _refuse_security, _User

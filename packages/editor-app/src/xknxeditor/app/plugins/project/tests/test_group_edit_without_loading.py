@@ -10,12 +10,15 @@ from typing import Any
 
 import pytest
 
-from editor_gui import plugin_params
-from editor_gui.device import Device
-from editor_gui.plugin_params import PluginMapping
-from editor_gui.plugin_providers import busch_jaeger_rcp, gira_lkext
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests.test_device_snapshots import _project, _service
+from xknxeditor.app import plugin_params
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugin_params import PluginMapping
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp, gira_lkext
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+    _project,
+    _service,
+)
 from xknxeditor.vendor.powertool.model import BLOB_NAME as _NATIVE
 
 # The name of the plug-in data a provider keeps group addresses in.

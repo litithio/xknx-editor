@@ -21,16 +21,15 @@ from collections.abc import Collection, Mapping
 from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
 
+from xknxeditor.app.plugin_blob_readers.dali_backup import parse_device
 from xknxeditor.dali.backup_store import (
     BACKUP_STORE_BASE_NAME,
     BackupStore,
     backup_store_element,
 )
 
-from . import parse_device
-
 if TYPE_CHECKING:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
 
 type Field = tuple[str, str, str]  # container, index of the row, attribute
 

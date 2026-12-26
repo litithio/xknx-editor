@@ -8,10 +8,9 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.connection.write_guard import set_protected
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx
+from xknxeditor.app.plugins.connection.write_guard import set_protected
 
 
 async def test_a_protected_group_address_is_refused(tmp_path: Path) -> None:

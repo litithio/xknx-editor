@@ -11,12 +11,13 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.smarttouch import is_panel_application
-from editor_gui.plugins.project.tests.test_smarttouch import (
+from packages.vendor.tests.smarttouch_fixtures import product
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.smarttouch import is_panel_application
+from xknxeditor.app.plugins.project.tests.test_smarttouch import (
     blob,
     current,
     expected_blob,
@@ -24,15 +25,14 @@ from editor_gui.plugins.project.tests.test_smarttouch import (
     synthetic_app,
     touch,
 )
-from editor_gui.plugins.project.tests.test_smarttouch_genuine import _blob_structure
-from editor_gui.plugins.recover import smarttouch
-from editor_gui.plugins.recover.service import (
+from xknxeditor.app.plugins.project.tests.test_smarttouch_genuine import _blob_structure
+from xknxeditor.app.plugins.recover import smarttouch
+from xknxeditor.app.plugins.recover.service import (
     RecoverEntry,
     RecoverService,
     _search_hooks,
 )
-from editor_gui.programming import _image_for
-from packages.vendor.tests.smarttouch_fixtures import product
+from xknxeditor.app.programming import _image_for
 from xknxeditor.recover import RecoveredDevice
 from xknxeditor.recover import recover as recover_mod
 from xknxeditor.recover.dossier import DeviceDossier
@@ -372,7 +372,7 @@ async def test_round_trip_of_a_configured_panel(smarttouch7, monkeypatch) -> Non
 
 
 async def test_the_read_back_takes_the_panel_hooks(monkeypatch) -> None:
-    import editor_gui.plugins.recover.service as module
+    import xknxeditor.app.plugins.recover.service as module
 
     application = product()
     seen: dict[str, Any] = {}

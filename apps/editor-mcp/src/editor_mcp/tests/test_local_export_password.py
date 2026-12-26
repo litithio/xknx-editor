@@ -9,11 +9,10 @@ from unittest.mock import Mock
 import pytest
 from fastmcp import Client
 
-from editor_gui.export_snapshot import ExportSnapshot
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.export_snapshot import ExportSnapshot
 from xknxeditor.proj import EtsExportError
-
-from .test_server import _build_ctx, _data
 
 
 @pytest.mark.parametrize("password", [None, "project-password"])

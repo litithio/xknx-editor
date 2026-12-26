@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from typing import Any
 
-from editor_gui.settings import load_settings, save_changed_settings, save_settings
+from xknxeditor.app.settings import load_settings, save_changed_settings, save_settings
 
 _DEFAULTS = {"host": "127.0.0.1", "port": "8765", "token": "", "running": False}
 _DISCOVERY = ("all", "search", "catalog")

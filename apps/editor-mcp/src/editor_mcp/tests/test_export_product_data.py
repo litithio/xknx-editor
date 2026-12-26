@@ -9,12 +9,11 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from xknxeditor.proj import export_knxproj
 from xknxeditor.proj.core.product_data import zip_members
 from xknxeditor.proj.core.service import ProjectService
-
-from .test_server import _build_ctx, _data
 
 _MID = "M-00FA"
 _HARDWARE = f"{_MID}/Hardware.xml"
@@ -138,14 +137,12 @@ async def test_export_reads_only_missing_catalog_members(
         )
 
     ctx = _build_ctx(tmp_path)
-    monkeypatch.setattr("editor_gui.master_data.master_xml_bytes", lambda: None)
+    monkeypatch.setattr("xknxeditor.app.master_data.master_xml_bytes", lambda: None)
     ctx.api.project.open(source)
     monkeypatch.setattr(
         ctx.api.catalog, "get_program_source", lambda _: (str(archive), _MID)
     )
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.project.export_schema", lambda: schema
-    )
+    monkeypatch.setattr("editor_mcp.tools.project.export_schema", lambda: schema)
     monkeypatch.setattr(
         "xknxeditor.proj.core.knxproj_export._newest_master",
         lambda _schema, _cache, candidates: candidates[0],

@@ -18,7 +18,7 @@ from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import urlparse
 
-from editor_gui.update_check import ReleaseAsset
+from xknxeditor.app.update_check import ReleaseAsset
 
 # The installer's AppId (never changes); its uninstall key tells a per-user from an all-users
 # installation.

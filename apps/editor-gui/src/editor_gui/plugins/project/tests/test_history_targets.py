@@ -7,15 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins.history_labels import _history_label
 from editor_gui.plugins.project.ui.configure import ConfigurePanel
 from editor_gui.strings import get_locale, set_locale
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins.history_labels import _history_label
 from xknxeditor.prod.parser_v2.ui import UiNode, UiParameter, UiParameterBlock, UiTab
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 

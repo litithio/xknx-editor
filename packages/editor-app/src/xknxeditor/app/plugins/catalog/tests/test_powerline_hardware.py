@@ -4,8 +4,8 @@ import zipfile
 
 import pytest
 
-from editor_gui.plugins.catalog.service import CatalogService
 from packages.vendor.tests.powertool_fixtures import open_archive
+from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.prod import parse_hardware_xml
 
 

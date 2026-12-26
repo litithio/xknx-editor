@@ -10,12 +10,13 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.preflight_names import (
+from packages.download.tests.conftest import FakeDevice
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.preflight_names import (
     Differences,
     LinkDifference,
     SettingDifference,
@@ -25,22 +26,21 @@ from editor_gui.plugins.project.preflight_names import (
     project_tested_with,
     project_under_test,
 )
-from editor_gui.plugins.project.preflight_text import (
+from xknxeditor.app.plugins.project.preflight_text import (
     DifferenceRow,
     difference_rows,
     setting_value_text,
     setting_values,
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests import _tested_device as t
-from editor_gui.programming import (
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests import _tested_device as t
+from xknxeditor.app.programming import (
     EveryBit,
     classify_preflight,
     parameter_driven_bits,
     runtime_managed_addresses,
     with_device_tables,
 )
-from packages.download.tests.conftest import FakeDevice
 from xknxeditor.download.preflight import PreflightReport, PropertyDiff, SegmentDiff
 from xknxeditor.download.tables import (
     Association,
@@ -566,7 +566,7 @@ async def test_a_failed_read_of_the_tables_leaves_the_result(mask: str) -> None:
 
 
 def test_a_failure_lists_every_octet(monkeypatch: pytest.MonkeyPatch) -> None:
-    from editor_gui.plugins.project import preflight_names
+    from xknxeditor.app.plugins.project import preflight_names
 
     def broken(*_: object) -> None:
         raise ValueError("broken")

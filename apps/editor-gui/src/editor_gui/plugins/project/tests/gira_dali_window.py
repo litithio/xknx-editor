@@ -10,9 +10,9 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.project.program_queue import OperationState, QueueItem
 from editor_gui.plugins.project.ui import gira_dali as ui
 from editor_gui.plugins.project.ui.gira_dali import GiraDaliPanel
+from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
 
 from .test_gira_dali import _configured_device, _PanelFakeProgrammer, _project_svc
 

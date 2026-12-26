@@ -9,19 +9,22 @@ from collections.abc import (
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, NamedTuple, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     revision_cached,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
     UnloadedDevice,
 )
-from editor_gui.device_info import serial_to_project
-from editor_gui.plugins.project.commissioning import LOADED_PARTS, pending_download_text
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.project.commissioning import (
+    LOADED_PARTS,
+    pending_download_text,
+)
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     _bus_interfaces,
     _float_or,
     _int_or,
@@ -32,7 +35,7 @@ from editor_gui.plugins.project.service_mixins.security_rules import (
 from xknxeditor.proj.core.modified import project_timestamp
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.keyring.service import KeyringService
+    from xknxeditor.app.plugins.keyring.service import KeyringService
     from xknxeditor.download.ip_config import IpDeviceConfig
     from xknxeditor.download.ip_secure import IpSecureConfig
     from xknxeditor.download.scope import DownloadScope, PartialDownload
@@ -195,7 +198,7 @@ class DownloadsMixin(Declared):
         the message for an address that cannot be read, or for a value that is never right
         (nothing changes then), else None. What is missing or does not fit together is taken,
         so that the fields can be filled in one after the other: Health reports it."""
-        from editor_gui.plugins.project.ip_text import ip_fault_text
+        from xknxeditor.app.plugins.project.ip_text import ip_fault_text
         from xknxeditor.proj.core.ip_settings import IpSettingsError, parse_ipv4
 
         if self._edit_blocked(node_id):

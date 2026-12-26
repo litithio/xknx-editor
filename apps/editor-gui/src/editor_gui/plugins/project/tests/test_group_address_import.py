@@ -8,12 +8,12 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogRecord, LogService
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.ui.group_addresses import GroupAddressesPanel
 from editor_gui.widgets.toasts import log_toast
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogRecord, LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 _INVALID = ["32/0/1", "0/0/0"]
 

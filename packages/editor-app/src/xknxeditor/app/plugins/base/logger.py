@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.logger.service import LogService
 
 
 class Logger:

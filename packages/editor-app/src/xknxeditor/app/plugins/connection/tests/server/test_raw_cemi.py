@@ -5,11 +5,11 @@ from xknx.cemi import CEMIMessageCode
 from xknx.exceptions import CouldNotParseCEMI
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from editor_gui.plugins.connection.xknx_server.properties import (
+from xknxeditor.app.plugins.connection.xknx_server.properties import (
     property_info_indication,
     property_service_response,
 )
-from editor_gui.plugins.connection.xknx_server.raw_cemi import LDataFrame
+from xknxeditor.app.plugins.connection.xknx_server.raw_cemi import LDataFrame
 
 # L_Data.req with 2 octets of additional information, 1.1.10 to 1/2/3
 RAW = bytes.fromhex("1102 0300 bce0 110a 0a03 01 0081")

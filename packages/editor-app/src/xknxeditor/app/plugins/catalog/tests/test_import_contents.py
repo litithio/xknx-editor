@@ -9,10 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
 from xknxeditor.prod import Archive
-
-from .test_delete_product import _fixture
 
 
 def test_contents_tell_the_new_versions(tmp_path: Path) -> None:

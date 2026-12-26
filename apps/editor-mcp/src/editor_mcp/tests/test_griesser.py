@@ -7,11 +7,10 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.service_mixins.griesser import griesser_refs
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from packages.vendor.tests.griesser_fixtures import synthetic
-
-from .test_server import _build_ctx, _data
+from xknxeditor.app.plugins.project.service_mixins.griesser import griesser_refs
 
 
 @pytest.fixture

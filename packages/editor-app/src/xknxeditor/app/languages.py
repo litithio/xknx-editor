@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from editor_gui.i18n import get_locale
-from editor_gui.messages import S
+from xknxeditor.app.i18n import get_locale
+from xknxeditor.app.messages import S
 
 
 @dataclass(frozen=True)

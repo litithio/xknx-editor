@@ -69,7 +69,7 @@ def _form(phone: Phone, form: str) -> Steps:
 
 
 def _open_project(phone: Phone) -> Steps:
-    from editor_gui.settings import config_dir
+    from xknxeditor.app.settings import config_dir
 
     yield 20
     phone.app._do_open_project(str(config_dir() / "files" / "house.xknx"))
@@ -415,7 +415,7 @@ def test_no_button_is_cut_off(
 
 
 def _write_places(name: str, phone: Phone) -> Steps:
-    from editor_gui.settings import config_dir
+    from xknxeditor.app.settings import config_dir
 
     yield 30
     assert all(place is not None for place in _places().values())
@@ -502,7 +502,7 @@ def test_a_project_is_compacted_on_a_phone(tmp_path: Path) -> None:
 
 
 def _clear_the_cache(phone: Phone) -> Steps:
-    from editor_gui.cache import cache_dir
+    from xknxeditor.app.cache import cache_dir
 
     app = phone.app
     yield from _form(phone, "rows")

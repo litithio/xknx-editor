@@ -5,21 +5,21 @@ from collections.abc import (
 )
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     revision_cached,
     revision_cached_by_args,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
     device_label,
 )
-from editor_gui.messages import S as APP_S
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.settings import config_dir
+from xknxeditor.app.messages import S as APP_S
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.settings import config_dir
 
 if TYPE_CHECKING:
-    from editor_gui.programming_mdt import FirmwareReadTarget, SymbolReadTarget
+    from xknxeditor.app.programming_mdt import FirmwareReadTarget, SymbolReadTarget
     from xknxeditor.vendor.mdt import DcaProfile
     from xknxeditor.vendor.mdt.firmware import FirmwareCatalog, FirmwareInfo
     from xknxeditor.vendor.mdt.layout import Layout
@@ -31,7 +31,7 @@ class MdtMixin(Declared):
         return device.app is not None and device.app.manufacturer_id == "M-0083"
 
     def prepare_mdt_firmware_read(self, node_id: int) -> "FirmwareReadTarget":
-        from editor_gui.programming_mdt import FirmwareReadTarget
+        from xknxeditor.app.programming_mdt import FirmwareReadTarget
 
         device = self.find_device_by_node_id(node_id)
         if self._pid is None or device is None or not self.has_mdt_firmware(device):
@@ -266,7 +266,7 @@ class MdtMixin(Declared):
         return None
 
     def prepare_mdt_symbol_read(self, node_id: int) -> "SymbolReadTarget":
-        from editor_gui.programming_mdt import SymbolReadTarget
+        from xknxeditor.app.programming_mdt import SymbolReadTarget
 
         device = self.find_device_by_node_id(node_id)
         profile = self.mdt_dca_profile(device) if device is not None else None
@@ -752,7 +752,7 @@ class MdtMixin(Declared):
         from xknx.dpt.payload import DPTBinary
         from xknx.telegram import GroupAddress
 
-        from editor_gui.languages import product_language
+        from xknxeditor.app.languages import product_language
         from xknxeditor.download import build_image
         from xknxeditor.download.errors import ImageError
         from xknxeditor.vendor.mdt.visucontrol import Configuration

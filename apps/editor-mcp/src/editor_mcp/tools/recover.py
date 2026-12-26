@@ -19,13 +19,13 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     make_tool,
     replace_project,
     require_project,
 )
-from editor_gui.plugins.mcp.tools.connection import (
+from editor_mcp.tools.connection import (
     not_started,
     preflight_not_compared,
 )
@@ -34,7 +34,7 @@ from xknxeditor.proj.core.event_store import history_from
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+    from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 
 # How often a waiting tool looks whether the bus operation has ended.
 _POLL_SECONDS = 0.25
@@ -44,7 +44,7 @@ _SLOW = 600.0
 
 def _status_code(state: str) -> str:
     """A stable code for an entry's state (the window shows it translated)."""
-    from editor_gui.plugins.recover.messages import S
+    from xknxeditor.app.plugins.recover.messages import S
 
     return {
         S.STATE_FOUND: "found",
@@ -608,7 +608,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             raise ToolError(
                 "no selected device read back yet; recover_read_back, recover_select"
             )
-        from editor_gui.plugins.recover.service import project_file
+        from xknxeditor.app.plugins.recover.service import project_file
 
         target = project_file(path)
 

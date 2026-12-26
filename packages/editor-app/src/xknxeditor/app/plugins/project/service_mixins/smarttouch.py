@@ -7,21 +7,21 @@ from collections.abc import (
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     revision_cached,
     revision_cached_by_args,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
     device_label,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins import ParamMode
-from editor_gui.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins import ParamMode
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
 from xknxeditor.vendor.smarttouch import ROOT as SMARTTOUCH_ROOT
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.smarttouch import Live
+    from xknxeditor.app.plugins.project.smarttouch import Live
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.prod.parser_v2.dynamic import DynamicUI
     from xknxeditor.prod.parser_v2.ui import UiNode
@@ -70,12 +70,12 @@ class SmartTouchMixin(Declared):
     @staticmethod
     def is_smarttouch(device: Device | None) -> bool:
         """Whether the device is a Busch-Jaeger SmartTouch panel."""
-        from editor_gui.plugins.project.smarttouch import is_smarttouch
+        from xknxeditor.app.plugins.project.smarttouch import is_smarttouch
 
         return is_smarttouch(device)
 
     def _smarttouch(self, node_id: int) -> "tuple[Device, DynamicUI, SmartTouch]":
-        from editor_gui.plugins.project.smarttouch import touch_of
+        from xknxeditor.app.plugins.project.smarttouch import touch_of
 
         device = self.find_device_by_node_id(node_id)
         found = touch_of(device)
@@ -88,7 +88,10 @@ class SmartTouchMixin(Declared):
         """The SmartTouch panel of a device, read from its parameters (see
         ``smarttouch.panel_dict``), with the favourite controls of its navigation data. Shared
         by every caller: do not change it."""
-        from editor_gui.plugins.project.smarttouch import favourites_list, panel_dict
+        from xknxeditor.app.plugins.project.smarttouch import (
+            favourites_list,
+            panel_dict,
+        )
 
         device, _dyn, touch = self._smarttouch(node_id)
         return {
@@ -104,7 +107,7 @@ class SmartTouchMixin(Declared):
     ) -> int | None:
         """Apply the edits ``plan`` gives for the panel as one undo step labelled with the text
         it gives; the id of the first item the edits added, if any."""
-        from editor_gui.plugins.project.smarttouch import item_ids
+        from xknxeditor.app.plugins.project.smarttouch import item_ids
 
         if self._edit_blocked(node_id):
             return None
@@ -352,7 +355,7 @@ class SmartTouchMixin(Declared):
         fits its page)."""
         if self._edit_blocked(node_id):
             return {}
-        from editor_gui.plugins.project.smarttouch import item_ids, touch_of
+        from xknxeditor.app.plugins.project.smarttouch import item_ids, touch_of
 
         device, _dyn, touch = self._smarttouch(node_id)
         touch.check_edit(ref_id, value)
@@ -385,7 +388,7 @@ class SmartTouchMixin(Declared):
         """The parameters of a page, room, floor, control or function of the panel as the
         parameter view shows them (see ``smarttouch.item_parameters``). Shared by every caller
         until the next change: do not change it."""
-        from editor_gui.plugins.project.smarttouch import item_parameters
+        from xknxeditor.app.plugins.project.smarttouch import item_parameters
 
         device, _dyn, touch = self._smarttouch(node_id)
         return item_parameters(device.get_ui(), touch, item_id)
@@ -397,7 +400,7 @@ class SmartTouchMixin(Declared):
         """The parameters of a settings channel of the panel, or the shared ones of its fault
         and alarm messages, logic functions or scene actuators (see
         ``smarttouch.channel_parameters``). Shared by every caller: do not change it."""
-        from editor_gui.plugins.project.smarttouch import channel_parameters
+        from xknxeditor.app.plugins.project.smarttouch import channel_parameters
 
         device, _dyn, touch = self._smarttouch(node_id)
         return channel_parameters(device.get_ui(), touch, channel)
@@ -418,7 +421,7 @@ class SmartTouchMixin(Declared):
         """
         if reason := self.programming_conflict(node_id):
             raise ValueError(reason)
-        from editor_gui.plugins.project.smarttouch import Live
+        from xknxeditor.app.plugins.project.smarttouch import Live
 
         device, _dyn, _touch = self._smarttouch(node_id)
         old_active = self.parameter_driven_com_objects(device)
@@ -448,7 +451,7 @@ class SmartTouchMixin(Declared):
     def _read_smarttouch_navigation(
         self, device: Device, data: bytes | None
     ) -> "ProjectData | None":
-        from editor_gui.plugins.project.smarttouch import stored_navigation
+        from xknxeditor.app.plugins.project.smarttouch import stored_navigation
 
         return stored_navigation(
             data,
@@ -470,7 +473,7 @@ class SmartTouchMixin(Declared):
         """Store navigation from the panel's parameters and supplied or transformed navigation data."""
         if self._edit_blocked(node_id):
             return False
-        from editor_gui.plugins.project.smarttouch import has_main_homepage
+        from xknxeditor.app.plugins.project.smarttouch import has_main_homepage
         from xknxeditor.vendor.smarttouch.blob import BLOB_NAME, write_project_data
         from xknxeditor.vendor.smarttouch.project_data import project_data
 
@@ -616,7 +619,7 @@ class SmartTouchMixin(Declared):
     def _smarttouch_assign(
         self, node_id: int, group_objects: "Sequence[GroupObjectRefValue]"
     ) -> dict[str, int]:
-        from editor_gui.plugins.project.smarttouch import link_fits
+        from xknxeditor.app.plugins.project.smarttouch import link_fits
 
         counts = {"linked": 0, "created_group_addresses": 0, "not_linked": 0}
         device = self.find_device_by_node_id(node_id)
@@ -661,7 +664,7 @@ class SmartTouchMixin(Declared):
         from xknx.exceptions import CouldNotParseAddress
         from xknx.telegram import IndividualAddress
 
-        from editor_gui.programming import download_image
+        from xknxeditor.app.programming import download_image
         from xknxeditor.vendor.smarttouch import (
             image_resources,
             load_properties,
@@ -685,7 +688,7 @@ class SmartTouchMixin(Declared):
         """Set the panel back to its start, as one undo step: every group address link of the
         device is removed, every parameter set back to its default, the main homepage made
         again and the navigation data made anew; the favourite controls are kept."""
-        from editor_gui.plugins.project.smarttouch import has_main_homepage
+        from xknxeditor.app.plugins.project.smarttouch import has_main_homepage
 
         device, _dyn, _touch = self._smarttouch(node_id)
         favourites = self._smarttouch_favourites(device)
@@ -709,7 +712,7 @@ class SmartTouchMixin(Declared):
         get the values the panel reads (``SmartTouch.repair``) and the navigation data is made
         anew from the parameters, keeping its favourite controls and what is expanded;
         whether anything changed."""
-        from editor_gui.plugins.project.smarttouch import has_main_homepage
+        from xknxeditor.app.plugins.project.smarttouch import has_main_homepage
 
         device, _dyn, touch = self._smarttouch(node_id)
         if not has_main_homepage(touch):
@@ -745,7 +748,7 @@ class SmartTouchMixin(Declared):
         ``smarttouch.paste`` and ``smarttouch.cut``): a copy with its parameters, or (``cut``)
         the item itself moved there. The main homepage is neither copied nor cut. Returns the
         id of the pasted item."""
-        from editor_gui.plugins.project import smarttouch
+        from xknxeditor.app.plugins.project import smarttouch
 
         _device, _dyn, touch = self._smarttouch(node_id)
         main = touch.main_homepage()
@@ -782,7 +785,7 @@ class SmartTouchMixin(Declared):
     def smarttouch_favourite_name(self, node_id: int, control_id: int) -> str:
         """The name a favourite control kept of the control ``control_id`` gets by default:
         "<control> Template <n>", n the index it gets. No change."""
-        from editor_gui.plugins.project.smarttouch import fitted
+        from xknxeditor.app.plugins.project.smarttouch import fitted
         from xknxeditor.vendor.smarttouch.favourites import free_index
 
         device, _dyn, touch = self._smarttouch(node_id)
@@ -869,7 +872,7 @@ class SmartTouchMixin(Declared):
         """The floors and rooms of the project's buildings a SmartTouch panel takes (see
         ``smarttouch.building_structure``): ``[{floor: {id, name} | None, rooms: [{id,
         name}]}]``, ``floor`` None for the rooms right in a building."""
-        from editor_gui.plugins.project.smarttouch import building_structure
+        from xknxeditor.app.plugins.project.smarttouch import building_structure
 
         return [
             {
@@ -887,7 +890,7 @@ class SmartTouchMixin(Declared):
         """Add the floors and rooms of the project's buildings to the panel as one undo step
         (see ``smarttouch.import_building``; ``space_ids`` the chosen ones, default all):
         ``{floors, rooms}`` the ids added, ``skipped`` the names a limit left out."""
-        from editor_gui.plugins.project.smarttouch import (
+        from xknxeditor.app.plugins.project.smarttouch import (
             building_structure,
             import_building,
         )
@@ -902,7 +905,7 @@ class SmartTouchMixin(Declared):
     def _smarttouch_blob(self, device: Device, existing: bytes | None) -> bytes | None:
         """The SmartTouch navigation data for the device's parameters as they are now (None:
         it needs none), with what only the ``existing`` data holds."""
-        from editor_gui.plugins.project.smarttouch import navigation_blob, touch_of
+        from xknxeditor.app.plugins.project.smarttouch import navigation_blob, touch_of
 
         found = touch_of(device)
         if found is None or device.app is None:
@@ -931,7 +934,7 @@ class SmartTouchMixin(Declared):
         change of ``values``, where they differ from the stored ones: the backup of an IPAS e64
         Pro gateway and the backups of an Eelectron DALI gateway (unless ``backup`` is false)
         and the navigation data of a SmartTouch panel (unless ``sync_navigation`` is false)."""
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro, gc16
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro, gc16
         from xknxeditor.vendor.smarttouch.blob import BLOB_NAME
 
         if backup and (not binary_data or e64pro.BACKUP_NAME not in binary_data):

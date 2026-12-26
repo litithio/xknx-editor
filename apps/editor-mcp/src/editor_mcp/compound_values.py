@@ -1,5 +1,5 @@
 """Values of compound data point types for MCP clients: an object of their fields by name, and the
-words for one that is refused. The rules are those of the windows (:mod:`editor_gui.dpt_fields`)."""
+words for one that is refused. The rules are those of the windows (:mod:`xknxeditor.app.dpt_fields`)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any, cast
 from fastmcp.exceptions import ToolError
 from xknx.dpt.payload import DPTArray, DPTBinary
 
-from editor_gui.dpt_fields import (
+from xknxeditor.app.dpt_fields import (
     CompoundField,
     CompoundType,
     FieldError,
@@ -17,7 +17,7 @@ from editor_gui.dpt_fields import (
     decode_fields,
     encode_fields,
 )
-from editor_gui.float_format import general_float
+from xknxeditor.app.float_format import general_float
 
 
 def _allowed(item: CompoundField) -> str:

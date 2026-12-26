@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 from xknx.dpt import DPTArray, DPTBinary
 
-from editor_gui.float_format import parse_float
-from editor_gui.plugins.monitor.formatting import (
+from xknxeditor.app.float_format import parse_float
+from xknxeditor.app.plugins.monitor.formatting import (
     COLUMN_INDEX,
     BitFormat,
     DptFormat,
@@ -28,7 +28,7 @@ from editor_gui.plugins.monitor.formatting import (
     raw_value_text,
     record_cells,
 )
-from editor_gui.plugins.monitor.records import Mode, MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.records import Mode, MonitorRecord, RecordKind
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 
 

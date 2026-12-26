@@ -19,15 +19,21 @@ from xknx.io.connection import ConnectionType
 from xknx.secure.data_secure import DataSecure
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection import controller, settings_store
 from editor_gui.plugins.connection import plugin as plugin_module
-from editor_gui.plugins.connection.messages import S as M
 from editor_gui.plugins.connection.plugin import ConnectionPlugin, ConnectionState
-from editor_gui.plugins.connection.service import BusmonitorState, LinkInfo
-from editor_gui.plugins.connection.session import ConnectionSession
 from editor_gui.plugins.connection.strings import S
-from editor_gui.plugins.connection.usb import (
+from editor_gui.plugins.project.tests._clicks import Clicks
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection import controller, settings_store
+from xknxeditor.app.plugins.connection.messages import S as M
+from xknxeditor.app.plugins.connection.service import BusmonitorState, LinkInfo
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.connection.tests.conftest import (
+    SPACELOGIC_ENUMERATION,
+    FakeHIDModule,
+    FakeInterface,
+)
+from xknxeditor.app.plugins.connection.usb import (
     ObservableUSBInterfaceThreaded,
     UsbBusmonitorConnection,
     UsbTarget,
@@ -37,19 +43,19 @@ from editor_gui.plugins.connection.usb import (
     supported_emi_type_names,
     usb_device_name,
 )
-from editor_gui.plugins.connection.xknx_usb import USBDeviceInfo, find_usb_interfaces
-from editor_gui.plugins.connection.xknx_usb import tunnel as usb_tunnel
-from editor_gui.plugins.connection.xknx_usb.const import (
+from xknxeditor.app.plugins.connection.xknx_usb import (
+    USBDeviceInfo,
+    find_usb_interfaces,
+)
+from xknxeditor.app.plugins.connection.xknx_usb import tunnel as usb_tunnel
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     EMIID,
     DeviceFeature,
     DeviceFeatureService,
     SupportedEMIType,
 )
-from editor_gui.plugins.connection.xknx_usb.frame import device_feature_frame
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.tests._clicks import Clicks
-
-from .conftest import SPACELOGIC_ENUMERATION, FakeHIDModule, FakeInterface
+from xknxeditor.app.plugins.connection.xknx_usb.frame import device_feature_frame
+from xknxeditor.app.plugins.logger.service import LogService
 
 _DEVICE = USBDeviceInfo(
     vendor_id=0x16DE,
@@ -983,7 +989,7 @@ def test_the_service_checks_an_individual_address(
     from xknx.management import management
     from xknx.telegram import Telegram, TelegramDirection, apci, tpci
 
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     monkeypatch.setattr(management, "MANAGEMENT_ACK_TIMEOUT", 0.005)
     monkeypatch.setattr(management, "MANAGEMENT_CONNECTION_TIMEOUT", 0.01)

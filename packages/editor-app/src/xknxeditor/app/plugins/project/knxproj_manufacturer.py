@@ -28,8 +28,8 @@ from xknxeditor.proj.core.packed_members import PackedMembers, read_packed
 from xknxeditor.proj.core.product_prune import read_product_subset
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
 
 
 @dataclass

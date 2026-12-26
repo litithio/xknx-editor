@@ -71,7 +71,7 @@ def regional_format() -> RegionalFormat:
     web = sys.modules.get("editor_gui.web")
 
     if getattr(web, "active_hub", None) is not None or not _system_has_locale():
-        from editor_gui.i18n import get_locale
+        from xknxeditor.app.i18n import get_locale
 
         return _language_format(get_locale())
     return _system_format()
@@ -191,7 +191,7 @@ def _macos_settings() -> _MacSettings:
     import importlib
     from typing import Any
 
-    from editor_gui.languages import supported
+    from xknxeditor.app.languages import supported
 
     # Only the classes: importing Foundation's Python wrapper takes half a second.
     objc: Any = importlib.import_module("objc")

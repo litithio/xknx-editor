@@ -10,15 +10,14 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.project.tests._damage import (
+from editor_mcp.tests.test_server import _build, _data
+from xknxeditor.app.plugins.project.tests._damage import (
     damaged_page,
     damaged_text,
     garbage,
     undecodable_schema,
 )
-from editor_gui.plugins.project.tests._missing_drive import CODES, drive_gone
-
-from .test_server import _build, _data
+from xknxeditor.app.plugins.project.tests._missing_drive import CODES, drive_gone
 
 
 @pytest.mark.skipif(os.name == "nt", reason="Windows keeps an open file in its place")
@@ -202,7 +201,7 @@ async def test_a_new_project_that_cannot_take_its_place_is_told(
         await _data(client, "project_new", path=str(tmp_path / "before.xknx"))
         with monkeypatch.context() as patch:
             patch.setattr(
-                "editor_gui.plugins.project.service_mixins.project_file.os.replace",
+                "xknxeditor.app.plugins.project.service_mixins.project_file.os.replace",
                 refuse,
             )
             with pytest.raises(ToolError) as caught:

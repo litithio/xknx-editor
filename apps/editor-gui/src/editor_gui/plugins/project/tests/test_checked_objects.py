@@ -12,19 +12,23 @@ import pytest
 from imgui_bundle import imgui
 from sqlalchemy import event
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins.group_links import ObjectsChanged
 from editor_gui.widgets import group_objects_widgets
 from editor_gui.widgets.strings import S as WIDGET_S
 from editor_gui.widgets.tests._tree_input import input_context
+from xknxeditor.app.device import ComObject, Device
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins.group_links import ObjectsChanged
+from xknxeditor.app.plugins.project.tests.test_com_object_edit_reads import (
+    _wait_for_product_data,
+)
 from xknxeditor.vendor.powertool.native import compile_native, from_original
 
 from . import test_device_links_reads, test_object_drop
 from .test_bulk_undo import _reserve
-from .test_com_object_edit_reads import _wait_for_product_data
 from .test_object_drop import _TREE, _User
 from .test_powertool import current, native_project
 from .test_sending_address import _full_receiver, _output
@@ -559,7 +563,7 @@ def test_a_device_with_its_own_page_is_changed_at_once(
 def test_a_page_that_decides_refuses_with_its_reason_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugin_providers import provider_for
+    from xknxeditor.app.plugin_providers import provider_for
 
     project, node = native_project(tmp_path, monkeypatch)
     try:

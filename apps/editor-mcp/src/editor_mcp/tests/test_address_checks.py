@@ -7,17 +7,16 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.project.messages import S
 from editor_gui.plugins.project.tests.test_duplicate_group_addresses import (
     make_duplicate,
     make_group_address,
 )
-from xknxeditor.proj.core.addressing import GroupAddressStyle
+from fastmcp import Client
 
-from .test_project_tools import _device, _error, _server
-from .test_server import _FIXTURE, _data
+from editor_mcp.tests.test_project_tools import _device, _error, _server
+from editor_mcp.tests.test_server import _FIXTURE, _data
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.proj.core.addressing import GroupAddressStyle
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
@@ -273,7 +272,9 @@ async def test_objects_after_the_last_group_address_are_named(
 async def test_health_names_duplicates_invalid_addresses_and_wrong_sizes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     mcp, project = _server(tmp_path)
     async with Client(mcp) as client:
         await _data(client, "project_new", path=str(tmp_path / "p.xknx"))

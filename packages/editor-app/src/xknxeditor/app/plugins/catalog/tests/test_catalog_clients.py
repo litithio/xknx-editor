@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.catalog import alternative
-from editor_gui.plugins.catalog.alternative import (
+from xknxeditor.app.plugins.catalog import alternative
+from xknxeditor.app.plugins.catalog.alternative import (
     AlternativeCatalogClient,
     AlternativeSettings,
 )
-from editor_gui.plugins.catalog.filters import OnlineFilters
-from editor_gui.plugins.catalog.online_catalog import OnlineCatalogClient
-from editor_gui.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.filters import OnlineFilters
+from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogClient
+from xknxeditor.app.plugins.catalog.service import CatalogService
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -34,8 +34,8 @@ from xknxeditor.dali.properties import PropertyType
 from xknxeditor.dali.service_operations import read_calibration, read_names
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download import DeviceProgrammer
     from xknxeditor.prod import Application
     from xknxeditor.prod.parser_v2.dynamic import DynamicUI
@@ -66,7 +66,7 @@ def channel_count(application: Application) -> int:
 
 def addin_reader(application: Application) -> AddinReader | None:
     """Capture all supported channel tables before the management connection closes."""
-    from editor_gui.plugins.recover import siemens, siemens_dali2
+    from xknxeditor.app.plugins.recover import siemens, siemens_dali2
 
     profile = profile_for(application.id)
     # A gateway only read so far: its layout is not verified, so neither reading it may fail the

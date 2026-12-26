@@ -34,7 +34,7 @@ from xknx.knxip import (
 from xknx.telegram import IndividualAddress
 
 if TYPE_CHECKING:
-    from .raw_cemi import LDataFrame
+    from xknxeditor.app.plugins.connection.xknx_server.raw_cemi import LDataFrame
 
 logger = logging.getLogger("xknx.log")
 

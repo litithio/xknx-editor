@@ -1,5 +1,5 @@
-"""Hatch build hook: stores the commit being built in the wheel (``editor_gui/_commit.txt``), so an
-installed editor shows it in About next to the version (``editor_gui.build_info``). Without git, or
+"""Hatch build hook: stores the commit being built in the wheel (``xknxeditor/app/_commit.txt``), so an
+installed editor shows it in About next to the version (``xknxeditor.app.build_info``). Without git, or
 outside a checkout, the wheel is built without it."""
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class CommitHook(BuildHookInterface):  # type: ignore[type-arg]
         self._folder = Path(tempfile.mkdtemp(prefix="xknx-editor-commit-"))
         stamp = self._folder / "_commit.txt"
         stamp.write_text(found, encoding="ascii")
-        build_data["force_include"][str(stamp)] = "editor_gui/_commit.txt"
+        build_data["force_include"][str(stamp)] = "xknxeditor/app/_commit.txt"
 
     def finalize(
         self, version: str, build_data: dict[str, Any], artifact_path: str

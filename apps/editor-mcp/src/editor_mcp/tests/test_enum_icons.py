@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from editor_gui.plugins.mcp.tools.project import (
+from editor_mcp.tools.project import (
     _enum_value_label,  # pyright: ignore[reportPrivateUsage]
     _resolve_enum_value,  # pyright: ignore[reportPrivateUsage]
     _widget_dict,  # pyright: ignore[reportPrivateUsage]

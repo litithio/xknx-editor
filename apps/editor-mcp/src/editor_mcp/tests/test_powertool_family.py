@@ -1,14 +1,13 @@
 """Family profiles expose the same editing and transaction semantics over MCP."""
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_powertool import assert_current_blob, current
 from editor_gui.plugins.project.tests.test_powertool_family import CASES, family_project
-from xknxeditor.vendor.powertool import BLOB_NAME
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.vendor.powertool import BLOB_NAME
 
 
 @pytest.mark.parametrize(("case", "profile"), CASES)

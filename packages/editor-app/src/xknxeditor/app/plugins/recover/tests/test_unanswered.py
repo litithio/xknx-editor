@@ -9,9 +9,8 @@ from types import SimpleNamespace
 import pytest
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.recover.unanswered import ScanReport
-
-from ._scan_bus import BUSY, DEVICE, MUTE, ScanBus
+from xknxeditor.app.plugins.recover.tests._scan_bus import BUSY, DEVICE, MUTE, ScanBus
+from xknxeditor.app.plugins.recover.unanswered import ScanReport
 
 _Make = Callable[[dict[str, str]], ScanBus]
 

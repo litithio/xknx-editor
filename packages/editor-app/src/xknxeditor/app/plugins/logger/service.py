@@ -15,9 +15,9 @@ from typing import Any
 
 import structlog
 
-from editor_gui.cemi_diagnostics import cemi_error_details
-from editor_gui.local_time import time_text
-from editor_gui.log_file import PlainTextFile, session_log
+from xknxeditor.app.cemi_diagnostics import cemi_error_details
+from xknxeditor.app.local_time import time_text
+from xknxeditor.app.log_file import PlainTextFile, session_log
 from xknxeditor.download.log_text import without_keys
 
 _MAX_RECORDS = 10_000
@@ -63,8 +63,8 @@ _BRIDGED_LOGGERS: tuple[tuple[str, int], ...] = (
     ("xknx", logging.WARNING),
     ("editor_gui.draw_guard", logging.ERROR),
     ("editor_gui.app.background", logging.ERROR),
-    ("editor_gui.concurrency", logging.ERROR),
-    ("editor_gui.plugins.project.operations_service", logging.ERROR),
+    ("xknxeditor.app.concurrency", logging.ERROR),
+    ("xknxeditor.app.plugins.project.operations_service", logging.ERROR),
 )
 # Every frame sent to and received from the KNX interface, raw (``--log-frames``).
 _FRAME_LOGGER = "xknx.raw_socket"

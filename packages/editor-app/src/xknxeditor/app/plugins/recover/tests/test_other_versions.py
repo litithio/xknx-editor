@@ -9,8 +9,19 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
-from editor_gui.plugins.recover.matching import OnlineVersion
+from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
+from xknxeditor.app.plugins.recover.matching import OnlineVersion
+from xknxeditor.app.plugins.recover.tests.test_catalog_fetch import (
+    official_fetch,
+    online_item,
+    setup,
+)
+from xknxeditor.app.plugins.recover.tests.test_matching import (
+    Catalog,
+    identify,
+    master_data,
+    product,
+)
 from xknxeditor.download.preflight import PreflightReport
 from xknxeditor.recover import (
     AppId,
@@ -19,9 +30,6 @@ from xknxeditor.recover import (
     devices_from_snapshot,
     snapshots_json,
 )
-
-from .test_catalog_fetch import official_fetch, online_item, setup
-from .test_matching import Catalog, identify, master_data, product
 
 
 def recovered(application_id: str) -> RecoveredDevice:
@@ -163,8 +171,10 @@ async def test_verification_does_not_remove_the_version_warning_or_auto_apply(
     service._api.connection.xknx = object()
     service._api.project = SimpleNamespace(is_open=True)
     verify = AsyncMock(return_value=PreflightReport(segments=(), properties=()))
-    monkeypatch.setattr("editor_gui.plugins.recover.service.verify_recovered", verify)
-    monkeypatch.setattr("editor_gui.plugins.recover.service._SETTLE_SECONDS", 0)
+    monkeypatch.setattr(
+        "xknxeditor.app.plugins.recover.service.verify_recovered", verify
+    )
+    monkeypatch.setattr("xknxeditor.app.plugins.recover.service._SETTLE_SECONDS", 0)
     await service._verify([entry])
     service._auto_apply()
     assert entry.verification is not None and entry.version_mismatch
@@ -180,13 +190,13 @@ def test_snapshot_keeps_its_layout_when_an_exact_device_version_is_local(
     device = recovered("M-0002_A-6322-24-layout")
     monkeypatch.setattr(service, "_factory_image", lambda entry: None)
     monkeypatch.setattr(
-        "editor_gui.plugins.recover.service.seed_dynamic_ui", lambda *a: None
+        "xknxeditor.app.plugins.recover.service.seed_dynamic_ui", lambda *a: None
     )
     monkeypatch.setattr(
-        "editor_gui.plugins.recover.service.com_object_ref_by_number", lambda *a: {}
+        "xknxeditor.app.plugins.recover.service.com_object_ref_by_number", lambda *a: {}
     )
     monkeypatch.setattr(
-        "editor_gui.plugins.recover.service.with_calculated_values",
+        "xknxeditor.app.plugins.recover.service.with_calculated_values",
         lambda application, values: dict(values),
     )
     assert service.import_snapshot(snapshots_json([device]), "device.json") == 1
@@ -233,13 +243,13 @@ def test_snapshot_finds_original_layout_even_if_other_mask_has_a_better_rank(
     service, _ = identify(catalog, master=master_data())
     monkeypatch.setattr(service, "_factory_image", lambda entry: None)
     monkeypatch.setattr(
-        "editor_gui.plugins.recover.service.seed_dynamic_ui", lambda *a: None
+        "xknxeditor.app.plugins.recover.service.seed_dynamic_ui", lambda *a: None
     )
     monkeypatch.setattr(
-        "editor_gui.plugins.recover.service.com_object_ref_by_number", lambda *a: {}
+        "xknxeditor.app.plugins.recover.service.com_object_ref_by_number", lambda *a: {}
     )
     monkeypatch.setattr(
-        "editor_gui.plugins.recover.service.with_calculated_values",
+        "xknxeditor.app.plugins.recover.service.with_calculated_values",
         lambda application, values: dict(values),
     )
     device = replace(recovered("M-0002_A-6322-24-original"), observed_app_id=None)

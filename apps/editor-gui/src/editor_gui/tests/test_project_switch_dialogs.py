@@ -15,21 +15,21 @@ from imgui_bundle import imgui
 
 from editor_gui import file_dialogs, main
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.local_copy import LocalCopy
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests._clicks import Clicks
-from editor_gui.plugins.project.tests._damage import (
-    damaged_page,
-    damaged_text,
-    garbage,
-)
 from editor_gui.strings import S
 from editor_gui.tests.app_patch import patch_app_global
 from editor_gui.widgets.password_form import NewPasswordForm
 from editor_gui.widgets.toasts import Toasts, log_toast
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.local_copy import LocalCopy
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._damage import (
+    damaged_page,
+    damaged_text,
+    garbage,
+)
 from xknxeditor.proj.core.knxproj_export import ExportResult
 
 # pyright: reportPrivateUsage=false

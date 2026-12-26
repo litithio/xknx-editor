@@ -6,9 +6,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests._light import (
     BRIGHTNESS,
     DIM_STEPS,
@@ -19,10 +16,12 @@ from editor_gui.plugins.project.tests._light import (
     make_dimming,
 )
 from editor_gui.plugins.project.tests.test_device_config_copy_paste import _com_object
-from xknxeditor.proj.core.function_preview import FunctionRequest
+from fastmcp import Client
 
-from .test_function_suggestions import _button, _listen_only, _ref
-from .test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.test_function_suggestions import _button, _listen_only, _ref
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.proj.core.function_preview import FunctionRequest
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
@@ -366,7 +365,7 @@ async def test_what_is_refused(tmp_path: Path) -> None:
 async def test_an_object_the_parameters_hide(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
 
     mcp, project = _build(tmp_path)
     async with Client(mcp) as client:

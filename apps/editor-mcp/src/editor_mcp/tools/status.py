@@ -13,20 +13,20 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool
-from editor_gui.plugins.mcp.tools.network import capture_state
+from editor_mcp.context import McpContext, make_tool
+from editor_mcp.tools.network import capture_state
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.project.problem_report import ProblemReport
+    from xknxeditor.app.plugins.project.problem_report import ProblemReport
 
 
 def register(mcp: FastMCP, ctx: McpContext) -> None:
     tool = make_tool(mcp, ctx)
 
     def _problem_report(ended_at: str) -> ProblemReport:
-        from editor_gui.plugins.project.program_queue import OperationState
+        from xknxeditor.app.plugins.project.program_queue import OperationState
 
         operations = ctx.api.operations
         if operations is None:
@@ -57,7 +57,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         texts with the project's path and what to do, usually [].
         ``connection.interrupted``: the open connection is lost at the moment, see
         ``connection_status``."""
-        from editor_gui import __version__, build_info, exit_notes, feedback
+        from xknxeditor.app import __version__, build_info, exit_notes, feedback
         from xknxeditor.download.scope import DownloadScope
 
         def _project() -> dict[str, Any]:
@@ -72,7 +72,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             }
 
         def _connection() -> dict[str, Any]:
-            from editor_gui.plugins.connection.service import ConnectionState
+            from xknxeditor.app.plugins.connection.service import ConnectionState
 
             conn = ctx.connection
             state = ctx.api.connection.state
@@ -138,7 +138,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         Log field. The project's and the device's name are left out of the link, but the log can
         contain them. The report will be public: tell the user to check both for private details
         first."""
-        from editor_gui import __version__, feedback
+        from xknxeditor.app import __version__, feedback
 
         report = (
             None

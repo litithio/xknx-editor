@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 from typing import Any, cast
 
-from editor_gui.plugins.project.application_update import (
+from xknxeditor.app.plugins.project.application_update import (
     carry_com_objects,
     carry_parameters,
 )

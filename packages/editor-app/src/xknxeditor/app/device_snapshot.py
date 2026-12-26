@@ -19,8 +19,8 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.device import ComObject, ComObjectFlags
-from editor_gui.dpt import DPT
+from xknxeditor.app.device import ComObject, ComObjectFlags
+from xknxeditor.app.dpt import DPT
 
 if TYPE_CHECKING:
     from xknxeditor.prod import Application
@@ -54,7 +54,7 @@ def code_fingerprint() -> str:
     """Identifies the code that evaluates applications into group objects (so a changed evaluation
     is never served from an older snapshot): the fingerprint of the sources stored in a frozen
     build, else that of the sources it runs from."""
-    import editor_gui
+    import xknxeditor.app as editor_gui
 
     try:
         bundled = Path(editor_gui.__file__).parent / BUNDLED_FINGERPRINT
@@ -65,7 +65,7 @@ def code_fingerprint() -> str:
 
 def source_fingerprint() -> str:
     """The editor version and the content of the sources that evaluate applications."""
-    import editor_gui
+    import xknxeditor.app as editor_gui
     import xknxeditor.prod
 
     digest = hashlib.sha256(editor_gui.__version__.encode())

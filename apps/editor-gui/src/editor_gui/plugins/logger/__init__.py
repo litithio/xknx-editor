@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from editor_gui.plugins.logger.plugin import LoggerPlugin
-    from editor_gui.plugins.logger.service import LogRecord, LogService
+    from xknxeditor.app.plugins.logger.service import LogRecord, LogService
 
 __all__ = ["LogRecord", "LogService", "LoggerPlugin"]
 

@@ -10,9 +10,9 @@ from unittest.mock import AsyncMock
 import pytest
 from xknx.telegram.apci import MemoryRead, PropertyValueRead, UserMemoryRead
 
-from editor_gui import memory_read
-from editor_gui.memory_read import MemoryReadRequest, preview_segments
 from packages.download.tests.conftest import FakeDevice
+from xknxeditor.app import memory_read
+from xknxeditor.app.memory_read import MemoryReadRequest, preview_segments
 from xknxeditor.download.errors import LoadStateError, VerificationError
 
 
@@ -161,7 +161,7 @@ async def test_secure_read_retains_security_and_interface_limit(monkeypatch):
 
 
 async def test_connection_service_reads_when_bus_writes_are_blocked(monkeypatch):
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     service = ConnectionService()
     service.block_bus_writes = True

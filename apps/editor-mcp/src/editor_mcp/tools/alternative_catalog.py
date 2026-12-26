@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool
+from editor_mcp.context import McpContext, make_tool
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
@@ -74,8 +74,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         with project_add_device. Outside project undo history. Does not program the bus.
         An INVALID_TOKEN response renews the token and retries once; other errors are reported.
         Daily limits and Retry-After are respected without automatic repeated downloads."""
-        from editor_gui.plugins.catalog.alternative import AlternativeCatalogError
-        from editor_gui.plugins.mcp.tools.catalog import added_products, with_left_out
+        from editor_mcp.tools.catalog import added_products, with_left_out
+        from xknxeditor.app.plugins.catalog.alternative import AlternativeCatalogError
 
         try:
             data = client.download(entry_id)

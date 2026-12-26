@@ -4,17 +4,17 @@ from collections.abc import (
 )
 from typing import Any, NamedTuple, cast
 
-from editor_gui.device import (
+from xknxeditor.app.device import (
     FLAG_LABELS,
     Device,
     flag_letter,
     priority_text,
 )
-from editor_gui.dpt import dpt_from_token
-from editor_gui.plugins.project.code_page import code_page_text
-from editor_gui.plugins.project.element_status import status_label
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.unlisted_edits import (
+from xknxeditor.app.dpt import dpt_from_token
+from xknxeditor.app.plugins.project.code_page import code_page_text
+from xknxeditor.app.plugins.project.element_status import status_label
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.unlisted_edits import (
     UnlistedEdit,
 )
 from xknxeditor.proj.core.addressing import (

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from editor_gui.regional import regional_format
+from xknxeditor.app.regional import regional_format
 from xknxeditor.proj.core.bus_load import Hardware, shown_current
 
 if TYPE_CHECKING:

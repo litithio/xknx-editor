@@ -10,7 +10,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from editor_gui.regional import regional_format
+from xknxeditor.app.regional import regional_format
 from xknxeditor.proj.core.whole_file import write_whole_text
 
 _FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "\n")

@@ -9,13 +9,12 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import connection as connection_tools
-from editor_gui.plugins.mcp.tools.project_tools import symbol_timeout
-from editor_gui.programming_mdt import SymbolReadTarget
-
-from .test_project_tools import _device
-from .test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_project_tools import _device
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tools import connection as connection_tools
+from editor_mcp.tools.project_tools import symbol_timeout
+from xknxeditor.app.programming_mdt import SymbolReadTarget
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

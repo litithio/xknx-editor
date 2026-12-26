@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from editor_gui import memory_use as module
-from editor_gui.memory_use import (
+from xknxeditor.app import memory_use as module
+from xknxeditor.app.memory_use import (
     MemoryUse,
     applications_now,
     memory_use,

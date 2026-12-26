@@ -8,11 +8,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests.test_security_tables_full import (
     _couplers,
     _main_segment,
@@ -24,9 +19,15 @@ from editor_gui.plugins.project.tests.test_sending_address import (
     _output,
     _TableLimits,
 )
-from xknxeditor.prod.application import pin_program
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.prod.application import pin_program
 
 _FULL = r"The security tables of 1\.1\.\d+ .* (cannot hold this link|have no room)"
 

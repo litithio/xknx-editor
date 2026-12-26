@@ -18,29 +18,32 @@ from unittest.mock import Mock
 import pytest
 from xknxproject import XKNXProj
 
-from editor_gui.device import Device
-from editor_gui.languages import product_language
-from editor_gui.plugins.backups.store import BackupError
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.home_assistant.service import HomeAssistantService, LinkState
-from editor_gui.plugins.home_assistant.tests.test_service import _Link  # pyright: ignore[reportPrivateUsage]
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.project_model import (
-    ProjectModelUnavailable,
-    build_project_model,
-)
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._replaced_file import (
-    HOW,
-    not_on_windows,
-    take_file,
-)
 from packages.proj.tests.project_model_fixture import (
     knxproj_fixture as _fixture,
 )
 from packages.proj.tests.project_model_fixture import (
     with_trades_and_tree as _with_trades_and_tree,
+)
+from xknxeditor.app.device import Device
+from xknxeditor.app.integrations.home_assistant.service import (
+    HomeAssistantService,
+    LinkState,
+)
+from xknxeditor.app.integrations.home_assistant.tests.test_service import _Link  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.languages import product_language
+from xknxeditor.app.plugins.backups.store import BackupError
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.project_model import (
+    ProjectModelUnavailable,
+    build_project_model,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._replaced_file import (
+    HOW,
+    not_on_windows,
+    take_file,
 )
 from xknxeditor.prod.application import Application
 from xknxeditor.proj import ExportInputs, export_knxproj

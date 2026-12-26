@@ -15,19 +15,20 @@ from unittest.mock import MagicMock
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui import main, settings
+from editor_gui import main
 from editor_gui.app import background
-from editor_gui.concurrency import MainThreadExecutor
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.backups import settings as backup_settings
 from editor_gui.plugins.backups.plugin import BackupsPlugin
-from editor_gui.plugins.base.api import API_VERSION, PluginAPI
 from editor_gui.plugins.catalog.plugin import CatalogPlugin
-from editor_gui.plugins.connection.service import ConnectionService
 from editor_gui.plugins.project.tests._clicks import Clicks
 from editor_gui.strings import S
 from editor_gui.tests.app_patch import patch_app_global
 from editor_gui.widgets.toasts import Toasts
+from xknxeditor.app import settings
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.plugins.backups import settings as backup_settings
+from xknxeditor.app.plugins.base.api import API_VERSION, PluginAPI
+from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.catalog import ProductSummary
 
 from .test_project_switch_dialogs import _PASSWORD, _App, _type_password
@@ -232,7 +233,9 @@ def test_every_failure_is_shown_also_at_the_same_time(
 ) -> None:
     """The clock of Windows moves in steps, and any clock can be set back."""
     clock = [1000.0]
-    monkeypatch.setattr("editor_gui.plugins.logger.service.time.time", lambda: clock[0])
+    monkeypatch.setattr(
+        "xknxeditor.app.plugins.logger.service.time.time", lambda: clock[0]
+    )
     shown: list[str] = []
     for text, now in (("a", 1000.0), ("b", 1000.0), ("c", 500.0)):
         clock[0] = now

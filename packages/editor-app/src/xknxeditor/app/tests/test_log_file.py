@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui import log_file, settings
-from editor_gui.log_file import (
+from xknxeditor.app import log_file, settings
+from xknxeditor.app.log_file import (
     LoggedStream,
     PlainTextFile,
     session_log,

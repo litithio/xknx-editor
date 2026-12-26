@@ -9,9 +9,9 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import ComObject, ComObjectFlags
-from editor_gui.dpt import DPT_UNKNOWN
-from editor_gui.plugins.bus_diagram.flow import (
+from xknxeditor.app.device import ComObject, ComObjectFlags
+from xknxeditor.app.dpt import DPT_UNKNOWN
+from xknxeditor.app.plugins.bus_diagram.flow import (
     COLLAPSE,
     HEADING_ROW,
     ROW,
@@ -296,7 +296,7 @@ def test_the_group_objects_of_a_device_with_their_channels(
         release_dynamic_ui=lambda: released.append(True),
     )
     monkeypatch.setattr(
-        "editor_gui.device_channels.com_object_channels",
+        "xknxeditor.app.device_channels.com_object_channels",
         lambda _nodes: {"O-1": ("CH-1", "Channel A", 1)},
     )
     assert device_group_objects(device) == {

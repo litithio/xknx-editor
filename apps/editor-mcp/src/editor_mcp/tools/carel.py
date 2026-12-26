@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool, require_project
-from editor_gui.plugins.mcp.tools.project import require_device
-from editor_gui.plugins.project.service_mixins.carel import (
+from editor_mcp.context import McpContext, make_tool, require_project
+from editor_mcp.tools.project import require_device
+from xknxeditor.app.plugins.project.service_mixins.carel import (
     CarelConfirmation,
     CarelState,
     knx_type_token,
@@ -22,7 +22,7 @@ from xknxeditor.vendor.carel.files import CROSSTABLES, parse_2cf, read_variable_
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.vendor.carel.gateway import DataPoint
 
 _MODBUS_TYPES = ("coil", "discrete_input", "holding_register", "input_register")

@@ -10,13 +10,13 @@ from typing import TYPE_CHECKING
 
 from xknx.core.connection_state import XknxConnectionState
 
-from editor_gui.device import address_order
+from xknxeditor.app.device import address_order
 from xknxeditor.recover import ProbeOutcome
 
 if TYPE_CHECKING:
     from xknx import XKNX
 
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 @dataclass(slots=True)

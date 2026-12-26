@@ -11,9 +11,9 @@ import pytest
 from fastmcp import Client, FastMCP
 from fastmcp.tools.base import Tool
 
-from editor_gui.plugins.mcp.context import tool_annotations
-from editor_gui.plugins.mcp.plugin import DISCOVERY_TOKENS
-from editor_gui.plugins.mcp.server import (
+from editor_mcp.context import tool_annotations
+from editor_mcp.plugin import DISCOVERY_TOKENS
+from editor_mcp.server import (
     COMPLETE_RESULTS,
     INSTRUCTIONS,
     PINNED_TOOLS,
@@ -22,8 +22,7 @@ from editor_gui.plugins.mcp.server import (
     _tool_inventory,
     build_server,
 )
-
-from .test_server import _build_ctx
+from editor_mcp.tests.test_server import _build_ctx
 
 
 def _server(tmp_path: Path, mode: list[str]) -> FastMCP:

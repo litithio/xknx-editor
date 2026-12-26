@@ -13,9 +13,11 @@ from imgui_bundle import imgui
 from imgui_bundle.imgui import internal
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.service import BusmonitorState, ConnectionState
 from editor_gui.plugins.monitor import table
-from editor_gui.plugins.monitor.formatting import (
+from editor_gui.plugins.monitor.strings import S
+from editor_gui.plugins.monitor.tests.test_telegram_view import Monitor, telegram
+from xknxeditor.app.plugins.connection.service import BusmonitorState, ConnectionState
+from xknxeditor.app.plugins.monitor.formatting import (
     COLUMN_INDEX,
     COLUMNS,
     PRINT_COLUMNS,
@@ -23,12 +25,10 @@ from editor_gui.plugins.monitor.formatting import (
     ProjectIndex,
     record_cells,
 )
-from editor_gui.plugins.monitor.messages import S as M
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import MonitorKind
-from editor_gui.plugins.monitor.strings import S
-from editor_gui.plugins.monitor.tests.test_telegram_view import Monitor, telegram
-from editor_gui.plugins.monitor.xmlio import import_xml
+from xknxeditor.app.plugins.monitor.messages import S as M
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import MonitorKind
+from xknxeditor.app.plugins.monitor.xmlio import import_xml
 
 
 class Table(Monitor):
@@ -643,7 +643,7 @@ def test_a_refused_bus_monitor_is_told(
 def test_a_bus_monitor_that_cannot_start_names_the_reason(
     new_table: Callable[..., Table], error: str
 ) -> None:
-    from editor_gui.plugins.connection.messages import S as connection_strings
+    from xknxeditor.app.plugins.connection.messages import S as connection_strings
 
     text = {
         "routing": S.BUSMON_UNSUPPORTED_CONNECTION,

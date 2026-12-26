@@ -2,7 +2,7 @@
 
 from collections.abc import Sequence
 
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.project.messages import S
 
 LOADED_PARTS = {
     "individual_address_loaded": "individual_address",

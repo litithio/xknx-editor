@@ -13,16 +13,16 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.operations_service import OperationsService
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.program_queue import ProgramQueue
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import dali_commissioning as ui
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import ProgramQueue
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.dali.model import (
     DaliBusState,
     EcgAssignment,
@@ -153,7 +153,7 @@ class DaliWindow(E64Window):
         self.connection.set_logger(Logger(LogService(), "connection"))
         self.connection._xknx = object()
         monkeypatch.setattr(
-            "editor_gui.programming_dali.run_dali_operation", self._operation
+            "xknxeditor.app.programming_dali.run_dali_operation", self._operation
         )
         monkeypatch.setattr(self.connection, "run_async", self._run_async)
         self.plugin = self._plugin()

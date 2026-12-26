@@ -6,12 +6,12 @@ from dataclasses import replace
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
 from packages.vendor.tests.smarttouch_fixtures import S as SYNTHETIC
 from packages.vendor.tests.smarttouch_fixtures import product, synthetic_xml
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import Application, parse_application_xml
 from xknxeditor.vendor.smarttouch import ROOT, SmartTouch, layout
 from xknxeditor.vendor.smarttouch.blob import (
@@ -642,7 +642,7 @@ def test_application_update_makes_the_navigation_data_anew(tmp_path, monkeypatch
 
 
 def test_panel_texts_follow_the_language_of_the_program(synthetic):
-    from editor_gui.plugins.project.smarttouch import panel_dict
+    from xknxeditor.app.plugins.project.smarttouch import panel_dict
 
     proj, node_id = synthetic
     english = panel_dict(touch(proj, node_id))

@@ -243,8 +243,8 @@ def test_ctrl_s_tells_why_a_value_is_not_saved(tmp_path: Path) -> None:
 
 
 def _save_a_taken_address(phone: Phone) -> Steps:
-    from editor_gui.plugins.project.messages import S as M
     from editor_gui.strings import S
+    from xknxeditor.app.plugins.project.messages import S as M
 
     yield from _open_project(phone)
     (first,) = phone.project.group_addresses
@@ -332,7 +332,7 @@ def _open_another(how: str, phone: Phone) -> Steps:
     import shutil
     from concurrent.futures import ThreadPoolExecutor
 
-    from editor_gui.plugins.mcp.context import change_project
+    from editor_mcp.context import change_project
 
     yield from _select_device(phone)
     file = phone.project.path
@@ -376,7 +376,7 @@ def _fail_to_open_another(what: str, phone: Phone) -> Steps:
     or the project is another one by then."""
     from concurrent.futures import ThreadPoolExecutor
 
-    from editor_gui.plugins.mcp.context import change_project
+    from editor_mcp.context import change_project
 
     yield from _select_device(phone)
     file = phone.project.path
@@ -424,7 +424,7 @@ def _fail_a_switch(phone: Phone, meanwhile: Callable[[], None]) -> Steps:
     the field was left and gets the keyboard back."""
     from concurrent.futures import ThreadPoolExecutor
 
-    from editor_gui.plugins.mcp.context import change_project
+    from editor_mcp.context import change_project
 
     def change() -> None:
         meanwhile()

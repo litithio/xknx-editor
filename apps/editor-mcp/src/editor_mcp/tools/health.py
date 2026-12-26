@@ -12,7 +12,14 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.health.service import (
+from editor_mcp.context import McpContext, make_tool, require_project
+from editor_mcp.parts import check_part, list_part
+from editor_mcp.tools.project import (
+    _ga_dict,  # pyright: ignore[reportPrivateUsage]
+    _written_from_dict,  # pyright: ignore[reportPrivateUsage]
+    require_group_address_id,
+)
+from xknxeditor.app.plugins.health.service import (
     CHECKS,
     ExportLabels,
     Finding,
@@ -23,14 +30,7 @@ from editor_gui.plugins.health.service import (
     check_names,
     group_findings,
 )
-from editor_gui.plugins.mcp.context import McpContext, make_tool, require_project
-from editor_gui.plugins.mcp.parts import check_part, list_part
-from editor_gui.plugins.mcp.tools.project import (
-    _ga_dict,  # pyright: ignore[reportPrivateUsage]
-    _written_from_dict,  # pyright: ignore[reportPrivateUsage]
-    require_group_address_id,
-)
-from editor_gui.runtime.wiring import use_health_senders
+from xknxeditor.app.runtime.wiring import use_health_senders
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP

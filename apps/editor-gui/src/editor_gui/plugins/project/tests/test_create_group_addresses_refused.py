@@ -9,11 +9,11 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import ComObject, com_object_display_name
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
+from xknxeditor.app.device import ComObject, com_object_display_name
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj import GroupAddressInUseError
 
 from .test_bulk_undo import _device, _join_group, _reserve, _secure_pair

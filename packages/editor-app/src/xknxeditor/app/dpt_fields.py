@@ -17,8 +17,8 @@ from typing import Any, cast
 from xknx.dpt.dpt import DPTComplex
 from xknx.dpt.payload import DPTArray, DPTBinary
 
-from editor_gui.dpt import dpt_from_token, transcoder_for
-from editor_gui.dpt_formats import DptFormat, SubtypeFormat
+from xknxeditor.app.dpt import dpt_from_token, transcoder_for
+from xknxeditor.app.dpt_formats import DptFormat, SubtypeFormat
 
 
 @dataclass

@@ -10,7 +10,7 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import Application
 from xknxeditor.prod.registry import ApplicationFacts
 from xknxeditor.proj.core.service import DeviceKeys

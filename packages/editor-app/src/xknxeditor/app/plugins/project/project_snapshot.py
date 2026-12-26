@@ -9,7 +9,7 @@ from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.plugins.project.project_diff import (
+from xknxeditor.app.plugins.project.project_diff import (
     LINKS,
     PARAMETER,
     DeviceSnap,
@@ -17,7 +17,7 @@ from editor_gui.plugins.project.project_diff import (
     ProjectSnapshot,
     StoredSettings,
 )
-from editor_gui.plugins.project.project_items import Item, Member
+from xknxeditor.app.plugins.project.project_items import Item, Member
 
 if TYPE_CHECKING:
     from xknxeditor.proj import ProjectService
@@ -440,7 +440,7 @@ def _device(
     flags_set: Mapping[int, Collection[str]],
     secure: Collection[int],
 ) -> DeviceSnap:
-    from editor_gui.device_info import serial_from_project, serial_text
+    from xknxeditor.app.device_info import serial_from_project, serial_text
 
     return DeviceSnap(
         ia=svc.individual_address(pid, row.id) or "",

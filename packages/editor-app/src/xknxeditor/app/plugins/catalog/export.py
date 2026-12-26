@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.catalog.messages import S
+from xknxeditor.app.plugins.catalog.messages import S
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from editor_gui.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.catalog.service import CatalogService
     from xknxeditor.catalog import ProductSummary
 
 Version = tuple[str, str]

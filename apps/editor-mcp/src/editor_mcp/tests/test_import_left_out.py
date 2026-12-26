@@ -10,10 +10,9 @@ import pytest
 from fastmcp import Client
 
 import xknxeditor.prod.vd as vd
-from editor_gui.plugins.catalog.tests.test_vd_import import _vd_zip
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.catalog.tests.test_vd_import import _vd_zip
 from xknxeditor.prod.vd import LeftOut, ProductWithoutProgram
-
-from .test_server import _FIXTURE, _build, _data
 
 # pyright: reportPrivateUsage=false
 
@@ -35,7 +34,9 @@ async def test_the_result_names_what_was_left_out(
         return _FIXTURE.read_bytes()
 
     monkeypatch.setattr(vd, "vd_to_knxprod", convert)
-    monkeypatch.setattr("editor_gui.master_data.master_xml_bytes", lambda: b"<KNX/>")
+    monkeypatch.setattr(
+        "xknxeditor.app.master_data.master_xml_bytes", lambda: b"<KNX/>"
+    )
     path = tmp_path / "old.vd5"
     path.write_bytes(_vd_zip())
     if inline:

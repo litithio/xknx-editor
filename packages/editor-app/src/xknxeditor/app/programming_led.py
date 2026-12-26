@@ -18,15 +18,15 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from xknx import XKNX
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.connection.service import ConnectionService
     from xknxeditor.download.data_secure import DeviceSecurity
     from xknxeditor.prod import MasterData
 
 # How long the LED stays on: enough to walk to the distribution board and look, a set value.
 ON_SECONDS = 600.0
 # How long closing (the project, the connection or the editor) waits for the device: as for a lamp
-# that blinks (see :data:`editor_gui.identifying.STOP_TIMEOUT`).
+# that blinks (see :data:`xknxeditor.app.identifying.STOP_TIMEOUT`).
 STOP_TIMEOUT = 3.0
 # On top, for an operation that was given up to end its connection to the device.
 CANCEL_TIMEOUT = 0.5

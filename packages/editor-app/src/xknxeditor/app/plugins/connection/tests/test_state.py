@@ -5,7 +5,7 @@ from threading import Barrier
 
 import pytest
 
-from editor_gui.plugins.connection.service import ConnectionService, ConnectionState
+from xknxeditor.app.plugins.connection.service import ConnectionService, ConnectionState
 
 
 @pytest.mark.parametrize(

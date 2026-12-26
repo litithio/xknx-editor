@@ -8,13 +8,13 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool, no_connection
-from editor_gui.plugins.mcp.tools.connection import (
+from editor_mcp.context import McpContext, make_tool, no_connection
+from editor_mcp.tools.connection import (
     await_operation,
     not_started,
     run_queued_action,
 )
-from editor_gui.plugins.mcp.tools.project import require_device
+from editor_mcp.tools.project import require_device
 from xknxeditor.vendor.ibus import missing_descriptions
 from xknxeditor.vendor.ibus.model import (
     Action,
@@ -30,8 +30,8 @@ from xknxeditor.vendor.ibus.model import (
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.device import Device
-    from editor_gui.programming_abb_ibus import Operation, Target
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.programming_abb_ibus import Operation, Target
     from xknxeditor.vendor.ibus.model import Device as IbusDevice
 
 
@@ -152,7 +152,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     service = ctx.api.connection
 
     def ibus_device(node_id: int | None, device_address: str | None) -> IbusDevice:
-        from editor_gui.programming_abb_ibus import ibus_device
+        from xknxeditor.app.programming_abb_ibus import ibus_device
 
         device = require_device(ctx.api.project, node_id, device_address)
         found = ibus_device(device.app.id if device.app else None)
@@ -173,7 +173,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         edits: dict[str, dict[str, Any]] | None = None,
         item: Any = None,
     ) -> dict[str, Any]:
-        from editor_gui.programming_abb_ibus import (
+        from xknxeditor.app.programming_abb_ibus import (
             GuardedOperation,
             prepare_operation,
             report_text,
@@ -343,8 +343,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         the next start and replace those of the same family loaded before. Does not reach
         the bus or change the project. Returns families (those the file has, e.g.
         Extension.Sahs)."""
-        from editor_gui.programming_abb_ibus import keep_descriptions
-        from editor_gui.settings import config_dir
+        from xknxeditor.app.programming_abb_ibus import keep_descriptions
+        from xknxeditor.app.settings import config_dir
         from xknxeditor.vendor.ibus import read_descriptions
 
         try:

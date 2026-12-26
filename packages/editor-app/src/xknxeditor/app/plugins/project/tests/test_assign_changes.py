@@ -10,12 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.paste import PasteOptions, PasteTarget
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins.history_labels import _parameter_devices
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.paste import PasteOptions, PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins.history_labels import (
+    _parameter_devices,
+)
 from xknxeditor.catalog.core.hardware import ProgramSummary
 from xknxeditor.prod import Application
 from xknxeditor.prod.application import parse_application_xml
@@ -336,7 +338,7 @@ def test_a_cached_export_follows_the_calculation_after_opening(
     import hashlib
     import zipfile
 
-    from editor_gui.languages import product_text_languages
+    from xknxeditor.app.languages import product_text_languages
     from xknxeditor.prod.application import ApplicationSource
     from xknxeditor.proj import export_knxproj
     from xknxeditor.proj.core import export_inputs
@@ -403,7 +405,7 @@ def test_a_project_model_has_the_links_left_by_calculated_values_not_stored_yet(
 ) -> None:
     """Building the devices stores the values calculated after opening, which can end a linked
     group object: the model reads its rows after that."""
-    from editor_gui.plugins.project.project_model import build_project_model
+    from xknxeditor.app.plugins.project.project_model import build_project_model
 
     fourth_object = f'<ComObjectRefRef RefId="{APP}_O-4_R-4" />'
     xml = _fixture().read_text().replace(fourth_object, "")

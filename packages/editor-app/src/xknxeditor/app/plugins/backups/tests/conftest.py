@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.backups import settings as backup_settings
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.backups import settings as backup_settings
 
 
 @pytest.fixture(autouse=True)

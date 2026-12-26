@@ -9,22 +9,22 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from editor_gui.messages import S
-from editor_gui.plugins.backups.store import BackupError
+from xknxeditor.app.messages import S
+from xknxeditor.app.plugins.backups.store import BackupError
 from xknxeditor.proj import ExportCancelled, ExportInputs
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
     from threading import Event
 
-    from editor_gui.concurrency import MainThreadExecutor
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.project.project_model import (
+    from xknxeditor.app.concurrency import MainThreadExecutor
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.project.project_model import (
         EvaluatedExport,
         ProjectModelSnapshot,
     )
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj.core.manufacturer_xml import DeviceProduct
 
 
@@ -113,7 +113,7 @@ class ExportSnapshot:
     ) -> tuple[Mapping[str, bytes], bytes | None, bool]:
         """The product data of the catalog for ``export_knxproj``, as the catalog was when the
         project was copied (see :func:`catalog_export_sources`)."""
-        from editor_gui.plugins.project.knxproj_manufacturer import (
+        from xknxeditor.app.plugins.project.knxproj_manufacturer import (
             catalog_export_sources,
         )
 

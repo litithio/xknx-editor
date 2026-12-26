@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui import settings
-from editor_gui.plugins.catalog import service
+from xknxeditor.app import settings
+from xknxeditor.app.plugins.catalog import service
 
 
 @pytest.fixture(autouse=True)

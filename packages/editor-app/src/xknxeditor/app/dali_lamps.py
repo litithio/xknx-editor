@@ -54,7 +54,7 @@ class LampNumbers:
         changed while it waited in the queue, with the reason ``outdated``."""
 
         async def run(programmer: P) -> T:
-            from editor_gui.plugins.project.messages import S
+            from xknxeditor.app.plugins.project.messages import S
 
             if self.version(node_id, line) != version:
                 raise ValueError(outdated or S.DALI_SCAN_OUTDATED)

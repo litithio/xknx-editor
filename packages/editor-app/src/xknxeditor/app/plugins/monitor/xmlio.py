@@ -8,8 +8,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 
-from editor_gui.plugins.monitor.frames import MESSAGE_CODE_NAMES
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor.frames import MESSAGE_CODE_NAMES
+from xknxeditor.app.plugins.monitor.records import (
     TICKS_PER_SECOND,
     Mode,
     MonitorRecord,

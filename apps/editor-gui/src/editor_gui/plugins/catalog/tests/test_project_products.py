@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.catalog.messages import S as M
 from editor_gui.plugins.catalog.strings import S
+from xknxeditor.app.plugins.catalog.messages import S as M
 
 from ._catalog_window import (
     BLACK,

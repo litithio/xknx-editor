@@ -10,16 +10,16 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tests.test_gira_dali import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_gira_dali import (
     _attach_fake_gira_device,
     _FakeGiraProgrammer,
 )
-from editor_gui.plugins.mcp.tests.test_server import _build_ctx, _data
-from editor_gui.plugins.mcp.tools import connection as connection_tools
-from editor_gui.plugins.project.messages import S
-from editor_gui.tests.gira_bus import (
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools import connection as connection_tools
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.tests.gira_bus import (
     FIRST_ERROR,
     RELEASE_ERROR,
     LockProgrammer,

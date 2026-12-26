@@ -17,15 +17,15 @@ from xknx.knxip.knxip_enum import KNXMedium
 from xknx.secure.data_secure import DataSecure
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.interface import ObservableKNXIPInterfaceThreaded
-from editor_gui.plugins.connection.xknx_usb import (
+from xknxeditor.app.plugins.connection.interface import ObservableKNXIPInterfaceThreaded
+from xknxeditor.app.plugins.connection.xknx_usb import (
     USBDeviceInfo,
     USBInterfaceInfo,
     USBTunnel,
     find_usb_interfaces,
 )
-from editor_gui.plugins.connection.xknx_usb.compat import check_rf_domain_address
-from editor_gui.plugins.connection.xknx_usb.const import EMIID, SupportedEMIType
+from xknxeditor.app.plugins.connection.xknx_usb.compat import check_rf_domain_address
+from xknxeditor.app.plugins.connection.xknx_usb.const import EMIID, SupportedEMIType
 from xknxeditor.proj.core.medium import (
     MEDIUM_RF,
     format_domain_address,

@@ -8,15 +8,15 @@ from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.device import ComObject, Device, com_object_display_name
-from editor_gui.plugins.project.application_update import channel_names
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.paste import (
+from xknxeditor.app.device import ComObject, Device, com_object_display_name
+from xknxeditor.app.plugins.project.application_update import channel_names
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.paste import (
     device_attributes,
     device_row,
     device_texts,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
 from xknxeditor.proj.core.addressing import format_ga
 from xknxeditor.proj.core.events import COM_OBJECT_FLAGS, additional_address_entries
 from xknxeditor.proj.core.ip_settings import (
@@ -28,8 +28,8 @@ from xknxeditor.proj.models import ComObject as ObjectRow
 from xknxeditor.proj.models import Device as DeviceRow
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.paste import Shortfall
-    from editor_gui.plugins.project.service_mixins.plugin_copy import OnLost
+    from xknxeditor.app.plugins.project.paste import Shortfall
+    from xknxeditor.app.plugins.project.service_mixins.plugin_copy import OnLost
 
 __all__ = [
     "CarryOverMixin",
@@ -243,7 +243,7 @@ class CarryOverMixin(Declared):
         row = self._device_row(node_id)
         if self._pid is None or device is None or row is None:
             return []
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import provider_for
 
         try:
             plugin = provider_for(device) is not None

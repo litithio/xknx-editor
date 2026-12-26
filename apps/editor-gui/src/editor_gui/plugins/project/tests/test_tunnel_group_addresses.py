@@ -13,11 +13,7 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins.history_labels import _history_label
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.test_device_resolution import _open
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
@@ -32,6 +28,10 @@ from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import 
 )
 from editor_gui.plugins.project.ui import secure_commissioning
 from editor_gui.plugins.project.ui.secure_commissioning import SecureCommissioningDialog
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins.history_labels import _history_label
 from xknxeditor.proj.core import application_digest
 from xknxeditor.proj.core.application_digest import BusInterfaceDef
 

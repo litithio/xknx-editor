@@ -10,10 +10,10 @@ from typing import Any
 
 import pytest
 
-from editor_gui import programming_dali
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import ProgramQueue
+from xknxeditor.app import programming_dali
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import ProgramQueue
 from xknxeditor.dali.gira_model import PID_COMMISSIONING
 
 UNLOCK = bytes([6, 0, 0, 0])

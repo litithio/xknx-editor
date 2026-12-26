@@ -3,10 +3,10 @@ service: a choice sets the settings it gives, as one undo step."""
 
 import pytest
 
-from editor_gui.plugins.project.griesser.strings import S
-from editor_gui.plugins.project.service_mixins.griesser import griesser_refs
-from editor_gui.plugins.project.tests.test_smarttouch import project_with
 from packages.vendor.tests.griesser_fixtures import synthetic
+from xknxeditor.app.plugins.project.griesser.strings import S
+from xknxeditor.app.plugins.project.service_mixins.griesser import griesser_refs
+from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
 from xknxeditor.vendor.griesser import (
     MOTOR,
     MOTORS,

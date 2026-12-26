@@ -11,10 +11,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import DeviceProduct, ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import DeviceProduct, ProjectService
 
 
 def _project(tmp_path: Path) -> ProjectService:

@@ -9,22 +9,21 @@ from typing import Any
 from unittest.mock import AsyncMock
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.gira_dali_window import GiraWindow
 from editor_gui.plugins.project.tests.gira_dali_window import (
     gira_window as gira_window,
 )
 from editor_gui.plugins.project.ui import gira_dali as dali_ui
-from xknxeditor.dali.gira_model import PID_EVG_ADDRESSES
+from fastmcp import Client
 
-from .test_gira_dali import _bind_programmer, _FakeGiraProgrammer
-from .test_server import _build_ctx
-from .test_structure import _error
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_gira_dali import _bind_programmer, _FakeGiraProgrammer
+from editor_mcp.tests.test_server import _build_ctx
+from editor_mcp.tests.test_structure import _error
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.dali.gira_model import PID_EVG_ADDRESSES
 
 _SEARCH = "connection_gira_dali_search"
 _PROGRAM = "connection_gira_dali_program"

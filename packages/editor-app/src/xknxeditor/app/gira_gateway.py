@@ -14,8 +14,8 @@ from weakref import WeakKeyDictionary
 from xknx.dpt.payload import DPTBinary
 from xknx.telegram import GroupAddress
 
-from editor_gui.dpt import transcoder_for
-from editor_gui.identifying import Identifies, IdentifyingOperation
+from xknxeditor.app.dpt import transcoder_for
+from xknxeditor.app.identifying import Identifies, IdentifyingOperation
 from xknxeditor.dali import gira_xml
 from xknxeditor.dali.gira_gateway import (
     GiraGateway,
@@ -108,9 +108,9 @@ from xknxeditor.prod.parser_v2.ui.parameter import EnumWidget, resolve_widget
 from xknxeditor.prod.script.values import check_value
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.manufacturer_help import HelpFile
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.manufacturer_help import HelpFile
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download import DeviceProgrammer
 
 
@@ -376,7 +376,7 @@ def tree_action(
     group: int | None = None,
 ) -> int:
     """Edit a channel, gear, scene, effect or step from the shared tree clipboard."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     current = project.find_device_by_node_id(device.node_id)
     if current is None:
@@ -688,7 +688,7 @@ def tree_action(
                     for link in project.get_links_for_com_object(co.db_id):
                         project.unlink_com_object_from_ga(link.id)
             changed = save_configuration(project, device, defaults)
-            from editor_gui.device import Device
+            from xknxeditor.app.device import Device
 
             fresh = Device(node_id=-1, name="", individual_address="", app=device.app)
             for co in fresh.com_objects:
@@ -925,7 +925,7 @@ def initialize_parameters(dyn: DynamicUI) -> None:
 
 
 def help_file(project: ProjectService, device: Device) -> HelpFile:
-    from editor_gui.i18n import get_locale
+    from xknxeditor.app.i18n import get_locale
 
     configuration(device)
     return project.manufacturer_help(
@@ -1158,7 +1158,7 @@ def save_configuration(
     keep_ecg_names: bool = False,
 ) -> int:
     """Validate direct and calculated storage values and persist one undoable change."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     current = project.find_device_by_node_id(device.node_id)
     if current is None:
@@ -1260,7 +1260,7 @@ def export_report(
     project: ProjectService, device: Device, *, overview: bool = False
 ) -> str:
     """Produce a printable, self-contained configuration report with object links."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     values = configuration(device)
     profile = device_profile(device)
@@ -1522,7 +1522,7 @@ def import_xml(
     include_associations: bool = True,
 ) -> GiraGatewayImportResult:
     """Import parameters and replace listed object associations as one atomic edit."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     values = configuration(device)
     assert device.app is not None and device.dynamic_ui is not None

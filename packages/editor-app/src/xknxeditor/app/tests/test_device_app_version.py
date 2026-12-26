@@ -7,8 +7,8 @@ from typing import cast
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.device_info import device_app_version_text
+from xknxeditor.app.device import Device
+from xknxeditor.app.device_info import device_app_version_text
 from xknxeditor.prod import Application
 from xknxeditor.prod.registry import ApplicationFacts
 

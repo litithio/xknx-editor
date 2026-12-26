@@ -10,16 +10,15 @@ from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from xknx.io.connection import ConnectionConfig, ConnectionType
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection.configured import ConfiguredConnection
-from editor_gui.plugins.connection.service import ConnectionState, LinkInfo
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.connection.tests.editor_session import editor_session
-from editor_gui.plugins.connection.usb import UsbTarget
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_connection_usb import _DEVICE
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_connection_usb import _DEVICE
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
+from xknxeditor.app.plugins.connection.service import ConnectionState, LinkInfo
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.connection.tests.editor_session import editor_session
+from xknxeditor.app.plugins.connection.usb import UsbTarget
 
 _IP = "192.0.2.1"
 _OTHER = "192.0.2.2"

@@ -14,8 +14,8 @@ import pytest
 from xknx import XKNX
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.project.service import RouteCoupler
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.project.service import RouteCoupler
 from xknxeditor.download.communication_path import communication_paths
 from xknxeditor.download.scope import DownloadScope
 

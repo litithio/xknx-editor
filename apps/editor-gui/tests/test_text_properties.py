@@ -17,8 +17,9 @@ from types import ModuleType
 
 import pytest
 from editor_gui import strings
-from editor_gui.languages import TRANSLATED
 from editor_gui.widgets.strings import S as widget_strings
+
+from xknxeditor.app.languages import TRANSLATED
 
 _ROOT = Path(__file__).resolve().parents[1] / "src" / "editor_gui"
 

@@ -22,7 +22,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, cast
 
-from editor_gui.plugins.home_assistant.areas import space_key
+from xknxeditor.app.integrations.home_assistant.areas import space_key
 from xknxeditor.proj.core.function_roles import function_roles
 from xknxeditor.proj.core.service import (
     FunctionGroupAddressInfo,

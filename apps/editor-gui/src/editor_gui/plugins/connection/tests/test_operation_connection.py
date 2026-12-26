@@ -16,7 +16,6 @@ from imgui_bundle import imgui
 from xknx.io.connection import ConnectionType
 
 from editor_gui.plugins.connection import plugin as plugin_module
-from editor_gui.plugins.connection.messages import S as M
 from editor_gui.plugins.connection.plugin import (
     ConnectionPlugin,
     ConnectionState,
@@ -24,13 +23,14 @@ from editor_gui.plugins.connection.plugin import (
     split_endpoint,
     tunnel_host,
 )
-from editor_gui.plugins.connection.service import (
+from editor_gui.plugins.connection.strings import S
+from editor_gui.plugins.project.tests._clicks import Clicks
+from xknxeditor.app.plugins.connection.messages import S as M
+from xknxeditor.app.plugins.connection.service import (
     ConnectionService,
     OperationNotStarted,
 )
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.connection.strings import S
-from editor_gui.plugins.project.tests._clicks import Clicks
+from xknxeditor.app.plugins.connection.session import ConnectionSession
 
 _BUS = 'Type=IpTunneling;HostAddress=192.168.16.88;ProtocolType=Udp;Name="IP-Interface"'
 
@@ -604,7 +604,7 @@ def test_the_dialog_takes_the_local_device_access_setting(
 ) -> None:
     """The connection made for the operations through a USB interface takes the local device
     access of the connection settings; the dialog itself offers no checkbox for it."""
-    from editor_gui.plugins.connection.xknx_usb import USBDeviceInfo
+    from xknxeditor.app.plugins.connection.xknx_usb import USBDeviceInfo
 
     plugin = _plugin(None)
     plugin._usb_local_device = True

@@ -8,8 +8,16 @@ from typing import TYPE_CHECKING, Any, Literal, cast
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.canceled_operation import gira_lock_hint
-from editor_gui.gira_dali import (
+from editor_mcp.context import McpContext, make_tool, no_connection
+from editor_mcp.tools.connection import (
+    GIRA_UNWIND_TIMEOUT,
+    await_operation,
+    not_started,
+    run_queued_action,
+)
+from editor_mcp.tools.project import require_device
+from xknxeditor.app.canceled_operation import gira_lock_hint
+from xknxeditor.app.gira_dali import (
     MAX_ECGS_HIGH_GROUP,
     GiraConfiguredSingleDevice,
     GiraIdentification,
@@ -34,16 +42,8 @@ from editor_gui.gira_dali import (
     single_device_type_label,
     sync_bus_to_project,
 )
-from editor_gui.identifying import Identifies, IdentifyingOperation
-from editor_gui.plugins.mcp.context import McpContext, make_tool, no_connection
-from editor_gui.plugins.mcp.tools.connection import (
-    GIRA_UNWIND_TIMEOUT,
-    await_operation,
-    not_started,
-    run_queued_action,
-)
-from editor_gui.plugins.mcp.tools.project import require_device
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.identifying import Identifies, IdentifyingOperation
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.dali.gira import (
     MAX_ECG_PER_LINE,
     MAX_GROUPS_PER_LINE,
@@ -97,9 +97,9 @@ from xknxeditor.dali.gira import (
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.program_queue import QueueItem
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 def _read_line_names(
@@ -526,7 +526,7 @@ def apply_gira_gateway_edit(
     project: Any, device: Device, action: str, options: dict[str, Any]
 ) -> dict[str, Any]:
     """Apply the shared offline operation for tools and batch requests."""
-    from editor_gui.native_pages import confirmed_native_changes
+    from xknxeditor.app.native_pages import confirmed_native_changes
 
     options = dict(options)
     with confirmed_native_changes(options.pop("confirm", False)):
@@ -536,7 +536,7 @@ def apply_gira_gateway_edit(
 def _apply_gira_gateway_edit(
     project: Any, device: Device, action: str, options: dict[str, Any]
 ) -> dict[str, Any]:
-    from editor_gui.gira_gateway import (
+    from xknxeditor.app.gira_gateway import (
         device_profile,
         edit_configuration,
         import_xml,
@@ -1672,7 +1672,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         """
         from dataclasses import asdict
 
-        from editor_gui.gira_gateway import (
+        from xknxeditor.app.gira_gateway import (
             clipboard,
             configuration,
             device_profile,
@@ -1814,8 +1814,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         commands through the running session. Effects are polled every second.
         Exit stops started effects/dimmers and switches affected gear off.
         """
-        from editor_gui.gira_gateway import selection_test, start_selection_test
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from xknxeditor.app.gira_gateway import selection_test, start_selection_test
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
         def change() -> dict[str, Any]:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -1876,7 +1876,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         Does not open the file. In the GUI, Help opens it locally or offers it as
         a download in the browser UI.
         """
-        from editor_gui.gira_gateway import help_file
+        from xknxeditor.app.gira_gateway import help_file
 
         def read_help() -> dict[str, Any]:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -1904,7 +1904,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         overview=True returns only the groups/single devices with assigned gear names
         and short addresses; False includes the complete configuration.
         """
-        from editor_gui.gira_gateway import export_report
+        from xknxeditor.app.gira_gateway import export_report
 
         def report() -> dict[str, Any]:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -1927,7 +1927,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         project_gira_gateway_edit(action="import_xml", options={"xml": ...}); that edit
         replaces the configuration and object associations in one undo step.
         """
-        from editor_gui.gira_gateway import export_xml
+        from xknxeditor.app.gira_gateway import export_xml
 
         def export() -> dict[str, Any]:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -2104,7 +2104,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     ) -> dict[str, Any]:
         from dataclasses import asdict
 
-        from editor_gui.gira_gateway import (
+        from xknxeditor.app.gira_gateway import (
             RENUMBERING,
             configuration,
             discovery_callback,

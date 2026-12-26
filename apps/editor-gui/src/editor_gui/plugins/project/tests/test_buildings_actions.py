@@ -12,17 +12,17 @@ import pytest
 from imgui_bundle import imgui
 from sqlalchemy import event
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.element_status import usage_label
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.space_text import add_item_text
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import add_dialog, spaces
 from editor_gui.plugins.project.ui.add_dialog import AddRow
 from editor_gui.plugins.project.ui.spaces import SpacesPanel
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.element_status import usage_label
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.space_text import add_item_text
 from xknxeditor.proj.core.service import SpaceDeviceInfo
 
 from ._clicks import Clicks

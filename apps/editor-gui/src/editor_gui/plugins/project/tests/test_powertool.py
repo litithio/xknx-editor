@@ -7,11 +7,11 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugin_providers.powertool import configuration
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugin_providers.powertool import configuration
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.powertool import BLOB_NAME
 from xknxeditor.vendor.powertool.family import FamilyConfig
@@ -69,8 +69,8 @@ def assert_current_blob(proj, node_id):
 async def test_pushbutton_programming_enabled(tmp_path, monkeypatch, variant):
     from unittest.mock import AsyncMock
 
-    from editor_gui import programming
-    from editor_gui.device_plugins import download_needs_plugin_confirmation
+    from xknxeditor.app import programming
+    from xknxeditor.app.device_plugins import download_needs_plugin_confirmation
 
     project, node_id = native_project(tmp_path, monkeypatch, variant=variant)
     project.setup_plugin(current(project, node_id))
@@ -93,10 +93,10 @@ def test_connected_download_prepares_once_and_rechecks_after_connecting(
 
     from xknx import XKNX
 
-    from editor_gui import programming
-    from editor_gui.plugin_providers import powertool
-    from editor_gui.plugins.connection.service import ConnectionService
     from editor_gui.plugins.connection.tests.test_operation_connection import _Connector
+    from xknxeditor.app import programming
+    from xknxeditor.app.plugin_providers import powertool
+    from xknxeditor.app.plugins.connection.service import ConnectionService
     from xknxeditor.download.download import DownloadResult
 
     project, node = native_project(tmp_path, monkeypatch)
@@ -171,7 +171,7 @@ def test_connected_download_prepares_once_and_rechecks_after_connecting(
 def test_native_prepare_and_sections_read_configuration_once(tmp_path, monkeypatch):
     from unittest.mock import Mock
 
-    from editor_gui.plugin_providers import powertool
+    from xknxeditor.app.plugin_providers import powertool
 
     proj, node = native_project(tmp_path, monkeypatch)
     proj.setup_plugin(current(proj, node))
@@ -273,7 +273,7 @@ def test_role_shift_preserves_links_and_undo(tmp_path, monkeypatch):
 
 
 async def test_programming_guard_precedes_route_access(tmp_path, monkeypatch):
-    from editor_gui.programming import DeviceProgrammingError, download_device
+    from xknxeditor.app.programming import DeviceProgrammingError, download_device
 
     proj, nid = native_project(tmp_path, monkeypatch)
     with pytest.raises(DeviceProgrammingError):
@@ -315,7 +315,7 @@ def test_export_import_keeps_both_blobs_and_bindings(tmp_path, monkeypatch):
 def test_connection_guard_blocks_without_plugin_and_auto_connect(
     tmp_path, monkeypatch, keyword
 ):
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     proj, nid = native_project(tmp_path, monkeypatch)
     connection = ConnectionService()
@@ -353,9 +353,9 @@ def test_gui_parameter_and_file_actions_share_service(tmp_path, monkeypatch):
 
     from imgui_bundle import imgui
 
-    from editor_gui.plugin_params import collect_from_device, mapping_for
     from editor_gui.plugins.project.ui.native_plugin import NativePluginPanel
     from editor_gui.plugins.project.ui.plugin_params_panel import PluginParamsPanel
+    from xknxeditor.app.plugin_params import collect_from_device, mapping_for
     from xknxeditor.vendor.powertool import edit_config, to_json_bytes
 
     proj, nid = native_project(tmp_path, monkeypatch)
@@ -409,7 +409,7 @@ async def test_native_preflight_rejects_invalid_config_before_route(
 ):
     from dataclasses import replace
 
-    from editor_gui.programming import eval_device
+    from xknxeditor.app.programming import eval_device
     from xknxeditor.vendor.powertool import to_json_bytes
 
     proj, nid = native_project(tmp_path, monkeypatch)
@@ -459,7 +459,7 @@ def test_flags_priority_and_status_survive_native_role_shift(tmp_path, monkeypat
 
 @pytest.mark.parametrize("address", ["", "bad"])
 def test_preview_requires_valid_individual_address(tmp_path, monkeypatch, address):
-    from editor_gui.plugin_providers import prepared_for
+    from xknxeditor.app.plugin_providers import prepared_for
 
     proj, nid = native_project(tmp_path, monkeypatch)
     proj.setup_plugin(current(proj, nid))
@@ -528,8 +528,8 @@ def test_gui_program_request_reuses_display_capabilities(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from editor_gui.plugin_providers import powertool
     from editor_gui.plugins.project.ui.configure import ConfigurePanel
+    from xknxeditor.app.plugin_providers import powertool
     from xknxeditor.download.scope import DownloadScope
 
     project, node = native_project(tmp_path, monkeypatch)

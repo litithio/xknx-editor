@@ -8,24 +8,23 @@ from typing import Any
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.device import Device
-from editor_gui.gira_gateway import configuration, edit_configuration
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import gira_dali as tools
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.gira_gateway_ui_helpers import render
 from editor_gui.plugins.project.tests.gira_gateway_ui_helpers import window as window
 from editor_gui.plugins.project.tests.test_gira_gateway import add_device
 from editor_gui.plugins.project.tests.test_gira_gateway_ui import open_section
 from editor_gui.plugins.project.ui import gira_gateway as gateway_ui
-from xknxeditor.dali.gira_gateway_model import GiraGatewayEcg
+from fastmcp import Client
 
-from .test_server import _build_ctx
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx
+from editor_mcp.tools import gira_dali as tools
+from xknxeditor.app.device import Device
+from xknxeditor.app.gira_gateway import configuration, edit_configuration
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.dali.gira_gateway_model import GiraGatewayEcg
 
 
 async def _call(ctx: McpContext, tool: str, **options: Any) -> None:

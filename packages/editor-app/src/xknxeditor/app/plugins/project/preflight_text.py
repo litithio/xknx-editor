@@ -9,11 +9,11 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from editor_gui.device import flag_letter, object_size_text, priority_text
-from editor_gui.messages import S as SHARED
-from editor_gui.parameter_search import value_display
-from editor_gui.plugins.project.messages import S
-from editor_gui.time_format import time_pattern
+from xknxeditor.app.device import flag_letter, object_size_text, priority_text
+from xknxeditor.app.messages import S as SHARED
+from xknxeditor.app.parameter_search import value_display
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.time_format import time_pattern
 from xknxeditor.download.preflight import PropertyDiff, SegmentDiff
 from xknxeditor.download.tables import memory_object_size_name
 from xknxeditor.prod.parser_v2.ui.parameter import (
@@ -24,7 +24,7 @@ from xknxeditor.prod.parser_v2.ui.parameter import (
 from xknxeditor.recover.tables_decode import decode_flag_byte
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.preflight_names import (
+    from xknxeditor.app.plugins.project.preflight_names import (
         Differences,
         LinkDifference,
         ObjectDifference,

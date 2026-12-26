@@ -8,7 +8,7 @@ from xknx.io.transport.tcp_transport import TCPTransport
 from xknx.io.tunnel import TCPTunnel
 from xknx.knxip import HPAI, KNXIPFrame
 
-from editor_gui.cemi_diagnostics import KNXIPReceiveContext, knxip_receive_context
+from xknxeditor.app.cemi_diagnostics import KNXIPReceiveContext, knxip_receive_context
 
 _MAX_PACKET_BYTES = 1024
 

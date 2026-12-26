@@ -8,9 +8,8 @@ from fastmcp import FastMCP
 from fastmcp.tools import function_tool
 from fastmcp.tools.function_parsing import ParsedFunction
 
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx
 
 
 async def _tools(server: FastMCP) -> dict[str, Any]:

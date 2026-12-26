@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from xknx.cemi import CEMIFrame, CEMIMessageCode
 
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor.records import (
     TICKS_PER_SECOND,
     MonitorRecord,
     RecordKind,
 )
-from editor_gui.plugins.monitor.replay import Replayer, ReplayItem, build_plan
+from xknxeditor.app.plugins.monitor.replay import Replayer, ReplayItem, build_plan
 
 WRITE = bytes.fromhex("2900BCE0102F1820010081")
 READ = bytes.fromhex("2900BCE0102F1820010000")

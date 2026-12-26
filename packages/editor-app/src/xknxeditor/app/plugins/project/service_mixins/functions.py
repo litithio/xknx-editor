@@ -5,24 +5,24 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     keep_at_revision,
     known_at_revision,
     raise_on_refusal,
     revision_cached,
 )
-from editor_gui.device_channels import com_object_channels
-from editor_gui.plugins.project.function_search import FunctionSearch, SearchStamp
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.product_data import BuildCancelled
-from editor_gui.plugins.project.service_mixins.project_info import _INSTALLATION
+from xknxeditor.app.device_channels import com_object_channels
+from xknxeditor.app.plugins.project.function_search import FunctionSearch, SearchStamp
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.product_data import BuildCancelled
+from xknxeditor.app.plugins.project.service_mixins.project_info import _INSTALLATION
 from xknxeditor.proj.core.knxproj_export import relidref
 from xknxeditor.proj.core.service import GroupObjectFacts
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.proj.core.function_preview import (
         FunctionPreview,
         FunctionRequest,

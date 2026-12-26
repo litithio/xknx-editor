@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-import editor_gui
-from editor_gui import device_snapshot
+import xknxeditor.app as editor_gui
+from xknxeditor.app import device_snapshot
 
 
 @pytest.fixture(autouse=True)

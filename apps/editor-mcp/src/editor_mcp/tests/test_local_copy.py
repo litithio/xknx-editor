@@ -11,11 +11,10 @@ import pytest
 from fastmcp import Client, FastMCP
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._damage import damaged_page, damaged_text
-from editor_gui.plugins.project.tests._no_access import HOW, no_access
-
-from .test_server import _build, _data
+from editor_mcp.tests.test_server import _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._damage import damaged_page, damaged_text
+from xknxeditor.app.plugins.project.tests._no_access import HOW, no_access
 
 
 @pytest.mark.parametrize(

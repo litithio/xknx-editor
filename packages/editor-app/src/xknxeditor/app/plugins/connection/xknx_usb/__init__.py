@@ -8,14 +8,17 @@ parts and what xknx 4.1.1 lacks (in ``compat``), so it can be dropped for ``xknx
 once the editor requires an xknx release with them.
 """
 
-from .const import ProtocolID
-from .frame import USBTransferFrame
-from .hid_device import (
+from xknxeditor.app.plugins.connection.xknx_usb.const import ProtocolID
+from xknxeditor.app.plugins.connection.xknx_usb.frame import USBTransferFrame
+from xknxeditor.app.plugins.connection.xknx_usb.hid_device import (
     USBDeviceInfo,
     find_usb_interfaces,
     is_knx_usb_interface,
 )
-from .tunnel import USBInterfaceInfo, USBTunnel
+from xknxeditor.app.plugins.connection.xknx_usb.tunnel import (
+    USBInterfaceInfo,
+    USBTunnel,
+)
 
 __all__ = [
     "ProtocolID",

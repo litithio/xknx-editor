@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from editor_gui.plugin_params import PluginParameter, PluginSectionView
+from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
 from xknxeditor.vendor.triton.model import (
     BacklightMode,
     DateOrder,

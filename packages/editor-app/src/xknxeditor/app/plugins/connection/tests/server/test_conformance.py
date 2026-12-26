@@ -26,15 +26,20 @@ from xknx.knxip import (
 from xknx.knxip.dib import TunnelingSlotStatus
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.xknx_server import (
+from xknxeditor.app.plugins.connection.tests.server.conftest import (
+    POOL,
+    SERVER_IP,
+    Backing,
+    RawClient,
+    RawTCPClient,
+)
+from xknxeditor.app.plugins.connection.xknx_server import (
     KNXIPTunnellingServer,
     ServerDeviceInformation,
 )
 
 # xknx 4.1.1's SRP takes no unknown type code
-from editor_gui.plugins.connection.xknx_server.compat import SRP
-
-from .conftest import POOL, SERVER_IP, Backing, RawClient, RawTCPClient
+from xknxeditor.app.plugins.connection.xknx_server.compat import SRP
 
 
 async def _tunnelling_information(

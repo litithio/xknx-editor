@@ -21,19 +21,19 @@ from typing import TYPE_CHECKING, Any, Literal, cast
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool, no_connection
-from editor_gui.plugins.mcp.tools.connection import (
+from editor_mcp.context import McpContext, make_tool, no_connection
+from editor_mcp.tools.connection import (
     await_operation,
     not_started,
     run_queued_action,
 )
-from editor_gui.plugins.mcp.tools.project import require_device
-from editor_gui.plugins.project.messages import S
+from editor_mcp.tools.project import require_device
+from xknxeditor.app.plugins.project.messages import S
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.dali import DaliBusState, EcgAssignment, Scene
     from xknxeditor.dali.siemens import SiemensN141BusState
 
@@ -209,7 +209,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         """
         from xml.etree import ElementTree as ET
 
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         def read() -> dict[str, str]:
             project = ctx.api.project
@@ -242,7 +242,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         if the device has no saved configuration. Returns the new SHA256 revision.
         """
 
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         def change() -> str:
             project = ctx.api.project
@@ -325,7 +325,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         Entries omitted from an import remain unchanged. Invalid input is rejected atomically.
         """
 
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         def change() -> str:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -354,8 +354,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         '' represents an empty description. Text that TXT cannot preserve requires XML.
         Import with project_e64pro_edit import_descriptions, or project_batch edit_e64pro.
         """
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
-        from editor_gui.plugin_blob_readers.dali_backup.e64pro_descriptions import (
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro_descriptions import (
             export_descriptions,
         )
 
@@ -376,7 +376,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         device_address: str | None = None,
     ) -> str:
         """Export one saved scene, effect or time template as standalone XML. Slot is its zero-based index. No bus access."""
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         def read() -> str:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -404,7 +404,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         from pathlib import Path
         from xml.etree import ElementTree as ET
 
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         def change() -> str:
             device = require_device(ctx.api.project, node_id, device_address)
@@ -441,7 +441,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         """
         from dataclasses import asdict
 
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         device = _gateway(node_id, device_address, channel)
         if not e64pro.supports(device):
@@ -536,7 +536,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     ) -> Device:
         """The MDT/Theben DALI gateway (by ``node_id`` OR ``device_address``) with a channel
         ``channel``."""
-        from editor_gui.programming_dali import dali_channel_count
+        from xknxeditor.app.programming_dali import dali_channel_count
         from xknxeditor.dali.profiles import is_dali_dca_app
 
         def _read() -> tuple[Device, int]:
@@ -616,10 +616,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         during programming, reports an error and preserves those newer edits; the hardware
         may already contain the programmed revision.
         """
-        from editor_gui.plugin_blob_readers.dali_backup.e64pro import (
+        from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import (
             revision as backup_revision,
         )
-        from editor_gui.programming_dali import (
+        from xknxeditor.app.programming_dali import (
             GuardedDaliOperation,
             complete_dali_configuration,
             prepare_dali_configuration,
@@ -672,10 +672,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         timeout: float,
         test_group: int | None = None,
     ) -> dict[str, Any]:
-        from editor_gui.plugin_blob_readers.dali_backup.e64pro import (
+        from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import (
             revision as backup_revision,
         )
-        from editor_gui.programming_dali import (
+        from xknxeditor.app.programming_dali import (
             GuardedDaliOperation,
             finish_workspace_operation,
             prepare_workspace_operation,
@@ -789,10 +789,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         DALI channel. Returns revision and whether a saved backup exists. An absent MDT backup
         has an empty revision; IPAS/Theben require an existing backup.
         """
-        from editor_gui.plugin_blob_readers.dali_backup.e64pro import (
+        from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import (
             revision as backup_revision,
         )
-        from editor_gui.programming_dali import prepare_dali_replacement
+        from xknxeditor.app.programming_dali import prepare_dali_replacement
 
         device = _gateway(node_id, device_address, channel)
         plan = ctx.run_locked(lambda: prepare_dali_replacement(device, channel))
@@ -816,10 +816,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         in one project undo step,
         retaining saved descriptions, scenes and schedules. Concurrent edits reject saving.
         """
-        from editor_gui.plugin_blob_readers.dali_backup.e64pro import (
+        from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import (
             revision as backup_revision,
         )
-        from editor_gui.programming_dali import (
+        from xknxeditor.app.programming_dali import (
             GuardedDaliOperation,
             finish_dali_replacement,
             prepare_dali_replacement,
@@ -882,7 +882,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         """Save the channel's state into the project's backup data, as the tab does after a
         groups or scenes write; False without a scan to save. ``gateway_scenes``: filled by
         :func:`_reading_gateway_scenes` when the project has no blob yet."""
-        from editor_gui.programming_dali import persist_dali_backup
+        from xknxeditor.app.programming_dali import persist_dali_backup
 
         scan = _last_scan(device, channel)
         if scan is None:
@@ -909,7 +909,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     ) -> Any:
         """``op``, followed by a read of the gateway's scenes into ``sink`` when the project has
         no backup data for the channel yet and a scan to save (as the tab does)."""
-        from editor_gui.programming_dali import reading_gateway_scenes
+        from xknxeditor.app.programming_dali import reading_gateway_scenes
 
         if _last_scan(device, channel) is None:
             return op
@@ -1040,7 +1040,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         ("90 s", or "#5" for a fade code the app does not use), weekdays (seven digits, Sunday
         to Monday from left to right)} and when compared in ("both", "gateway", "project": where
         it is). It does not tell whether a "Controlled" template is running at the moment."""
-        from editor_gui.programming_dali import compare_gateway_templates
+        from xknxeditor.app.programming_dali import compare_gateway_templates
         from xknxeditor.dali.configuration import MODES
 
         device = _gateway(node_id, device_address, channel)
@@ -1116,8 +1116,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             raise ToolError("slot must be 0-63")
         if group is not None and not 0 <= group < 16:
             raise ToolError("group must be 0-15")
-        from editor_gui.identifying import IdentifyingOperation
-        from editor_gui.programming_dali import blink_identifies
+        from xknxeditor.app.identifying import IdentifyingOperation
+        from xknxeditor.app.programming_dali import blink_identifies
 
         device = _gateway(node_id, device_address, channel)
         start = action in ("blink", "on")
@@ -1337,7 +1337,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         }
 
     def _siemens_gateway(node_id: int | None, device_address: str | None) -> Device:
-        from editor_gui.plugin_blob_readers.siemens_dali.layout import line_count
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.layout import line_count
 
         device = ctx.run_locked(
             lambda: require_device(ctx.api.project, node_id, device_address)
@@ -1362,7 +1362,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         ``line`` is zero-based: 0 for single-line gateways, 0 or 1 for twin gateways.
         Returns {node_id, line, ecgs}; each present ECG has {slot, short_address, random_address,
         type, min_physical_level}."""
-        from editor_gui.plugin_blob_readers.siemens_dali.layout import line_count
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.layout import line_count
         from xknxeditor.dali.siemens import scan_n141_03
 
         device = _siemens_gateway(node_id, device_address)

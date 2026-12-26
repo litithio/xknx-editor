@@ -6,14 +6,13 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from editor_gui.plugins.project.tests.test_siemens_dali2 import APP, inventory
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests.test_siemens_dali2 import APP, inventory
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from xknxeditor.dali.siemens_dali2 import ColorTemperatureState, GearState, RgbwState
-
-from .test_server import _build_ctx, _data
 
 
 def setup(tmp_path, monkeypatch):
@@ -37,7 +36,7 @@ def setup(tmp_path, monkeypatch):
         rgbw=AsyncMock(return_value=RgbwState(1, 7, 12, 34, 56, 78)),
     )
     monkeypatch.setattr(
-        "editor_gui.programming_siemens_dali2.SiemensDali2Commissioner",
+        "xknxeditor.app.programming_siemens_dali2.SiemensDali2Commissioner",
         lambda *args: commissioner,
     )
     calls = []
@@ -274,9 +273,7 @@ async def test_color_queue_uses_guarded_plan_and_preserves_result(
         options["op"].validate_device(gateway)
         return SimpleNamespace(result=asyncio.run(options["op"](object())))
 
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.siemens_dali2.run_queued_action", queue
-    )
+    monkeypatch.setattr("editor_mcp.tools.siemens_dali2.run_queued_action", queue)
     async with Client(build_server(ctx)) as client:
         result = await _data(
             client,
@@ -308,9 +305,7 @@ async def test_queue_receives_write_classification_and_shared_plan(
         queued.append((node_id, kind, options))
         return SimpleNamespace(result=inventory())
 
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.siemens_dali2.run_queued_action", queue
-    )
+    monkeypatch.setattr("editor_mcp.tools.siemens_dali2.run_queued_action", queue)
     async with Client(build_server(ctx)) as client:
         await _data(client, "connection_siemens_dali2_discover", node_id=7)
         await _data(client, "connection_siemens_dali2_read", node_id=7)

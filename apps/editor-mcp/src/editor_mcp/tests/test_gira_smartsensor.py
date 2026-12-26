@@ -4,11 +4,6 @@ and the plug-in's configuration export, on a made-up application of the product'
 from pathlib import Path
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
-
-import editor_gui.settings as app_settings
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_gira_smartsensor import (
     CHARSET,
     _ref,
@@ -16,11 +11,15 @@ from editor_gui.plugins.project.tests.test_gira_smartsensor import (
     model,
     sensor,
 )
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
+
+import xknxeditor.app.settings as app_settings
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.lkext.smartsensor.model import Kind
 from xknxeditor.vendor.lkext.x19 import read_x19
-
-from .test_server import _build_ctx, _data
 
 
 async def test_smartsensor_tools(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -153,6 +152,7 @@ async def test_smartsensor_pictures_and_resources(
     import base64
 
     from editor_gui.plugins.project.tests.test_gira_smartsensor import _png
+
     from xknxeditor.vendor.lkext.smartsensor import images
 
     config = tmp_path / "config"

@@ -19,17 +19,19 @@ from xknx import XKNX
 from xknx.management import management
 from xknx.telegram import IndividualAddress
 
-from editor_gui.device_info import serial_to_project
-from editor_gui.plugins.base import Logger, PluginAPI
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.connection.tests.secured_device import SecuredDevice
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import OperationState, QueueItem
-from editor_gui.plugins.project.service_mixins.security import FACTORY_RESET
-from editor_gui.runtime.wiring import use_project_lookups
 from packages.download.tests.test_wire_audit import capture_master
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.base import Logger, PluginAPI
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.tests.secured_device import SecuredDevice
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
+from xknxeditor.app.plugins.project.service_mixins.security import FACTORY_RESET
+from xknxeditor.app.runtime.wiring import use_project_lookups
 from xknxeditor.download import management_transport, secure_session
 from xknxeditor.download.scope import DownloadScope
 from xknxeditor.proj.core.fdsk import Fdsk

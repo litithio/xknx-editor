@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from typing import Any
 
-from editor_gui.settings import config_dir, load_settings, save_changed_settings
+from xknxeditor.app.settings import config_dir, load_settings, save_changed_settings
 
 _NAME = "backups"
 

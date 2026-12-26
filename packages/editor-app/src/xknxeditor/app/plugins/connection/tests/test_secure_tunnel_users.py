@@ -14,9 +14,9 @@ from xknx.io.connection import ConnectionType
 from xknx.knxip.error_code import ErrorCode
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection import session as session_module
-from editor_gui.plugins.connection.messages import S
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.connection import session as session_module
+from xknxeditor.app.plugins.connection.messages import S
+from xknxeditor.app.plugins.connection.service import (
     ConnectionService,
     ConnectionState,
     SecureTunnel,

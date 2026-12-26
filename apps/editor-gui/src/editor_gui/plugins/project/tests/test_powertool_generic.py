@@ -4,13 +4,13 @@ import json
 
 import pytest
 
-from editor_gui.plugin_providers.powertool import PROVIDER
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
-from editor_gui.plugins.project.service import ProjectService
 from packages.vendor.tests.powertool_fixtures import open_archive
+from xknxeditor.app.plugin_providers.powertool import PROVIDER
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml, parse_hardware_xml
 from xknxeditor.vendor.powertool.family import FamilyEvaluation
 from xknxeditor.vendor.powertool.native import load

@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.service_mixins.security import OutgrownTables
+    from xknxeditor.app.plugins.project.service_mixins.security import OutgrownTables
 
 
 def outgrown_tables(outgrown: Iterable[OutgrownTables]) -> dict[str, list[Any]]:

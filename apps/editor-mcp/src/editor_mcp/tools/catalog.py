@@ -22,16 +22,18 @@ from urllib.parse import quote_plus, urlparse
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.cache import docs_cache_dir
-from editor_gui.doc_links import MANUFACTURER_DOC_DOMAINS as _MANUFACTURER_DOC_DOMAINS
-from editor_gui.doc_links import MANUFACTURER_DOMAINS as _MANUFACTURER_DOMAINS
-from editor_gui.doc_links import domain_for as _domain_for
-from editor_gui.doc_links import resolve_manual_url as _resolve_manual_url
-from editor_gui.plugins.catalog.search_words import (
+from editor_mcp.context import McpContext, make_tool
+from xknxeditor.app.cache import docs_cache_dir
+from xknxeditor.app.doc_links import (
+    MANUFACTURER_DOC_DOMAINS as _MANUFACTURER_DOC_DOMAINS,
+)
+from xknxeditor.app.doc_links import MANUFACTURER_DOMAINS as _MANUFACTURER_DOMAINS
+from xknxeditor.app.doc_links import domain_for as _domain_for
+from xknxeditor.app.doc_links import resolve_manual_url as _resolve_manual_url
+from xknxeditor.app.plugins.catalog.search_words import (
     having_words,
     product_search_text,
 )
-from editor_gui.plugins.mcp.context import McpContext, make_tool
 from xknxeditor.prod.vd import is_vd_file
 from xknxeditor.proj.core.whole_file import write_whole
 
@@ -52,7 +54,7 @@ _MAX_PRODUCT_BYTES = 25 * 1024 * 1024
 # Applikationsbeschreibungen hosted as .md in the GitHub module repos.
 _TEXT_EXTS = (".md", ".markdown", ".txt")
 
-# _MANUFACTURER_DOMAINS and _domain_for live in editor_gui.doc_links (single source of truth, also
+# _MANUFACTURER_DOMAINS and _domain_for live in xknxeditor.app.doc_links (single source of truth, also
 # used by the project "Download PDF manual" button); imported above. _DOC_HOSTS (below) is built from
 # the map values plus the extra hosts catalog_docs_fetch is allowed to download from.
 
@@ -746,7 +748,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         one passed, or null. products lists every product version in the written file, each
         {product_ref_id, hardware2program_ref_id, name}; name is null when the local catalog does
         not list that version."""
-        from editor_gui.plugins.catalog.export import ExportRefused, export_products
+        from xknxeditor.app.plugins.catalog.export import ExportRefused, export_products
         from xknxeditor.prod.errors import ArchiveError
 
         program = hardware2program_ref_id
@@ -883,7 +885,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         The import is outside project_undo history and does not program devices."""
         if not catalog_item_ids:
             raise ToolError("catalog_item_ids must not be empty")
-        from editor_gui.plugins.catalog.online_catalog import (
+        from xknxeditor.app.plugins.catalog.online_catalog import (
             OnlineCatalogError,
             OnlineCatalogHTTPError,
         )

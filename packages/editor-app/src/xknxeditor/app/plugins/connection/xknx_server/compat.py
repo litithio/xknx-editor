@@ -60,7 +60,7 @@ from xknx.telegram.apci import ReturnCode
 if TYPE_CHECKING:
     from xknx import XKNX
 
-    from editor_gui.plugins.connection.xknx_usb import USBInterfaceInfo
+    from xknxeditor.app.plugins.connection.xknx_usb import USBInterfaceInfo
 
 logger = logging.getLogger("xknx.cemi")
 

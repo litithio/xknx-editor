@@ -11,14 +11,14 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from editor_gui.plugin_blob_readers.siemens_dali import download, reader
-from editor_gui.plugin_blob_readers.siemens_dali.encoder import (
+from xknxeditor.app.plugin_blob_readers.siemens_dali import download, reader
+from xknxeditor.app.plugin_blob_readers.siemens_dali.encoder import (
     encode_date,
     encode_time,
 )
-from editor_gui.plugins.recover import dali, siemens
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
-from editor_gui.plugins.recover.tests.test_dali_recover import (
+from xknxeditor.app.plugins.recover import dali, siemens
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.recover.tests.test_dali_recover import (
     _application,
     _project,
     _recovered,

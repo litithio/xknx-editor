@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.button_runner import ButtonRunner
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins.history_labels import _history_label
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.button_runner import ButtonRunner
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins.history_labels import _history_label
 from xknxeditor.prod import Application
 from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.prod.parser_v2.ui import UiButton
@@ -299,7 +299,7 @@ def test_programming_guards_live_and_stored_parameters(
 ) -> None:
     from concurrent.futures import Future
 
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
     from xknxeditor.download.scope import DownloadScope
 
     node_id = _add(proj, app)

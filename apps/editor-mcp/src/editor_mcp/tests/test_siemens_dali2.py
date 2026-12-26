@@ -6,16 +6,15 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugin_blob_readers.siemens_dali2 import read
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.recover import siemens_dali2
-from editor_gui.plugins.recover.tests.test_dali_recover import _recovered
-from editor_gui.plugins.recover.tests.test_siemens_dali2_recover import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugin_blob_readers.siemens_dali2 import read
+from xknxeditor.app.plugins.recover import siemens_dali2
+from xknxeditor.app.plugins.recover.tests.test_dali_recover import _recovered
+from xknxeditor.app.plugins.recover.tests.test_siemens_dali2_recover import (
     _application,
     _Programmer,
 )
-
-from .test_server import _build_ctx, _data
 
 
 async def test_recovered_metadata_visible_in_gui_and_mcp(tmp_path, monkeypatch):

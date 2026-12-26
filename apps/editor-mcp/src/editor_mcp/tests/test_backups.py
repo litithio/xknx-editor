@@ -16,20 +16,19 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui import exit_notes
-from editor_gui import settings as app_settings
-from editor_gui.plugins.backups import settings as backup_settings
-from editor_gui.plugins.backups.store import read_backup, write_backup
-from editor_gui.plugins.backups.tests.secure_device import PASSWORD, give_key, held
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
     _lose_product,
     _two_lines,
 )
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app import exit_notes
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.backups import settings as backup_settings
+from xknxeditor.app.plugins.backups.store import read_backup, write_backup
+from xknxeditor.app.plugins.backups.tests.secure_device import PASSWORD, give_key, held
 
 _needs_permissions = pytest.mark.skipif(
     os.name == "nt" or (hasattr(os, "geteuid") and os.geteuid() == 0),
@@ -181,7 +180,7 @@ async def test_backups_are_made_used_and_deleted(tmp_path: Path) -> None:
 async def test_a_backup_still_being_written_after_the_timeout_says_so(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.backups.service import BackupJob
+    from xknxeditor.app.plugins.backups.service import BackupJob
 
     mcp, ctx = _server(tmp_path)
     async with Client(mcp) as client:

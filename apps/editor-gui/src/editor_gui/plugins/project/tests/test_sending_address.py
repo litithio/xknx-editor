@@ -13,12 +13,14 @@ from unittest.mock import Mock
 
 import pytest
 
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.widgets.strings import S as WIDGET_S
 from packages.download.tests.conftest import FakeDevice
 from packages.download.tests.test_group_communication import MAPPING, mask_fixture
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import Application
 
 from .test_bulk_undo import (
@@ -440,7 +442,7 @@ def _import_panel(proj: ProjectService, source: int, target: int) -> int:
 
 
 def _recover(proj: ProjectService, source: int, target: int) -> int:
-    from editor_gui.plugins.recover.service import RecoverService
+    from xknxeditor.app.plugins.recover.service import RecoverService
     from xknxeditor.recover.tables_decode import DecodedLink
 
     links = [DecodedLink(ga, 1, sending) for ga, sending in _raw_links(proj, source)]

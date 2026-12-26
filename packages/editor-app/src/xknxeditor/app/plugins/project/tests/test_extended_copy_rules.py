@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from editor_gui.plugins.project.extended_copy import (
+from xknxeditor.app.plugins.project.extended_copy import (
     AddressOption,
     AddressStrategy,
     CopyOptionsError,

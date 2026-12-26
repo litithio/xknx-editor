@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.program_queue import OperationState
 from editor_gui.plugins.project.strings import S
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.program_queue import OperationState
 from xknxeditor.dali.connection import DaliCommissioningError
 
 from ._siemens_dali_window import (

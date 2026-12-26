@@ -17,9 +17,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, cast
 
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.download.programmer import MEMORY_OVERHEAD
-
-from .settings import load_settings, save_settings
 
 _STORE = "memory_caps"
 # How long a cap is used before a download tries longer frames again. A chosen value: trying costs

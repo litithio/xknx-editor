@@ -12,14 +12,14 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.native_pages import NativeConfirmationRequired
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ParamMode, ProjectService
+from xknxeditor.app.device import Device
+from xknxeditor.app.native_pages import NativeConfirmationRequired
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ParamMode, ProjectService
 from xknxeditor.namespaces.intermediate.access_t import Access
 from xknxeditor.prod.parser_v2.calculation import ChangeSet
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI
@@ -404,7 +404,9 @@ def test_native_pages_edit_channel_by_channel(
     # Their edits have rules of their own and can ask the user.
     service, device_id = four_channels
     made = _record_edits(service, monkeypatch)
-    monkeypatch.setattr("editor_gui.native_pages.native_pages", lambda _app: object())
+    monkeypatch.setattr(
+        "xknxeditor.app.native_pages.native_pages", lambda _app: object()
+    )
     assert not service._edit_peers_together(device_id, _DOWN_TIME[1:], "77")  # pyright: ignore[reportPrivateUsage]
     assert made == []
 

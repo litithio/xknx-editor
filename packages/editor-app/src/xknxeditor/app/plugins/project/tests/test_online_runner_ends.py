@@ -27,25 +27,25 @@ from xknx.telegram.apci import (
     UserMemoryWrite,
 )
 
-from editor_gui.cemi_diagnostics import DiagnosticCEMIHandler
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.connection.service import OperationNotStarted
-from editor_gui.plugins.connection.tests.simulated_device import SimulatedDevice
-from editor_gui.plugins.connection.write_guard import is_bus_write_telegram
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project import program_queue
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.online_runner import OnlineButtonRunner
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import (
+from xknxeditor.app.cemi_diagnostics import DiagnosticCEMIHandler
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.connection.service import OperationNotStarted
+from xknxeditor.app.plugins.connection.tests.simulated_device import SimulatedDevice
+from xknxeditor.app.plugins.connection.write_guard import is_bus_write_telegram
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project import program_queue
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.online_runner import OnlineButtonRunner
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import (
     DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
     ScriptRun,
 )
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.data_secure import DeviceSecurity
 from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.prod.parser_v2.ui import UiButton

@@ -104,7 +104,7 @@ def import_and_die(catalog: Path, number: int, at: str) -> None:
     database is about to be ``"committed"``."""
     from sqlalchemy.orm import Session
 
-    from editor_gui.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.catalog.service import CatalogService
     from xknxeditor.catalog.core import upload
 
     def die(*_: object, **__: object) -> None:

@@ -8,8 +8,8 @@ from typing import cast
 
 import pytest
 
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins import project_file
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins import project_file
 
 MOUNTINFO = """22 1 8:1 / / rw,relatime shared:1 - ext4 /dev/sda1 rw
 30 22 0:40 / /mnt/sshfs rw,nosuid,nodev,relatime - fuse.sshfs user@nas:/projects rw,user_id=1000,group_id=1000

@@ -1,7 +1,7 @@
 """The open project as the KNX project of Home Assistant's KNX integration.
 
 Inside Home Assistant the integration talks to the editor over the host link
-(:mod:`editor_gui.web.host_link`). It reports the state of the KNX integration and the project
+(:mod:`xknxeditor.app.integrations.home_assistant.host_link`). It reports the state of the KNX integration and the project
 that integration holds; the editor sends the open project to it in xknxproject's format, so the
 KNX integration's group monitor, project view, address pickers and entity suggestions know it as
 they know an uploaded project.
@@ -33,8 +33,7 @@ from typing import TYPE_CHECKING, Any, Literal, cast
 
 from xknx.telegram.apci import GroupValueRead, GroupValueWrite
 
-from editor_gui.local_time import parse_stamp
-from editor_gui.plugins.home_assistant.areas import (
+from xknxeditor.app.integrations.home_assistant.areas import (
     AreaRow,
     AreaState,
     by_id,
@@ -43,7 +42,7 @@ from editor_gui.plugins.home_assistant.areas import (
     request,
     space_key,
 )
-from editor_gui.plugins.home_assistant.entities import (
+from xknxeditor.app.integrations.home_assistant.entities import (
     EntityCandidate,
     addresses_differ,
     addresses_written,
@@ -53,17 +52,18 @@ from editor_gui.plugins.home_assistant.entities import (
     main_address,
     suggestion_candidates,
 )
-from editor_gui.plugins.home_assistant.imports import (
+from xknxeditor.app.integrations.home_assistant.imports import (
     HomeAssistantAddress,
     HomeAssistantSpace,
     addresses_to_add,
     addresses_to_assign,
     spaces_to_add,
 )
-from editor_gui.plugins.home_assistant.messages import S
-from editor_gui.plugins.project.project_model import BuiltProjectModel
-from editor_gui.plugins.project.service import SuggestedGroupAddresses
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.integrations.home_assistant.messages import S
+from xknxeditor.app.local_time import parse_stamp
+from xknxeditor.app.plugins.project.project_model import BuiltProjectModel
+from xknxeditor.app.plugins.project.service import SuggestedGroupAddresses
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj.core.space_rules import BUILDING, FLOOR, ROOM
 from xknxeditor.proj.core.xknxproject_formats import (
     INSTALLED_VERSION,
@@ -73,13 +73,13 @@ from xknxeditor.proj.core.xknxproject_formats import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.project.service import (
+    from xknxeditor.app.integrations.home_assistant.host_link import HostLink
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.project.service import (
         BusInterfaceInfo,
         GroupAddressInfo,
         ProjectService,
     )
-    from editor_gui.web.host_link import HostLink
     from xknxeditor.proj.core.service import SpaceInfo
 
 # The tool that sent a project, in the project's info (``created_by``).

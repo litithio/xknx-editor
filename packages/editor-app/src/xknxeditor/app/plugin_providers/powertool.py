@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING
 from xknx.exceptions import CouldNotParseAddress
 from xknx.telegram import IndividualAddress
 
-from editor_gui.device import ComObject, ComObjectFlags
-from editor_gui.device_channels import ComObjectModule
-from editor_gui.dpt import lookup_or_make_dpt
+from xknxeditor.app.device import ComObject, ComObjectFlags
+from xknxeditor.app.device_channels import ComObjectModule
+from xknxeditor.app.dpt import lookup_or_make_dpt
 from xknxeditor.download.scope import DownloadScope
 from xknxeditor.download.tables import com_object_flag_byte, priority_from_bits
 from xknxeditor.namespaces.intermediate import Enable
@@ -60,13 +60,18 @@ from xknxeditor.vendor.powertool.recover import (
 from xknxeditor.vendor.powertool.recover import decode as decode_device
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugin_params import PluginSectionView
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugin_params import PluginSectionView
     from xknxeditor.download.image import GroupCommunication
     from xknxeditor.download.prepared import PreparedDownload
     from xknxeditor.vendor.powertool.codec import CompiledPowerToolImage
 
-from . import NativeConfiguration, NativeObject, PluginCapabilities, compatible_dpt
+from xknxeditor.app.plugin_providers import (
+    NativeConfiguration,
+    NativeObject,
+    PluginCapabilities,
+    compatible_dpt,
+)
 
 _LOGGER = logging.getLogger("xknxeditor.vendor.powertool")
 
@@ -94,7 +99,7 @@ def configuration(device: Device) -> Configuration:
 def install_view(device: Device) -> None:
     if not any(r.name == BLOB_NAME for r in device.binary_data):
         return
-    from editor_gui.languages import plugin_language
+    from xknxeditor.app.languages import plugin_language
     from xknxeditor.vendor.powertool.family import FamilyConfig, schema_for
     from xknxeditor.vendor.powertool.presentation import Presentation
 
@@ -540,7 +545,7 @@ class PowerToolProvider:
         return self.read(device).data
 
     def sections(self, device: Device) -> list[PluginSectionView]:
-        from editor_gui.plugin_blob_readers.powertool import (
+        from xknxeditor.app.plugin_blob_readers.powertool import (
             read_configuration,
             read_original,
         )

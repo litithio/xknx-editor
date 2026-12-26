@@ -5,12 +5,16 @@ from concurrent.futures import Future
 import pytest
 from fastmcp import Client
 
-from editor_gui.memory_read import MemoryReadResult
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.program_queue import ProgramQueue
-
-from .test_operations import _devices
-from .test_server import _FIXTURE, _build_ctx, _build_project_plugin, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_operations import _devices
+from editor_mcp.tests.test_server import (
+    _FIXTURE,
+    _build_ctx,
+    _build_project_plugin,
+    _data,
+)
+from xknxeditor.app.memory_read import MemoryReadResult
+from xknxeditor.app.plugins.project.program_queue import ProgramQueue
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="Product fixture absent")
 

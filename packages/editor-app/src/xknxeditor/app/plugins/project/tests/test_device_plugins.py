@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from typing import Any, cast
 from unittest.mock import MagicMock
 
-from editor_gui.device_plugins import (
+from xknxeditor.app.device_plugins import (
     DevicePlugins,
     PluginConfirmation,
     configuration_apps,
@@ -19,8 +19,8 @@ from editor_gui.device_plugins import (
     parameters_in_plugin,
     plugin_confirmation,
 )
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.connection.service import LOG_ONLY, ConnectionService
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.connection.service import LOG_ONLY, ConnectionService
 
 
 def _device(

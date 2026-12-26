@@ -11,9 +11,9 @@ import pytest
 from imgui_bundle import imgui
 from imgui_bundle.imgui import internal
 
-from editor_gui.device import ComObject, Device, com_object_display_name
-from editor_gui.plugins.project.messages import S
 from editor_gui.widgets import group_objects_widgets
+from xknxeditor.app.device import ComObject, Device, com_object_display_name
+from xknxeditor.app.plugins.project.messages import S
 
 from ._tree_user import CTRL, SHIFT, TreeUser, build_project
 from .test_bulk_undo import _reserve

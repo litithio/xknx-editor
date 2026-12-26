@@ -9,14 +9,14 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugin_blob_readers.dali_backup import e64pro
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.recover import dali
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.recover import dali
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 from xknxeditor.dali.configuration import compile_configuration, inputs_from_xml
 from xknxeditor.dali.connection import DaliCommissioningError
 from xknxeditor.dali.profiles import PROFILES
@@ -445,7 +445,7 @@ async def test_empty_bus_name_replaces_parameter_description():
 async def test_recovery_service_selects_dali_reader_before_connection_closes(
     tmp_path, monkeypatch
 ):
-    from editor_gui.plugins.recover import service as service_module
+    from xknxeditor.app.plugins.recover import service as service_module
 
     profile = PROFILES[2]
     app = _application(profile.app_id_prefixes[0] + "-40-0000")

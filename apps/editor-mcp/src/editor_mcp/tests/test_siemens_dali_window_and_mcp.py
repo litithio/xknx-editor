@@ -11,12 +11,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
-
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.program_queue import ORIGIN_MCP, OperationState
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests._siemens_dali_window import (
     CLASSIC,
@@ -33,9 +27,14 @@ from editor_gui.plugins.project.tests.test_siemens_dali_window import (
     press,
     question,
 )
-from xknxeditor.dali.connection import DaliCommissioningError
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP, OperationState
+from xknxeditor.dali.connection import DaliCommissioningError
 
 Open = Callable[[str], Window]
 _TOOL = "connection_siemens_dali2_"

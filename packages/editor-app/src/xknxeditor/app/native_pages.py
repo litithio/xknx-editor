@@ -69,7 +69,7 @@ class NativePages(Protocol):
 def native_pages(application_id: str | None) -> NativePages | None:
     """Return the native pages for a qualified application, if implemented."""
     if is_gira_gateway(application_id):
-        from editor_gui import gira_gateway
+        from xknxeditor.app import gira_gateway
 
         return gira_gateway
     return None

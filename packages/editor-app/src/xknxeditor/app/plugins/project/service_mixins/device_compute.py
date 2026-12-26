@@ -6,15 +6,15 @@ from collections.abc import (
 from dataclasses import dataclass
 from typing import Any
 
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.dpt import dpt_from_token
-from editor_gui.plugin_providers import fixed_priority
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.dpt import dpt_from_token
+from xknxeditor.app.plugin_providers import fixed_priority
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     _co_instance_ref_from_row,
 )
-from editor_gui.plugins.project.service_mixins.plugin_config import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_config import (
     _qualified_com_object_ref,
 )
 from xknxeditor.catalog.core.hardware import FactoryData

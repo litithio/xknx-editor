@@ -13,16 +13,15 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp import tools as tools_package
-from editor_gui.plugins.project.program_queue import (
+from editor_mcp import tools as tools_package
+from editor_mcp.tests.test_operations import _devices, _item, _setup
+from editor_mcp.tests.test_server import _FIXTURE, _data
+from xknxeditor.app.plugins.project.program_queue import (
     ORIGIN_MCP,
     ProgramQueue,
     QueueItem,
     ScriptRun,
 )
-
-from .test_operations import _devices, _item, _setup
-from .test_server import _FIXTURE, _data
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

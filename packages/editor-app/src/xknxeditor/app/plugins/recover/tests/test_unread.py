@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from editor_gui.plugins.recover.unread import unread_text
+from xknxeditor.app.plugins.recover.unread import unread_text
 
 _APP = "M-00FA_A-00E1-01-0000"
 

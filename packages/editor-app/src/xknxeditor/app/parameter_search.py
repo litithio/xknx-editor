@@ -3,12 +3,12 @@ or its shown value. Without ImGui: the MCP tools search the same way."""
 
 from __future__ import annotations
 
-from editor_gui.float_format import format_float, same_number
-from editor_gui.local_time import format_date
-from editor_gui.messages import S
-from editor_gui.regional import regional_format
-from editor_gui.time_format import format_time
-from editor_gui.word_search import Words, has_words, search_text
+from xknxeditor.app.float_format import format_float, same_number
+from xknxeditor.app.local_time import format_date
+from xknxeditor.app.messages import S
+from xknxeditor.app.regional import regional_format
+from xknxeditor.app.time_format import format_time
+from xknxeditor.app.word_search import Words, has_words, search_text
 from xknxeditor.namespaces.intermediate.access_t import Access
 from xknxeditor.prod.parser_v2.ui import UiParameter
 from xknxeditor.prod.parser_v2.ui.parameter import (

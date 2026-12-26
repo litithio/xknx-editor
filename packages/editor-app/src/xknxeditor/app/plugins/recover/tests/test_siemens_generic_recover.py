@@ -14,13 +14,13 @@ from typing import Any, cast
 import pytest
 
 import xknxeditor.recover.recover as recover_mod
-from editor_gui.plugin_providers import device_reader
-from editor_gui.plugin_providers.siemens_generic import PROVIDER, blob, sources
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugin_providers import device_reader
+from xknxeditor.app.plugin_providers.siemens_generic import PROVIDER, blob, sources
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 from xknxeditor.download import GroupCommunication
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.recover.dossier import DeviceDossier

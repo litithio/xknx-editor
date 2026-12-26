@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory, mkdtemp
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.languages import product_text_languages
+from xknxeditor.app.languages import product_text_languages
 from xknxeditor.prod.errors import check_cancelled
 from xknxeditor.prod.gc_pause import short_lived
 
@@ -21,10 +21,10 @@ if TYPE_CHECKING:
 
     from xknxproject.models.knxproject import KNXProject
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.backups.store import BackupError
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.backups.store import BackupError
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj.core.application_digest import ApplicationDigest
     from xknxeditor.proj.core.export_inputs import ExportCacheRows, ExportInputs
     from xknxeditor.proj.core.service import FunctionCandidate
@@ -69,7 +69,7 @@ class ProjectModelSnapshot:
     def with_own_copy(self, copy_to: Callable[[Path], None]) -> ProjectModelSnapshot:
         """This snapshot with a copy of the project written by ``copy_to``, which is deleted
         with the snapshot."""
-        from editor_gui.plugins.backups.store import BackupError
+        from xknxeditor.app.plugins.backups.store import BackupError
 
         try:
             folder = Path(mkdtemp(prefix="xknx_model_"))
@@ -82,7 +82,7 @@ class ProjectModelSnapshot:
 
     def build(self, cancel: Event) -> BuiltProjectModel:
         """The project model."""
-        from editor_gui import __version__
+        from xknxeditor.app import __version__
         from xknxeditor.proj.core.project_model import CREATED_BY
 
         def build(project: ProjectService) -> dict[str, Any]:
@@ -145,11 +145,11 @@ class ProjectModelSnapshot:
     def _evaluate_copy[T](
         self, cancel: Event, evaluate: Callable[[ProjectService], T]
     ) -> tuple[T, ExportCacheRows]:
-        from editor_gui.plugins.backups.messages import S as BACKUP_S
-        from editor_gui.plugins.backups.store import BackupError, snapshot, still_at
-        from editor_gui.plugins.base import Logger
-        from editor_gui.plugins.logger.service import LogService
-        from editor_gui.plugins.project.service import ProjectService
+        from xknxeditor.app.plugins.backups.messages import S as BACKUP_S
+        from xknxeditor.app.plugins.backups.store import BackupError, snapshot, still_at
+        from xknxeditor.app.plugins.base import Logger
+        from xknxeditor.app.plugins.logger.service import LogService
+        from xknxeditor.app.plugins.project.service import ProjectService
 
         if self.error is not None:
             raise self.error

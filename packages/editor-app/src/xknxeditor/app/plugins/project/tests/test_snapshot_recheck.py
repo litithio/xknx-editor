@@ -13,10 +13,10 @@ from typing import Any
 import pytest
 from sqlalchemy import event
 
-from editor_gui.device_snapshot import code_fingerprint
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins import device_views
-from editor_gui.plugins.project.tests.test_device_snapshots import (
+from xknxeditor.app.device_snapshot import code_fingerprint
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins import device_views
+from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
     _evaluated,
     _project,
     _service,

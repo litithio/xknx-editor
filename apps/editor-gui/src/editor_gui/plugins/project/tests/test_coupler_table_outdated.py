@@ -15,11 +15,6 @@ from typing import Any
 
 import pytest
 
-from editor_gui.export_snapshot import capture_export
-from editor_gui.plugins.health.service import HealthService
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.project_model import build_project_model
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
     _device,
     _TwoLines,
@@ -27,6 +22,11 @@ from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import 
     lines,
     reopen,
 )
+from xknxeditor.app.export_snapshot import capture_export
+from xknxeditor.app.plugins.health.service import HealthService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.project_model import build_project_model
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download import filter_table
 from xknxeditor.download.scope import DownloadScope
 from xknxeditor.proj import export_knxproj

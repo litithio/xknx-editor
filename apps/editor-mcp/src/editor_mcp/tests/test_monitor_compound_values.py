@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from editor_gui.widgets import dpt_value
+from editor_gui.widgets.dpt_value import DptValueInput
 from fastmcp import Client
 from xknx.cemi import CEMIFrame, CEMILData, CEMIMessageCode
 from xknx.dpt.dpt import DPTComplex
@@ -18,21 +20,18 @@ from xknx.dpt.payload import DPTArray, DPTBinary
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueRead, GroupValueWrite
 
-from editor_gui import local_time
-from editor_gui.dpt_fields import CompoundField, compound_type
-from editor_gui.dpt_formats import DptFormat, SubtypeFormat
-from editor_gui.plugins.connection.write_guard import set_protected
-from editor_gui.plugins.mcp.context import McpContext, ProjectBusyError
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import monitor
-from editor_gui.plugins.monitor import formatting
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import LiveValue, MonitorKind
-from editor_gui.regional import RegionalFormat
-from editor_gui.widgets import dpt_value
-from editor_gui.widgets.dpt_value import DptValueInput
-
-from .test_server import _build_ctx, _data
+from editor_mcp.context import McpContext, ProjectBusyError
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools import monitor
+from xknxeditor.app import local_time
+from xknxeditor.app.dpt_fields import CompoundField, compound_type
+from xknxeditor.app.dpt_formats import DptFormat, SubtypeFormat
+from xknxeditor.app.plugins.connection.write_guard import set_protected
+from xknxeditor.app.plugins.monitor import formatting
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import LiveValue, MonitorKind
+from xknxeditor.app.regional import RegionalFormat
 
 Payload = DPTBinary | DPTArray
 ADDRESS = "1/2/3"

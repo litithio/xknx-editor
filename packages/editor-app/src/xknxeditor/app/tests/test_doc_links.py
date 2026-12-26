@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 import pytest
 
-from editor_gui import doc_links
+from xknxeditor.app import doc_links
 
 
 def _pdf_bytes(*texts: str) -> bytes:

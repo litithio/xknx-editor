@@ -1,6 +1,6 @@
 """Build the embedded FastMCP server: instructions + tool registration.
 
-The server is served over Streamable HTTP by :mod:`editor_gui.plugins.mcp.plugin`. Every tool drives
+The server is served over Streamable HTTP by :mod:`editor_mcp.plugin`. Every tool drives
 the *live* GUI services (same open project, same bus connection), so an LLM client acts exactly as a
 user clicking in the editor would.
 """
@@ -23,8 +23,8 @@ from fastmcp.skills.provider import SkillsDirectoryProvider
 from fastmcp.tools.base import Tool
 from fastmcp.utilities.versions import VersionSpec
 
-from editor_gui.plugins.mcp.context import tool_annotations
-from editor_gui.plugins.mcp.tools import (
+from editor_mcp.context import tool_annotations
+from editor_mcp.tools import (
     abb_ibus,
     alternative_catalog,
     backups,
@@ -59,7 +59,7 @@ from editor_gui.plugins.mcp.tools import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.mcp.context import McpContext
+    from editor_mcp.context import McpContext
 
 # Bundled agent skills exposed as MCP resources (skill://<name>/SKILL.md). Shipped as package data
 # (collect_data_files picks up the .md), so the path resolves both in dev and in the frozen app.

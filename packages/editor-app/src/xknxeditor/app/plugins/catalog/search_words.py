@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from editor_gui.device_info import application_version_text
+from xknxeditor.app.device_info import application_version_text
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

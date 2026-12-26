@@ -3,10 +3,10 @@
 from copy import deepcopy
 from uuid import UUID
 
-from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
 from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current
 from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
 from packages.vendor.tests.test_rcp_timing import timing_database
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
 from xknxeditor.vendor.rcp.defaults import create_project
 from xknxeditor.vendor.rcp.pdb.model import Case, Expression, Method
 from xknxeditor.vendor.rcp.reader import read_project

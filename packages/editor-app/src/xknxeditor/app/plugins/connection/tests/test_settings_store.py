@@ -9,15 +9,15 @@ from unittest.mock import MagicMock
 import pytest
 from xknx.io.connection import ConnectionType
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection import settings_store
-from editor_gui.plugins.connection.configured import ConfiguredConnection
-from editor_gui.plugins.connection.discovery import OLD_PLACEHOLDER_IP
-from editor_gui.plugins.connection.ip_server import IpServerSettings
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.connection.settings_store import ConnectionSettings
-from editor_gui.plugins.connection.usb import UsbTarget
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection import settings_store
+from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
+from xknxeditor.app.plugins.connection.discovery import OLD_PLACEHOLDER_IP
+from xknxeditor.app.plugins.connection.ip_server import IpServerSettings
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.connection.settings_store import ConnectionSettings
+from xknxeditor.app.plugins.connection.usb import UsbTarget
 from xknxeditor.download.timeouts import BusTimeouts
 
 

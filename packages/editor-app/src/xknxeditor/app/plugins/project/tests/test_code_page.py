@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.code_page import PROJECT_CODE_PAGES, code_page_text
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.code_page import PROJECT_CODE_PAGES, code_page_text
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod.application import parse_application_xml
 
 
@@ -84,7 +84,7 @@ def test_the_offered_code_pages_and_their_names() -> None:
 def test_waiting_text_download_guards_code_page_and_history(
     project: ProjectService,
 ) -> None:
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
     from xknxeditor.download.scope import DownloadScope
 
     node = add_text_device(project)

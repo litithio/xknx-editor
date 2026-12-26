@@ -7,21 +7,21 @@ from types import SimpleNamespace
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.project.abb_ibus.strings import S, label, yes_no
 from editor_gui.plugins.project.ui.abb_ibus import (
     AbbIbusPanel,
     action_text,
     param_text,
     value_text,
 )
-from editor_gui.programming_abb_ibus import (
+from packages.vendor.tests.test_ibus_epos import Fn, description_files
+from xknxeditor.app.plugins.project.abb_ibus.strings import S, label, yes_no
+from xknxeditor.app.programming_abb_ibus import (
     DESCRIPTIONS_FILE,
     keep_descriptions,
     prepare_operation,
     report_text,
     restore_descriptions,
 )
-from packages.vendor.tests.test_ibus_epos import Fn, description_files
 from xknxeditor.vendor.ibus import _epos, missing_descriptions, ngfc, sahs
 from xknxeditor.vendor.ibus.model import (
     Action,
@@ -218,7 +218,7 @@ class FakeDevice(Device):
 def fake(monkeypatch):
     found = FakeDevice()
     monkeypatch.setattr(
-        "editor_gui.programming_abb_ibus.device_for",
+        "xknxeditor.app.programming_abb_ibus.device_for",
         lambda app_id: found if app_id == APP else None,
     )
     return found
@@ -583,7 +583,7 @@ def _filled_state(page: Page) -> PageState:
 def test_panel_renders_every_page_of_every_device(monkeypatch, example, page):
     monkeypatch.setattr(example, "pages", lambda: (page,))
     monkeypatch.setattr(
-        "editor_gui.programming_abb_ibus.device_for", lambda app_id: example
+        "xknxeditor.app.programming_abb_ibus.device_for", lambda app_id: example
     )
     panel = AbbIbusPanel(lambda *args: None)
     target = device()
@@ -804,7 +804,7 @@ def lacking(monkeypatch):
     """A device that needs device descriptions of the i-bus Tool, none loaded."""
     found = sahs.examples()[0]
     monkeypatch.setattr(
-        "editor_gui.programming_abb_ibus.device_for",
+        "xknxeditor.app.programming_abb_ibus.device_for",
         lambda app_id: found if app_id == APP else None,
     )
     _epos.clear_descriptions()

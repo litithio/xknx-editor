@@ -9,12 +9,12 @@ from concurrent.futures import Future
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from editor_gui import running_tasks
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app import running_tasks
+from xknxeditor.app.plugins.project.messages import S
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.project_model import ProjectModelSnapshot
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj.core.service import FunctionCandidate
 
 # The open project, its revision and the catalog's state and language.

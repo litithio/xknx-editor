@@ -12,19 +12,19 @@ import pytest
 from imgui_bundle import imgui
 from xknx import XKNX
 
-from editor_gui import programming, programming_led
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection import session as session_module
-from editor_gui.plugins.connection.service import ConnectionState
-from editor_gui.plugins.connection.tests.led_bus import LedBus, no_pauses
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.program_queue import OperationState, QueueItem
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui.programming_led import (
     ProgrammingLedActions,
     programming_led_button,
     programming_led_state,
 )
+from xknxeditor.app import programming, programming_led
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection import session as session_module
+from xknxeditor.app.plugins.connection.service import ConnectionState
+from xknxeditor.app.plugins.connection.tests.led_bus import LedBus, no_pauses
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
 from xknxeditor.download.scope import DownloadScope
 
 from ._clicks import Clicks

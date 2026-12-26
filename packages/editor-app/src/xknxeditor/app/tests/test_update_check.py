@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from editor_gui.update_check import pick_newer
+from xknxeditor.app.update_check import pick_newer
 
 
 def _rel(

@@ -5,7 +5,7 @@ from collections.abc import (
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
-from editor_gui.device import (
+from xknxeditor.app.device import (
     ComObjectFlags,
     Device,
 )
@@ -13,8 +13,8 @@ from xknxeditor.prod import Application
 from xknxeditor.proj.core.ga_security import SecurityContext
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.keyring.service import KeyringIpSecrets
-    from editor_gui.plugins.project.service_mixins._declared import (
+    from xknxeditor.app.plugins.keyring.service import KeyringIpSecrets
+    from xknxeditor.app.plugins.project.service_mixins._declared import (
         Declared as ProjectService,
     )
     from xknxeditor.proj.core.application_digest import SecurityDigest

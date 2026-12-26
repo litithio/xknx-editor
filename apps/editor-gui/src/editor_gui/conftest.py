@@ -14,10 +14,11 @@ import structlog
 from imgui_bundle import imgui
 from imgui_bundle.imgui import internal
 
-from editor_gui import settings, web
-from editor_gui.log_file import set_session_log
+from editor_gui import web
 from editor_gui.plugins.project.ui import refused_edit
 from editor_gui.widgets import dialog, limited_text, parameter_widgets
+from xknxeditor.app import settings
+from xknxeditor.app.log_file import set_session_log
 from xknxeditor.catalog import take_damaged
 
 set_session_log(open(os.devnull, "w", encoding="utf-8"))  # noqa: SIM115 - kept for the run
@@ -127,6 +128,6 @@ def _no_separator_twice_in_menus(monkeypatch: pytest.MonkeyPatch) -> Iterator[No
 def _devices_are_ready_at_once(monkeypatch: pytest.MonkeyPatch) -> None:
     """A panel shows a device in the first frame, however slow the computer is: its parameters
     are loaded in the background, which the window waits for only shortly."""
-    from editor_gui.plugins.project import device_loading
+    from xknxeditor.app.plugins.project import device_loading
 
     monkeypatch.setattr(device_loading, "_FIRST_WAIT", 20.0)

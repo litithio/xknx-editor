@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode
 
-from editor_gui import __version__, i18n, self_update
+from xknxeditor.app import __version__, i18n, self_update
 
 REPO_URL = "https://github.com/XKNX/xknx-editor"
 ISSUES_URL = f"{REPO_URL}/issues"

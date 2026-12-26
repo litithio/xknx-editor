@@ -10,8 +10,6 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.smarttouch_window import (
     GROUND,
@@ -28,10 +26,12 @@ from editor_gui.plugins.project.tests.smarttouch_window import (
     window_app,
     window_open,
 )
-from editor_gui.plugins.project.tests.test_smarttouch import project_with
 from editor_gui.plugins.project.tests.test_smarttouch_panel import FileDialog
 from editor_gui.plugins.project.ui import smarttouch as ui
 from editor_gui.plugins.project.ui.refused_edit import refused_since
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
 from xknxeditor.vendor.smarttouch import ROOT
 
 

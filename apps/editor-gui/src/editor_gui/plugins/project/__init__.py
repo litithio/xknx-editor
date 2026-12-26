@@ -3,14 +3,14 @@
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.history import HistoryEntry
     from editor_gui.plugins.project.plugin import ProjectPlugin
-    from editor_gui.plugins.project.service import ProjectService
     from editor_gui.plugins.project.ui import (
         ConfigurePanel,
         HistoryPanel,
         TopologyPanel,
     )
+    from xknxeditor.app.plugins.project.history import HistoryEntry
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 __all__ = [
     "ConfigurePanel",

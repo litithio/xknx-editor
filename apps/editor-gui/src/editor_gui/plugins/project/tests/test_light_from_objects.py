@@ -10,10 +10,10 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.device import ComObject
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import light_from_objects
+from xknxeditor.app.device import ComObject
+from xknxeditor.app.plugins.project.messages import S as M
 
 from ._light import (
     DIMMING,

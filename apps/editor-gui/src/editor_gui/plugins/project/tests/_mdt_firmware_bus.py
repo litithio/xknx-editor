@@ -28,18 +28,18 @@ from xknx.telegram.apci import (
     PropertyValueResponse,
 )
 
-from editor_gui.concurrency import MainThreadExecutor
-from editor_gui.plugins.base import API_VERSION, Logger, PluginAPI
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.connection.tests.simulated_device import SimulatedDevice
-from editor_gui.plugins.connection.write_guard import check_frame
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import QueueItem
-from editor_gui.plugins.project.service import DeviceProduct, ProjectService
 from editor_gui.plugins.project.ui import mdt_firmware
 from packages.vendor.tests.test_mdt_firmware import bsl_info, packets
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.plugins.base import API_VERSION, Logger, PluginAPI
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.tests.simulated_device import SimulatedDevice
+from xknxeditor.app.plugins.connection.write_guard import check_frame
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import QueueItem
+from xknxeditor.app.plugins.project.service import DeviceProduct, ProjectService
 from xknxeditor.download import management_transport, session
 from xknxeditor.prod.application import Application, parse_application_xml
 

@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 from xml.etree import ElementTree as ET
 
-from editor_gui.plugin_blob_readers.siemens_dali.schema import (
+from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import (
     COLLECTIONS,
     CollectionSpec,
     choices_for_element,
@@ -34,7 +34,7 @@ from editor_gui.plugin_blob_readers.siemens_dali.schema import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_params import CollectionBinding, PluginSectionView
+    from xknxeditor.app.plugin_params import CollectionBinding, PluginSectionView
 
 
 class _Push(Protocol):
@@ -96,7 +96,7 @@ class _Row:
 
 def read(binary_data: bytes) -> list[PluginSectionView]:
     """Decode a Siemens N141_21 BLOB_PARA payload into read-only sections."""
-    from editor_gui.plugin_params import PluginParameter, PluginSectionView
+    from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
 
     try:
         xml_text = zlib.decompress(binary_data, -15).decode("utf-16-le")
@@ -147,7 +147,7 @@ def read(binary_data: bytes) -> list[PluginSectionView]:
                 section=label,
                 display_order=i,
                 # BLOB rows backed by a locator are writable through the dedicated writer
-                # (editor_gui.plugin_blob_readers.siemens_dali.writer.apply_edit); without a
+                # (xknxeditor.app.plugin_blob_readers.siemens_dali.writer.apply_edit); without a
                 # locator the row is read-only (synthetic rows like separators).
                 writable=bool(r.locator),
                 choices=r.choices,
@@ -216,7 +216,7 @@ def _emit_collections(
     panel can offer Add/Remove generically. Each occupied slot becomes a row (summary for
     sensor-type lists) or its own section (for channel-detail collections like Presence).
     """
-    from editor_gui.plugin_params import CollectionBinding
+    from xknxeditor.app.plugin_params import CollectionBinding
 
     for container_tag, spec in COLLECTIONS.items():
         for line_idx, container in enumerate(blob.findall(f"{_NS}{container_tag}")):

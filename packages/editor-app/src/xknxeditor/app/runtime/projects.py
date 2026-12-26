@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING, cast
 
 from sqlalchemy.exc import SQLAlchemyError
 
-from editor_gui.plugins.project.local_copy import Choice, LocalCopyConflict
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.plugins.project.local_copy import Choice, LocalCopyConflict
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj import (
     InvalidProjectPassword,
     ProjectPasswordRequired,
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     import threading
     from collections.abc import Callable
 
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj.core.addressing import GroupAddressStyle
     from xknxeditor.proj.core.import_notes import ImportLoss
 

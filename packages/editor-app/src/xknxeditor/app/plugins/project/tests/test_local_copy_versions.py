@@ -19,21 +19,21 @@ from typing import Any
 import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
-from editor_gui.plugins.backups.store import check_project_file, snapshot
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project import local_copy
-from editor_gui.plugins.project.local_copy import LocalCopy, LocalCopyConflict
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._damage import (
+from xknxeditor.app.plugins.backups.store import check_project_file, snapshot
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project import local_copy
+from xknxeditor.app.plugins.project.local_copy import LocalCopy, LocalCopyConflict
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._damage import (
     damaged_page,
     damaged_text,
     garbage,
     undecodable_schema,
 )
-from editor_gui.plugins.project.tests._no_access import HOW, no_access
+from xknxeditor.app.plugins.project.tests._no_access import HOW, no_access
 from xknxeditor.proj import InvalidProjectPassword, ProjectPasswordRequired
 from xknxeditor.proj.db import ProjectStorageError
 

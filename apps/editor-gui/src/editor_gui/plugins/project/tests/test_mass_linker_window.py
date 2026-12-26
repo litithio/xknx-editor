@@ -9,11 +9,13 @@ from threading import Event, Thread
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
+from xknxeditor.app.device import ComObject, Device
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
 
 from ._mass_linker_frame import mass_linker_context
 from ._mass_linker_window import MassLinkerWindow

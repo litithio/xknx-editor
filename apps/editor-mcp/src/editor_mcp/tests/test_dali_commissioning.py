@@ -10,13 +10,12 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from editor_gui.plugins.project.tests.dali_window import Gateway, lamp
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests.dali_window import Gateway, lamp
-
-from .test_server import _build_ctx, _data
-from .test_structure import _error
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.test_structure import _error
 
 _GROUPS = "connection_dali_program_groups"
 _SCENES = "connection_dali_program_scenes"
@@ -49,12 +48,12 @@ class _Editor:
             lambda _: SimpleNamespace(order_number="SCN-DA642"),
         )
         monkeypatch.setattr(
-            "editor_gui.programming_dali.run_dali_operation",
+            "xknxeditor.app.programming_dali.run_dali_operation",
             lambda _xknx, _address, _security, channel, op, **_: (op, channel),
         )
         monkeypatch.setattr(self.service, "run_async", self._run)
         monkeypatch.setattr(
-            "editor_gui.programming_dali.persist_dali_backup", self._persist
+            "xknxeditor.app.programming_dali.persist_dali_backup", self._persist
         )
         self.server = build_server(self.ctx)
 

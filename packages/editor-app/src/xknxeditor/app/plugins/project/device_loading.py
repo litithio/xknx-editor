@@ -14,7 +14,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from editor_gui.device import Device, Evaluation
+from xknxeditor.app.device import Device, Evaluation
 from xknxeditor.prod.gc_pause import gc_paused
 
 # What is asked for first is waited for this long (seconds): most devices are ready by then and

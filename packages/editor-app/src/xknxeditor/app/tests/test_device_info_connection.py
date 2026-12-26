@@ -17,9 +17,9 @@ from xknx.cemi.const import CEMIMessageCode
 from xknx.exceptions import ManagementConnectionRefused
 from xknx.telegram import IndividualAddress, Telegram, apci, tpci
 
-from editor_gui.device_info import DeviceInfo, read_device_info
-from editor_gui.plugins.project import messages
-from editor_gui.plugins.project.download_error_text import download_error_text
+from xknxeditor.app.device_info import DeviceInfo, read_device_info
+from xknxeditor.app.plugins.project import messages
+from xknxeditor.app.plugins.project.download_error_text import download_error_text
 from xknxeditor.download import DeviceProgrammer
 from xknxeditor.download.data_secure import (
     DeviceSecurity,

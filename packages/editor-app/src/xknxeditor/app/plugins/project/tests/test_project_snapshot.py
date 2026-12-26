@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.project_snapshot import stored_settings
+from xknxeditor.app.plugins.project.project_snapshot import stored_settings
 from xknxeditor.proj.models import ComObject, Device, ModuleInstance, Parameter
 
 APP = "M-0001_A-0001-01-0001"

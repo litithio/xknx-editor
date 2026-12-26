@@ -8,10 +8,9 @@ from typing import Any
 
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests._couplers import segment_of, write_products
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests._couplers import segment_of, write_products
 
 
 async def test_couplers_get_the_coupler_address(tmp_path: Path) -> None:

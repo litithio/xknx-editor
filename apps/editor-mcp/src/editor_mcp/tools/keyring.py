@@ -7,7 +7,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool, writing
+from editor_mcp.context import McpContext, make_tool, writing
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP

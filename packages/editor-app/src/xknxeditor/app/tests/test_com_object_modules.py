@@ -1,7 +1,7 @@
 """Public device queries for the module filter in the group-object table."""
 
-from editor_gui.device import ComObject, ComObjectFlags, Device
-from editor_gui.dpt import DPT_UNKNOWN
+from xknxeditor.app.device import ComObject, ComObjectFlags, Device
+from xknxeditor.app.dpt import DPT_UNKNOWN
 
 
 def test_ets_folders_preserve_hierarchy_and_parent_selection() -> None:

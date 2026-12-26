@@ -9,8 +9,17 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.dali_lamps import LampNumbers
-from editor_gui.gira_dali import (
+from editor_gui.plugins.project.strings import S
+from editor_gui.plugins.project.ui import configure as configure_module
+from editor_gui.plugins.project.ui.configure import ConfigurePanel
+from editor_gui.plugins.project.ui.gira_dali import (
+    GiraDaliPanel,
+    _confirm_message,
+    _live_status_text,
+    _merged_ecgs,
+)
+from xknxeditor.app.dali_lamps import LampNumbers
+from xknxeditor.app.gira_dali import (
     build_line_edits,
     device_type_label,
     edit_ecg_groups,
@@ -29,16 +38,7 @@ from editor_gui.gira_dali import (
     save_ecg_name,
     sync_bus_to_project,
 )
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.ui import configure as configure_module
-from editor_gui.plugins.project.ui.configure import ConfigurePanel
-from editor_gui.plugins.project.ui.gira_dali import (
-    GiraDaliPanel,
-    _confirm_message,
-    _live_status_text,
-    _merged_ecgs,
-)
+from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.dali.gira import (
     MAX_CONTROL_DEVICES_PER_LINE,
     MAX_ECG_PER_LINE,
@@ -799,7 +799,7 @@ def _configured_device() -> tuple[Any, dict[str, str]]:
 
 
 def test_line_config_validation_sensor_rename_and_single_device_assign() -> None:
-    from editor_gui.gira_dali import (
+    from xknxeditor.app.gira_dali import (
         GiraAddressingMode,
         GiraConfiguredGroup,
         GiraConfiguredSingleDevice,
@@ -923,11 +923,11 @@ def test_line_config_validation_sensor_rename_and_single_device_assign() -> None
 
 
 async def test_gira_dali_panel_auto_blink_channel_tests_and_auto_sync() -> None:
-    from editor_gui.gira_dali import (
+    from editor_gui.plugins.project.ui.gira_dali import live_status_details
+    from xknxeditor.app.gira_dali import (
         GiraConfiguredGroup,
         GiraGroupScope,
     )
-    from editor_gui.plugins.project.ui.gira_dali import live_status_details
     from xknxeditor.dali.gira import (
         GiraChannelState,
         GiraChannelType,
@@ -1136,7 +1136,7 @@ async def test_gira_dali_panel_auto_blink_channel_tests_and_auto_sync() -> None:
 
 
 def test_shared_edit_validation_and_single_device_kurzadresse_sync() -> None:
-    from editor_gui.gira_dali import read_line_config
+    from xknxeditor.app.gira_dali import read_line_config
 
     device, values = _fake_gira_device(line=0)
     idx = device.dynamic_ui.indexer
@@ -1497,14 +1497,14 @@ def _gateway_app() -> Any:
 
 
 def test_real_project_service_persistence_and_undo(tmp_path: Path) -> None:
-    from editor_gui.gira_dali import (
+    from xknxeditor.app.gira_dali import (
         assign_single_device_sa,
         read_line_config,
     )
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
     app = _gateway_app()
     app_id = app.id

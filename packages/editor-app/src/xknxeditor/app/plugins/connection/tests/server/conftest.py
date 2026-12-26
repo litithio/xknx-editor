@@ -32,7 +32,7 @@ from xknx.knxip import (
 )
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from editor_gui.plugins.connection.xknx_server import (
+from xknxeditor.app.plugins.connection.xknx_server import (
     KNXIPTunnellingServer,
     ServerDeviceInformation,
 )
@@ -126,7 +126,7 @@ class Backing:
 def _short_disconnect_wait(monkeypatch: pytest.MonkeyPatch) -> None:
     """Don't wait long for the DISCONNECT_RESPONSEs of raw clients on stop."""
     monkeypatch.setattr(
-        "editor_gui.plugins.connection.xknx_server.tunnelling_server.DISCONNECT_RESPONSE_TIMEOUT",
+        "xknxeditor.app.plugins.connection.xknx_server.tunnelling_server.DISCONNECT_RESPONSE_TIMEOUT",
         0.05,
     )
 

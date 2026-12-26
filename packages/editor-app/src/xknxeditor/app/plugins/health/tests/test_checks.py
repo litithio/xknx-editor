@@ -12,9 +12,9 @@ from typing import Any, cast
 import pytest
 from xknx.telegram import IndividualAddress
 
-from editor_gui.csv_file import separator
-from editor_gui.plugins.health.messages import S
-from editor_gui.plugins.health.service import (
+from xknxeditor.app.csv_file import separator
+from xknxeditor.app.plugins.health.messages import S
+from xknxeditor.app.plugins.health.service import (
     CHECK_COUPLER_WITHOUT_FILTER_TABLE,
     CHECK_DOWNLOAD_PENDING,
     CHECK_DUPLICATE_ADDRESS,
@@ -42,15 +42,20 @@ from editor_gui.plugins.health.service import (
     check_name,
     group_findings,
 )
-from editor_gui.plugins.project.service_mixins.downloads import (
+from xknxeditor.app.plugins.health.tests.test_service import (
+    _ComObject,
+    _Device,
+    _Ga,
+    _link,
+    _Project,
+)
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
     RouterWithoutSecuredRouting,
 )
-from editor_gui.plugins.project.service_mixins.group_links import (
+from xknxeditor.app.plugins.project.service_mixins.group_links import (
     CouplerWithoutFilterTable,
 )
-from editor_gui.plugins.project.service_mixins.security import OutgrownTables
-
-from .test_service import _ComObject, _Device, _Ga, _link, _Project
+from xknxeditor.app.plugins.project.service_mixins.security import OutgrownTables
 
 
 def _every_kind() -> _Project:
@@ -203,7 +208,7 @@ def test_a_group_address_marked_as_written_by_another_program_has_a_source() -> 
 
 @pytest.fixture
 def settings_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path)
+    monkeypatch.setattr("xknxeditor.app.settings.config_dir", lambda: tmp_path)
     return tmp_path
 
 
@@ -300,7 +305,7 @@ def test_the_export_has_a_row_per_finding_with_device_and_group_address() -> Non
 
 
 def test_only_a_check_whose_name_does_not_tell_it_all_has_a_tooltip() -> None:
-    from editor_gui.plugins.health.service import (
+    from xknxeditor.app.plugins.health.service import (
         check_description,
     )
 

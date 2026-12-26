@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING, Any, cast
 from xknxeditor.dali.siemens_dali2 import line_count
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download import DeviceProgrammer
     from xknxeditor.prod import Application
     from xknxeditor.recover import RecoveredDevice

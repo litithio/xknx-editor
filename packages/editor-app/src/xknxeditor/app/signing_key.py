@@ -9,7 +9,7 @@ never committed to the repo or written into a project.
 
 from __future__ import annotations
 
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj import reset_signing_key, set_signing_key
 
 _NAME = "signing_key"

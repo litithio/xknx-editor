@@ -9,16 +9,16 @@ from typing import Any
 
 from sqlalchemy import event
 
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins.downloads import (
-    _parse_individual_address,
-)
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import _device
 from editor_gui.plugins.project.tests.test_tunnel_group_addresses import (
     _FIRST,
     _SECOND,
     _Site,
     site,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
+    _parse_individual_address,
 )
 from xknxeditor.download.filter_table import (
     addresses_in_filter_table,

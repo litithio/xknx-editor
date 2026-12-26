@@ -14,18 +14,18 @@ from typing import Any
 
 import pytest
 
-import editor_gui.settings as app_settings
-from editor_gui.device import Device
-from editor_gui.plugin_providers import PluginConfirmation, preview, provider_for
-from editor_gui.plugin_providers import gira_lkext as lkext
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S
+import xknxeditor.app.settings as app_settings
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.strings import get_locale, set_locale
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugin_providers import PluginConfirmation, preview, provider_for
+from xknxeditor.app.plugin_providers import gira_lkext as lkext
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.proj import export_knxproj
 from xknxeditor.vendor.lkext.blob import (
@@ -899,7 +899,7 @@ def test_reset_of_an_unchanged_configuration_drops_the_links(
 def test_import_creates_or_leaves_out_the_group_addresses_the_project_lacks(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, app: Any, config: Path
 ) -> None:
-    from editor_gui.plugins.project.service import MissingGroupAddresses
+    from xknxeditor.app.plugins.project.service import MissingGroupAddresses
 
     proj, node_id = sensor(tmp_path, monkeypatch, app)
     proj.setup_plugin(current(proj, node_id))

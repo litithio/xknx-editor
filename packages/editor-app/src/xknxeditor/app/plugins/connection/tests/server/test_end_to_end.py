@@ -32,10 +32,16 @@ from xknx.telegram import (
 )
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.connection.xknx_server import KNXIPTunnellingServer
-from editor_gui.plugins.connection.xknx_server.raw_cemi import LDataFrame
-
-from .conftest import MAC_ADDRESS, OWN_ADDRESS, POOL, SERVER_IP, Backing, l_data
+from xknxeditor.app.plugins.connection.tests.server.conftest import (
+    MAC_ADDRESS,
+    OWN_ADDRESS,
+    POOL,
+    SERVER_IP,
+    Backing,
+    l_data,
+)
+from xknxeditor.app.plugins.connection.xknx_server import KNXIPTunnellingServer
+from xknxeditor.app.plugins.connection.xknx_server.raw_cemi import LDataFrame
 
 GROUP = GroupAddress("1/2/3")
 

@@ -4,10 +4,10 @@ from collections.abc import Mapping
 from dataclasses import replace
 from typing import cast
 
-from editor_gui.plugin_params import mapping_for
-from editor_gui.plugin_providers import NativeExportValidator, providers
-from editor_gui.plugin_providers.gira_lkext import BLOB_NAME as LKEXT_BLOB
-from editor_gui.plugin_providers.gira_lkext import PROVIDER as LKEXT
+from xknxeditor.app.plugin_params import mapping_for
+from xknxeditor.app.plugin_providers import NativeExportValidator, providers
+from xknxeditor.app.plugin_providers.gira_lkext import BLOB_NAME as LKEXT_BLOB
+from xknxeditor.app.plugin_providers.gira_lkext import PROVIDER as LKEXT
 from xknxeditor.download.tables import com_object_flag_byte, priority_from_bits
 from xknxeditor.proj.core.identity import qualified_com_object_ref
 from xknxeditor.proj.models import ComObject, Device

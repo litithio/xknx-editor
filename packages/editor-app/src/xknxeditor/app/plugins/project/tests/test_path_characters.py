@@ -9,12 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.backups.service import BackupService
-from editor_gui.plugins.backups.settings import BackupSettings
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.backups.service import BackupService
+from xknxeditor.app.plugins.backups.settings import BackupSettings
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj import export_knxproj
 
 _NAMES = [

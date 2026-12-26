@@ -10,12 +10,12 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.knxproj_manufacturer import catalog_export_sources
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.programming import download_image
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.knxproj_manufacturer import catalog_export_sources
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.programming import download_image
 from xknxeditor.download.image import DownloadImage
 from xknxeditor.namespaces.adapters import convert as adapter
 from xknxeditor.namespaces.intermediate.parameter_type_t_type_color import (

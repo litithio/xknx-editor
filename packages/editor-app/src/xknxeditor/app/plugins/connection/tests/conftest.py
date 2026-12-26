@@ -12,14 +12,14 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.connection.xknx_usb import control_pipe
-from editor_gui.plugins.connection.xknx_usb.const import (
+from xknxeditor.app.plugins.connection.xknx_usb import control_pipe
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     EMIID,
     DeviceFeature,
     DeviceFeatureService,
     ProtocolID,
 )
-from editor_gui.plugins.connection.xknx_usb.frame import (
+from xknxeditor.app.plugins.connection.xknx_usb.frame import (
     ReportAssembler,
     USBTransferFrame,
     device_feature_frame,

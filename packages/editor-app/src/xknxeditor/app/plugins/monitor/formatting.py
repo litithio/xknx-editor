@@ -15,30 +15,30 @@ from typing import TYPE_CHECKING, Any, Protocol, cast
 from xknx.dpt.dpt import DPTBase, DPTComplex, DPTComplexData
 from xknx.dpt.payload import DPTArray, DPTBinary
 
-from editor_gui import local_time
-from editor_gui.dpt import lookup_or_make_dpt, transcoder_for
-from editor_gui.dpt_formats import BitFormat as BitFormat
-from editor_gui.dpt_formats import CompositeFormat, SubtypeFormat
-from editor_gui.dpt_formats import DptFormat as DptFormat
-from editor_gui.dpt_formats import EnumFormat as EnumFormat
-from editor_gui.dpt_formats import NumberFormat as NumberFormat
-from editor_gui.dpt_formats import master_formats as master_formats
-from editor_gui.float_format import general_float
-from editor_gui.plugins.monitor.frames import (
+from xknxeditor.app import local_time
+from xknxeditor.app.dpt import lookup_or_make_dpt, transcoder_for
+from xknxeditor.app.dpt_formats import BitFormat as BitFormat
+from xknxeditor.app.dpt_formats import CompositeFormat, SubtypeFormat
+from xknxeditor.app.dpt_formats import DptFormat as DptFormat
+from xknxeditor.app.dpt_formats import EnumFormat as EnumFormat
+from xknxeditor.app.dpt_formats import NumberFormat as NumberFormat
+from xknxeditor.app.dpt_formats import master_formats as master_formats
+from xknxeditor.app.float_format import general_float
+from xknxeditor.app.plugins.monitor.frames import (
     MESSAGE_CODE_NAMES,
     FrameInfo,
     ack_name,
     individual_address_text,
 )
-from editor_gui.plugins.monitor.messages import S
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor.messages import S
+from xknxeditor.app.plugins.monitor.records import (
     TICKS_PER_SECOND,
     MonitorRecord,
     RecordKind,
 )
-from editor_gui.regional import regional_format
-from editor_gui.title_case import field_title, option_text
-from editor_gui.word_search import search_text
+from xknxeditor.app.regional import regional_format
+from xknxeditor.app.title_case import field_title, option_text
+from xknxeditor.app.word_search import search_text
 
 if TYPE_CHECKING:
     from xknxeditor.proj.core.service import SpaceInfo
@@ -594,7 +594,7 @@ def _compound_text(
     data: Mapping[str, Any],
     decimal: str,
 ) -> str:
-    """The fields ``data`` of a compound value (see :func:`editor_gui.dpt_fields.decode_fields`):
+    """The fields ``data`` of a compound value (see :func:`xknxeditor.app.dpt_fields.decode_fields`):
     in the short form of the common types, else each with its name and unit."""
     match main:
         case 3:

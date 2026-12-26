@@ -10,12 +10,16 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.generic_plugin_views import GenericPluginViews
-from editor_gui.plugins.project.messages import S
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import (
+    _FIXTURE,
+    _build_ctx,
+    _build_project_plugin,
+    _data,
+)
+from xknxeditor.app.plugins.project.generic_plugin_views import GenericPluginViews
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.proj.models import Device as DeviceRow
-
-from .test_server import _FIXTURE, _build_ctx, _build_project_plugin, _data
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
@@ -931,7 +935,7 @@ async def test_generic_plugin_compare(
 async def test_plugin_parameters(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui import plugin_params
+    from xknxeditor.app import plugin_params
 
     mcp, project = _server(tmp_path)
     async with Client(mcp) as client:
@@ -1002,7 +1006,7 @@ async def test_plugin_parameter_item_name_is_exposed_and_searchable(
 ) -> None:
     # A BLOB row's item name lives in ``group`` (the label is just the field). The tool must
     # expose ``group`` and search it, so a client can still find a row by the item's name.
-    from editor_gui import plugin_params
+    from xknxeditor.app import plugin_params
 
     mcp, _project = _server(tmp_path)
     async with Client(mcp) as client:
@@ -1046,7 +1050,7 @@ async def test_triton_display_setup_edit_and_mcp(
     # The triton LCD display config is seeded by project_setup_triton_display, then readable/
     # editable through the generic plugin-parameter tools. The fixture device is not a real triton,
     # so force the type and make the triton mapping apply to it.
-    from editor_gui import plugin_params
+    from xknxeditor.app import plugin_params
     from xknxeditor.vendor.triton import DeviceType, from_json_bytes
 
     mcp, project = _server(tmp_path)
@@ -1121,7 +1125,7 @@ async def test_import_triton_prj_matches_devices_by_address(
     import shutil
 
     import xknxeditor.vendor as vendor
-    from editor_gui import plugin_params
+    from xknxeditor.app import plugin_params
 
     fixture = (
         Path(vendor.__file__).resolve().parents[3]
@@ -1349,7 +1353,7 @@ async def test_add_plugin_item_checks_device_without_the_project_plugin(
 async def test_triton_setup_long_name_is_refused_not_crashing(tmp_path: Path) -> None:
     # A device name longer than the display allows makes setup validation fail; the GUI handler
     # reports it as a refusal instead of raising an uncaught exception.
-    from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+    from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
 
     ctx = _build_ctx(tmp_path)
     plugin = _build_project_plugin(ctx.api)
@@ -1377,7 +1381,8 @@ async def test_triton_import_dropped_when_project_swapped(
     # A ".prj" picker left open while the project is swapped must not write the stale import into
     # the new project's device at the same node id.
     from editor_gui import file_dialogs
-    from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+
+    from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
     from xknxeditor.vendor.triton import DeviceType, DisplayDevice, blank_prj
 
     class _ReadyPick:
@@ -1424,7 +1429,7 @@ async def test_triton_import_dropped_when_project_swapped(
 
 
 async def test_triton_first_edit_atomic_and_undoable(tmp_path: Path) -> None:
-    from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+    from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
     from xknxeditor.vendor.triton import from_json_bytes
 
     ctx = _build_ctx(tmp_path)
@@ -1491,7 +1496,7 @@ async def test_triton_first_edit_atomic_and_undoable(tmp_path: Path) -> None:
 
 
 async def test_triton_setup_without_mapping_does_not_persist(tmp_path: Path) -> None:
-    from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+    from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
 
     mcp, project = _server(tmp_path)
     async with Client(mcp) as client:
@@ -1548,8 +1553,8 @@ async def test_triton_map_import_is_editable_and_retains_configuration(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     import xknxeditor.vendor as vendor
-    from editor_gui import plugin_params
-    from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+    from xknxeditor.app import plugin_params
+    from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
     from xknxeditor.vendor.triton import from_json_bytes, read_prj
 
     fixture = (
@@ -1585,8 +1590,8 @@ async def test_triton_map_import_is_editable_and_retains_configuration(
 async def test_triton_setup_rejects_invalid_existing_blob(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui import plugin_params
-    from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+    from xknxeditor.app import plugin_params
+    from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
 
     mapping = plugin_params._load_mapping(
         str(plugin_params._MAPPINGS_DIR / "busch_jaeger_triton.json")

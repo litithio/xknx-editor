@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from .test_server import _FIXTURE, _build, _data, _ids
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data, _ids
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

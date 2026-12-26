@@ -6,17 +6,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
-
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import (
-    ORIGIN_MCP,
-    OperationState,
-    ProgramQueue,
-)
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests._mdt_firmware_bus import (
     ADDRESS,
@@ -24,9 +13,19 @@ from editor_gui.plugins.project.tests._mdt_firmware_bus import (
     firmware_editor,
 )
 from editor_gui.plugins.project.tests.test_mdt_firmware import INFO
-from packages.vendor.tests.test_mdt_firmware import metadata_archive
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from packages.vendor.tests.test_mdt_firmware import metadata_archive
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import (
+    ORIGIN_MCP,
+    OperationState,
+    ProgramQueue,
+)
 
 
 @pytest.mark.parametrize("queued", [False, True])

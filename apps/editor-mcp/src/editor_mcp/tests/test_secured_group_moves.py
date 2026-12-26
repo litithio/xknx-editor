@@ -8,10 +8,9 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.project.messages import S
-
-from .test_project_tools import _device, _server
-from .test_server import _data
+from editor_mcp.tests.test_project_tools import _device, _server
+from editor_mcp.tests.test_server import _data
+from xknxeditor.app.plugins.project.messages import S
 
 
 async def test_a_plain_device_keeps_its_address_out_of_a_secured_group(

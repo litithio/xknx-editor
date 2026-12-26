@@ -4,16 +4,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import DeviceProduct, ProjectService
 from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import (
     application_xml,
     current,
 )
 from packages.vendor.tests.test_rcp_defaults import product_database
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import DeviceProduct, ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.rcp.project import Project
 
@@ -104,7 +104,7 @@ def test_failed_default_construction_leaves_project_unchanged(tmp_path, monkeypa
 def test_missing_product_data_explains_the_download_and_blocks_compiling(
     tmp_path, monkeypatch
 ):
-    from editor_gui.plugins.project.messages import S as M
+    from xknxeditor.app.plugins.project.messages import S as M
 
     project, node_id = fresh_project(tmp_path, monkeypatch)
     entries: list[SimpleNamespace] = []
@@ -139,9 +139,9 @@ def test_missing_product_data_explains_the_download_and_blocks_compiling(
 def test_download_button_opens_the_product_data_url(tmp_path, monkeypatch):
     from dataclasses import replace
 
-    from editor_gui.plugins.project.messages import S as M
     from editor_gui.plugins.project.strings import S
     from editor_gui.plugins.project.ui import plugin_files
+    from xknxeditor.app.plugins.project.messages import S as M
 
     project, node_id = fresh_project(tmp_path, monkeypatch)
     opened: list[str] = []
@@ -373,10 +373,10 @@ def test_panel_rows_offer_the_tool_files_but_no_json_configuration(
 ):
     from imgui_bundle import imgui
 
-    from editor_gui.plugins.project.messages import S as M
     from editor_gui.plugins.project.strings import S
     from editor_gui.plugins.project.ui.native_plugin import NativePluginPanel
     from editor_gui.strings import S as AppS
+    from xknxeditor.app.plugins.project.messages import S as M
     from xknxeditor.vendor.rcp.cache import ProductStatus
 
     project, node_id = fresh_project(tmp_path, monkeypatch)

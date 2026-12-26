@@ -17,22 +17,24 @@ from xknx.knxip.knxip_enum import KNXMedium
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.connection.usb import ObservableUSBInterfaceThreaded, UsbTarget
-from editor_gui.plugins.connection.xknx_usb import USBTunnel
-from editor_gui.plugins.connection.xknx_usb import tunnel as usb_tunnel
-from editor_gui.plugins.connection.xknx_usb.compat import (
+from xknxeditor.app.plugins.connection.tests.conftest import FakeHIDModule, until
+from xknxeditor.app.plugins.connection.tests.test_usb_tunnel import GROUP_WRITE
+from xknxeditor.app.plugins.connection.usb import (
+    ObservableUSBInterfaceThreaded,
+    UsbTarget,
+)
+from xknxeditor.app.plugins.connection.xknx_usb import USBTunnel
+from xknxeditor.app.plugins.connection.xknx_usb import tunnel as usb_tunnel
+from xknxeditor.app.plugins.connection.xknx_usb.compat import (
     RFMediumInfo,
     rf_medium_info,
     with_rf_medium_info,
 )
-from editor_gui.plugins.connection.xknx_usb.const import DeviceFeature
-from editor_gui.plugins.connection.xknx_usb.rf import (
+from xknxeditor.app.plugins.connection.xknx_usb.const import DeviceFeature
+from xknxeditor.app.plugins.connection.xknx_usb.rf import (
     medium_of_mask_version,
     medium_of_medium_type,
 )
-
-from .conftest import FakeHIDModule, until
-from .test_usb_tunnel import GROUP_WRITE
 
 DOMAIN_ADDRESS = bytes.fromhex("00fa12345678")
 NEW_DOMAIN_ADDRESS = bytes.fromhex("00fa00000042")

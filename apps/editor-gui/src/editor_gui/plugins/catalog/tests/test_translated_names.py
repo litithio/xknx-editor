@@ -14,15 +14,17 @@ from typing import Any, cast
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.languages import set_product_language
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.catalog.search_words import having_words, product_search_text
-from editor_gui.plugins.catalog.service import CatalogService
 from editor_gui.plugins.catalog.ui import panel as panel_module
 from editor_gui.plugins.catalog.ui.panel import CatalogPanel
+from xknxeditor.app.languages import set_product_language
+from xknxeditor.app.plugins.catalog.search_words import (
+    having_words,
+    product_search_text,
+)
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
 from xknxeditor.catalog import ProductSummary
-
-from .test_delete_product import _fixture
 
 # Drives the panel's own state in place of typing and clicking.
 # pyright: reportPrivateUsage=false

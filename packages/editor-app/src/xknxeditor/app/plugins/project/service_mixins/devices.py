@@ -5,50 +5,50 @@ from collections.abc import (
 from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     raise_on_refusal,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     ComObject,
     Device,
     device_label,
 )
-from editor_gui.plugins.connection.messages import S as CONNECTION_S
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.object_linking import sending_first
-from editor_gui.plugins.project.paste import (
+from xknxeditor.app.plugins.connection.messages import S as CONNECTION_S
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.object_linking import sending_first
+from xknxeditor.app.plugins.project.paste import (
     device_attributes,
     device_row,
     device_texts,
     object_setting_rows,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.carry_over import (
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.carry_over import (
     CopiedData,
     ObjectSettings,
     matching_object,
 )
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     object_history_target,
 )
-from editor_gui.plugins.project.service_mixins.device_compute import (
+from xknxeditor.app.plugins.project.service_mixins.device_compute import (
     _parameter_instance_refs,
 )
-from editor_gui.plugins.project.service_mixins.plugin_copy import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_copy import (
     OnLost,
     PluginData,
 )
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
-from editor_gui.plugins.project.service_mixins.security import (
+from xknxeditor.app.plugins.project.service_mixins.security import (
     SecurityTablesFull,
 )
-from editor_gui.plugins.project.service_mixins.topology import (
+from xknxeditor.app.plugins.project.service_mixins.topology import (
     additional_address_error_text,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     AddedDevices,
     DeviceConfigClipboard,
     DeviceProduct,

@@ -13,15 +13,15 @@ from xknx.io.gateway_scanner import GatewayDescriptor
 from xknx.io.self_description import request_description
 from xknx.knxip.knxip_enum import KNXMedium
 
-from editor_gui.error_text import without_credentials
-from editor_gui.plugins.connection.attempt import ConnectAttempt
-from editor_gui.plugins.connection.configured import (
+from xknxeditor.app.error_text import without_credentials
+from xknxeditor.app.plugins.connection.attempt import ConnectAttempt
+from xknxeditor.app.plugins.connection.configured import (
     ConfiguredConnection,
     host_error,
     parse_parameter,
     unique_name,
 )
-from editor_gui.plugins.connection.discovery import (
+from xknxeditor.app.plugins.connection.discovery import (
     DEFAULT_GATEWAY_PORT,
     fallback_ip,
     host_addresses,
@@ -33,27 +33,27 @@ from editor_gui.plugins.connection.discovery import (
     startup_gateway,
     startup_transport,
 )
-from editor_gui.plugins.connection.messages import S
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.connection.messages import S
+from xknxeditor.app.plugins.connection.service import (
     ConnectionState as ConnectionState,
 )
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.connection.service import (
     LinkInfo,
 )
-from editor_gui.plugins.connection.usb import (
+from xknxeditor.app.plugins.connection.usb import (
     ObservableUSBInterfaceThreaded,
     UsbTarget,
     search_usb_interfaces,
     usb_device_name,
 )
-from editor_gui.plugins.connection.xknx_usb import (
+from xknxeditor.app.plugins.connection.xknx_usb import (
     USBDeviceInfo,
     USBInterfaceInfo,
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.connection.ip_server import IpServerSettings, OpenTunnel
-    from editor_gui.plugins.connection.session import ConnectionSession
+    from xknxeditor.app.plugins.connection.ip_server import IpServerSettings, OpenTunnel
+    from xknxeditor.app.plugins.connection.session import ConnectionSession
 
 
 def connection_label(connection: ConfiguredConnection) -> str:

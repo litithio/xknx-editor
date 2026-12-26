@@ -4,15 +4,15 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_mdt_service import add_device
+from xknxeditor.app.plugins.project.tests.test_mdt_service import project as project
 from xknxeditor.vendor.mdt.layout import TILE_SIZES, Tile, parameter_map
 
 from .mdt_window import Rect, Window
 from .mdt_window import window as window
-from .test_mdt_service import add_device
-from .test_mdt_service import project as project
 
 
 def add_display(project: ProjectService, *, pages: int = 1, address: int = 5) -> int:

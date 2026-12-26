@@ -9,16 +9,16 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool
-from editor_gui.plugins.mcp.tools.project import require_device
-from editor_gui.plugins.project.program_queue import answer_question
+from editor_mcp.context import McpContext, make_tool
+from editor_mcp.tools.project import require_device
+from xknxeditor.app.plugins.project.program_queue import answer_question
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.connection.service import ConnectionService
-    from editor_gui.plugins.project.operations_service import OperationsService
-    from editor_gui.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
 
 
 OPERATIONS_URI = "xknx://editor/operations"
@@ -36,11 +36,11 @@ def _row(label: str, value: str) -> dict[str, Any]:
 
 def item_dict(item: QueueItem, connection: ConnectionService) -> dict[str, Any]:
     """An Operations panel entry, with live connection state for active items."""
-    from editor_gui.plugins.project.operation_text import (
+    from xknxeditor.app.plugins.project.operation_text import (
         operation_text,
         state_text,
     )
-    from editor_gui.plugins.project.program_queue import (
+    from xknxeditor.app.plugins.project.program_queue import (
         OperationState,
         operation_progress,
     )
@@ -158,8 +158,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         service = _operations()
 
         def _read() -> dict[str, Any]:
-            from editor_gui.plugins.project.operation_text import bus_operation_text
-            from editor_gui.plugins.project.program_queue import operation_progress
+            from xknxeditor.app.plugins.project.operation_text import bus_operation_text
+            from xknxeditor.app.plugins.project.program_queue import operation_progress
 
             connection = ctx.api.connection
             operation = service.unqueued_bus_operation()
@@ -258,8 +258,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         labelled "Obj#<number> (<size>, <flags>)" with the device's group addresses as value; an
         object the project links but the device holds no group address for is labelled
         "Obj#<number>" with value "-"."""
-        from editor_gui.plugins.mcp.tools.connection import finished, wait_for_operation
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from editor_mcp.tools.connection import finished, wait_for_operation
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
         service = _operations()
 
@@ -287,7 +287,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         for absolute memory), user_memory, size and planned bytes as hex. Use a
         segment id with connection_read_memory to read the same range from the device.
         """
-        from editor_gui.memory_read import preview_segments
+        from xknxeditor.app.memory_read import preview_segments
 
         def read() -> dict[str, Any]:
             project = ctx.api.project
@@ -327,9 +327,9 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         A refusal or incomplete read fails instead of returning fabricated bytes.
         Does not change parameters, stored blobs or download status.
         """
-        from editor_gui.memory_read import MemoryReadResult
-        from editor_gui.plugins.mcp.tools.connection import finished, wait_for_operation
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from editor_mcp.tools.connection import finished, wait_for_operation
+        from xknxeditor.app.memory_read import MemoryReadResult
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
         service = _operations()
 
@@ -367,8 +367,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         link or download status is overwritten. Inspect parameter differences with
         project_generic_plugin_parameters after this read. No memory preview opens.
         """
-        from editor_gui.plugins.mcp.tools.connection import finished, wait_for_operation
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from editor_mcp.tools.connection import finished, wait_for_operation
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
         from xknxeditor.vendor.siemens_generic import MemoryCheck
 
         service = _operations()

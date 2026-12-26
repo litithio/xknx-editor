@@ -8,7 +8,7 @@ from typing import Any, cast
 import pytest
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.connection.service import (
     ConnectionService,
     DeviceCertificateRequired,
 )

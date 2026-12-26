@@ -12,10 +12,10 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.catalog.messages import S
 from editor_gui.plugins.catalog.plugin import CatalogPlugin
 from editor_gui.plugins.catalog.ui import panel as panel_module
-from editor_gui.runtime import RuntimeHooks, build_runtime
+from xknxeditor.app.plugins.catalog.messages import S
+from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 from xknxeditor.catalog import ProductSummary
 from xknxeditor.prod import MasterData
 

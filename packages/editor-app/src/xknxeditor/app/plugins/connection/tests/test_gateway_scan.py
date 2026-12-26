@@ -11,8 +11,8 @@ from typing import Any
 import pytest
 from xknx.io.gateway_scanner import GatewayDescriptor
 
-from editor_gui.plugins.connection import discovery
-from editor_gui.plugins.connection.discovery import (
+from xknxeditor.app.plugins.connection import discovery
+from xknxeditor.app.plugins.connection.discovery import (
     DEFAULT_CONTROLLER_IP,
     OLD_PLACEHOLDER_IP,
     fallback_ip,

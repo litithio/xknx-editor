@@ -14,8 +14,8 @@ from unittest.mock import MagicMock
 import pytest
 from xknx.telegram import IndividualAddress
 
-from editor_gui import programming, settings
-from editor_gui.plugins.connection.service import ConnectionService, LinkInfo
+from xknxeditor.app import programming, settings
+from xknxeditor.app.plugins.connection.service import ConnectionService, LinkInfo
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.download.scope import DownloadScope
 
@@ -127,7 +127,9 @@ def test_using_a_learned_limit_does_not_prolong_it(
     learned = time.time()
     for days, expected in ((20, 15), (31, None)):
         now = learned + days * 24 * 3600
-        monkeypatch.setattr("editor_gui.memory_cap_cache.time.time", lambda n=now: n)
+        monkeypatch.setattr(
+            "xknxeditor.app.memory_cap_cache.time.time", lambda n=now: n
+        )
         assert editor.starts_with("1.1.5") == expected
 
 

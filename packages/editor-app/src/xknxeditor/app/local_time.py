@@ -11,7 +11,7 @@ import datetime
 import re
 from functools import cache
 
-from editor_gui.regional import RegionalFormat, regional_format
+from xknxeditor.app.regional import RegionalFormat, regional_format
 
 DATE_TOKEN = re.compile(r"'[^']*'|yyyy|yy|MMMM|MMM|MM|M|dddd|ddd|dd|d")
 _TIME_TOKEN = re.compile(r"'[^']*'|HH|H|hh|h|mm|m|ss|s|tt|t")

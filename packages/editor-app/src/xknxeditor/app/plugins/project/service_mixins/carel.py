@@ -10,11 +10,11 @@ from dataclasses import dataclass, replace
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from editor_gui.concurrency import revision_cached_by_args
-from editor_gui.device import ComObject, Device, device_label
-from editor_gui.plugins.project.carel.strings import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.carry_over import (
+from xknxeditor.app.concurrency import revision_cached_by_args
+from xknxeditor.app.device import ComObject, Device, device_label
+from xknxeditor.app.plugins.project.carel.strings import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.carry_over import (
     ObjectSettings,
     matching_object,
 )
@@ -30,7 +30,7 @@ from xknxeditor.vendor.carel.blob import (
 from xknxeditor.vendor.carel.files import description, parse_2cf, parse_2ct
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_providers import NativeObject
+    from xknxeditor.app.plugin_providers import NativeObject
     from xknxeditor.prod.parser_v2.application_indexer import ApplicationIndexer
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
 
@@ -151,7 +151,7 @@ def _object_of(device: Device, number: int) -> ComObject | None:
 
 
 def _language() -> str:
-    from editor_gui.languages import product_text_languages
+    from xknxeditor.app.languages import product_text_languages
 
     parts = product_text_languages().split("-")
     return (parts[1] if len(parts) > 1 else parts[0]).upper()
@@ -401,7 +401,7 @@ class CarelMixin(Declared):
     ) -> dict[str, tuple[NativeObject, tuple[str, ...]]]:
         """Each datapoint's group object as the configuration tool sets it up, with what tells
         the datapoint from another one, by reference."""
-        from editor_gui.plugin_providers import NativeObject
+        from xknxeditor.app.plugin_providers import NativeObject
 
         found: dict[str, tuple[NativeObject, tuple[str, ...]]] = {}
         for point in self.carel(device.node_id).datapoints:

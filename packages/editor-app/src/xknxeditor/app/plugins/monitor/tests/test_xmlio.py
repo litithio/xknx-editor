@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.connection.busmonitor import build_busmon_ind, encode_tp1
-from editor_gui.plugins.monitor.records import Mode, MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.xmlio import (
+from xknxeditor.app.plugins.connection.busmonitor import build_busmon_ind, encode_tp1
+from xknxeditor.app.plugins.monitor.records import Mode, MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.xmlio import (
     export_xml,
     format_timestamp,
     import_xml,

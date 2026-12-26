@@ -14,8 +14,11 @@ from typing import Any
 import pytest
 from sqlalchemy.engine import Engine
 
-from editor_gui.plugins.project.service import BuildCancelled
-from editor_gui.plugins.project.tests.test_device_snapshots import _project, _service
+from xknxeditor.app.plugins.project.service import BuildCancelled
+from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+    _project,
+    _service,
+)
 from xknxeditor.prod import Application
 from xknxeditor.prod import application as residency
 from xknxeditor.prod.gc_pause import (

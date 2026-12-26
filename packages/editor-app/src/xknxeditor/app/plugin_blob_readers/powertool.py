@@ -1,8 +1,8 @@
 """Present the native push-button function and dependent parameter tree."""
 
-from editor_gui.languages import plugin_language
-from editor_gui.plugin_params import PluginParameter, PluginSectionView
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.languages import plugin_language
+from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.vendor.powertool import BLOB_NAME
 from xknxeditor.vendor.powertool.family import FamilyConfig
 from xknxeditor.vendor.powertool.model import (

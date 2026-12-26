@@ -7,19 +7,19 @@ from collections.abc import (
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     revision_cached,
 )
-from editor_gui.plugin_providers import native_blob_names
-from editor_gui.plugins.project.group_address_files import (
+from xknxeditor.app.plugin_providers import native_blob_names
+from xknxeditor.app.plugins.project.group_address_files import (
     GroupAddressImport,
     csv_headings,
     explaining_csv,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
 from xknxeditor.proj.core.addressing import (
@@ -565,7 +565,7 @@ class GroupAddressesMixin(Declared):
     @contextlib.contextmanager
     def _native_group_edit(self) -> Generator[None]:
         """Keep embedded address records in the same undo step as project addresses."""
-        from editor_gui.plugin_providers import (
+        from xknxeditor.app.plugin_providers import (
             NativeGroupProvider,
             provider_for,
             providers,

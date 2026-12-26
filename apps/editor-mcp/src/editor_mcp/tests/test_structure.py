@@ -9,12 +9,13 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from editor_gui.plugins.project.tests.test_extended_copy_preview import add_supply
 from fastmcp import Client
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as PROJECT_S
-from editor_gui.plugins.project.tests.test_extended_copy_preview import add_supply
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from xknxeditor.app.plugins.project.messages import S as PROJECT_S
 from xknxeditor.dali import DaliBusState
 from xknxeditor.dali.model import (
     GROUP_SINGLE,
@@ -28,8 +29,6 @@ from xknxeditor.dali.model import (
 from xknxeditor.download.errors import MasterResetRefused, RestartUnconfirmed
 from xknxeditor.download.master_reset import MasterResetResult
 from xknxeditor.proj.core.medium import MEDIUM_RF, MEDIUM_TP
-
-from .test_server import _FIXTURE, _build, _build_ctx, _data
 
 _needs_fixture = pytest.mark.skipif(
     not _FIXTURE.exists(), reason="knxprod fixture missing"
@@ -613,7 +612,7 @@ async def test_dali_commissioning_of_a_gateway(
 
         return True
 
-    monkeypatch.setattr("editor_gui.programming_dali.persist_dali_backup", persist)
+    monkeypatch.setattr("xknxeditor.app.programming_dali.persist_dali_backup", persist)
 
     async with Client(mcp) as client:
         await _error(
@@ -766,7 +765,7 @@ async def test_restart_reset_and_dali_run_in_the_operations_queue(
     as started by an MCP client) and return its result; nothing goes to the bus directly."""
     import asyncio
 
-    from editor_gui.plugins.project.program_queue import (
+    from xknxeditor.app.plugins.project.program_queue import (
         ORIGIN_MCP,
         OperationState,
         QueueItem,

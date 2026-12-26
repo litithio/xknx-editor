@@ -6,14 +6,13 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.languages import set_product_language
 from editor_gui.plugins.catalog.tests.test_search_words import PRODUCTS
 from editor_gui.plugins.catalog.tests.test_translated_names import product_file
-from editor_gui.plugins.mcp.server import build_server
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.languages import set_product_language
 
 
 @pytest.fixture

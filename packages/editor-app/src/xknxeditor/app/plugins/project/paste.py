@@ -17,10 +17,10 @@ from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Literal
 
-from editor_gui.plugins.project.extended_copy import device_order
-from editor_gui.plugins.project.medium_text import medium_error_text
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.space_text import space_error_text
+from xknxeditor.app.plugins.project.extended_copy import device_order
+from xknxeditor.app.plugins.project.medium_text import medium_error_text
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.space_text import space_error_text
 from xknxeditor.proj import ProjectService as CoreService
 from xknxeditor.proj.core.addressing import GroupAddressStyle, format_ga
 from xknxeditor.proj.core.coupler_rules import PlacementRules
@@ -54,7 +54,7 @@ from xknxeditor.proj.models import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.extended_copy import ExtendedCopyPlan, GroupRef
+    from xknxeditor.app.plugins.project.extended_copy import ExtendedCopyPlan, GroupRef
 
 # What is pasted, and where (``None``: the top of the Buildings, Trades or Group Addresses).
 PasteKind = Literal[
@@ -670,7 +670,7 @@ class Paster:
         gas: dict[int, int],
     ) -> list[int]:
         """The ids of the copies of the elements ``plan`` copies."""
-        from editor_gui.plugins.project.extended_copy import SourceKind
+        from xknxeditor.app.plugins.project.extended_copy import SourceKind
 
         kind = plan.source
         if kind is SourceKind.DEVICES:

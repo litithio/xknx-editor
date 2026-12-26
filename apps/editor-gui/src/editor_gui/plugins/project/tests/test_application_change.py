@@ -11,19 +11,19 @@ from typing import Any, cast
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.catalog.tests.test_delete_product import _fixture
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.application_update import (
+from editor_gui.plugins.project.strings import S
+from editor_gui.plugins.project.ui import configure
+from editor_gui.plugins.project.ui.configure import ConfigurePanel, change_loss_lines
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.application_update import (
     ApplicationChangeLoss,
     changed_parameters,
     channel_names,
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.ui import configure
-from editor_gui.plugins.project.ui.configure import ConfigurePanel, change_loss_lines
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.prod.parser_v2.application_indexer import ApplicationIndexer
 from xknxeditor.proj.models import Parameter

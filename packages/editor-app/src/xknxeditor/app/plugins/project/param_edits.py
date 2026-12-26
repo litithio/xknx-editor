@@ -3,18 +3,18 @@
 from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
-from editor_gui.device import device_label
-from editor_gui.plugins.project.bulk_edits import BulkEdits
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service import (
+from xknxeditor.app.device import device_label
+from xknxeditor.app.plugins.project.bulk_edits import BulkEdits
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import (
     RemovedLink,
     rejection_text,
 )
 from xknxeditor.prod.baggage import Baggages
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugin_params import CollectionBinding
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugin_params import CollectionBinding
 
 
 # How many removed links the notice after a parameter edit lists.
@@ -37,7 +37,7 @@ class ParamEdits(BulkEdits):
         """Generic Add dispatcher. Picks the vendor-specific writer based on the active
         row's ref_id prefix (``siemens_blob:`` for N141/03 today). ``raise_on_error``: raise
         ``ValueError`` with the reason when it is refused."""
-        from editor_gui.plugin_blob_readers.siemens_dali.writer import (
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.writer import (
             EditError,
             add_item,
         )
@@ -91,7 +91,7 @@ class ParamEdits(BulkEdits):
         *,
         raise_on_error: bool = False,
     ) -> None:
-        from editor_gui.plugin_blob_readers.siemens_dali.writer import (
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.writer import (
             EditError,
             remove_item,
         )
@@ -151,7 +151,7 @@ class ParamEdits(BulkEdits):
         # BLOB-backed rows (Siemens N141 DCA plug-in state) take a dedicated write path:
         # locate the DeviceBinaryData entry, call the vendor writer, replace the compressed
         # payload. The standard set_param only knows ParameterRef ids.
-        from editor_gui.plugin_providers import handles_parameter
+        from xknxeditor.app.plugin_providers import handles_parameter
 
         if handles_parameter(device, param_id):
             try:
@@ -204,7 +204,7 @@ class ParamEdits(BulkEdits):
             with self._api.project.collect_removed_links() as removed:
                 self._api.project.set_param(device, param_id, new_value)
         except ValueError as exc:
-            from editor_gui.native_pages import NativeConfirmationRequired
+            from xknxeditor.app.native_pages import NativeConfirmationRequired
 
             if isinstance(exc, NativeConfirmationRequired) or raise_on_error:
                 raise
@@ -240,7 +240,7 @@ class ParamEdits(BulkEdits):
         *,
         raise_on_error: bool = False,
     ) -> None:
-        from editor_gui.plugin_blob_readers.siemens_dali.writer import (
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.writer import (
             EditError,
             apply_edit,
         )
@@ -294,7 +294,7 @@ class ParamEdits(BulkEdits):
         device's BinaryData. The blob name is encoded in ``ref_id``
         (``dali_backup:<name>:<container>:<index>:<attr>``) so a two-channel gateway routes to
         the right blob."""
-        from editor_gui.plugin_blob_readers.dali_backup import apply_edit
+        from xknxeditor.app.plugin_blob_readers.dali_backup import apply_edit
 
         parts = ref_id.split(":")
         # Top-level refs have 5 parts, nested-leaf refs (scene item / effect step / template
@@ -321,7 +321,7 @@ class ParamEdits(BulkEdits):
                 blob=blob_name,
             )
             return
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro, gc16
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro, gc16
 
         if blob_name == e64pro.BACKUP_NAME and e64pro.supports(device):
             edit = e64pro.edit_from_ref(bytes(entry.data), ref_id, new_value)
@@ -354,7 +354,7 @@ class ParamEdits(BulkEdits):
         device has no config yet (e.g. an MCP edit before any GUI setup), a default is seeded
         in memory so only a successful change is persisted.
         """
-        from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME, apply_edit
+        from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME, apply_edit
 
         device = self._api.project.find_device_by_node_id(device.node_id) or device
         current = self._api.project.device_binary_data(device, BLOB_NAME)
@@ -402,7 +402,7 @@ class ParamEdits(BulkEdits):
                     device, param_id, new_value
                 )
         except ValueError as exc:
-            from editor_gui.native_pages import NativeConfirmationRequired
+            from xknxeditor.app.native_pages import NativeConfirmationRequired
 
             if isinstance(exc, NativeConfirmationRequired):
                 raise
@@ -484,7 +484,7 @@ class ParamEdits(BulkEdits):
     ) -> str:
         """Why a change of plug-in settings was refused, for the user. An error that names a part
         of the stored data (``ref_id``) means that this does not fit the change."""
-        from editor_gui.plugin_blob_readers.siemens_dali.writer import EditError
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.writer import EditError
 
         if isinstance(error, EditError) and error.reason is not None:
             return error.reason

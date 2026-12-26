@@ -17,25 +17,25 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from editor_gui import export_snapshot, settings
 from editor_gui.app import knxproj_export
-from editor_gui.concurrency import MainThreadExecutor
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.home_assistant.tests.test_project_model_integration import (
+from editor_gui.strings import S
+from editor_gui.tests.app_patch import patch_app_global
+from xknxeditor.app import export_snapshot, settings
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.integrations.home_assistant.tests.test_project_model_integration import (
     _activate_tree_objects,  # pyright: ignore[reportPrivateUsage]
     _import,  # pyright: ignore[reportPrivateUsage]
     _reopen,  # pyright: ignore[reportPrivateUsage]
     _with_allocator_application,  # pyright: ignore[reportPrivateUsage]
     _with_tree_application,  # pyright: ignore[reportPrivateUsage]
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._replaced_file import (
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._replaced_file import (
     HOW,
     not_on_windows,
     take_file,
 )
-from editor_gui.strings import S
-from editor_gui.tests.app_patch import patch_app_global
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI
 from xknxeditor.proj import ExportInputs
 from xknxeditor.proj.core import export_inputs

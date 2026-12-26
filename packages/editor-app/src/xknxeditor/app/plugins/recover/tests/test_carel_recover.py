@@ -10,17 +10,17 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.service_mixins.carel import parameter_keys
-from editor_gui.plugins.project.tests.test_carel import imported
-from editor_gui.plugins.project.tests.test_smarttouch import project_with
-from editor_gui.plugins.recover import carel
-from editor_gui.plugins.recover.service import _search_hooks
-from editor_gui.plugins.recover.tests.test_smarttouch_recover import (
+from packages.vendor.tests.carel_fixtures import OBJECTS, product, synthetic
+from xknxeditor.app.plugins.project.service_mixins.carel import parameter_keys
+from xknxeditor.app.plugins.project.tests.test_carel import imported
+from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
+from xknxeditor.app.plugins.recover import carel
+from xknxeditor.app.plugins.recover.service import _search_hooks
+from xknxeditor.app.plugins.recover.tests.test_smarttouch_recover import (
     FakeDevice,
     _add,
     _read_back,
 )
-from packages.vendor.tests.carel_fixtures import OBJECTS, product, synthetic
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI
 from xknxeditor.recover.tables_decode import DecodedGroupObject, DecodedLink
 from xknxeditor.vendor.carel import gateway, rules

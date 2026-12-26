@@ -10,13 +10,13 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.cache import cache_size, clear_cache
-from editor_gui.plugins.mcp.context import McpContext, make_tool
+from editor_mcp.context import McpContext, make_tool
+from xknxeditor.app.cache import cache_size, clear_cache
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.settings_model import Setting, SettingsModel, SettingsPage
+    from xknxeditor.app.settings_model import Setting, SettingsModel, SettingsPage
 
 
 def _entry(page: SettingsPage, setting: Setting) -> dict[str, Any]:

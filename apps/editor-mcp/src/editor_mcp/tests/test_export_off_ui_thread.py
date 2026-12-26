@@ -16,34 +16,33 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
-
-from editor_gui import running_tasks
-from editor_gui.concurrency import MainThreadExecutor
-from editor_gui.plugins.home_assistant.tests.test_project_model_integration import (
-    _activate_tree_objects,  # pyright: ignore[reportPrivateUsage]
-    _with_allocator_application,  # pyright: ignore[reportPrivateUsage]
-    _with_tree_application,  # pyright: ignore[reportPrivateUsage]
-)
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.knxproj_manufacturer import catalog_export_sources
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._replaced_file import (
-    HOW,
-    not_on_windows,
-    take_file,
-)
 from editor_gui.tests.test_export_evaluation import (
     _content,  # pyright: ignore[reportPrivateUsage]
     _device,  # pyright: ignore[reportPrivateUsage]
 )
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
+
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app import running_tasks
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.integrations.home_assistant.tests.test_project_model_integration import (
+    _activate_tree_objects,  # pyright: ignore[reportPrivateUsage]
+    _with_allocator_application,  # pyright: ignore[reportPrivateUsage]
+    _with_tree_application,  # pyright: ignore[reportPrivateUsage]
+)
+from xknxeditor.app.plugins.project.knxproj_manufacturer import catalog_export_sources
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._replaced_file import (
+    HOW,
+    not_on_windows,
+    take_file,
+)
 from xknxeditor.proj.core import export_inputs
 from xknxeditor.proj.core.knxproj_export import export_knxproj
-
-from .test_server import _build_ctx, _data
 
 # pyright: reportPrivateUsage=false
 
@@ -495,9 +494,7 @@ async def test_a_product_file_missing_before_the_export_does_not_fail_it(
     editor: _Editor, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The project has the product data itself, for this format."""
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.project.export_schema", lambda: "20"
-    )
+    monkeypatch.setattr("editor_mcp.tools.project.export_schema", lambda: "20")
     async with editor.client() as client:
         await editor.start(client, TOOLS[0], "before")
         ref = sorted(editor.project.program_refs())[0]

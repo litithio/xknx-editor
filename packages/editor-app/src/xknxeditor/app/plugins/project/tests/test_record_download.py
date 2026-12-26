@@ -9,8 +9,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from editor_gui.device_info import serial_to_project
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.download import DownloadResult
 
 
@@ -207,7 +207,7 @@ _OTHER = b"\x00\xfa\x01\x02\x03\x05"
 @pytest.fixture
 def loaded(tmp_path: Path) -> Iterator[tuple[ProjectService, Any]]:
     """A project with a device that was downloaded completely."""
-    from editor_gui.plugins.catalog.tests.test_delete_product import (
+    from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
         _project_with_device,
     )
 
@@ -261,7 +261,7 @@ def test_a_serial_number_taken_over_is_that_of_another_device(
     attempt, which then finds the serial number it expects."""
     from types import SimpleNamespace
 
-    from editor_gui.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
 
     service, device = loaded
     node = device.node_id
@@ -327,7 +327,7 @@ def test_an_unload_by_a_factory_reset_keeps_the_keys_until_it_is_confirmed(
 ) -> None:
     from types import SimpleNamespace
 
-    from editor_gui.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
     from xknxeditor.download.download import DownloadResult
     from xknxeditor.proj.core.fdsk import Fdsk
 
@@ -540,7 +540,7 @@ def test_the_tool_key_of_a_replacement_stays_with_its_serial_number(
     key it wrote is noted after that number."""
     from types import SimpleNamespace
 
-    from editor_gui.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
     from xknxeditor.download.download import DownloadResult
 
     service, device = loaded
@@ -581,8 +581,8 @@ def test_a_download_that_did_not_end_well_never_shows_as_loaded(
     from concurrent.futures import Future
     from unittest.mock import Mock
 
-    from editor_gui.plugins.base import PluginAPI
-    from editor_gui.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.base import PluginAPI
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
     from xknxeditor.download.errors import PartialDownloadError
     from xknxeditor.download.scope import DownloadScope
 

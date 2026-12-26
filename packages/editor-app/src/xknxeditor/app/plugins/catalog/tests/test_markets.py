@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from editor_gui.plugins.catalog.online_catalog import (
+from xknxeditor.app.plugins.catalog.online_catalog import (
     _INDEX_FORMAT,
     OnlineCatalogClient,
     parse_catalog_items,
@@ -59,7 +59,7 @@ def test_market_names_in_the_wanted_language() -> None:
 def test_the_index_cache_keeps_the_markets(tmp_path: Path, monkeypatch) -> None:
     client = OnlineCatalogClient(tmp_path)
     monkeypatch.setattr(
-        "editor_gui.plugins.catalog.online_catalog._http_get",
+        "xknxeditor.app.plugins.catalog.online_catalog._http_get",
         lambda url: (
             b'<ArrayOfunsignedShort xmlns="http://schemas.microsoft.com/2003/10/'
             b'Serialization/Arrays"><unsignedShort>7</unsignedShort></ArrayOfunsignedShort>'
@@ -101,7 +101,7 @@ def test_a_refresh_fetches_manufacturers_cached_without_markets(
     test_an_index_cached_without_markets_reports_them_unknown(tmp_path)
     client = OnlineCatalogClient(tmp_path)
     monkeypatch.setattr(
-        "editor_gui.plugins.catalog.online_catalog._http_get",
+        "xknxeditor.app.plugins.catalog.online_catalog._http_get",
         lambda url: (
             b'<ArrayOfunsignedShort xmlns="http://schemas.microsoft.com/2003/10/'
             b'Serialization/Arrays"><unsignedShort>7</unsignedShort></ArrayOfunsignedShort>'

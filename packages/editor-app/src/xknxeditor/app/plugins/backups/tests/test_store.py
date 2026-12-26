@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.backups.store import (
+from xknxeditor.app.plugins.backups.store import (
     FORMAT,
     INFO_NAME,
     KIND_CLOSE,
@@ -35,7 +35,7 @@ from editor_gui.plugins.backups.store import (
     snapshot,
     write_backup,
 )
-from editor_gui.plugins.project.tests._damage import undecodable_schema
+from xknxeditor.app.plugins.project.tests._damage import undecodable_schema
 from xknxeditor.proj import ProjectService
 
 _NOW = datetime(2026, 10, 27, 12, 0, tzinfo=UTC)

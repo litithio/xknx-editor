@@ -14,9 +14,10 @@ from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
-from editor_gui import plugin_params
-from editor_gui.device import Device
-from editor_gui.plugin_params import (
+
+from xknxeditor.app import plugin_params
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugin_params import (
     _MAPPINGS_DIR,
     _enum_choices,
     _load_mapping,
@@ -27,7 +28,6 @@ from editor_gui.plugin_params import (
     mapping_for,
     mapping_for_device,
 )
-
 from xknxeditor.namespaces.intermediate import ParameterInstanceRef
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.prod.application import Application
@@ -346,8 +346,7 @@ def test_module_text_args_empty_when_no_instances() -> None:
     ],
 )
 def test_triton_mapping_matches_only_lcd_apps(app_id: str) -> None:
-    from editor_gui.plugin_params import mapping_for
-
+    from xknxeditor.app.plugin_params import mapping_for
     from xknxeditor.vendor.triton import device_type_from_app_id
 
     mapping = mapping_for(app_id)
@@ -366,8 +365,7 @@ def test_triton_mapping_matches_only_lcd_apps(app_id: str) -> None:
     ],
 )
 def test_triton_mapping_does_not_claim_other_apps(app_id: str) -> None:
-    from editor_gui.plugin_params import mapping_for
-
+    from xknxeditor.app.plugin_params import mapping_for
     from xknxeditor.vendor.triton import device_type_from_app_id
 
     mapping = mapping_for(app_id)

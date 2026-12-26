@@ -24,8 +24,12 @@ from typing import Any, Final
 
 from xknx.exceptions import CommunicationError
 
-from .const import HID_REPORT_LENGTH
-from .control_pipe import ControlPipe, WriteTimeout, open_control_pipe
+from xknxeditor.app.plugins.connection.xknx_usb.const import HID_REPORT_LENGTH
+from xknxeditor.app.plugins.connection.xknx_usb.control_pipe import (
+    ControlPipe,
+    WriteTimeout,
+    open_control_pipe,
+)
 
 logger = logging.getLogger("xknx.log")
 raw_socket_logger = logging.getLogger("xknx.raw_socket")

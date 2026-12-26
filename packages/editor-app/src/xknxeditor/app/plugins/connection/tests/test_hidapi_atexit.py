@@ -8,8 +8,8 @@ import sys
 import types
 import weakref
 
-from editor_gui.plugins.connection import usb as usb_mod
-from editor_gui.plugins.connection.usb import (
+from xknxeditor.app.plugins.connection import usb as usb_mod
+from xknxeditor.app.plugins.connection.usb import (
     cancel_hidapi_atexit,
     search_usb_interfaces,
 )

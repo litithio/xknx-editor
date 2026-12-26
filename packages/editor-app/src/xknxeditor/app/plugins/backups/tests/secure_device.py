@@ -6,7 +6,7 @@ import base64
 from datetime import UTC, datetime
 from pathlib import Path
 
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj import ProjectService as CoreProjectService
 
 PASSWORD = "secret"

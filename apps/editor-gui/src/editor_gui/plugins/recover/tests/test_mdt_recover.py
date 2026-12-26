@@ -5,12 +5,12 @@ import pytest
 from xknx.profile.const import ResourceObjectType
 
 from editor_gui.plugins.project.tests import test_mdt_dca
-from editor_gui.plugins.recover.mdt import (
+from xknxeditor.app.plugins.recover.mdt import (
     addin_reader,
     editable_parameter_refs,
     parameter_candidates,
 )
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 from xknxeditor.download import build_image
 from xknxeditor.download.tables import Association
 from xknxeditor.recover import (
@@ -223,7 +223,7 @@ def test_reader_is_selected_only_for_registered_symbol_applications():
 
 
 async def test_read_failure_is_visible_and_never_a_result(monkeypatch):
-    import editor_gui.plugins.recover.service as module
+    import xknxeditor.app.plugins.recover.service as module
 
     async def fail(*args, **kwargs):
         assert kwargs["addin_read"] is not None
@@ -253,10 +253,10 @@ async def test_read_failure_is_visible_and_never_a_result(monkeypatch):
 def test_visucontrol_recovers_blobs_and_objects_from_full_image(tmp_path):
     from pathlib import Path
 
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.vendor.mdt.visucontrol import Configuration
 
     root = Path(__file__).resolve().parents[7] / ".references/mdtdca"

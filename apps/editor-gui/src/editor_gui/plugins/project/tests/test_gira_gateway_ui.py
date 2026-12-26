@@ -7,15 +7,15 @@ from unittest.mock import ANY, AsyncMock, Mock
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.gira_gateway import configuration, export_xml
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.gira_gateway_ui_helpers import render
 from editor_gui.plugins.project.tests.gira_gateway_ui_helpers import window as window
 from editor_gui.plugins.project.tests.test_gira_gateway import add_device, ref
 from editor_gui.plugins.project.tests.test_gira_gateway import project as project
 from editor_gui.plugins.project.ui import gira_gateway as ui
+from xknxeditor.app.gira_gateway import configuration, export_xml
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.dali.gira_gateway_model import GiraGatewayEcg, GiraGatewaySceneValue
 
 

@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui import myknx_oauth, signing_key, trace_key
-from editor_gui.plugins.mcp.context import McpContext, make_tool
+from editor_mcp.context import McpContext, make_tool
+from xknxeditor.app import myknx_oauth, signing_key, trace_key
 from xknxeditor.proj import (
     KeyExtractionError,
     extract_converter_key,

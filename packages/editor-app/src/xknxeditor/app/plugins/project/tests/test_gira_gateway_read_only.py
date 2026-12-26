@@ -9,12 +9,12 @@ from typing import Any
 import pytest
 from xknx.telegram.apci import PropertyValueRead
 
-from editor_gui.plugins.connection.write_guard import BusWritesBlocked
-from editor_gui.plugins.project.tests.test_online_runner_ends import (
+from xknxeditor.app.plugins.connection.write_guard import BusWritesBlocked
+from xknxeditor.app.plugins.project.tests.test_online_runner_ends import (
     _Connection,
     _Device,
 )
-from editor_gui.programming_dali import run_gira_dali_operation
+from xknxeditor.app.programming_dali import run_gira_dali_operation
 from xknxeditor.dali.gira_gateway import GiraGateway, GiraGatewayBusState
 from xknxeditor.dali.profiles import (
     GIRA_TW,

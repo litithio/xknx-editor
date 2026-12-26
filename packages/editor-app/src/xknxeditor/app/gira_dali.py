@@ -2,7 +2,7 @@
 
 Decodes a device's saved ``IBN.*`` parameters into :class:`~xknxeditor.dali.gira.GiraDaliProjectLine`,
 computes parameter edits needed to sync a bus snapshot back to the project, and persists those
-edits as one atomic undo step via :class:`~editor_gui.plugins.project.service.ProjectService`.
+edits as one atomic undo step via :class:`~xknxeditor.app.plugins.project.service.ProjectService`.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from enum import IntEnum
 from typing import TYPE_CHECKING, Any, Literal, cast
 
-from editor_gui.identifying import Identifies, Stop
+from xknxeditor.app.identifying import Identifies, Stop
 from xknxeditor.dali.gira import (
     MAX_CONTROL_DEVICES_PER_LINE,
     MAX_ECG_PER_LINE,
@@ -41,13 +41,13 @@ from xknxeditor.dali.gira_test import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.messages import ProjectMessages
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.messages import ProjectMessages
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 def _strings() -> ProjectMessages:
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     return S
 

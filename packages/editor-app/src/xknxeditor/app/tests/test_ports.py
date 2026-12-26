@@ -8,7 +8,7 @@ from collections.abc import Iterator
 
 import pytest
 
-from editor_gui.ports import bind_port
+from xknxeditor.app.ports import bind_port
 
 
 @pytest.fixture

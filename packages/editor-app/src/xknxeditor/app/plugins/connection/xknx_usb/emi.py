@@ -16,7 +16,7 @@ from typing import Final
 from xknx.cemi.const import CEMIMessageCode
 from xknx.exceptions import ConversionError
 
-from .const import EMIID
+from xknxeditor.app.plugins.connection.xknx_usb.const import EMIID
 
 # cEMI additional information types - KNX v01.04.02 - External Message Interface 03.06.03 - §4.1.4.3
 _CEMI_BUSMONITOR_STATUS_INFO: Final = 0x03

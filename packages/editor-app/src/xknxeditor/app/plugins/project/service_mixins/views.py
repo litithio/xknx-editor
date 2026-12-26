@@ -2,10 +2,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, NamedTuple
 
-from editor_gui.plugins.project.service_mixins.carry_over import (
+from xknxeditor.app.plugins.project.service_mixins.carry_over import (
     ObjectSettings,
 )
-from editor_gui.plugins.project.service_mixins.plugin_copy import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_copy import (
     PluginData,
 )
 

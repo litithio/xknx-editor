@@ -13,22 +13,22 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.tests.test_smarttouch import (
+from editor_gui.plugins.project.ui import smarttouch as ui
+from editor_gui.plugins.project.ui.smarttouch import SmartTouchPanel
+from editor_gui.widgets.tests._tree_input import input_context
+from editor_gui.widgets.tests.screen import Screen
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_smarttouch import (
     blob,
     current,
     stored_values,
     values,
 )
-from editor_gui.plugins.project.tests.test_smarttouch_toolbar import (
+from xknxeditor.app.plugins.project.tests.test_smarttouch_toolbar import (
     APP_OBJECT,
     objects_xml,
 )
-from editor_gui.plugins.project.ui import smarttouch as ui
-from editor_gui.plugins.project.ui.smarttouch import SmartTouchPanel
-from editor_gui.widgets.tests._tree_input import input_context
-from editor_gui.widgets.tests.screen import Screen
 from xknxeditor.prod import Application, parse_application_xml
 from xknxeditor.vendor.smarttouch import ROOT
 

@@ -8,17 +8,7 @@ from functools import cache
 
 import pytest
 
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.smarttouch import is_smarttouch
 from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.tests.test_smarttouch import (
-    blob,
-    current,
-    expected_blob,
-    latest_label,
-    project_with,
-    touch,
-)
 from editor_gui.plugins.project.tests.test_smarttouch_panel import (
     Clicks,
     draw,
@@ -26,6 +16,16 @@ from editor_gui.plugins.project.tests.test_smarttouch_panel import (
 )
 from editor_gui.plugins.project.ui.smarttouch import SmartTouchPanel
 from packages.vendor.tests.smarttouch_fixtures import fixture_path
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.smarttouch import is_smarttouch
+from xknxeditor.app.plugins.project.tests.test_smarttouch import (
+    blob,
+    current,
+    expected_blob,
+    latest_label,
+    project_with,
+    touch,
+)
 from xknxeditor.prod import Application, parse_application_xml
 from xknxeditor.vendor.smarttouch.blob import read_project_data
 

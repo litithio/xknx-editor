@@ -7,7 +7,7 @@ Secure key writes, DALI commands and MCP tools alike):
 - the CEMI handler (``DiagnosticCEMIHandler.send_telegram``) checks each telegram before it is
   turned into a frame, and so before KNX Data Secure encrypts it (xknx's group Data Secure and
   the download's Tool Key session alike): reads of secured devices keep working;
-- the observable interfaces' ``send_cemi`` (:mod:`editor_gui.plugins.connection.interface`)
+- the observable interfaces' ``send_cemi`` (:mod:`xknxeditor.app.plugins.connection.interface`)
   check every frame that did not come through that handler: frames sent as they are (the Group
   Monitor's, a replay, raw frames from MCP) and requests to the interface itself. A Data Secure
   frame sent that way cannot be looked into and counts as a write.

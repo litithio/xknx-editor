@@ -6,12 +6,12 @@ from dataclasses import replace
 
 import pytest
 
-from editor_gui.plugins.catalog.online_catalog import (
+from editor_gui.plugins.catalog.strings import S
+from editor_gui.plugins.catalog.ui.panel import CatalogPanel
+from xknxeditor.app.plugins.catalog.online_catalog import (
     OnlineCatalogItem,
     search_index,
 )
-from editor_gui.plugins.catalog.strings import S
-from editor_gui.plugins.catalog.ui.panel import CatalogPanel
 
 from .online_rows import _rows
 from .test_local_rows import _product

@@ -6,9 +6,12 @@ from concurrent.futures import Future
 from types import SimpleNamespace
 from typing import Any, cast
 
-from editor_gui.device import Device
-from editor_gui.plugins.project.compare_match import compare_mismatch, matching_devices
-from editor_gui.plugins.project.program_queue import (
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.project.compare_match import (
+    compare_mismatch,
+    matching_devices,
+)
+from xknxeditor.app.plugins.project.program_queue import (
     OperationState,
     ProgramQueue,
     QueueItem,

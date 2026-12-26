@@ -12,10 +12,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
 from editor_gui.plugins.keyring.tests.rings import (
     PASSWORD,
     PROJECT,
@@ -23,13 +19,18 @@ from editor_gui.plugins.keyring.tests.rings import (
     secrets_in,
     write_keyring,
 )
-from editor_gui.plugins.logger.service import log_text
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.service import ProjectService
+from fastmcp import Client
+
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.logger.service import log_text
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.datasecure import load_and_decrypt
 from xknxeditor.proj.core.fdsk import Fdsk
-
-from .test_server import _build_ctx
 
 _NOTHING = {"loaded": False, "path": None, "project": None}
 

@@ -15,26 +15,26 @@ from xknx import XKNX
 from xknx.io.connection import ConnectionType
 
 from editor_gui.plugins.connection import plugin as plugin_module
-from editor_gui.plugins.connection import service as service_module
-from editor_gui.plugins.connection import usb as usb_module
-from editor_gui.plugins.connection.service import (
+from editor_gui.plugins.connection.strings import S
+from editor_gui.strings import S as app_strings
+from xknxeditor.app.plugins.connection import service as service_module
+from xknxeditor.app.plugins.connection import usb as usb_module
+from xknxeditor.app.plugins.connection.service import (
     BusmonitorState,
     ConnectionService,
     ConnectionState,
 )
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.connection.strings import S
-from editor_gui.plugins.connection.usb import UsbTarget
-from editor_gui.plugins.connection.xknx_server import KNXIPTunnellingServer
-from editor_gui.plugins.connection.xknx_usb.const import (
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.connection.tests.conftest import FakeHIDModule, until
+from xknxeditor.app.plugins.connection.tests.server.conftest import FakeInterface
+from xknxeditor.app.plugins.connection.usb import UsbTarget
+from xknxeditor.app.plugins.connection.xknx_server import KNXIPTunnellingServer
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     DeviceFeature,
     DeviceFeatureService,
 )
-from editor_gui.plugins.connection.xknx_usb.frame import device_feature_frame
-from editor_gui.strings import S as app_strings
+from xknxeditor.app.plugins.connection.xknx_usb.frame import device_feature_frame
 
-from .conftest import FakeHIDModule, until
-from .server.conftest import FakeInterface
 from .test_usb_connection import _DEVICE, _plugin
 
 _LOST = app_strings.WEB_RECONNECTING

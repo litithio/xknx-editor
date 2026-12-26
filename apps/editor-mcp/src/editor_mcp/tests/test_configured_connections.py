@@ -8,15 +8,14 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.connection.configured import (
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.connection.configured import (
     ConfiguredConnection,
     export_xml,
 )
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx, _data
+from xknxeditor.app.plugins.connection.session import ConnectionSession
 
 
 def _ctx(tmp_path: Path) -> tuple[McpContext, list[int]]:

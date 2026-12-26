@@ -13,9 +13,9 @@ from functools import cached_property, partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.concurrency import io_guarded
-from editor_gui.languages import product_language, product_text_languages
-from editor_gui.plugins.catalog.filters import OnlineFilters
+from xknxeditor.app.concurrency import io_guarded
+from xknxeditor.app.languages import product_language, product_text_languages
+from xknxeditor.app.plugins.catalog.filters import OnlineFilters
 from xknxeditor.prod import Application
 from xknxeditor.prod.application import ApplicationSource
 
@@ -27,8 +27,8 @@ _CATALOG_SETTINGS = "catalog"
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection
 
-    from editor_gui.plugins.catalog.alternative import AlternativeCatalogClient
-    from editor_gui.plugins.catalog.online_catalog import (
+    from xknxeditor.app.plugins.catalog.alternative import AlternativeCatalogClient
+    from xknxeditor.app.plugins.catalog.online_catalog import (
         OnlineCatalogClient,
         OnlineCatalogItem,
         OnlineIndexStatus,
@@ -81,7 +81,7 @@ _entered_vd_passwords: list[str] = []
 
 def stored_vd_passwords() -> list[bytes]:
     """Product-database passwords that opened a file before, kept in the catalog settings."""
-    from editor_gui.settings import load_settings
+    from xknxeditor.app.settings import load_settings
 
     raw = load_settings(_CATALOG_SETTINGS).get("vd_passwords", [])
     return [p.encode() for p in _stored_strings(raw)]
@@ -97,7 +97,7 @@ def use_vd_password(password: str) -> None:
 def _store_entered_vd_password(password: bytes) -> None:
     """Store ``password``, which opened a product database, in the catalog settings for later
     imports, unless it was not entered (stored already, or built in)."""
-    from editor_gui.settings import load_settings, save_settings
+    from xknxeditor.app.settings import load_settings, save_settings
 
     # A built-in password need not be UTF-8.
     entered = next((p for p in _entered_vd_passwords if p.encode() == password), None)
@@ -166,7 +166,7 @@ def _as_knxprod(
         return data  # the loader reports the broken archive
     if not holds_vd_dump(names):
         return data
-    from editor_gui.master_data import master_xml_bytes
+    from xknxeditor.app.master_data import master_xml_bytes
 
     master = master_xml_bytes()
     if master is None:
@@ -190,7 +190,7 @@ def _as_knxprod(
 def _forget_stored_language() -> None:
     """Remove the download language earlier versions let the user choose and stored: the
     editor's language decides it now. Its file goes when nothing else is in it."""
-    from editor_gui.settings import config_dir, load_settings, save_settings
+    from xknxeditor.app.settings import config_dir, load_settings, save_settings
 
     data = load_settings(_CATALOG_SETTINGS)
     if "language" not in data:
@@ -211,7 +211,7 @@ def _capability_name(value: object) -> str | None:
 
 
 def _unusable_text(error: CatalogUnusableError) -> str:
-    from editor_gui.messages import S
+    from xknxeditor.app.messages import S
 
     return S.CATALOG_NOT_USABLE_NOW.format(error=error.detail)
 
@@ -225,7 +225,7 @@ class CatalogService:
         *,
         snapshot_language: str | None = None,
     ) -> None:
-        from editor_gui.settings import SettingsProblem, report_problem
+        from xknxeditor.app.settings import SettingsProblem, report_problem
         from xknxeditor.catalog import CatalogService as _CatalogService
         from xknxeditor.catalog import CatalogUnusableError
 
@@ -291,7 +291,7 @@ class CatalogService:
     def tend(self) -> None:
         """Every frame, on the main thread: have the user told of a damaged catalog that was
         replaced, and fill the new one from the stored product files in the background."""
-        from editor_gui.settings import SettingsProblem, report_problem
+        from xknxeditor.app.settings import SettingsProblem, report_problem
         from xknxeditor.catalog import take_damaged
 
         for found in take_damaged():
@@ -321,8 +321,8 @@ class CatalogService:
             thread.join(timeout)
 
     def _start_filling(self) -> None:
-        from editor_gui import running_tasks
-        from editor_gui.messages import S
+        from xknxeditor.app import running_tasks
+        from xknxeditor.app.messages import S
 
         self._filling = running_tasks.start(
             S.FILLING_CATALOG,
@@ -358,8 +358,8 @@ class CatalogService:
     def _online_client(self) -> OnlineCatalogClient:
         """Manufacturer list from the KNX online catalog service (cached next to the db), named
         from the app's own master data."""
-        from editor_gui.master_data import master_xml_bytes
-        from editor_gui.plugins.catalog.online_catalog import OnlineCatalogClient
+        from xknxeditor.app.master_data import master_xml_bytes
+        from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogClient
 
         return OnlineCatalogClient(
             self._catalog_path.parent, master_xml=master_xml_bytes
@@ -372,7 +372,7 @@ class CatalogService:
 
     @cached_property
     def alternative(self) -> AlternativeCatalogClient:
-        from editor_gui.plugins.catalog.alternative import AlternativeCatalogClient
+        from xknxeditor.app.plugins.catalog.alternative import AlternativeCatalogClient
 
         return AlternativeCatalogClient(self._catalog_path.parent)
 
@@ -390,8 +390,8 @@ class CatalogService:
     def online_languages(self) -> list[str]:
         """The languages products are downloaded in (KNX language ids such as ``de-DE``): the
         preferred product language first, then the editor's languages."""
-        from editor_gui.i18n import get_locale
-        from editor_gui.plugins.catalog.online_catalog import download_languages
+        from xknxeditor.app.i18n import get_locale
+        from xknxeditor.app.plugins.catalog.online_catalog import download_languages
 
         if self._language:
             return [self._language]
@@ -777,7 +777,7 @@ class CatalogService:
     ) -> tuple[list[OnlineCatalogItem], int]:
         """Flat cross-manufacturer product search over the cached index, of the products the
         market and language filters show; (results, total)."""
-        from editor_gui.plugins.catalog.online_catalog import search_index
+        from xknxeditor.app.plugins.catalog.online_catalog import search_index
 
         index = self._online_client.cached_index()
         if not index:
@@ -803,7 +803,7 @@ class CatalogService:
         item that fails on its own, in the download or in the import, is logged with its id, given
         to ``on_failure`` and skipped, so the others still arrive; the error is raised only when
         none of the items arrived."""
-        from editor_gui.plugins.catalog.online_catalog import (
+        from xknxeditor.app.plugins.catalog.online_catalog import (
             OnlineCatalogHTTPError,
             with_variants,
         )

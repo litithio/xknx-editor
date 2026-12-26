@@ -18,10 +18,10 @@ from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.carry_over import (
+from xknxeditor.app.device import ComObject, Device
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.carry_over import (
     ObjectSettings,
     matching_object,
     shortfall_text,
@@ -35,12 +35,12 @@ from xknxeditor.proj.models import ComObject as ObjectRow
 from xknxeditor.vendor.smarttouch.blob import BLOB_NAME as SMARTTOUCH
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_providers import (
+    from xknxeditor.app.plugin_providers import (
         NativeGroupProvider,
         NativeObject,
         PluginProvider,
     )
-    from editor_gui.plugins.project.paste import Shortfall
+    from xknxeditor.app.plugins.project.paste import Shortfall
 
 __all__ = ["OnLost", "OwnSettings", "PluginCopyMixin", "PluginData", "not_copied_text"]
 
@@ -215,7 +215,7 @@ class PluginCopyMixin(Declared):
 
     def plugin_data(self, node_id: int) -> PluginData:
         """The plug-in data of the device, for :meth:`copy_plugin_data`."""
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import provider_for
 
         entries = self._binary_entries(node_id)
         row = self._device_row(node_id)
@@ -254,7 +254,7 @@ class PluginCopyMixin(Declared):
     ) -> "dict[str, tuple[NativeObject, tuple[str, ...]]] | None":
         """The group objects as the device's plug-in gives them, with their role (see
         :class:`OwnSettings`), by reference; None when its configuration cannot be read."""
-        from editor_gui.plugin_providers import ObjectDefaultsProvider, provider_for
+        from xknxeditor.app.plugin_providers import ObjectDefaultsProvider, provider_for
 
         if self.is_carel(device):
             return self.carel_object_roles(device)
@@ -497,8 +497,10 @@ class PluginCopyMixin(Declared):
         has_own: bool,
     ) -> tuple[bytes, Mapping[str, str]]:
         """The data of ``entry`` for the device, with the parameters that go with it."""
-        from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME as TRITON_LCD
-        from editor_gui.plugin_providers import CopyProvider
+        from xknxeditor.app.plugin_blob_readers.triton_lcd import (
+            BLOB_NAME as TRITON_LCD,
+        )
+        from xknxeditor.app.plugin_providers import CopyProvider
 
         assert self._pid is not None
         if not entry.data:

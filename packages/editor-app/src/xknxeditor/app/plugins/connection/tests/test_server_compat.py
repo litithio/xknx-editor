@@ -34,9 +34,9 @@ from xknx.knxip import (
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite, ReturnCode
 
-from editor_gui.cemi_diagnostics import DiagnosticCEMIHandler
-from editor_gui.plugins.connection.xknx_server import compat
-from editor_gui.plugins.connection.xknx_server.compat import (
+from xknxeditor.app.cemi_diagnostics import DiagnosticCEMIHandler
+from xknxeditor.app.plugins.connection.xknx_server import compat
+from xknxeditor.app.plugins.connection.xknx_server.compat import (
     CEMIHandlerWithHooks,
     hooked_cemi_handler,
     usb_interface_info,

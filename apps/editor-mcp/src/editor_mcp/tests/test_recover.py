@@ -13,9 +13,10 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.recover.messages import S
-from editor_gui.plugins.recover.service import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.recover.messages import S
+from xknxeditor.app.plugins.recover.service import (
     RecoverEntry,
     RecoverService,
     Verification,
@@ -33,8 +34,6 @@ from xknxeditor.recover import (
     RecoveredParameters,
     RecoveryEffort,
 )
-
-from .test_server import _FIXTURE, _build_ctx, _data
 
 
 def _server(tmp_path: Path) -> tuple[Any, RecoverService]:
@@ -341,7 +340,9 @@ async def test_an_incomplete_device_is_searched_again(
                 effort=effort,
             )
 
-        monkeypatch.setattr("editor_gui.plugins.recover.service.search_again", search)
+        monkeypatch.setattr(
+            "xknxeditor.app.plugins.recover.service.search_again", search
+        )
         await _data(client, "recover_set_search_effort", effort="medium")
         if origin == "mcp":
             # The editor can take the result on a frame outside the waiting tool call.
@@ -425,7 +426,7 @@ async def test_catalog_candidates_are_visible_and_selectable(
 ) -> None:
     from types import SimpleNamespace
 
-    from editor_gui.plugins.recover.matching import CatalogCandidate
+    from xknxeditor.app.plugins.recover.matching import CatalogCandidate
 
     mcp, service = _server(tmp_path)
     candidate = CatalogCandidate(
@@ -491,7 +492,7 @@ async def test_missing_application_downloaded_and_imported_after_scan(
 
     import httpx
 
-    from editor_gui.plugins.catalog.alternative import (
+    from xknxeditor.app.plugins.catalog.alternative import (
         AlternativeCatalogClient,
         AlternativeSettings,
     )
@@ -691,7 +692,7 @@ async def test_only_devices_tried_and_not_added_count_as_failed(
 async def test_the_product_of_a_device_read_can_be_chosen(
     tmp_path: Path,
 ) -> None:
-    from editor_gui.plugins.recover.tests.test_choose_product import (
+    from xknxeditor.app.plugins.recover.tests.test_choose_product import (
         _image,
         _imported,
         _Products,
@@ -761,7 +762,7 @@ async def test_auto_apply_origin(
             run = Mock(return_value=pending)
             monkeypatch.setattr(conn, "run_async", run)
             monkeypatch.setattr(
-                "editor_gui.plugins.recover.service.recover_device_at",
+                "xknxeditor.app.plugins.recover.service.recover_device_at",
                 AsyncMock(return_value=device),
             )
             if origin == "mcp":

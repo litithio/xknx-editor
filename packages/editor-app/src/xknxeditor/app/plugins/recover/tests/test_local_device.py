@@ -9,8 +9,8 @@ from unittest.mock import MagicMock
 
 from xknx import XKNX
 
-from editor_gui.plugins.connection.service import ConnectionService, LocalDevice
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.connection.service import ConnectionService, LocalDevice
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 
 
 def _recover() -> tuple[RecoverService, ConnectionService]:

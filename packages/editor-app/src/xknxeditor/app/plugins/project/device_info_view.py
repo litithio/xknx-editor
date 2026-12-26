@@ -5,15 +5,15 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING
 
-from editor_gui.device_info import (
+from xknxeditor.app.device_info import (
     DeviceInfo,
     application_version_text,
     firmware_text,
     hex_value,
     serial_text,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.programming import error_class_text
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.programming import error_class_text
 from xknxeditor.download.load_state import LoadState
 
 if TYPE_CHECKING:

@@ -9,10 +9,9 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.project.service import ProjectService
+from editor_mcp.tests.test_server import _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.product_data import zip_members
-
-from .test_server import _build, _data
 
 # pyright: reportPrivateUsage=false
 

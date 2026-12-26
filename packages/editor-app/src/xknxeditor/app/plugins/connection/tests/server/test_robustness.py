@@ -32,18 +32,24 @@ from xknx.knxip import (
 from xknx.telegram import GroupAddress, IndividualAddress
 from xknx.telegram.apci import ReturnCode
 
-from editor_gui.plugins.connection.xknx_server import (
+from xknxeditor.app.plugins.connection.tests.server.conftest import (
+    POOL,
+    SERVER_IP,
+    Backing,
+    RawClient,
+    RawTCPClient,
+    l_data,
+)
+from xknxeditor.app.plugins.connection.xknx_server import (
     KNXIPTunnellingServer,
     connection,
     tunnelling_server,
 )
-from editor_gui.plugins.connection.xknx_server.raw_cemi import LDataFrame
-from editor_gui.plugins.connection.xknx_server.tunnelling_server import (
+from xknxeditor.app.plugins.connection.xknx_server.raw_cemi import LDataFrame
+from xknxeditor.app.plugins.connection.xknx_server.tunnelling_server import (
     TCP_WRITE_BUFFER_LIMIT,
     _TCPStream,
 )
-
-from .conftest import POOL, SERVER_IP, Backing, RawClient, RawTCPClient, l_data
 
 GROUP = GroupAddress("1/2/3")
 OTHER_HOST = ("127.0.0.2", 50000)

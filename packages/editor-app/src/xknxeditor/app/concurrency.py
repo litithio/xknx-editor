@@ -20,8 +20,8 @@ from functools import wraps
 from time import perf_counter
 from typing import Any, cast
 
-from editor_gui.error_text import error_text
-from editor_gui.i18n import get_locale
+from xknxeditor.app.error_text import error_text
+from xknxeditor.app.i18n import get_locale
 from xknxeditor.proj import ProjectWriteError
 
 # Goes to the app's log (see the logger plugin's service), whose errors show as toasts.

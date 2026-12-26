@@ -11,12 +11,19 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
+from editor_gui.plugins.project.plugin import ProjectPlugin
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.program_queue import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import (
+    _FIXTURE,
+    _build_ctx,
+    _build_project_plugin,
+    _data,
+    _hold_project_lock,
+)
+from xknxeditor.app.plugins.project.program_queue import (
     DownloadTarget,
     OperationState,
     ProgramQueue,
@@ -24,14 +31,6 @@ from editor_gui.plugins.project.program_queue import (
     ScriptRun,
 )
 from xknxeditor.download.errors import PartialDownloadError
-
-from .test_server import (
-    _FIXTURE,
-    _build_ctx,
-    _build_project_plugin,
-    _data,
-    _hold_project_lock,
-)
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
@@ -413,7 +412,7 @@ async def test_read_device_info_rejected_while_project_locked(tmp_path: Path) ->
 async def test_read_device_info_runs_in_the_queue_and_returns_its_rows(
     tmp_path: Path,
 ) -> None:
-    from editor_gui.plugins.project.device_info_view import Toned
+    from xknxeditor.app.plugins.project.device_info_view import Toned
 
     _ctx, mcp, plugin, _started = _setup(tmp_path)
     read: list[QueueItem] = []
@@ -460,8 +459,8 @@ async def test_the_refusal_of_an_address_reads_as_in_the_operations_panel(
     """A device at the address that only acknowledges, over MCP and in the window."""
     from xknx.telegram import IndividualAddress
 
-    from editor_gui import i18n
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app import i18n
+    from xknxeditor.app.plugins.project.messages import S
     from xknxeditor.download.errors import AddressNotAnswering
     from xknxeditor.download.scope import DownloadScope
 
@@ -490,7 +489,7 @@ async def test_the_refusal_of_an_address_reads_as_in_the_operations_panel(
 async def test_gui_and_mcp_share_the_programming_reservation(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
     from xknxeditor.download.scope import DownloadScope
 
     monkeypatch.setattr(ConnectionService, "xknx", property(lambda self: object()))
@@ -546,8 +545,8 @@ async def test_gui_and_mcp_share_the_programming_reservation(
 async def test_symbol_read_refused_at_completion_fails_mcp_and_operations(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.mcp.tools import connection
-    from editor_gui.programming_mdt import SymbolReadTarget
+    from editor_mcp.tools import connection
+    from xknxeditor.app.programming_mdt import SymbolReadTarget
     from xknxeditor.download.scope import DownloadScope
 
     ctx, mcp, plugin, started = _setup(tmp_path)
@@ -582,8 +581,8 @@ async def test_symbol_read_refused_at_completion_fails_mcp_and_operations(
 async def test_symbol_read_checks_revision_again_before_applying(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stale: bool
 ) -> None:
-    from editor_gui.plugins.mcp.tools import connection
-    from editor_gui.programming_mdt import SymbolReadTarget
+    from editor_mcp.tools import connection
+    from xknxeditor.app.programming_mdt import SymbolReadTarget
 
     ctx, mcp, plugin, started = _setup(tmp_path)
     project = ctx.api.project
@@ -628,8 +627,8 @@ async def test_symbol_read_checks_revision_again_before_applying(
 async def test_feedback_links_report_a_failed_operation(tmp_path: Path) -> None:
     from urllib.parse import parse_qs, urlsplit
 
-    from editor_gui import feedback
-    from editor_gui.plugins.project.program_queue import BusAction
+    from xknxeditor.app import feedback
+    from xknxeditor.app.plugins.project.program_queue import BusAction
 
     ctx = _build_ctx(tmp_path)
     plugin = _build_project_plugin(ctx.api)
@@ -689,9 +688,9 @@ async def test_feedback_links_report_a_failed_operation(tmp_path: Path) -> None:
 async def test_queued_edit_origin(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, operation: str, origin: str
 ) -> None:
-    from editor_gui.device_info import DeviceInfo, application_of_id
-    from editor_gui.plugins.mcp.tools import connection
-    from editor_gui.programming_mdt import SymbolReadTarget
+    from editor_mcp.tools import connection
+    from xknxeditor.app.device_info import DeviceInfo, application_of_id
+    from xknxeditor.app.programming_mdt import SymbolReadTarget
     from xknxeditor.download.errors import SerialNumberTakenOver
     from xknxeditor.download.scope import DownloadScope
     from xknxeditor.vendor.mdt import profile_for_application

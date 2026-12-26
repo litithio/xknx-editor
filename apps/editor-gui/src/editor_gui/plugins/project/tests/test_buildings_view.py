@@ -10,20 +10,20 @@ from pathlib import Path
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.function_search import FunctionSearcher
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.space_text import (
+from editor_gui.plugins.project.ui.function_suggestions import FunctionSuggestions
+from editor_gui.plugins.project.ui.spaces import SpacesPanel
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.function_search import FunctionSearcher
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.space_text import (
     add_item_text,
     add_title,
     default_name,
     space_error_text,
     space_type_name,
 )
-from editor_gui.plugins.project.ui.function_suggestions import FunctionSuggestions
-from editor_gui.plugins.project.ui.spaces import SpacesPanel
 from xknxeditor.proj.core.space_rules import SPACE_TYPES, SpaceRuleError
 
 

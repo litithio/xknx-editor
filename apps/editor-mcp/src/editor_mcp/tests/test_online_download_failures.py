@@ -10,15 +10,14 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.catalog.online_catalog import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.catalog.online_catalog import (
     OnlineCatalogError,
     OnlineCatalogHTTPError,
 )
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.catalog import ProductSummary
-
-from .test_server import _build_ctx, _data
 
 _TOOL = "catalog_download_online_products"
 _NO_MARKET = OnlineCatalogHTTPError(

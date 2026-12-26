@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 import pytest
 
-from editor_gui.plugins.catalog import alternative as alt
+from xknxeditor.app.plugins.catalog import alternative as alt
 
 
 def index(data: bytes = b"product") -> dict:
@@ -56,7 +56,9 @@ def index(data: bytes = b"product") -> dict:
 
 @pytest.fixture(autouse=True)
 def isolated_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     monkeypatch.setattr(alt.time, "sleep", lambda _seconds: None)
 
 
