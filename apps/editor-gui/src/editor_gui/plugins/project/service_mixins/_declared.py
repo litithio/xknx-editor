@@ -641,7 +641,7 @@ class Declared:
             self,
             hardware2program_ref_id: str | None,
             segment_id: int,
-            label: str,
+            label: str | Callable[[], str],
             *,
             moving: Collection[int] = (),
             check_couplers: bool = True,
