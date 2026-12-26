@@ -185,10 +185,12 @@ class ProjectFileMixin(Declared):
     def opened_file(self, path: Path) -> Path:
         """The project file :meth:`open` takes for ``path``: the file itself, also without the
         extension, as earlier versions saved a name with a dot. Else the one with ``.xknx`` added,
-        if there is one (or a local copy of it)."""
+        if there is one (or a local copy of it). A file that cannot be accessed counts as none
+        (see :meth:`access_error`)."""
         named = with_ending(path, ".xknx")
         for file in (path, named):
-            if file.is_file():
+            # Path.is_file() raises when the server is off or the folder may not be read.
+            if os.path.isfile(file):
                 return file
         for file in (path, named):
             if self._mirror_path(file).is_file():
@@ -199,17 +201,28 @@ class ProjectFileMixin(Declared):
         """Whether opening ``path`` can succeed — the home file exists, OR a local mirror exists for
         it (a mirrored project whose home was not yet written back, e.g. after a crash)."""
         home = self.opened_file(path)
-        return home.is_file() or self._mirror_path(home).exists()
+        return os.path.isfile(home) or self._mirror_path(home).exists()
+
+    def access_error(self, path: Path) -> OSError | None:
+        """Why the system cannot tell whether there is a project file at ``path``: its server is
+        off, or its folder may not be read. ``None`` when it can, also when there is none."""
+        try:
+            self.opened_file(path).stat()
+        except (FileNotFoundError, NotADirectoryError):
+            return None
+        except OSError as e:
+            return e
+        return None
 
     def why_not_opened(self, path: Path) -> OpenProblem:
         """Why opening ``path`` failed, looked up afterwards. For a project on a network drive it
         is the local copy that was opened, so SQLite never reads the file on the drive here."""
         home = self.opened_file(path)
+        if not self.can_open(home):
+            return "missing" if self.access_error(home) is None else "inaccessible"
         opened = self._working_for(home)
         if opened != home and opened.is_file():
             return "damaged copy" if is_damaged(opened) else "other"
-        if not home.is_file():
-            return "missing"
         return "damaged" if opened == home and is_damaged(home) else "other"
 
     # Filesystem types that cannot host a reliable live SQLite db (locking is unreliable → hangs or
@@ -362,7 +375,7 @@ class ProjectFileMixin(Declared):
         mirror = self._mirror_path(path)
         if self._needs_mirror(path) or (
             mirror.is_file()
-            and (not path.exists() or self._local_copy(path, mirror).unwritten)
+            and (not os.path.exists(path) or self._local_copy(path, mirror).unwritten)
         ):
             return mirror
         return path
