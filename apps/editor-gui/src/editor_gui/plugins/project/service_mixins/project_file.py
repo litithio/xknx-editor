@@ -10,7 +10,6 @@ import subprocess
 import threading
 from collections.abc import (
     Callable,
-    Collection,
 )
 from dataclasses import replace
 from pathlib import Path
@@ -63,7 +62,7 @@ from xknxeditor.proj.core.carry_loaded import Carried
 from xknxeditor.proj.core.export_inputs import (
     ExportCacheRows,
 )
-from xknxeditor.proj.core.ga_export import GaCsvExport, NewGaProject
+from xknxeditor.proj.core.ga_export import GaCsvExport, GaExport, NewGaProject
 from xknxeditor.proj.core.ga_export import write_ga_csv as _write_ga_csv
 from xknxeditor.proj.core.project_secrets import check_project_password
 
@@ -1116,36 +1115,37 @@ class ProjectFileMixin(Declared):
             finally:
                 Path(tmp).unlink(missing_ok=True)
         self._log.info("ga export imported", source=str(source), path=str(dest))
-        self._log_left_out(source, made.invalid, made.left_out, made.unknown_types)
+        self._log_left_out(source, made)
         return made
 
-    def _log_left_out(
-        self,
-        source: Path,
-        invalid: Collection[str],
-        columns: Collection[str],
-        unknown_types: Collection[str],
-    ) -> None:
+    def _log_left_out(self, source: Path, result: GaExport | NewGaProject) -> None:
         """The result dialog names the first of what was left out, the log has all of it."""
-        if invalid:
+        if result.invalid:
             self._log.warning(
                 "group addresses left out, as they are not valid",
                 file=source.name,
-                addresses=", ".join(invalid),
+                addresses=", ".join(result.invalid),
                 shown=True,
             )
-        if columns:
+        if result.swallowed:
+            self._log.warning(
+                "group addresses left out, as a quotation mark is missing or in the wrong place",
+                file=source.name,
+                addresses=", ".join(result.swallowed),
+                shown=True,
+            )
+        if result.left_out:
             self._log.warning(
                 "columns left out",
                 file=source.name,
-                columns=", ".join(columns),
+                columns=", ".join(result.left_out),
                 shown=True,
             )
-        if unknown_types:
+        if result.unknown_types:
             self._log.warning(
                 "data types left out, as they are not valid",
                 file=source.name,
-                data_types=", ".join(unknown_types),
+                data_types=", ".join(result.unknown_types),
                 shown=True,
             )
 
