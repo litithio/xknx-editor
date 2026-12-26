@@ -6,8 +6,9 @@ how far one being made is, and a toast tells when it is done."""
 
 from __future__ import annotations
 
+import math
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from datetime import datetime
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from editor_gui import exit_notes, file_dialogs, running_tasks
 from editor_gui.file_names import with_ending
 from editor_gui.local_time import date_time_text
 from editor_gui.plugins.backups.messages import S as M
-from editor_gui.plugins.backups.service import BackupJob, BackupService
+from editor_gui.plugins.backups.service import BackupJob, BackupService, KeysLost
 from editor_gui.plugins.backups.settings import (
     EXPIRE_DAYS,
     INTERVAL_MINUTES,
@@ -32,6 +33,7 @@ from editor_gui.plugins.backups.store import (
 )
 from editor_gui.plugins.backups.strings import S
 from editor_gui.plugins.base import Logger, PanelDefinition, PluginAPI
+from editor_gui.plugins.project.service_mixins.project_file import DeviceWithKey
 from editor_gui.settings_model import Setting
 from editor_gui.strings import S as app_strings
 from editor_gui.theme import status_color
@@ -137,6 +139,9 @@ class BackupsPlugin:
         self._target: Backup | None = None
         self._password = ""
         self._password_error = ""
+        # The devices whose keys the backup to restore lacks, and its password when asked for.
+        self._keys_lost: list[DeviceWithKey] = []
+        self._restore_password: str | None = None
         # Opens the Settings window on a page (set by the app).
         self.open_settings: Callable[[str], None] | None = None
         # The backup folder being typed on the settings page, kept once it is left.
@@ -545,12 +550,24 @@ class BackupsPlugin:
         self._target = backup
         self._request = "restore"
 
-    def _restore(self, backup: Backup, password: str | None) -> None:
+    def _restore(
+        self,
+        backup: Backup,
+        password: str | None,
+        *,
+        without_keys: Collection[DeviceWithKey] = (),
+    ) -> None:
         from xknxeditor.proj import InvalidProjectPassword, ProjectPasswordRequired
 
         def work() -> None:
             try:
-                devices = self._service.restore(backup, password)
+                devices = self._service.restore(
+                    backup, password, without_keys=without_keys
+                )
+            except KeysLost as e:
+                lost = e.devices
+                self._on_ui(lambda: self._ask_without_keys(backup, password, lost))
+                return
             except (ProjectPasswordRequired, InvalidProjectPassword):
                 self._on_ui(lambda: self._ask_password(backup, password is not None))
                 return
@@ -570,6 +587,13 @@ class BackupsPlugin:
         self._password = ""
         self._password_error = S.WRONG_PASSWORD if wrong else ""
         self._request = "password"
+
+    def _ask_without_keys(
+        self, backup: Backup, password: str | None, devices: list[DeviceWithKey]
+    ) -> None:
+        self._target, self._restore_password = backup, password
+        self._keys_lost = devices
+        self._request = "keys"
 
     def _ask_export(self, backup: Backup) -> None:
         self._exporting = backup
@@ -659,6 +683,7 @@ class BackupsPlugin:
             "create": f"{S.CREATE_TITLE}###backup_create",
             "restore": f"{S.RESTORE_TITLE}###backup_restore",
             "password": f"{S.RESTORE_TITLE}###backup_password",
+            "keys": f"{S.RESTORE_TITLE}###backup_keys",
             "delete": f"{S.DELETE_TITLE}###backup_delete",
             "damaged": f"{S.DAMAGED_TITLE}###backup_damaged",
             "message": f"{S.WINDOW_TITLE}###backup_message",
@@ -675,6 +700,7 @@ class BackupsPlugin:
         self._render_create(titles["create"])
         self._render_restore(titles["restore"])
         self._render_password(titles["password"])
+        self._render_keys_lost(titles["keys"])
         self._render_delete(titles["delete"])
         self._render_damaged(titles["damaged"])
         self._render_message(titles["message"])
@@ -764,6 +790,35 @@ class BackupsPlugin:
         elif clicked == 1:
             self._password = ""
             imgui.close_current_popup()
+        end_dialog()
+
+    def _render_keys_lost(self, title: str) -> None:
+        """The devices whose key the project would not have after the restore, and where it
+        stays."""
+        if not begin_dialog(title, width=QUESTION_WIDTH):
+            return
+        imgui.text_wrapped(S.KEYS_MISSING_TEXT)
+        # As high as the names need, up to eight lines.
+        height = 8 * imgui.get_text_line_height_with_spacing()
+        imgui.set_next_window_size_constraints(
+            imgui.ImVec2(0.0, 0.0), imgui.ImVec2(math.inf, height)
+        )
+        if imgui.begin_child(
+            "##backup_keys_devices", child_flags=imgui.ChildFlags_.auto_resize_y
+        ):
+            for device in self._keys_lost:
+                imgui.bullet()
+                imgui.text_wrapped(device.label)
+        imgui.end_child()
+        imgui.spacing()
+        imgui.text_wrapped(S.KEYS_MISSING_HINT)
+        clicked = dialog_buttons(S.BTN_RESTORE_ANYWAY, S.BTN_CANCEL)
+        backup = self._target
+        if clicked is not None:
+            imgui.close_current_popup()
+            password, self._restore_password = self._restore_password, None
+            if clicked == 0 and backup is not None:
+                self._restore(backup, password, without_keys=self._keys_lost)
         end_dialog()
 
     def _render_delete(self, title: str) -> None:
