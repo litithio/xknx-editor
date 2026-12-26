@@ -985,7 +985,68 @@ async def typed(exe: list[str], work: Path) -> None:
   NOTES["log"] = window.noise()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed)}
+async def minimized(exe: list[str], work: Path) -> None:
+  """Text is typed into the name field, then the window is minimized or loses the focus."""
+  import ctypes
+
+  file = work / "Klein.xknx"
+  window = App(exe, work / "home", web=False)
+  window.start()
+  async with window.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+  await asyncio.sleep(2)
+  window.stop()
+  user = ctypes.windll.user32
+  user.FindWindowW.restype = ctypes.c_void_p
+  user.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+  user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+  cases = ("minimize, close at once", "minimize, 0.5 s, close", "minimize, 3 s, close", "minimize, 3 s, restore, tab", "other window in front, 3 s, close", "other window in front, 3 s, back, tab", "minimize, 3 s, restore, close")
+  for nr, case in enumerate(cases * 2):
+    window.start(str(file))
+    await name_of(window)
+    await asyncio.sleep(3)
+    word = f"m{nr}"
+    click(955, 88)
+    press(0x11, 0x41)
+    for letter in word:
+      press(ord(letter.upper()))
+    time.sleep(0.5)
+    hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
+    other = None
+    if case.startswith("minimize"):
+      user.ShowWindow(hwnd, 6)
+    else:
+      other = subprocess.Popen(["notepad.exe"])
+      time.sleep(2)
+    time.sleep(0 if "at once" in case else 0.5 if "0.5 s" in case else 3)
+    meanwhile = await name_of(window) if "3 s" in case else "-"
+    if "restore" in case or "back" in case:
+      user.ShowWindow(hwnd, 9)
+      time.sleep(1.5)
+      if "back" in case:
+        click(600, 12)
+        time.sleep(0.5)
+      screenshot(work / f"min-{nr}.png")
+      if "tab" in case:
+        press(0x09)
+        time.sleep(1)
+    user.PostMessageW(hwnd, 0x10, 0, 0)
+    assert window.process
+    try:
+      code: object = window.process.wait(20)
+    except subprocess.TimeoutExpired:
+      code = "still running"
+      window.kill()
+    if other:
+      subprocess.run(["taskkill", "/F", "/T", "/PID", str(other.pid)], capture_output=True)
+      subprocess.run(["taskkill", "/F", "/IM", "notepad.exe"], capture_output=True)
+    window.start(str(file))
+    last = await name_of(window)
+    window.stop()
+    check(f"{nr} {case}: typed text kept", last == word and code == 0, {"typed": word, "stored": last, "stored meanwhile": meanwhile, "exit": code})
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized)}
 
 
 def main() -> int:
