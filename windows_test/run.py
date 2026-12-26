@@ -1345,10 +1345,13 @@ async def reacts(exe: list[str], work: Path) -> None:
   await name_of(window)
   await asyncio.sleep(3)
   lost = 0
-  for nr in range(45):
-    how = ("never minimized", "minimized before", "minimized before, screenshot between")[nr // 15]
+  end = time.time() + 900
+  for nr in range(200):
+    if lost >= 3 or time.time() > end:
+      break
+    how = "minimized before"
     hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
-    if nr >= 15:
+    if True:
       user.ShowWindow(hwnd, 6)
       time.sleep(1)
       user.ShowWindow(hwnd, 9)
@@ -1356,8 +1359,6 @@ async def reacts(exe: list[str], work: Path) -> None:
       press(0x09)
       time.sleep(0.5)
       await name_of(window)
-    if nr >= 30:
-      screenshot(work / "between.png")
     front = title(user.GetForegroundWindow())
     click(955, 88)
     after = title(user.GetForegroundWindow())
@@ -1372,6 +1373,7 @@ async def reacts(exe: list[str], work: Path) -> None:
     got = await name_of(window)
     ok = got == word
     detail = {"typed": word, "stored": got, "in front before": front, "in front after the click": after, "at the point": there}
+    detail["at"] = round(time.time(), 1)
     if not ok:
       lost += 1
       screenshot(work / f"lost-{nr}.png")

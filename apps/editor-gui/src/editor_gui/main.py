@@ -921,7 +921,11 @@ def _main() -> None:
     if options is not None:
         enable_web_mode(runner_params, options)
     else:
-        draw_while_minimized(runner_params)
+        if not os.environ.get("XKNX_WITHOUT_1596"):
+            draw_while_minimized(runner_params)
+        from editor_gui.app.state_trace import trace
+
+        trace(runner_params)
     if mac_open.supported(web=options is not None):
         mac_open.install(app.open_files)
 
