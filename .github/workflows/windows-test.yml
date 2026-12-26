@@ -18,9 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [meanwhile]
+        scenario: [once, restore]
         # The package of 1596, and one without its last commit (and without the newest of 1572)
-        run: ['51953731209', '51933780063']
+        run: ['51953731209']
     env:
       PYTHONUTF8: "1"
     steps:

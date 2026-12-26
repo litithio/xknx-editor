@@ -1242,7 +1242,80 @@ async def meanwhile(exe: list[str], work: Path) -> None:
   NOTES["log"] = window.noise()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile)}
+async def once(exe: list[str], work: Path) -> None:
+  """What was different when a name was lost once: Escape and Tab before, a long time, all calls together."""
+  import ctypes
+
+  file = work / "Einmal.xknx"
+  window = App(exe, work / "home", web=False)
+  window.start()
+  async with window.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+  await asyncio.sleep(2)
+  window.stop()
+  user = ctypes.windll.user32
+  user.FindWindowW.restype = ctypes.c_void_p
+  user.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+  window.start(str(file))
+  await name_of(window)
+  await asyncio.sleep(3)
+
+  def write(word: str) -> None:
+    click(955, 88)
+    press(0x11, 0x41)
+    for letter in word:
+      press(ord(letter.upper()))
+    time.sleep(0.4)
+
+  nr = 0
+  for escape, long, calls, small in (
+    (True, False, False, False),
+    (True, False, False, True),
+    (False, True, False, True),
+    (False, False, True, True),
+    (True, True, True, True),
+    (True, True, True, False),
+  ):
+    for _ in range(4):
+      nr += 1
+      hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
+      if escape:
+        write("verworfen")
+        if small:
+          user.ShowWindow(hwnd, 6)
+          time.sleep(3)
+          user.ShowWindow(hwnd, 9)
+          time.sleep(1.5)
+        press(0x1B)
+        press(0x09)
+        time.sleep(1)
+        await name_of(window)
+      word = f"weiter{nr}"
+      write(word)
+      screenshot(work / f"{nr}-typed.png")
+      if small:
+        user.ShowWindow(hwnd, 6)
+        time.sleep(2)
+      if calls:
+        async with window.client() as c:
+          await good(c, "project_create_group_address", name="nebenbei")
+          await good(c, "backup_create", comment="nebenbei")
+          await good(c, "project_export_knxproj", dest=str(work / f"{nr}.knxproj"))
+      if long:
+        time.sleep(8)
+      if small:
+        user.ShowWindow(hwnd, 9)
+        time.sleep(1.5)
+      screenshot(work / f"{nr}-back.png")
+      press(0x09)
+      time.sleep(1)
+      got = await name_of(window)
+      check(f"escape before {escape}, long {long}, calls {calls}, minimized {small}", got == word, {"typed": word, "stored": got})
+  window.stop()
+  NOTES["log"] = window.noise()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile, once)}
 
 
 def main() -> int:
