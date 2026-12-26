@@ -13,9 +13,14 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.languages import product_language
-from editor_gui.plugin_params import PluginParameter, PluginSectionView
-from editor_gui.title_case import title_case
+from xknxeditor.app.languages import product_language
+from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
+from xknxeditor.app.plugin_providers import (
+    NativeConfiguration,
+    NativeObject,
+    PluginCapabilities,
+)
+from xknxeditor.app.title_case import title_case
 from xknxeditor.prod.parser_v2.application_indexer import ApplicationIndexer
 from xknxeditor.vendor.rcp import (
     Channel,
@@ -40,10 +45,8 @@ from xknxeditor.vendor.rcp.project import Project, packaged, unpack_project
 from xknxeditor.vendor.rcp.recovery_snapshot import MAGIC as RECOVERY_MAGIC
 from xknxeditor.vendor.rcp.recovery_snapshot import Snapshot
 
-from . import NativeConfiguration, NativeObject, PluginCapabilities
-
 if TYPE_CHECKING:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.download.image import GroupCommunication
     from xknxeditor.download.prepared import PreparedDownload
     from xknxeditor.download.project_data import GroupObjectLink
@@ -57,7 +60,7 @@ PRODUCT_DATA_URL = (
 
 def project_import_required() -> str:
     """Explain which project import accepts a replacement configuration."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     return S.RCP_PROJECT_IMPORT_ONLY
 
@@ -162,7 +165,7 @@ def roles(device: Device, value: Panel) -> tuple[NativeObject, ...]:
         if obj.size is None and any(not link.internal for link in obj.links)
     ]
     if unknown:
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         raise ValueError(
             S.RCP_UNKNOWN_OBJECT_SIZE.format(objects=", ".join(map(str, unknown)))
@@ -227,7 +230,7 @@ def _address_text(address: int) -> str:
 
 def _with_files(capabilities: PluginCapabilities) -> PluginCapabilities:
     """``capabilities`` with the RCP tool's files: its .rcp projects and its product data."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     return replace(
         capabilities,
@@ -261,14 +264,14 @@ class BuschJaegerRcpProvider:
 
     @staticmethod
     def _cache() -> ProductCache:
-        from editor_gui.settings import config_dir
+        from xknxeditor.app.settings import config_dir
 
         return ProductCache(config_dir() / "rcp-product-data")
 
     def _missing_product_data(self, profile: Profile) -> str:
         """How to import the RCP tool's files when the product data of ``profile`` is missing,
         else ""."""
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         if any(e.code == profile.code and e.supported for e in self._cache().status()):
             return ""
@@ -405,7 +408,7 @@ class BuschJaegerRcpProvider:
         if stored is None:
             raise RcpError("The device holds no RCP configuration")
         if stored.startswith(RECOVERY_MAGIC):
-            from editor_gui.plugins.project.messages import S
+            from xknxeditor.app.plugins.project.messages import S
 
             raise RcpError(S.RCP_RECOVERY_READ_ONLY)
         return stored
@@ -418,12 +421,12 @@ class BuschJaegerRcpProvider:
 
     def validate_binary_export(self, data: bytes) -> None:
         if data.startswith(RECOVERY_MAGIC):
-            from editor_gui.plugins.project.messages import S
+            from xknxeditor.app.plugins.project.messages import S
 
             raise RcpError(S.RCP_RECOVERY_READ_ONLY)
 
     def validate_object_edit(self, device: Device, changes: Mapping[str, Any]) -> None:
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         if (_stored(device) or b"").startswith(RECOVERY_MAGIC):
             raise RcpError(S.RCP_RECOVERY_READ_ONLY)
@@ -504,7 +507,7 @@ class BuschJaegerRcpProvider:
                 for link in communication.links
             }
             if actual != expected:
-                from editor_gui.plugins.project.messages import S
+                from xknxeditor.app.plugins.project.messages import S
 
                 raise RcpError(S.RCP_NATIVE_LINKS_DIFFER)
         if missing := self._missing_product_data(profile):
@@ -530,7 +533,7 @@ class BuschJaegerRcpProvider:
         ).image
 
     def capabilities(self, device: Device) -> PluginCapabilities:
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         try:
             stored_data = _stored(device)
@@ -808,7 +811,7 @@ class BuschJaegerRcpProvider:
 
         native = editor.channel(channel.key) if editor is not None else None
         if editor is not None and native is not None:
-            from editor_gui.plugins.project.messages import S
+            from xknxeditor.app.plugins.project.messages import S
 
             add(
                 "@name",
@@ -915,7 +918,7 @@ class BuschJaegerRcpProvider:
                     else "",
                 )
             if editor is not None:
-                from editor_gui.plugins.project.messages import S
+                from xknxeditor.app.plugins.project.messages import S
 
                 add(
                     f"@links/{obj.key}",
@@ -961,14 +964,16 @@ class BuschJaegerRcpProvider:
         return snapshot
 
     async def read_device(self, programmer: Any, device: Device) -> object:
-        from .rcp_recovery import read
+        from xknxeditor.app.plugin_providers.rcp_recovery import read
 
         if device.app is None or not _APPLICATION.fullmatch(device.app.id):
             raise RcpError("Unknown RCP application profile")
         return await read(programmer, device.app.id)
 
     def recover(self, device: Device, image: object) -> NativeConfiguration:
-        from .rcp_recovery import panel as recovered_panel
+        from xknxeditor.app.plugin_providers.rcp_recovery import (
+            panel as recovered_panel,
+        )
 
         if isinstance(image, bytes):
             image = self._recovery_snapshot(device, image)
@@ -985,7 +990,9 @@ class BuschJaegerRcpProvider:
         return {}
 
     def recovery_panel(self, device: Device, data: bytes) -> Panel:
-        from .rcp_recovery import panel as recovered_panel
+        from xknxeditor.app.plugin_providers.rcp_recovery import (
+            panel as recovered_panel,
+        )
 
         snapshot = self._recovery_snapshot(device, data)
         try:
@@ -996,7 +1003,7 @@ class BuschJaegerRcpProvider:
         return recovered_panel(snapshot, database, profile.encoding)
 
     def recovery_report(self, device: Device) -> dict[str, Any]:
-        from .rcp_recovery import report
+        from xknxeditor.app.plugin_providers.rcp_recovery import report
 
         snapshot = self._recovery_snapshot(device, _stored(device) or b"")
         profile = self.profile(device)

@@ -12,10 +12,10 @@ import pytest
 import pytest_asyncio
 from fastmcp import Client
 
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tests.test_server import _FIXTURE, _build_ctx, _data
-from editor_gui.plugins.project.program_queue import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.project.program_queue import (
     OperationState,
     QueueItem,
     TestView,
@@ -173,7 +173,7 @@ async def test_without_a_result_the_tool_says_why(
 
 async def test_edits_the_device_does_not_hold_are_told(evaluate: Any) -> None:
     """The test runs, to preview them, and says why the editor's window would refuse it."""
-    from editor_gui.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.messages import S
 
     _queue, project, run = evaluate
     assert (await run())["not_downloaded"] == S.PREFLIGHT_NOT_DOWNLOADED

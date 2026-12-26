@@ -1,6 +1,6 @@
 """Program a configured device onto the bus, or preview what a download would change.
 
-Bridges a GUI :class:`~editor_gui.device.Device` (which holds a live evaluator with the
+Bridges a GUI :class:`~xknxeditor.app.device.Device` (which holds a live evaluator with the
 current parameter state) to the ``xknxeditor.download`` package: the download image is
 built directly from the device's evaluator, so the bytes reflect exactly what the
 editor shows.
@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from xknx.profile.const import ResourceDevicePropertyId, ResourceGenericPropertyId
 
-from editor_gui.device import address_order
+from xknxeditor.app.device import address_order
 
 # Import from the concrete modules: the package also has a ``preflight`` submodule,
 # so ``from xknxeditor.download import preflight`` is ambiguous to type checkers.
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
     from xknx import XKNX
     from xknx.telegram import IndividualAddress
 
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.catalog.core.hardware import FactoryData
     from xknxeditor.download.data_secure import DeviceSecurity
     from xknxeditor.download.download import DownloadResult
@@ -75,7 +75,7 @@ def _image_for(
 ) -> DownloadImage:
     """The download image of ``device``; ``factory_image`` is its product's ``LoadedImage``
     and its stamp."""
-    from editor_gui.plugin_providers import prepared_for
+    from xknxeditor.app.plugin_providers import prepared_for
     from xknxeditor.download.factory_image import (
         FactoryImageError,
         parse_factory_image,
@@ -713,7 +713,7 @@ async def eval_device(
     the interface and the device; the frames stay within what they pass. Where the group
     tables differ, the report has the device's own ones as well (``device_tables``).
     """
-    from editor_gui.plugin_providers import prepared_for
+    from xknxeditor.app.plugin_providers import prepared_for
 
     prepared = prepared_for(device, group_communication)
     if prepared is not None:
@@ -816,8 +816,8 @@ async def download_device(
     secured device in programming mode has another serial number, ``confirm_other_device`` when
     the device that answers at the address has another one than ``project_serial_number``.
     """
-    from editor_gui.plugin_providers import prepared_for
-    from editor_gui.plugins.connection.usb import ensure_rf_domain_address
+    from xknxeditor.app.plugin_providers import prepared_for
+    from xknxeditor.app.plugins.connection.usb import ensure_rf_domain_address
 
     prepared = prepared_for(
         device, group_communication, programming_exception=DeviceProgrammingError

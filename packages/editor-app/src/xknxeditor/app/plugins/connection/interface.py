@@ -34,9 +34,12 @@ from xknx.knxip import (
 from xknx.profile.const import ResourceDevicePropertyId, ResourceObjectType
 from xknx.telegram.apci import ReturnCode
 
-from editor_gui.cemi_diagnostics import current_knxip_packet, handle_cemi_with_packet
-from editor_gui.plugins.connection.diagnostic_transport import DiagnosticTCPTunnel
-from editor_gui.plugins.connection.write_guard import check_frame
+from xknxeditor.app.cemi_diagnostics import (
+    current_knxip_packet,
+    handle_cemi_with_packet,
+)
+from xknxeditor.app.plugins.connection.diagnostic_transport import DiagnosticTCPTunnel
+from xknxeditor.app.plugins.connection.write_guard import check_frame
 
 # Seconds to wait for a tunnelling feature response.
 _FEATURE_TIMEOUT = 2.0

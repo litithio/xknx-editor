@@ -11,15 +11,15 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.home_assistant.service import (
+from xknxeditor.app.integrations.home_assistant.service import (
     CREATED_BY,
     DEBOUNCE_SECONDS,
     HomeAssistantService,
     LinkState,
     ModelWork,
 )
-from editor_gui.plugins.project.project_model import BuiltProjectModel
-from editor_gui.plugins.project.service import (
+from xknxeditor.app.plugins.project.project_model import BuiltProjectModel
+from xknxeditor.app.plugins.project.service import (
     BusInterfaceInfo,
     GroupAddressInfo,
     SuggestedGroupAddresses,

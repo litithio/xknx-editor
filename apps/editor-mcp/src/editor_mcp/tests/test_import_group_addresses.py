@@ -10,10 +10,9 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.settings import load_settings
-
-from .test_server import _build, _data
+from editor_mcp.tests.test_server import _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.settings import load_settings
 
 _ROOMS = (
     "No.;Name;Room;Address;Data type\n"

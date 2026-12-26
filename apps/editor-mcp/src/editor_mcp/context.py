@@ -3,7 +3,7 @@
 The MCP server runs on its own thread (uvicorn), but the GUI's ``project``/``catalog`` services wrap
 non-thread-safe SQLAlchemy sessions and per-frame caches. Every tool that touches them therefore
 runs its body on the imgui main thread via :attr:`McpContext.run_on_ui` (a
-:class:`~editor_gui.concurrency.MainThreadExecutor`), which serialises MCP access with the GUI's own
+:class:`~xknxeditor.app.concurrency.MainThreadExecutor`), which serialises MCP access with the GUI's own
 per-frame reads and writes. Bus operations instead go through the connection service, which already
 schedules onto the KNX event loop thread-safely and returns a ``concurrent.futures.Future``.
 """
@@ -27,8 +27,8 @@ from fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from editor_gui.concurrency import raise_on_refusal
-from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+from xknxeditor.app.concurrency import raise_on_refusal
+from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 from xknxeditor.prod.errors import ArchiveError
 from xknxeditor.proj import ProjectStorageError
 from xknxeditor.proj.core.event_store import history_from
@@ -37,19 +37,19 @@ from xknxeditor.proj.core.whole_file import write_whole
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.browser_files import BrowserFiles
-    from editor_gui.plugins.backups.service import BackupService
-    from editor_gui.plugins.base import Logger, PluginAPI
-    from editor_gui.plugins.connection.controller import (
+    from xknxeditor.app.browser_files import BrowserFiles
+    from xknxeditor.app.integrations.home_assistant.service import HomeAssistantService
+    from xknxeditor.app.plugins.backups.service import BackupService
+    from xknxeditor.app.plugins.base import Logger, PluginAPI
+    from xknxeditor.app.plugins.connection.controller import (
         ConnectionController,
     )
-    from editor_gui.plugins.connection.service import ConnectionService
-    from editor_gui.plugins.home_assistant.service import HomeAssistantService
-    from editor_gui.plugins.keyring.service import KeyringService
-    from editor_gui.plugins.monitor.service import MonitorService
-    from editor_gui.plugins.project.program_queue import QueueItem
-    from editor_gui.plugins.recover.service import RecoverService
-    from editor_gui.settings_model import SettingsModel
+    from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.keyring.service import KeyringService
+    from xknxeditor.app.plugins.monitor.service import MonitorService
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.plugins.recover.service import RecoverService
+    from xknxeditor.app.settings_model import SettingsModel
 
 T = TypeVar("T")
 
@@ -187,7 +187,7 @@ class McpContext:
 
     @functools.cached_property
     def _offline_connection(self) -> ConnectionController:
-        from editor_gui.plugins.connection.session import ConnectionSession
+        from xknxeditor.app.plugins.connection.session import ConnectionSession
 
         try:
             loop = asyncio.get_running_loop()

@@ -6,24 +6,24 @@ from collections.abc import (
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     revision_cached,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
     device_label,
 )
-from editor_gui.hardware_text import current_text
-from editor_gui.plugins.project.medium_text import (
+from xknxeditor.app.hardware_text import current_text
+from xknxeditor.app.plugins.project.medium_text import (
     medium_error_text,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
-from editor_gui.plugins.project.service_mixins.views import RouteCoupler
+from xknxeditor.app.plugins.project.service_mixins.views import RouteCoupler
 from xknxeditor.proj import (
     AdditionalAddressError,
 )

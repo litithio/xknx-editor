@@ -11,7 +11,7 @@ from xknx.secure.data_secure import DataSecure
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.monitor import frames
+from xknxeditor.app.plugins.monitor import frames
 
 _KEY = bytes(range(16))
 _ADDRESS = GroupAddress("1/0/1")

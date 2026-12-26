@@ -12,10 +12,7 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui.app.project_files import ProjectFilesMixin
-from editor_gui.device import ComObject, ComObjectFlags, Device
-from editor_gui.dpt import DPT_UNKNOWN
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.ui import mass_linker
 from editor_gui.plugins.project.ui.add_dialog import AddDialog, AddRow
 from editor_gui.plugins.project.ui.project_info import ProjectInfoPanel
@@ -25,6 +22,9 @@ from editor_gui.widgets.group_objects_widgets import GroupObjectsTable
 from editor_gui.widgets.strings import S as WIDGET_S
 from editor_gui.widgets.tests._field_input import Fields, fields
 from editor_gui.widgets.toasts import Toasts
+from xknxeditor.app.device import ComObject, ComObjectFlags, Device
+from xknxeditor.app.dpt import DPT_UNKNOWN
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.text_limits import MAX_NAME, MAX_PROJECT_NAME
 

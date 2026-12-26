@@ -7,12 +7,11 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools.carel import state_dict
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools.carel import state_dict
 from packages.vendor.tests.carel_fixtures import synthetic
 from packages.vendor.tests.test_carel import PLANT_2CF, PLANT_2CT
-
-from .test_server import _build_ctx, _data
 
 # Read only, destructive.
 _TOOLS = {
@@ -264,7 +263,7 @@ async def test_batch_changes_and_their_rollback(gateway_server) -> None:
 
 
 def test_a_string_table_is_one_of_eight_or_none() -> None:
-    from editor_gui.plugins.mcp.tools.carel import _field_value  # pyright: ignore[reportPrivateUsage]
+    from editor_mcp.tools.carel import _field_value  # pyright: ignore[reportPrivateUsage]
 
     assert [_field_value("string_table", v) for v in (1, "8", None)] == [
         "0",

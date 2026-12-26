@@ -8,11 +8,10 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.device import ComObject, Device
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI
-
-from .test_server import _FIXTURE, _build_ctx, _data
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

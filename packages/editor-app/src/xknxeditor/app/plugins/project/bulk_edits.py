@@ -5,36 +5,39 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any, Concatenate, cast
 
-from editor_gui.concurrency import raise_on_refusal
-from editor_gui.device import (
+from xknxeditor.app.concurrency import raise_on_refusal
+from xknxeditor.app.device import (
     ComObject,
     device_label,
 )
-from editor_gui.plugins.base import PluginAPI
-from editor_gui.plugins.project.extended_copy import (
+from xknxeditor.app.plugins.base import PluginAPI
+from xknxeditor.app.plugins.project.extended_copy import (
     CopyOptionsError,
     ExtendedCopyOptions,
     SourceKind,
     copy_options_error_text,
 )
-from editor_gui.plugins.project.ga_name_template import (
+from xknxeditor.app.plugins.project.ga_name_template import (
     DEFAULT_GA_NAME_TEMPLATE,
     render_name_template,
 )
-from editor_gui.plugins.project.medium_text import medium_error_text
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.object_linking import link_object_pairs, sending_first
-from editor_gui.plugins.project.paste import (
+from xknxeditor.app.plugins.project.medium_text import medium_error_text
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.object_linking import (
+    link_object_pairs,
+    sending_first,
+)
+from xknxeditor.app.plugins.project.paste import (
     PasteError,
     paste_error_text,
 )
-from editor_gui.plugins.project.service import (
+from xknxeditor.app.plugins.project.service import (
     SecurityTablesFull,
     additional_address_error_text,
 )
-from editor_gui.plugins.project.service_mixins.carry_over import matching_object
-from editor_gui.plugins.project.service_mixins.plugin_copy import not_copied_text
-from editor_gui.widgets.messages import S as WIDGET_S
+from xknxeditor.app.plugins.project.service_mixins.carry_over import matching_object
+from xknxeditor.app.plugins.project.service_mixins.plugin_copy import not_copied_text
+from xknxeditor.app.widgets.messages import S as WIDGET_S
 from xknxeditor.proj import (
     AdditionalAddressError,
     GroupAddressInUseError,
@@ -45,7 +48,7 @@ from xknxeditor.proj.core.medium import MediumError
 from xknxeditor.proj.core.text_limits import MAX_NAME
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device, UnloadedDevice
+    from xknxeditor.app.device import Device, UnloadedDevice
 
 LinkResult = tuple[int, list[str]]  # (changed count, error messages)
 
@@ -181,7 +184,7 @@ class BulkEdits:
 
     def ga_name_template(self) -> str:
         """The program-wide group-address name template (``app.json``), or the default."""
-        from editor_gui.settings import load_settings
+        from xknxeditor.app.settings import load_settings
 
         return str(
             load_settings("app").get("ga_name_template") or DEFAULT_GA_NAME_TEMPLATE
@@ -508,7 +511,7 @@ class BulkEdits:
     ) -> ExtendedCopyOptions:
         """The Extended Copy options used last for copying ``source`` in the open project's
         group address style (``app.json``), else the defaults."""
-        from editor_gui.settings import load_settings
+        from xknxeditor.app.settings import load_settings
 
         stored: Any = load_settings("app").get(_EXTENDED_COPY_SETTING)
         kept = cast(dict[str, Any], stored) if isinstance(stored, dict) else {}
@@ -524,7 +527,7 @@ class BulkEdits:
     def remember_extended_copy_options(self, options: ExtendedCopyOptions) -> None:
         """Keep ``options`` (their pages) for the next Extended Copy of their source kind in
         this group address style."""
-        from editor_gui.settings import load_settings, save_settings
+        from xknxeditor.app.settings import load_settings, save_settings
 
         data = load_settings("app")
         stored: Any = data.get(_EXTENDED_COPY_SETTING)

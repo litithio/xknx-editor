@@ -6,17 +6,17 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.connection import settings_store
-from editor_gui.plugins.connection.write_guard import (
+from xknxeditor.app.plugins.connection import settings_store
+from xknxeditor.app.plugins.connection.write_guard import (
     parse_protected,
     protected_patterns,
     set_protected,
 )
-from editor_gui.settings_model import Setting
+from xknxeditor.app.settings_model import Setting
 from xknxeditor.download.timeouts import bus_timeouts, set_bus_timeouts
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger
+    from xknxeditor.app.plugins.base import Logger
 
 
 def timeout_setting(

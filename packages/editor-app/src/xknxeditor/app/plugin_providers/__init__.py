@@ -7,8 +7,8 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Protocol, cast, runtime_checkable
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugin_params import PluginSectionView
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugin_params import PluginSectionView
     from xknxeditor.download import DeviceProgrammer
     from xknxeditor.download.image import GroupCommunication
     from xknxeditor.download.prepared import PreparedDownload
@@ -248,10 +248,10 @@ def compatible_dpt(expected: str, actual: str | None) -> bool:
 
 
 def providers() -> tuple[PluginProvider, ...]:
-    from .busch_jaeger_rcp import PROVIDER as RCP
-    from .gira_lkext import PROVIDER as LKEXT
-    from .powertool import PROVIDER
-    from .siemens_generic import PROVIDER as SIEMENS
+    from xknxeditor.app.plugin_providers.busch_jaeger_rcp import PROVIDER as RCP
+    from xknxeditor.app.plugin_providers.gira_lkext import PROVIDER as LKEXT
+    from xknxeditor.app.plugin_providers.powertool import PROVIDER
+    from xknxeditor.app.plugin_providers.siemens_generic import PROVIDER as SIEMENS
 
     return (PROVIDER, SIEMENS, RCP, LKEXT)
 
@@ -273,7 +273,7 @@ def native_blob_names() -> frozenset[str]:
 
 
 def provider_for(device: Device) -> PluginProvider | None:
-    from editor_gui.plugin_params import mapping_for_device
+    from xknxeditor.app.plugin_params import mapping_for_device
 
     mapping = mapping_for_device(device)
     if mapping is not None and mapping.provider:
@@ -320,7 +320,7 @@ def device_reader(application: object) -> DeviceReader | ParameterReader | None:
     from xknxeditor.dali.profiles import gira_gateway_profile
 
     if (profile := gira_gateway_profile(getattr(application, "id", None))) is not None:
-        from .gira_gateway_recovery import decode, read
+        from xknxeditor.app.plugin_providers.gira_gateway_recovery import decode, read
 
         return ParameterReader(partial(read, profile=profile), decode)
 
@@ -383,7 +383,9 @@ def install_view(device: Device) -> None:
 
 def apply_stored_object_dpts(device: Device) -> None:
     if any(r.name == "PT2EtsPlugin" for r in device.binary_data):
-        from .powertool import apply_stored_object_dpts as apply_powertool_dpts
+        from xknxeditor.app.plugin_providers.powertool import (
+            apply_stored_object_dpts as apply_powertool_dpts,
+        )
 
         apply_powertool_dpts(device)
 

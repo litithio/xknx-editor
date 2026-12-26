@@ -9,18 +9,18 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import ComObject
-from editor_gui.plugins.project.extended_copy import (
+from editor_gui.plugins.project.plugin import ProjectPlugin
+from xknxeditor.app.device import ComObject
+from xknxeditor.app.plugins.project.extended_copy import (
     AddressOption,
     ExtendedCopyOptions,
     General,
     PageOptions,
     SourceKind,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.paste import PasteTarget
-from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.paste import PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj import GroupAddressInUseError
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.paste import PasteOptions

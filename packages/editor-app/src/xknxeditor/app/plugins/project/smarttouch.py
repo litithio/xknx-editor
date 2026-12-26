@@ -8,7 +8,7 @@ from collections.abc import Callable, Collection, Iterator, Sequence
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.namespaces.intermediate import Access, ComObjectInstanceRef
 from xknxeditor.prod.parser_v2.ui import (
     UiComObject,
@@ -45,7 +45,7 @@ from xknxeditor.vendor.smarttouch.model import NAME_BYTES
 from xknxeditor.vendor.smarttouch.project_data import kept_names, project_data
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.prod.parser_v2.dynamic import DynamicUI
     from xknxeditor.proj.core.service import SpaceInfo
@@ -697,7 +697,7 @@ def link_fits(object_size: str, datapoint_type: str | None) -> bool:
     size."""
     from xknx.dpt.payload import DPTBinary
 
-    from editor_gui.dpt import transcoder_for
+    from xknxeditor.app.dpt import transcoder_for
 
     match = re.fullmatch(r"(\d+) (Bit|Byte)s?", object_size)
     transcoder = transcoder_for(datapoint_type) if datapoint_type else None

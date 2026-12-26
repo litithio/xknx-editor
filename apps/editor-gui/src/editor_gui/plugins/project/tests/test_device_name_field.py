@@ -10,14 +10,16 @@ from typing import Any, cast
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base.api import API_VERSION, PluginAPI
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.operations_service import OperationsService
 from editor_gui.plugins.project.plugin import ProjectPlugin
 from editor_gui.plugins.project.ui.configure import ConfigurePanel
+from xknxeditor.app.plugins.base.api import API_VERSION, PluginAPI
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.operations_service import OperationsService
 
 
 @pytest.fixture

@@ -16,12 +16,12 @@ from zipfile import ZipFile
 import pytest
 from xknx import XKNX
 
-import editor_gui.programming as programming
-from editor_gui import master_data
-from editor_gui.master_data import MasterDataLoader
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.operations_service import OperationsService
+import xknxeditor.app.programming as programming
+from xknxeditor.app import master_data
+from xknxeditor.app.master_data import MasterDataLoader
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.download.errors import MasterDataRequired
 from xknxeditor.download.merge import resolve_download_controls
 from xknxeditor.download.scope import DownloadScope

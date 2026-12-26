@@ -2,10 +2,10 @@
 
 import pytest
 
-from editor_gui import parameter_search
-from editor_gui.parameter_search import parameter_matches
-from editor_gui.regional import RegionalFormat
-from editor_gui.word_search import search_words
+from xknxeditor.app import parameter_search
+from xknxeditor.app.parameter_search import parameter_matches
+from xknxeditor.app.regional import RegionalFormat
+from xknxeditor.app.word_search import search_words
 from xknxeditor.namespaces.intermediate import (
     ParameterTypeTypeDateEncoding,
     ParameterTypeTypeFloatEncoding,
@@ -49,7 +49,7 @@ _DATE = DateWidget(encoding=next(iter(ParameterTypeTypeDateEncoding)))
 
 @pytest.fixture(autouse=True)
 def german(monkeypatch: pytest.MonkeyPatch) -> None:
-    from editor_gui.regional import _language_format
+    from xknxeditor.app.regional import _language_format
 
     regional: RegionalFormat = _language_format("de")
     monkeypatch.setattr(parameter_search, "regional_format", lambda: regional)

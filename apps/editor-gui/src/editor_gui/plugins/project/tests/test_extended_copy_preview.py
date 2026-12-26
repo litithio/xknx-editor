@@ -16,7 +16,15 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.extended_copy import (
+from editor_gui.plugins.project.tests.test_extended_copy import (
+    _ga,
+    _objects,
+    _plugin,
+    _project,
+    _row,
+    _set,
+)
+from xknxeditor.app.plugins.project.extended_copy import (
     AddressOption,
     ExtendedCopyOptions,
     Extension,
@@ -28,16 +36,8 @@ from editor_gui.plugins.project.extended_copy import (
     SourceKind,
     offered,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests.test_extended_copy import (
-    _ga,
-    _objects,
-    _plugin,
-    _project,
-    _row,
-    _set,
-)
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle, format_ga
 from xknxeditor.proj.core.medium import MAX_SEGMENTS, MEDIUM_RF, MEDIUM_TP
 from xknxeditor.proj.models import Device, GroupRange, Installation, Line

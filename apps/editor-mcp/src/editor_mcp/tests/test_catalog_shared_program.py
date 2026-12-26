@@ -8,11 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.catalog.messages import S
 from editor_gui.plugins.catalog.plugin import CatalogPlugin
-from editor_gui.plugins.catalog.service import CatalogService
 from editor_gui.plugins.catalog.tests._catalog_window import (
     BLACK,
     NEW,
@@ -21,10 +17,13 @@ from editor_gui.plugins.catalog.tests._catalog_window import (
     Version,
     knxprod,
 )
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.catalog.messages import S
+from xknxeditor.app.plugins.catalog.service import CatalogService
 
 EXPORT = "catalog_export_knxprod"
 

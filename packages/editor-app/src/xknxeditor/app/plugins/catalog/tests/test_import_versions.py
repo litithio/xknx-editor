@@ -5,9 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from editor_gui.plugins.catalog.service import CatalogService
-
-from .test_delete_product import _fixture
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
 
 _HW = "M-0008_H-8.20.2F.2F.205192.2000-0-O000A"
 _PRODUCT = f"{_HW}_P-5192.2000"

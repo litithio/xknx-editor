@@ -12,12 +12,12 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import event
 
-from editor_gui.plugin_providers import busch_jaeger_rcp, gira_lkext
-from editor_gui.plugins.project.bulk_edits import BulkEdits
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests import test_gira_smartsensor as gira
 from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
 from packages.vendor.tests.test_rcp_edit import editing_database
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp, gira_lkext
+from xknxeditor.app.plugins.project.bulk_edits import BulkEdits
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.lkext.blob import read_blob
 from xknxeditor.vendor.rcp.compile_model import ProjectView

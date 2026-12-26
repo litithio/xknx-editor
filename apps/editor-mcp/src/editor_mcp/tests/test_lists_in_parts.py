@@ -13,9 +13,8 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.project.service import ProjectService
-
-from .test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

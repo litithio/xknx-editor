@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from xknx.telegram.apci import PropertyValueRead, PropertyValueResponse
 
-from editor_gui.plugin_providers.gira_gateway_recovery import decode
 from packages.recover.tests._fakes import FakeConnection
+from xknxeditor.app.plugin_providers.gira_gateway_recovery import decode
 from xknxeditor.dali.gira_gateway_model import (
     GiraGatewayEffectStep,
     GiraGatewayEffectValue,
@@ -258,11 +258,11 @@ async def test_regular_image_to_programmer_to_recovery_and_snapshot(
     )
     from unittest.mock import AsyncMock
 
+    from editor_mcp.tests.test_server import _build_ctx
     from xknx import XKNX
 
     import xknxeditor.recover.recover as recover_module
-    from editor_gui.plugins.mcp.tests.test_server import _build_ctx
-    from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+    from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 
     ctx = _build_ctx(tmp_path)
     ctx.api.project.new(tmp_path / "recovered.xknx")
@@ -314,7 +314,7 @@ async def test_regular_image_to_programmer_to_recovery_and_snapshot(
     assert read_effect(read, 1, profile=profile) == read_effect(
         values, 1, profile=profile
     )
-    from editor_gui.plugins.recover.service import _search_hooks
+    from xknxeditor.app.plugins.recover.service import _search_hooks
 
     restored = devices_from_snapshot(snapshots_json([result]))[0]
     assert restored.parameters == result.parameters
@@ -328,11 +328,11 @@ async def test_regular_image_to_programmer_to_recovery_and_snapshot(
         p.property_id for p in connection.requests if isinstance(p, PropertyValueRead)
     } >= {210, 211, 212, 214}
 
+    from editor_mcp.server import build_server
+    from editor_mcp.tests.test_gira_gateway import data
     from fastmcp import Client
 
-    from editor_gui.gira_gateway import configuration
-    from editor_gui.plugins.mcp.server import build_server
-    from editor_gui.plugins.mcp.tests.test_gira_gateway import data
+    from xknxeditor.app.gira_gateway import configuration
 
     cursor = ctx.api.project.cursor
     async with Client(build_server(ctx)) as client:

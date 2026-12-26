@@ -11,7 +11,7 @@ from typing import Any
 
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.tests.test_server import _build
+from editor_mcp.tests.test_server import _build
 
 _SKILL = "skill://knx-editing/SKILL.md"
 _CALL = re.compile(r"^\s*(\w+)\(", re.MULTILINE)

@@ -13,8 +13,8 @@ import pytest
 from xknx import XKNX
 from xknx.telegram import IndividualAddress
 
-import editor_gui.programming as programming
-from editor_gui.plugins.connection.service import ConnectionService
+import xknxeditor.app.programming as programming
+from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.download import route
 from xknxeditor.download.communication_path import (
     Coupler,

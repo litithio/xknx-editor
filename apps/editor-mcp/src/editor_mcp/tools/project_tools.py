@@ -13,33 +13,33 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.device import com_object_display_name
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     make_tool,
     require_project,
     write_file,
 )
-from editor_gui.plugins.mcp.loaded_keys import removed_loaded_keys
-from editor_gui.plugins.mcp.tools.project import (
+from editor_mcp.loaded_keys import removed_loaded_keys
+from editor_mcp.tools.project import (
     Name,
     require_device,
     require_group_address_id,
     unsecured_ids,
 )
-from editor_gui.plugins.mcp.tools.structure import new_ip_addresses
-from editor_gui.plugins.project.bulk_edits import BulkEdits
-from editor_gui.plugins.project.extended_copy import (
+from editor_mcp.tools.structure import new_ip_addresses
+from xknxeditor.app.device import com_object_display_name
+from xknxeditor.app.plugins.project.bulk_edits import BulkEdits
+from xknxeditor.app.plugins.project.extended_copy import (
     CopyOptionsError,
     ExtendedCopyOptions,
     General,
     SourceKind,
     copy_options_error_text,
 )
-from editor_gui.plugins.project.extended_copy import pages as copy_pages
-from editor_gui.plugins.project.object_linking import shared_group_addresses
-from editor_gui.plugins.project.param_edits import ParamEdits
-from editor_gui.plugins.project.project_file_diff import start_project_diff
+from xknxeditor.app.plugins.project.extended_copy import pages as copy_pages
+from xknxeditor.app.plugins.project.object_linking import shared_group_addresses
+from xknxeditor.app.plugins.project.param_edits import ParamEdits
+from xknxeditor.app.plugins.project.project_file_diff import start_project_diff
 from xknxeditor.proj.core.addressing import parse_ga
 from xknxeditor.proj.core.text_limits import MAX_NAME
 from xknxeditor.vendor.mdt.display_text import (
@@ -201,13 +201,13 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         Uses ordinary properties and the read-only BSL information command (0x11),
         without switching mode or enabling download. Available with Block Bus Writes.
         """
-        from editor_gui.plugins.mcp.tools.connection import (
+        from editor_mcp.tools.connection import (
             await_operation,
             finished,
             not_started,
             wait_for_operation,
         )
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
         require_project(ctx)
 
@@ -281,13 +281,13 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         timeout: seconds before the read is canceled; by default 180 s plus 10 s per
         symbol slot of the device.
         """
-        from editor_gui.plugins.mcp.tools.connection import (
+        from editor_mcp.tools.connection import (
             await_operation,
             finished,
             not_started,
             wait_for_operation,
         )
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
         from xknxeditor.vendor.mdt import profile_for_application
 
         require_project(ctx)
@@ -375,13 +375,13 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         include_defaults: bool,
         synchronize: bool = False,
     ) -> Any:
-        from editor_gui.plugins.mcp.tools.connection import (
+        from editor_mcp.tools.connection import (
             await_operation,
             finished,
             not_started,
             wait_for_operation,
         )
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
         require_project(ctx)
         service = ctx.api.connection
@@ -1421,7 +1421,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             raise ToolError(str(exc)) from exc
 
     def _parameter_dict(parameter: Any, in_collection: bool) -> dict[str, Any]:
-        from editor_gui.plugin_params import collection_item_id
+        from xknxeditor.app.plugin_params import collection_item_id
 
         data: dict[str, Any] = {
             "ref_id": parameter.ref_id,
@@ -1775,7 +1775,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                 )
             if not parameter.writable:
                 raise ToolError(f"plugin parameter {ref_id!r} cannot be changed")
-            from editor_gui.plugin_providers import handles_parameter
+            from xknxeditor.app.plugin_providers import handles_parameter
 
             if handles_parameter(device, ref_id):
                 revision = project.revision
@@ -1829,7 +1829,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         """
         from dataclasses import asdict
 
-        from editor_gui.plugin_providers import require_provider
+        from xknxeditor.app.plugin_providers import require_provider
 
         require_project(ctx)
 
@@ -1963,7 +1963,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         device), extra}]. Linked objects with unknown size have size=null and an additional
         objects list containing their panel object numbers; their addresses appear in missing.
         Nothing is changed and the bus is not used."""
-        from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
+        from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
 
         require_project(ctx)
 
@@ -2031,7 +2031,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         require_project(ctx)
 
         def _setup() -> dict[str, Any]:
-            from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+            from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
             from xknxeditor.vendor.triton import DeviceType, from_json_bytes
 
             device = require_device(project, node_id, device_address)
@@ -2176,7 +2176,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         edits = ParamEdits(ctx.api)
 
         def _remove() -> dict[str, Any]:
-            from editor_gui.plugin_params import collection_item_id
+            from xknxeditor.app.plugin_params import collection_item_id
 
             device = require_device(project, node_id, device_address)
             found = _find_section(device, section)

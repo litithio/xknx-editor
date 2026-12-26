@@ -14,7 +14,7 @@ from xknxeditor.namespaces.intermediate.access_t import Access
 from xknxeditor.prod.parser_v2._name import apply_text_args, fill_name
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.namespaces.intermediate.parameter_base_t import ParameterBase
     from xknxeditor.namespaces.intermediate.parameter_ref_t import ParameterRef
 
@@ -34,7 +34,7 @@ class PluginMapping:
     app_id_prefixes: tuple[str, ...]
     title: str
     patterns: tuple[_SectionPattern, ...]
-    # Optional name of a BLOB reader module under ``editor_gui.plugin_blob_readers``: when set,
+    # Optional name of a BLOB reader module under ``xknxeditor.app.plugin_blob_readers``: when set,
     # the panel appends sections produced from ``device_binary_data`` (vendor plug-in state kept
     # outside the standard parameter DOM, e.g. the Siemens classic DCA sensor/presence config).
     blob_reader: str = ""
@@ -437,7 +437,7 @@ def collect_from_device(
 ) -> list[PluginSectionView]:
     """Group every parameter, including unset module fields, and append saved plugin data."""
     if mapping.provider:
-        from editor_gui.plugin_providers import provider_named
+        from xknxeditor.app.plugin_providers import provider_named
 
         return provider_named(mapping.provider).sections(device)
     sections_result: list[PluginSectionView] = []
@@ -513,12 +513,12 @@ def _shown_only(row: PluginParameter) -> PluginParameter:
 
 
 def _read_blob_sections(device: Device, reader_name: str) -> list[PluginSectionView]:
-    """Dispatch to a vendor-specific BLOB reader under ``editor_gui.plugin_blob_readers``."""
+    """Dispatch to a vendor-specific BLOB reader under ``xknxeditor.app.plugin_blob_readers``."""
     try:
         import importlib
 
         module = importlib.import_module(
-            f"editor_gui.plugin_blob_readers.{reader_name}"
+            f"xknxeditor.app.plugin_blob_readers.{reader_name}"
         )
     except ImportError:
         return []

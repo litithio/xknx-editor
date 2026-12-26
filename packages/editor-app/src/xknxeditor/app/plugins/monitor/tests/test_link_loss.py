@@ -11,22 +11,21 @@ import pytest
 from xknx.dpt import DPTBinary
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.connection.busmonitor import build_busmon_ind, encode_tp1
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.connection.busmonitor import build_busmon_ind, encode_tp1
+from xknxeditor.app.plugins.connection.service import (
     BusmonitorState,
     ConnectionService,
     ConnectionState,
     LinkInfo,
 )
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import (
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import (
     LINK_LAYER_KINDS,
     MonitorKind,
     MonitorService,
 )
-from editor_gui.plugins.monitor.xmlio import export_xml, import_xml
-
-from .test_service import FakeXknx, _raw
+from xknxeditor.app.plugins.monitor.tests.test_service import FakeXknx, _raw
+from xknxeditor.app.plugins.monitor.xmlio import export_xml, import_xml
 
 START = RecordKind.START
 STOP = RecordKind.STOP

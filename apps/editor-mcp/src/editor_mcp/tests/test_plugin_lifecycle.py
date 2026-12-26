@@ -17,11 +17,11 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.mcp import plugin
-from editor_gui.plugins.mcp.settings import McpSettings
-from editor_gui.ports import PortInUseError
-from editor_gui.runtime import RuntimeHooks, build_runtime
+from editor_mcp import plugin
+from editor_mcp.settings import McpSettings
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.ports import PortInUseError
+from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 from xknxeditor.prod import MasterData
 
 

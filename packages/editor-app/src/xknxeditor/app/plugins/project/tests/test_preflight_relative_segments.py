@@ -9,18 +9,18 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.programming import (
+from packages.download.tests.conftest import FakeDevice
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.programming import (
     PreflightClassification,
     classify_preflight,
     parameter_driven_bits,
     runtime_managed_addresses,
 )
-from packages.download.tests.conftest import FakeDevice
 from xknxeditor.download.image import build_image
 from xknxeditor.download.preflight import PreflightReport
 from xknxeditor.download.procedure import LoadProcedureRunner

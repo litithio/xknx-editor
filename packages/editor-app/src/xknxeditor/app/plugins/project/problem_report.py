@@ -12,14 +12,14 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from editor_gui import feedback
-from editor_gui.i18n import in_english
-from editor_gui.plugins.logger.service import log_text
-from editor_gui.plugins.project.operation_text import operation_text
+from xknxeditor.app import feedback
+from xknxeditor.app.i18n import in_english
+from xknxeditor.app.plugins.logger.service import log_text
+from xknxeditor.app.plugins.project.operation_text import operation_text
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
 
 NAME_REMOVED = "[name removed]"
 # A letter or digit next to a name makes it part of a longer word, except in the scripts written

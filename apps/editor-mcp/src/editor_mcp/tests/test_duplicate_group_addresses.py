@@ -7,14 +7,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
 from editor_gui.plugins.project.tests.test_duplicate_group_addresses import (
     make_duplicate,
 )
+from fastmcp import Client
 
-from .test_project_tools import _device, _error, _server
-from .test_server import _FIXTURE, _data
+from editor_mcp.tests.test_project_tools import _device, _error, _server
+from editor_mcp.tests.test_server import _FIXTURE, _data
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

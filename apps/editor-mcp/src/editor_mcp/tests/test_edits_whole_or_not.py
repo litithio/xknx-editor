@@ -12,15 +12,14 @@ from types import ModuleType
 from typing import Any
 
 import pytest
+from editor_gui import host
 from fastmcp import Client, FastMCP
 
-from editor_gui import host
-from editor_gui.plugins.home_assistant.service import HomeAssistantService
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import details, home_assistant, structure
-from editor_gui.plugins.project.service import ProjectService
-
-from .test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tools import details, home_assistant, structure
+from xknxeditor.app.integrations.home_assistant.service import HomeAssistantService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 _needs_fixture = pytest.mark.skipif(
     not _FIXTURE.exists(), reason="knxprod fixture missing"

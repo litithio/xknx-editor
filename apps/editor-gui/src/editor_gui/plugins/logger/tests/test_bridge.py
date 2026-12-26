@@ -9,8 +9,8 @@ import sys
 
 import pytest
 
-from editor_gui.log_file import session_log, set_session_log
-from editor_gui.plugins.logger.service import LogService
+from xknxeditor.app.log_file import session_log, set_session_log
+from xknxeditor.app.plugins.logger.service import LogService
 
 
 def test_bridge_forwards_package_logs_with_level_and_plugin():
@@ -64,7 +64,7 @@ def test_bridge_is_idempotent_across_instances():
     LogService()
     LogService()
     pkg = logging.getLogger("xknxeditor")
-    from editor_gui.plugins.logger.service import _StdlibBridgeHandler
+    from xknxeditor.app.plugins.logger.service import _StdlibBridgeHandler
 
     for name in ("xknxeditor", "xknx.management", "xknx.log", "xknx"):
         bridges = [
@@ -115,12 +115,12 @@ def test_only_errors_of_the_app_itself_are_logged() -> None:
     svc = LogService()
     for name in (
         "editor_gui.app.background",
-        "editor_gui.concurrency",
-        "editor_gui.plugins.project.operations_service",
+        "xknxeditor.app.concurrency",
+        "xknxeditor.app.plugins.project.operations_service",
     ):
         logging.getLogger(name).warning("for developers")
         logging.getLogger(name).error("failed")
-    logging.getLogger("editor_gui.programming").error("for developers")
+    logging.getLogger("xknxeditor.app.programming").error("for developers")
     assert [(r.plugin, r.event) for r in svc.get_records()] == [("app", "failed")] * 3
 
 

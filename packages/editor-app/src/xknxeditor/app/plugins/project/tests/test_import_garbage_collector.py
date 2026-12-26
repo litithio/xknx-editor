@@ -12,10 +12,10 @@ from typing import Any
 import pytest
 
 import xknxeditor.proj
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 _SOURCE = (
     Path(__file__).resolve().parents[7]

@@ -12,21 +12,21 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.mcp.tools.recover import (
+from editor_mcp.tools.recover import (
     _entry,  # pyright: ignore[reportPrivateUsage]
 )
-from editor_gui.plugins.project.service import ProjectService
+
 from editor_gui.plugins.project.tests.test_device_config_copy_paste import (
     _APP_ID,
     _add,
     _fixture,
 )
-from editor_gui.plugins.recover.messages import S
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.recover.messages import S
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 from xknxeditor.recover import RecoveredDevice, RecoveredParameters
 
 _PARAMETER = "_MD-1_M-100_MI-1_P-149_R-142"
@@ -130,7 +130,7 @@ def recovery(
             parameters=RecoveredParameters(values={made.parameter: "5"}, unknown=[]),
         )
 
-    monkeypatch.setattr("editor_gui.plugins.recover.service.search_again", search)
+    monkeypatch.setattr("xknxeditor.app.plugins.recover.service.search_again", search)
     yield made
     made.project.close()
 

@@ -12,11 +12,11 @@ import pytest
 from imgui_bundle import imgui
 from imgui_bundle.imgui import internal
 
-from editor_gui.device import ComObject, ComObjectFlags, Device
-from editor_gui.dpt import DPT_UNKNOWN
-from editor_gui.plugins.health.service import datapoint_type_size
 from editor_gui.widgets import group_objects_widgets as widgets
 from editor_gui.widgets.strings import S
+from xknxeditor.app.device import ComObject, ComObjectFlags, Device
+from xknxeditor.app.dpt import DPT_UNKNOWN
+from xknxeditor.app.plugins.health.service import datapoint_type_size
 
 _WIDTH = 500
 _HEIGHT = 500

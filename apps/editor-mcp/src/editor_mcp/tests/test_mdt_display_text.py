@@ -10,9 +10,6 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.widgets.tests.test_mdt_display_text import (
     _FULL,
     _GLASS,
@@ -22,8 +19,10 @@ from editor_gui.widgets.tests.test_mdt_display_text import (
     _nodes,
     _text,
 )
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 
 
 def _server(

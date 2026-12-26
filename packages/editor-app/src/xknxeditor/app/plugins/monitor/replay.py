@@ -11,7 +11,7 @@ from xknx.cemi.cemi_frame import CEMIFrame, CEMILData
 from xknx.cemi.const import CEMIMessageCode
 from xknx.telegram import GroupAddress, Telegram
 
-from editor_gui.plugins.monitor.records import TICKS_PER_SECOND, MonitorRecord
+from xknxeditor.app.plugins.monitor.records import TICKS_PER_SECOND, MonitorRecord
 
 
 @dataclass(frozen=True, slots=True)

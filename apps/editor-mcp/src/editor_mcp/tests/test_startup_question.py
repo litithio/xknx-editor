@@ -5,15 +5,14 @@ from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
+from editor_gui.plugins.connection.plugin import ConnectionPlugin
 from fastmcp import Client
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection.plugin import ConnectionPlugin
-from editor_gui.plugins.connection.tests.editor_session import editor_session
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.settings_model import SettingsModel, SettingsPage
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection.tests.editor_session import editor_session
+from xknxeditor.app.settings_model import SettingsModel, SettingsPage
 
 
 @pytest.fixture

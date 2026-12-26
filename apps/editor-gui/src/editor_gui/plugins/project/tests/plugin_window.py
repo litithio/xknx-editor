@@ -14,11 +14,11 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui import file_dialogs
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import plugin_params_panel
 from editor_gui.widgets.tests._tree_input import input_context
 from editor_gui.widgets.tests.screen import Screen
+from xknxeditor.app.plugins.project.service import ProjectService
 
 
 class Dialog:

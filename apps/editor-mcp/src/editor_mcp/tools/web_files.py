@@ -11,8 +11,8 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.browser_files import BrowserFiles, FileInUseError
-from editor_gui.plugins.mcp.context import McpContext, make_tool
+from editor_mcp.context import McpContext, make_tool
+from xknxeditor.app.browser_files import BrowserFiles, FileInUseError
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP

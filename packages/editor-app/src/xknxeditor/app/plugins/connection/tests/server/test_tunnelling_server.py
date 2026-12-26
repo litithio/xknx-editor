@@ -53,18 +53,7 @@ from xknx.management.management import Management
 from xknx.telegram import GroupAddress, IndividualAddress, TelegramDirection
 from xknx.telegram.apci import GroupValueWrite, ReturnCode
 
-from editor_gui.plugins.connection.xknx_server import (
-    KNXIPTunnellingServer,
-    ServerDeviceInformation,
-    tunnelling_server,
-)
-from editor_gui.plugins.connection.xknx_server.raw_cemi import LDataFrame
-from editor_gui.plugins.connection.xknx_server.tunnelling_server import (
-    _Refused,
-    _TCPStream,
-)
-
-from .conftest import (
+from xknxeditor.app.plugins.connection.tests.server.conftest import (
     MAC_ADDRESS,
     OWN_ADDRESS,
     POOL,
@@ -73,6 +62,16 @@ from .conftest import (
     RawClient,
     RawTCPClient,
     l_data,
+)
+from xknxeditor.app.plugins.connection.xknx_server import (
+    KNXIPTunnellingServer,
+    ServerDeviceInformation,
+    tunnelling_server,
+)
+from xknxeditor.app.plugins.connection.xknx_server.raw_cemi import LDataFrame
+from xknxeditor.app.plugins.connection.xknx_server.tunnelling_server import (
+    _Refused,
+    _TCPStream,
 )
 
 # xknx 4.1.1 has no connection type USB: the copy of xknx.io.usb connects with this one
@@ -573,7 +572,7 @@ class TestConnect:
     ) -> None:
         """Test that stopping the server sends a DISCONNECT_REQUEST to every client and waits for the responses."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_server.tunnelling_server.DISCONNECT_RESPONSE_TIMEOUT",
+            "xknxeditor.app.plugins.connection.xknx_server.tunnelling_server.DISCONNECT_RESPONSE_TIMEOUT",
             5,
         )
         first = await _connected(client)
@@ -788,7 +787,7 @@ class TestTunnelling:
     ) -> None:
         """Test that a TUNNELLING_REQUEST is repeated once, then the connection terminated."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_server.connection.TUNNELLING_REQUEST_TIMEOUT",
+            "xknxeditor.app.plugins.connection.xknx_server.connection.TUNNELLING_REQUEST_TIMEOUT",
             0.05,
         )
         channel = (await _connected(client)).communication_channel
@@ -805,7 +804,7 @@ class TestTunnelling:
     ) -> None:
         """Test that a TUNNELLING_ACK with an error status has the request repeated."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_server.connection.TUNNELLING_REQUEST_TIMEOUT",
+            "xknxeditor.app.plugins.connection.xknx_server.connection.TUNNELLING_REQUEST_TIMEOUT",
             0.5,
         )
         channel = (await _connected(client)).communication_channel
@@ -912,7 +911,7 @@ class TestPointToPointMapping:
             assert not (await self._send(client, first, 1, to_partner)).confirm_error
             # after the transport layer's connection timeout another tunnel takes over
             monkeypatch.setattr(
-                "editor_gui.plugins.connection.xknx_server.tunnelling_server.POINT_TO_POINT_TIMEOUT",
+                "xknxeditor.app.plugins.connection.xknx_server.tunnelling_server.POINT_TO_POINT_TIMEOUT",
                 0,
             )
             assert not (await self._send(other, second, 3, to_partner)).confirm_error
@@ -928,7 +927,7 @@ class TestPointToPointMapping:
     ) -> None:
         """Test a partner's frames reach xknx again POINT_TO_POINT_TIMEOUT after the last frame."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_server.tunnelling_server.POINT_TO_POINT_TIMEOUT",
+            "xknxeditor.app.plugins.connection.xknx_server.tunnelling_server.POINT_TO_POINT_TIMEOUT",
             0.2,
         )
         channel = (await _connected(client)).communication_channel
@@ -954,7 +953,7 @@ class TestPointToPointMapping:
     ) -> None:
         """Test the partners are forgotten after the timeout, which bounds their number."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_server.tunnelling_server.POINT_TO_POINT_TIMEOUT",
+            "xknxeditor.app.plugins.connection.xknx_server.tunnelling_server.POINT_TO_POINT_TIMEOUT",
             0.1,
         )
         channel = (await _connected(client)).communication_channel
@@ -1376,7 +1375,7 @@ class TestTCP:
     ) -> None:
         """Test that a TCP connection without KNXnet/IP connection is closed after the idle timeout."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_server.tunnelling_server.TCP_IDLE_TIMEOUT",
+            "xknxeditor.app.plugins.connection.xknx_server.tunnelling_server.TCP_IDLE_TIMEOUT",
             0.2,
         )
         client = await RawTCPClient.open(server)

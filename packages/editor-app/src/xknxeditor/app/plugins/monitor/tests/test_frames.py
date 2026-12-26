@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.plugins.connection.busmonitor import (
     CEMIPriority,
     TP1Acknowledgement,
     build_busmon_ind,
     encode_tp1,
 )
-from editor_gui.plugins.monitor.frames import decode_cemi
+from xknxeditor.app.plugins.monitor.frames import decode_cemi
 
 # L_Data.ind 1.0.47 -> 3/0/32 GroupValueWrite $01 (from the sample export).
 IND = bytes.fromhex("2900BCE0102F1820010081")

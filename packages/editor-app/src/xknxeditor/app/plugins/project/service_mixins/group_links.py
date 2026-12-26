@@ -11,13 +11,13 @@ from collections.abc import (
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Literal, NamedTuple
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     raise_on_refusal,
     revision_cached,
     revision_cached_by_args,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     ComObject,
     ComObjectFlags,
     Device,
@@ -26,23 +26,27 @@ from editor_gui.device import (
     flag_letter,
     priority_text,
 )
-from editor_gui.plugin_providers import fixed_priority
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.downloads import (
+from xknxeditor.app.plugin_providers import fixed_priority
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
     _parse_individual_address,
 )
-from editor_gui.plugins.project.service_mixins.plugin_config import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_config import (
     _qualified_com_object_ref,
 )
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     _bus_interfaces,
 )
-from editor_gui.plugins.project.service_mixins.topology import _Area, _Line, _line_of
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.topology import (
+    _Area,
+    _Line,
+    _line_of,
+)
+from xknxeditor.app.plugins.project.service_mixins.views import (
     Assignment,
     BusInterfaceInfo,
     CouplerFilterTable,
@@ -907,7 +911,7 @@ class GroupLinksMixin(Declared):
         object_rows = [
             (co.id, co.db_id) for co in device.com_objects if co.db_id is not None
         ]
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import provider_for
 
         if (
             self._pid is not None

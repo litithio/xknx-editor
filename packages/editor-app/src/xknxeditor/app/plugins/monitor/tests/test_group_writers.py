@@ -10,7 +10,7 @@ from xknx.dpt import DPTBinary
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueRead, GroupValueResponse, GroupValueWrite
 
-from editor_gui.plugins.monitor.service import MonitorKind, MonitorService
+from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
 
 
 def _raw(

@@ -1,10 +1,6 @@
 """Stored-blob inspection and conversion through MCP and batch."""
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugin_providers.powertool import configuration
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_powertool import (
     assert_current_blob,
     current,
@@ -16,15 +12,18 @@ from editor_gui.plugins.project.tests.test_powertool_blob import (
 )
 from editor_gui.plugins.project.tests.test_powertool_dpts import stored_project
 from editor_gui.plugins.project.tests.test_powertool_samples import flag_project
-from xknxeditor.vendor.powertool import BLOB_NAME
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugin_providers.powertool import configuration
+from xknxeditor.vendor.powertool import BLOB_NAME
 
 
 async def test_stored_units_and_object_types_match_gui_without_conversion(
     tmp_path, monkeypatch
 ):
-    from editor_gui import languages
+    from xknxeditor.app import languages
 
     monkeypatch.setattr(languages, "_product_language", "de-DE")
     ctx = _build_ctx(tmp_path)
@@ -253,8 +252,9 @@ async def test_mcp_edits_saved_config_directly_and_batch_undoes_conversion(
 
 
 async def test_mcp_rtc_pages_raw_values_and_search_match_gui(tmp_path, monkeypatch):
-    from editor_gui.plugin_blob_readers.powertool import read_original
     from editor_gui.plugins.project.tests.test_powertool_blob import host_blob
+
+    from xknxeditor.app.plugin_blob_readers.powertool import read_original
 
     ctx = _build_ctx(tmp_path)
     project, nid = native_project(tmp_path, monkeypatch, ctx.api.project)
@@ -284,7 +284,7 @@ async def test_mcp_rtc_pages_raw_values_and_search_match_gui(tmp_path, monkeypat
 
 async def test_mcp_archive_export_uses_plugin_writeback(tmp_path, monkeypatch):
 
-    from editor_gui.plugins.project.plugin_export import binary_data_for_export
+    from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
     from xknxeditor.proj import export_knxproj
 
     ctx = _build_ctx(tmp_path)

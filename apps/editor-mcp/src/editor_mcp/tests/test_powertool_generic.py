@@ -1,14 +1,13 @@
 """Generic panel configuration uses the shared service and atomic batch API."""
 
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_powertool import current
 from editor_gui.plugins.project.tests.test_powertool_generic import generic_project
+from fastmcp import Client
+
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from xknxeditor.vendor.powertool.family import FamilyEvaluation
 from xknxeditor.vendor.powertool.native import load
-
-from .test_server import _build_ctx, _data
 
 
 async def test_panel_configuration_batch_and_undo(tmp_path, monkeypatch):

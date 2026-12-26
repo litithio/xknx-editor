@@ -83,7 +83,7 @@ from xknx.profile.const import (
 from xknx.telegram import IndividualAddress
 from xknx.telegram.apci import ReturnCode
 
-from .compat import (
+from xknxeditor.app.plugins.connection.xknx_server.compat import (
     CEMIFrame,
     ConnectResponse,
     TunnellingFeatureResponse,
@@ -92,13 +92,17 @@ from .compat import (
     tunneling_slot_status,
     usb_interface_info,
 )
-from .connection import Peer, ServerConnection, TunnelInfo
-from .properties import (
+from xknxeditor.app.plugins.connection.xknx_server.connection import (
+    Peer,
+    ServerConnection,
+    TunnelInfo,
+)
+from xknxeditor.app.plugins.connection.xknx_server.properties import (
     PropertyElements,
     property_info_indication,
     property_service_response,
 )
-from .raw_cemi import LDataFrame
+from xknxeditor.app.plugins.connection.xknx_server.raw_cemi import LDataFrame
 
 if TYPE_CHECKING:
     from xknx.xknx import XKNX

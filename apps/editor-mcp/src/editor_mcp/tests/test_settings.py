@@ -8,19 +8,18 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from editor_gui.main import KnxGuiApp
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from imgui_bundle import imgui
 
-from editor_gui import cache, settings
-from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.mcp import context as mcp_context
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import settings as settings_tools
-from editor_gui.settings import load_settings
-from editor_gui.settings_model import Setting, SettingsModel, SettingsPage
-
-from .test_server import _build_ctx, _data
+from editor_mcp import context as mcp_context
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools import settings as settings_tools
+from xknxeditor.app import cache, settings
+from xknxeditor.app.settings import load_settings
+from xknxeditor.app.settings_model import Setting, SettingsModel, SettingsPage
 
 
 class _Values:

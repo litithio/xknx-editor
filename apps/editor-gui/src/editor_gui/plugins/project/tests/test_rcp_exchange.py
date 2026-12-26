@@ -5,7 +5,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
 from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import (
     EXPECTED,
     current,
@@ -21,6 +20,7 @@ from packages.vendor.tests.rcp_fixtures import (
     panel_root,
     system_b_download,
 )
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
 from xknxeditor.vendor.powertool.nrbf import Record, write_document
 from xknxeditor.vendor.rcp import project as rcp_project_module
 from xknxeditor.vendor.rcp import reader as rcp_reader
@@ -245,14 +245,14 @@ def test_file_dialog_ignores_another_project_generation(tmp_path, monkeypatch):
     "application", ["6136-10", "6136-22", "6136-30", "6936-10", "6936-22", "6936-30"]
 )
 def test_main_applications_select_the_rcp_provider(manufacturer, application):
-    from editor_gui.plugin_params import mapping_for
+    from xknxeditor.app.plugin_params import mapping_for
 
     mapping = mapping_for(f"M-{manufacturer}_A-{application}-0000")
     assert mapping is not None and mapping.provider == rcp.PROVIDER.id
 
 
 def test_pei_and_newer_touch_applications_are_not_rcp():
-    from editor_gui.plugin_params import mapping_for
+    from xknxeditor.app.plugin_params import mapping_for
 
     for revision in ("13", "31", "32", "33", "76"):
         mapping = mapping_for(f"M-0007_A-6136-{revision}-0000")

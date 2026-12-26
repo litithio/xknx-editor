@@ -2,13 +2,12 @@
 
 import json
 
+from editor_gui.plugins.project.tests.test_powertool import current, native_project
 from fastmcp import Client
 
-from editor_gui.plugin_providers.powertool import configuration
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests.test_powertool import current, native_project
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugin_providers.powertool import configuration
 
 
 async def test_native_tools_share_project_state(tmp_path, monkeypatch):
@@ -122,9 +121,9 @@ async def test_preview_enabled_and_corrupt_configuration_refusal(tmp_path, monke
     from types import SimpleNamespace
     from unittest.mock import Mock
 
+    from editor_gui.plugins.project.tests.test_powertool import ROOT
     from xsdata.formats.dataclass.parsers import XmlParser
 
-    from editor_gui.plugins.project.tests.test_powertool import ROOT
     from xknxeditor.namespaces.intermediate.mask_version_t import MaskVersion
     from xknxeditor.prod import MasterData
 
@@ -165,7 +164,7 @@ async def test_preview_enabled_and_corrupt_configuration_refusal(tmp_path, monke
 
 
 async def test_product_language_in_plugin_parameters(tmp_path, monkeypatch):
-    from editor_gui import i18n, languages
+    from xknxeditor.app import i18n, languages
 
     monkeypatch.setattr(languages, "_product_language", "de-DE")
     monkeypatch.setattr(i18n, "_current_locale", "de")
@@ -186,8 +185,8 @@ async def test_product_language_in_plugin_parameters(tmp_path, monkeypatch):
 
 
 async def test_text_default_suggestions_match_gui(tmp_path, monkeypatch):
-    from editor_gui import languages
-    from editor_gui.plugin_blob_readers.powertool import read_family
+    from xknxeditor.app import languages
+    from xknxeditor.app.plugin_blob_readers.powertool import read_family
     from xknxeditor.vendor.powertool.family import FamilyConfig
 
     ctx = _build_ctx(tmp_path)
@@ -220,8 +219,8 @@ async def test_programming_reuses_cached_capabilities_before_the_fresh_image(
 
     from xknx import XKNX
 
-    from editor_gui import programming
-    from editor_gui.plugin_providers import powertool
+    from xknxeditor.app import programming
+    from xknxeditor.app.plugin_providers import powertool
     from xknxeditor.download.download import DownloadResult
 
     ctx = _build_ctx(tmp_path)

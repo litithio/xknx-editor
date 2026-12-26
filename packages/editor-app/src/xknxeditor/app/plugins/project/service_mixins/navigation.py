@@ -1,18 +1,18 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import io_guarded
-from editor_gui.device import (
+from xknxeditor.app.concurrency import io_guarded
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.plugins.project.medium_text import (
+from xknxeditor.app.plugins.project.medium_text import (
     segment_display_name,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
-from editor_gui.plugins.project.service_mixins.topology import (
+from xknxeditor.app.plugins.project.service_mixins.topology import (
     line_display_name,
 )
 from xknxeditor.proj.core.medium import (

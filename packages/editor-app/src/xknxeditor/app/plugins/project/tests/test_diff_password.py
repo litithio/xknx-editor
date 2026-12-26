@@ -13,17 +13,17 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.project_diff import (
+from xknxeditor.app.plugins.project.project_diff import (
     DiffJob,
     DiffOutcome,
     DiffResult,
     diff_projects,
 )
-from editor_gui.plugins.project.project_file_diff import (
+from xknxeditor.app.plugins.project.project_file_diff import (
     compare_project_file,
     resolve_on_ui,
 )
-from editor_gui.plugins.project.project_snapshot import read_project_snapshot
+from xknxeditor.app.plugins.project.project_snapshot import read_project_snapshot
 from xknxeditor.proj import ProjectService, export_knxproj
 
 
@@ -281,7 +281,7 @@ def test_the_worker_looks_applications_up_on_the_ui_thread() -> None:
     comparison's worker hands each lookup to the UI thread and waits for it."""
     import threading
 
-    from editor_gui.concurrency import MainThreadExecutor
+    from xknxeditor.app.concurrency import MainThreadExecutor
 
     executor = MainThreadExecutor()
     threads: list[threading.Thread] = []

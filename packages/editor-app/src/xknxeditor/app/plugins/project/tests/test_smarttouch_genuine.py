@@ -10,14 +10,18 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_smarttouch import (
+    blob,
+    current,
+    expected_blob,
+    touch,
+)
 from xknxeditor.vendor.smarttouch import ROOT
 from xknxeditor.vendor.smarttouch.blob import BLOB_NAME, ProjectData, read_project_data
-
-from .test_smarttouch import blob, current, expected_blob, touch
 
 _REPO = next(p for p in Path(__file__).parents if (p / "packages/vendor").is_dir())
 SOURCE = Path(

@@ -9,11 +9,11 @@ from typing import TYPE_CHECKING, Any
 
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.service import SHOWN_IN_OPERATIONS
-from editor_gui.plugins.connection.write_guard import BusWritesBlocked
-from editor_gui.plugins.project.download_error_text import download_error_text
-from editor_gui.plugins.project.key_filter import KeyFilter
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.connection.service import SHOWN_IN_OPERATIONS
+from xknxeditor.app.plugins.connection.write_guard import BusWritesBlocked
+from xknxeditor.app.plugins.project.download_error_text import download_error_text
+from xknxeditor.app.plugins.project.key_filter import KeyFilter
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.download.errors import CompareMismatch, DownloadError
 from xknxeditor.download.procedure import memory_services
 from xknxeditor.download.resources import mask_number
@@ -24,11 +24,11 @@ from xknxeditor.prod.script.button import ParameterAccess, run_button
 from xknxeditor.prod.script.worker import default_worker
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.connection.service import ConnectionService
-    from editor_gui.plugins.project.program_queue import QueueItem, ScriptRun
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.project.program_queue import QueueItem, ScriptRun
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download.data_secure import DeviceSecurity
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.prod.parser_v2.dynamic import DynamicUI

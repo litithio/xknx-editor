@@ -7,7 +7,7 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui import device_info
+from xknxeditor.app import device_info
 from xknxeditor.download import DeviceProgrammer
 from xknxeditor.download.errors import MemoryReadNotAnswered, VerificationError
 from xknxeditor.recover import DecodedLink

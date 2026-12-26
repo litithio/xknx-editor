@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins import project_file
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins import project_file
 from xknxeditor.prod.errors import ImportCancelled
 
 _GA_EXPORT = """<?xml version="1.0" encoding="utf-8" standalone="yes"?>

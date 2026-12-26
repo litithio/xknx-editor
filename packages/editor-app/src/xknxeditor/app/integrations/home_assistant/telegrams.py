@@ -18,7 +18,7 @@ from xknx.exceptions import XKNXException
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import APCI, GroupValueRead, GroupValueResponse, GroupValueWrite
 
-from editor_gui.plugins.connection.service import LinkInfo
+from xknxeditor.app.plugins.connection.service import LinkInfo
 
 
 def link_info(connection: dict[str, Any] | None) -> LinkInfo:

@@ -13,10 +13,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.dali_window import DaliWindow, lamp
 from editor_gui.plugins.project.tests.test_dali_window import (
@@ -31,8 +27,11 @@ from editor_gui.plugins.project.tests.test_dali_window import (
 )
 from editor_gui.plugins.project.tests.test_dali_window import _project as _project
 from editor_gui.plugins.project.tests.test_dali_window import _window as _window
+from fastmcp import Client
 
-from .test_server import _build_ctx
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx
+from xknxeditor.app.plugins.project.messages import S as M
 
 _INSTALL = "connection_dali_installation"
 _PROGRAM = "connection_dali_program_groups"

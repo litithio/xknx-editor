@@ -10,13 +10,13 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool
-from editor_gui.plugins.mcp.tools.connection import start_connect
+from editor_mcp.context import McpContext, make_tool
+from editor_mcp.tools.connection import start_connect
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.connection.configured import ConfiguredConnection
+    from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
 
 ProtocolName = Literal["Auto", "Udp", "Tcp"]
 
@@ -90,7 +90,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         cannot connect to an IPv6 address), ``name`` (empty:
         the next free default name), ``port``, ``protocol`` and ``use_nat`` (UDP only). Kept for
         the next start. Returns the list as connection_list_configured does."""
-        from editor_gui.plugins.connection.configured import ConfiguredConnection
+        from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
 
         if not 0 < port < 65536:
             raise ToolError("port must be 1 to 65535")
@@ -122,7 +122,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         connection that is the open project's connection stays its connection (the project's
         Bus Connection takes the change, one undo step). Returns the list as
         connection_list_configured does."""
-        from editor_gui.plugins.connection.configured import host_error
+        from xknxeditor.app.plugins.connection.configured import host_error
 
         def update() -> dict[str, Any]:
             position = _find(index, name)
@@ -182,7 +182,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         connects through (one undo step); ``automatic`` true sets it to Automatic (none) instead.
         One with an address the editor cannot connect to (an IPv6 one, stored by an earlier
         version) is refused. Returns the list as connection_list_configured does."""
-        from editor_gui.plugins.connection.configured import host_error
+        from xknxeditor.app.plugins.connection.configured import host_error
 
         def set_it() -> dict[str, Any]:
             if not ctx.api.project.is_open:
@@ -211,7 +211,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         address no interface can have, or an IPv6 address, is refused, the others are added.
         Returns {added (how many), refused: [{name, host, port, reason}], ...the list as
         connection_list_configured does}."""
-        from editor_gui.plugins.connection.configured import (
+        from xknxeditor.app.plugins.connection.configured import (
             host_error,
             import_xml,
             merge_imported,
@@ -241,7 +241,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     def connection_export_configured() -> dict[str, Any]:
         """The configured connections as a BusConnections XML file (as Export… writes it).
         Returns {xml}."""
-        from editor_gui.plugins.connection.configured import export_xml
+        from xknxeditor.app.plugins.connection.configured import export_xml
 
         return {
             "xml": export_xml(

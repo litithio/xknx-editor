@@ -18,10 +18,7 @@ from fastmcp import Context
 from fastmcp.exceptions import ToolError
 from xknx.io.connection import ConnectionType
 
-from editor_gui.canceled_operation import CanceledWithHint, gira_lock_hint
-from editor_gui.device import address_order
-from editor_gui.plugins.connection.service import ConnectionState
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     ProjectBusyError,
     make_tool,
@@ -29,7 +26,10 @@ from editor_gui.plugins.mcp.context import (
     note_operation,
     send_progress,
 )
-from editor_gui.plugins.mcp.tools.project import require_device
+from editor_mcp.tools.project import require_device
+from xknxeditor.app.canceled_operation import CanceledWithHint, gira_lock_hint
+from xknxeditor.app.device import address_order
+from xknxeditor.app.plugins.connection.service import ConnectionState
 from xknxeditor.download.errors import RestartNotTaken, RestartUnconfirmed
 from xknxeditor.download.preflight import PropertyDiff
 
@@ -40,12 +40,15 @@ if TYPE_CHECKING:
 
     from fastmcp import FastMCP
 
-    from editor_gui.device import Device
-    from editor_gui.plugin_providers import PluginCapabilities
-    from editor_gui.plugins.connection.controller import ConnectionController
-    from editor_gui.plugins.connection.service import ConnectionService
-    from editor_gui.plugins.project.preflight_names import Differences, TestedProject
-    from editor_gui.plugins.project.program_queue import DownloadTarget, QueueItem
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugin_providers import PluginCapabilities
+    from xknxeditor.app.plugins.connection.controller import ConnectionController
+    from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.project.preflight_names import (
+        Differences,
+        TestedProject,
+    )
+    from xknxeditor.app.plugins.project.program_queue import DownloadTarget, QueueItem
     from xknxeditor.download.ip_secure import IpSecureConfig
     from xknxeditor.download.master_reset import MasterResetResult
     from xknxeditor.download.preflight import ByteRange, PreflightReport, SegmentDiff
@@ -219,7 +222,7 @@ def await_operation(
         except CanceledWithHint as canceled:
             hint = f". {canceled}"
         except Exception as own:
-            from editor_gui.plugins.project.download_error_text import (
+            from xknxeditor.app.plugins.project.download_error_text import (
                 download_error_text,
             )
             from xknxeditor.download.errors import ProgrammingModeLeftOn
@@ -267,7 +270,7 @@ def wait_for_operation(
                 and not future.cancelled()
                 and future.exception() is None
             ):
-                from editor_gui.plugins.project.messages import S
+                from xknxeditor.app.plugins.project.messages import S
 
                 raise ToolError(S.DOWNLOAD_RECORDING_PENDING)
             # Read first: canceling the operation takes its question back.
@@ -279,8 +282,8 @@ def wait_for_operation(
         if (ended := ctx.run_on_ui(cancel_if_running)) is not None:
             return ended
         if unwind:
-            from editor_gui.plugins.project.messages import S
-            from editor_gui.plugins.project.program_queue import OperationState
+            from xknxeditor.app.plugins.project.messages import S
+            from xknxeditor.app.plugins.project.program_queue import OperationState
 
             try:
                 last = item.ended.result(timeout=unwind)
@@ -325,8 +328,8 @@ def _open_question(item: QueueItem) -> str | None:
 
 def finished(ended: QueueItem) -> QueueItem:
     """``ended`` when it finished; ToolError with its message when it was canceled or failed."""
-    from editor_gui.plugins.project.messages import S
-    from editor_gui.plugins.project.program_queue import OperationState
+    from xknxeditor.app.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.program_queue import OperationState
 
     if ended.state is OperationState.FINISHED:
         return ended
@@ -347,7 +350,7 @@ def run_queued_action(
     queue = ctx.api.queue_action
     if queue is None:
         return None
-    from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+    from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
     item = ctx.run_locked(lambda: queue(node_id, kind, origin=ORIGIN_MCP, **options))
     if item is None or item.ended is None:
@@ -401,7 +404,7 @@ def preflight_locations(
     its class (the most significant one of its bytes) and, per changed range, its own class and
     the device's (current) and the download's (planned) bytes in hex. A changed range is split
     where the class of its bytes changes."""
-    from editor_gui.programming import (
+    from xknxeditor.app.programming import (
         preflight_property_category,
         preflight_segment_category,
         preflight_segment_ranges,
@@ -459,7 +462,7 @@ def preflight_differences(
 ) -> dict[str, list[dict[str, Any]]]:
     """The configured differences by what they are, as the pre-flight window names them: the
     settings, the links, the group objects, and the bytes that belong to none of them."""
-    from editor_gui.plugins.project.preflight_text import flags_text, setting_values
+    from xknxeditor.app.plugins.project.preflight_text import flags_text, setting_values
 
     def link_state(sending: bool | None) -> str:
         return (
@@ -647,8 +650,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     def _program_target(
         node_id: int | None, device_address: str | None, *, by_serial: bool = False
     ) -> tuple[Device, DownloadTarget, bytes | None]:
-        from editor_gui.device_info import serial_from_project
-        from editor_gui.plugins.project.program_queue import DownloadTarget
+        from xknxeditor.app.device_info import serial_from_project
+        from xknxeditor.app.plugins.project.program_queue import DownloadTarget
 
         def capture() -> tuple[Device, DownloadTarget, bytes | None]:
             project = ctx.api.project
@@ -689,7 +692,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         target: DownloadTarget, action: Callable[[], T], *, completed: bool = False
     ) -> T:
         """Check the target and start or record the operation in the same project lock."""
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         def guarded() -> T:
             if not target.matches(ctx.api.project):
@@ -731,8 +734,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         queue = ctx.api.queue_program
         if queue is None:
             return None
-        from editor_gui.plugins.project.messages import S
-        from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+        from xknxeditor.app.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
         node_id = target.node_id
 
@@ -822,11 +825,11 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
     def _status() -> dict[str, Any]:
         from xknx.knxip.knxip_enum import KNXMedium
 
-        from editor_gui.plugins.connection.controller import (
+        from xknxeditor.app.plugins.connection.controller import (
             connection_type_name,
             gateway_services,
         )
-        from editor_gui.plugins.connection.usb import (
+        from xknxeditor.app.plugins.connection.usb import (
             emi_type_name,
             mask_version_text,
             medium_name,
@@ -914,7 +917,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         routing, False = UDP tunnelling). While the project's Bus Connection is in use, a
         tunnelling type without ``controller_ip`` is for that connection only. Disconnect before
         changing an active connection's target."""
-        from editor_gui.plugins.connection.controller import parse_connection_type
+        from xknxeditor.app.plugins.connection.controller import parse_connection_type
 
         parsed = parse_connection_type(connection_type) if connection_type else None
         if connection_type and parsed is None:
@@ -964,8 +967,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             }
             for g in conn.gateways
         ]
-        from editor_gui.plugins.connection.local_network import local_network_hint
-        from editor_gui.plugins.connection.usb import usb_device_name
+        from xknxeditor.app.plugins.connection.local_network import local_network_hint
+        from xknxeditor.app.plugins.connection.usb import usb_device_name
 
         usb_interfaces = [
             {
@@ -1034,7 +1037,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         gateway's best (TCP tunnelling when it offers it, else UDP, else routing). Waits for the
         result. An open connection to the same IP and port is reused if the requested transport
         matches or is omitted. Disconnect first to change interfaces or transport."""
-        from editor_gui.plugins.connection.controller import parse_connection_type
+        from xknxeditor.app.plugins.connection.controller import parse_connection_type
 
         parsed = parse_connection_type(connection_type) if connection_type else None
         if connection_type and parsed is None:
@@ -1362,7 +1365,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         or wait (see connection_operations), as in the menu; ``interrupt_operation`` true
         switches all the same, which cuts a running download off partway and can leave its
         device partially loaded."""
-        from editor_gui.plugins.connection.controller import (
+        from xknxeditor.app.plugins.connection.controller import (
             connection_type_name,
             parse_connection_type,
         )
@@ -1542,7 +1545,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                     f"device {nid} has no serial number; set one with "
                     "project_set_serial_number"
                 )
-        from editor_gui.device_plugins import (
+        from xknxeditor.app.device_plugins import (
             PluginConfirmation,
             download_needs_plugin_confirmation,
             plugin_confirmation,
@@ -1571,8 +1574,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                 f"device {nid} must be programmed with the manufacturer's plugin ({reason}); "
                 "pass without_plugin=true only if the user explicitly confirmed programming it anyway"
             )
-        from editor_gui.device_info import serial_from_project
-        from editor_gui.plugins.connection.service import DeviceCertificateRequired
+        from xknxeditor.app.device_info import serial_from_project
+        from xknxeditor.app.plugins.connection.service import DeviceCertificateRequired
         from xknxeditor.download.errors import PartialDownloadError
         from xknxeditor.proj import ProjectPasswordRequired
 
@@ -1804,12 +1807,12 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         resolved = parts.scope
         if resolved.individual_address_only:
             raise ToolError("an individual address download cannot be evaluated")
-        from editor_gui.plugins.project.preflight_names import (
+        from xknxeditor.app.plugins.project.preflight_names import (
             TestedProject,
             explain,
             project_tested_with,
         )
-        from editor_gui.programming import (
+        from xknxeditor.app.programming import (
             classify_preflight,
             parameter_driven_bits,
             preflight_verdict,

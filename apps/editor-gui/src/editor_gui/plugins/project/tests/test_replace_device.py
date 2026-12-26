@@ -14,14 +14,16 @@ from unittest.mock import Mock
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.medium_text import medium_error_text
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import tools
 from editor_gui.plugins.project.ui.tools import ToolsPanel
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.medium_text import medium_error_text
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj import AdditionalAddressError
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.medium import MEDIUM_RF, MEDIUM_TP, MediumError

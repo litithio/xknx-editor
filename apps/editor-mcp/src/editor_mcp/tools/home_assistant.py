@@ -13,18 +13,18 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.home_assistant.areas import AreaRow, AreaState
-from editor_gui.plugins.home_assistant.imports import (
-    HomeAssistantAddress,
-    HomeAssistantSpace,
-)
-from editor_gui.plugins.home_assistant.service import EntityRow
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     ProjectBusyError,
     make_tool,
     require_project,
 )
+from xknxeditor.app.integrations.home_assistant.areas import AreaRow, AreaState
+from xknxeditor.app.integrations.home_assistant.imports import (
+    HomeAssistantAddress,
+    HomeAssistantSpace,
+)
+from xknxeditor.app.integrations.home_assistant.service import EntityRow
 from xknxeditor.proj.core.addressing import format_ga
 from xknxeditor.proj.core.xknxproject_formats import (
     INSTALLED_VERSION,
@@ -35,8 +35,8 @@ from xknxeditor.proj.core.xknxproject_formats import (
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.home_assistant.service import HomeAssistantService
-    from editor_gui.plugins.project.project_model import (
+    from xknxeditor.app.integrations.home_assistant.service import HomeAssistantService
+    from xknxeditor.app.plugins.project.project_model import (
         BuiltProjectModel,
         ProjectModelSnapshot,
     )
@@ -250,7 +250,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         are {kind ("entity", "expose", "time"), name, entity_id, platform, state, ui (false for an
         entity from YAML), disabled}."""
         require_project(ctx)
-        from editor_gui.plugins.mcp.tools.project import require_group_address_id
+        from editor_mcp.tools.project import require_group_address_id
 
         def _read() -> dict[str, Any]:
             ha = service()
@@ -529,7 +529,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         before, after} (project_preview_bus_interface_group_addresses gives it for some of
         them)."""
         require_project(ctx)
-        from editor_gui.plugins.mcp.tools.project import (
+        from editor_mcp.tools.project import (
             coupler_routing_dicts,
             require_bus_interface,
             require_device,

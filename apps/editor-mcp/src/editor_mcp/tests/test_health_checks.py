@@ -10,22 +10,27 @@ import io
 from pathlib import Path
 
 import pytest
+from editor_gui.plugins.project.tests.test_outgrown_tables import make_site
 from fastmcp import Client
 from xknx.cemi import CEMIFrame, CEMILData, CEMIMessageCode
 from xknx.dpt import DPTBinary
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.health.messages import S
-from editor_gui.plugins.health.service import CHECKS
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.monitor.service import MonitorKind
-from editor_gui.plugins.project.tests._couplers import add, segment_of, write_products
-from editor_gui.plugins.project.tests.test_outgrown_tables import make_site
-
-from .test_security_tables_full import _server
-from .test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_security_tables_full import _server
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.health.messages import S
+from xknxeditor.app.plugins.health.service import CHECKS
+from xknxeditor.app.plugins.monitor.service import MonitorKind
+from xknxeditor.app.plugins.project.tests._couplers import (
+    add,
+    segment_of,
+    write_products,
+)
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
@@ -33,7 +38,9 @@ pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture m
 @pytest.fixture(autouse=True)
 def _settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The hidden checks go to a settings folder of the test."""
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
 
 
 async def _no_source_project(client: Client, tmp_path: Path) -> list[str]:

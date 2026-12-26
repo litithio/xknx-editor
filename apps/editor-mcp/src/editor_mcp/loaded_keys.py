@@ -6,7 +6,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 def removed_loaded_keys(

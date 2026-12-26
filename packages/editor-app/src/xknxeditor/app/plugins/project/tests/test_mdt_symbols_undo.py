@@ -11,16 +11,15 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import pytest
 
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import OperationState, ProgramQueue
-from editor_gui.plugins.project.service import ProjectService
 from packages.vendor.tests.test_mdt_symbol_resources import symbol_archive
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import OperationState, ProgramQueue
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_mdt_service import add_device
+from xknxeditor.app.plugins.project.tests.test_mdt_service import project as project
 from xknxeditor.vendor.mdt import encode_symbol, profile_for_application
 from xknxeditor.vendor.mdt.layout import parameter_map
 from xknxeditor.vendor.mdt.symbols import export_symbol_library
-
-from .test_mdt_service import add_device
-from .test_mdt_service import project as project
 
 PUSH_BUTTON = "M-0083_A-008A-11-0000"  # 36 slots, the first two reserved, two libraries
 CENTRAL = "M-0083_A-0054-14-0D63"  # 20 slots, one library

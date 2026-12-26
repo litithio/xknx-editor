@@ -22,9 +22,8 @@ from xknx.telegram.apci import (
 )
 
 from packages.download.tests.test_extended_properties import ExtendedDevice
+from xknxeditor.app.plugins.connection.tests.simulated_device import SimulatedDevice
 from xknxeditor.download.data_secure import SYNC_REQ_SCF, SecureProgrammingError
-
-from .simulated_device import SimulatedDevice
 
 _SECURITY_OBJECT = 17
 _PID_SECURITY_MODE = 51

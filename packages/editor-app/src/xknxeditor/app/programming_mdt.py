@@ -13,7 +13,7 @@ from xknx.telegram.apci import (
     PropertyDescriptionResponse,
 )
 
-from editor_gui.plugins.connection.write_guard import mdt_firmware_info_read
+from xknxeditor.app.plugins.connection.write_guard import mdt_firmware_info_read
 from xknxeditor.download import DeviceProgrammer, DeviceSecurity, negotiated_apdu_length
 from xknxeditor.download.errors import VerificationError
 from xknxeditor.download.session import apdu_overhead, management_session

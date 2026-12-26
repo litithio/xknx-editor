@@ -16,14 +16,14 @@ from xknx.telegram.apci import (
     IndividualAddressRead,
 )
 
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.plugins.connection.busmonitor import (
     TP1Acknowledgement,
     build_busmon_ind,
     encode_tp1,
 )
-from editor_gui.plugins.connection.service import BusmonitorState, LinkInfo
-from editor_gui.plugins.monitor.records import Mode, MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import (
+from xknxeditor.app.plugins.connection.service import BusmonitorState, LinkInfo
+from xknxeditor.app.plugins.monitor.records import Mode, MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import (
     LINK_LAYER_KINDS,
     MonitorKind,
     MonitorService,
@@ -487,7 +487,7 @@ def test_nothing_is_sent_or_replayed_through_local_device_access() -> None:
 
 
 def test_nothing_is_sent_or_replayed_to_a_protected_group_address() -> None:
-    from editor_gui.plugins.connection.write_guard import set_protected
+    from xknxeditor.app.plugins.connection.write_guard import set_protected
 
     connection = FakeConnection()
     service = MonitorService(connection)  # type: ignore[arg-type]

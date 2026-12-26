@@ -5,7 +5,8 @@ from __future__ import annotations
 import threading
 from types import SimpleNamespace
 
-from editor_gui.plugins.recover.service import RecoverService
+from xknxeditor.app.plugins.recover.service import RecoverService
+from xknxeditor.app.plugins.recover.tests.test_service import _FakeAPI, _FakeProject
 from xknxeditor.catalog.core.products import ProductFacts
 from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.recover import (
@@ -14,8 +15,6 @@ from xknxeditor.recover import (
     snapshots_json,
 )
 from xknxeditor.recover.tables_decode import DecodedLink
-
-from .test_service import _FakeAPI, _FakeProject
 
 _APP = "M-00FA_A-0007-01-0000"
 _CHANNELS = f"{_APP}_P-1_R-1"

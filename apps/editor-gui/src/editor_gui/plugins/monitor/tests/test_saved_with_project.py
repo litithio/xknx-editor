@@ -13,18 +13,19 @@ from unittest.mock import MagicMock
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui import settings
-from editor_gui.plugins.base import PluginAPI
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.monitor import persistence, table
-from editor_gui.plugins.monitor.messages import S as M
+from editor_gui.plugins.monitor import table
 from editor_gui.plugins.monitor.plugin import MonitorPlugin
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import MonitorKind
 from editor_gui.plugins.monitor.strings import S
 from editor_gui.plugins.monitor.tests.screen import Screen
-from editor_gui.plugins.monitor.xmlio import export_xml
-from editor_gui.runtime.wiring import build_monitor
+from xknxeditor.app import settings
+from xknxeditor.app.plugins.base import PluginAPI
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.monitor import persistence
+from xknxeditor.app.plugins.monitor.messages import S as M
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import MonitorKind
+from xknxeditor.app.plugins.monitor.xmlio import export_xml
+from xknxeditor.app.runtime.wiring import build_monitor
 
 _RAW = bytes.fromhex("2900BCE0102F1820010081")
 

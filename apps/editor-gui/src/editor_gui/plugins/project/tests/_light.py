@@ -5,10 +5,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.function_preview import ChosenObject, FunctionRequest
 
 from .test_device_config_copy_paste import _add, _com_object, _fixture

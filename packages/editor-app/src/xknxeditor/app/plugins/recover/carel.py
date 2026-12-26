@@ -10,11 +10,11 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.project.service_mixins.carel import parameter_keys
+from xknxeditor.app.plugins.project.service_mixins.carel import parameter_keys
 from xknxeditor.vendor.carel import gateway, is_carel_gateway, rules
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.prod import Application
     from xknxeditor.recover.recover import KnownValues
 

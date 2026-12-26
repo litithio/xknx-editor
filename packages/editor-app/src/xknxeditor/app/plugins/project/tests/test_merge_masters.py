@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.project.knxproj_manufacturer import (
+from xknxeditor.app.plugins.project.knxproj_manufacturer import (
     _merge_masters,
     read_manufacturer_bundle,
 )

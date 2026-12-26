@@ -1,35 +1,35 @@
 import functools
 from typing import TYPE_CHECKING
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     revision_cached,
 )
-from editor_gui.plugins.project.element_status import usage_label
-from editor_gui.plugins.project.medium_text import (
+from xknxeditor.app.plugins.project.element_status import usage_label
+from xknxeditor.app.plugins.project.medium_text import (
     medium_error_text,
     segment_display_name,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.group_addresses import _find_range
-from editor_gui.plugins.project.service_mixins.navigation import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.group_addresses import _find_range
+from xknxeditor.app.plugins.project.service_mixins.navigation import (
     _stored_kind,
 )
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     _int_or,
 )
-from editor_gui.plugins.project.service_mixins.topology import (
+from xknxeditor.app.plugins.project.service_mixins.topology import (
     _Area,
     _Line,
     _Segment,
     line_display_name,
 )
-from editor_gui.plugins.project.service_mixins.views import ElementDetails
-from editor_gui.plugins.project.space_text import space_error_text
+from xknxeditor.app.plugins.project.service_mixins.views import ElementDetails
+from xknxeditor.app.plugins.project.space_text import space_error_text
 from xknxeditor.proj import (
     ReservedGroupAddressError,
 )
@@ -60,7 +60,10 @@ __all__ = [
 def format_bus_access(bus_access: dict[str, str] | None) -> str:
     """A bus connection kept with a segment, as shown: its name and where it connects to
     ("IP Tunneling (192.168.16.103:3671 Tcp)"); "" for none."""
-    from editor_gui.plugins.connection.configured import parse_fields, parse_parameter
+    from xknxeditor.app.plugins.connection.configured import (
+        parse_fields,
+        parse_parameter,
+    )
 
     if not bus_access:
         return ""
@@ -76,7 +79,7 @@ def format_bus_access(bus_access: dict[str, str] | None) -> str:
 
 def interface_bus_access(name: str, host: str, port: int) -> str:
     """The ``Parameter`` of the ``<BusAccess>`` of a KNXnet/IP interface tunnelled to over UDP."""
-    from editor_gui.plugins.connection.configured import ConfiguredConnection
+    from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
 
     return ConfiguredConnection(name, host, port, "Udp").to_parameter()
 

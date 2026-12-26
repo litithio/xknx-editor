@@ -32,10 +32,9 @@ from xknx.telegram.apci import (
     SecureAPDU,
 )
 
+from xknxeditor.app.plugins.connection.tests.simulated_device import SimulatedDevice
 from xknxeditor.download import management_transport, secure_session
 from xknxeditor.download.data_secure import SYNC_REQ_SCF
-
-from .simulated_device import SimulatedDevice
 
 TOOL = IndividualAddress("1.1.250")
 

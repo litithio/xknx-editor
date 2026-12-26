@@ -118,11 +118,7 @@ class _Imports(ast.NodeVisitor):
         if not _is_ui(module) and not _is_launcher(module):
             for alias in node.names:
                 target = f"{module}.{alias.name}"
-                if (
-                    _is_ui(target)
-                    or _is_launcher(target)
-                    or target == "editor_gui.plugins.mcp"
-                ):
+                if _is_ui(target) or _is_launcher(target) or target == "editor_mcp":
                     self.imports.append((node.lineno, target))
 
 
@@ -139,7 +135,7 @@ def test_translation_imports() -> None:
                 continue
             for module in modules:
                 assert module.partition(".")[0] in sys.stdlib_module_names or (
-                    path.name == "messages.py" and module == "editor_gui.i18n"
+                    path.name == "messages.py" and module == "xknxeditor.app.i18n"
                 ), f"{path}:{node.lineno}: unexpected translation dependency {module}"
 
 
@@ -198,7 +194,7 @@ sys.modules["editor_gui.strings"] = None
 for name in sys.stdin.read().splitlines():
     import_module(name)
 
-from editor_gui.concurrency import MainThreadExecutor
+from xknxeditor.app.concurrency import MainThreadExecutor
 from editor_gui.web import wake_frame
 
 wake_frame()
@@ -234,7 +230,9 @@ def test_editor_imports() -> None:
         visitor = _Imports(package)
         visitor.visit(ast.parse(path.read_bytes(), filename=str(path)))
         for line, module in visitor.imports:
-            if importer.startswith("editor_gui.runtime") and module.split(".")[:3] == [
+            if importer.startswith("xknxeditor.app.runtime") and module.split(".")[
+                :3
+            ] == [
                 "editor_gui",
                 "plugins",
                 "mcp",
@@ -244,17 +242,17 @@ def test_editor_imports() -> None:
                     "Attach MCP in the launcher."
                 )
             if (
-                importer.startswith("editor_gui.runtime")
+                importer.startswith("xknxeditor.app.runtime")
                 or importer
                 in (
-                    "editor_gui.plugins.connection.session",
-                    "editor_gui.plugins.mcp.settings",
+                    "xknxeditor.app.plugins.connection.session",
+                    "editor_mcp.settings",
                 )
             ) and _is_launcher(module):
                 errors.append(
                     f"{importer} must receive launcher settings and the host link at startup instead of importing {module}"
                 )
-            if importer == "editor_gui.feedback" and _is_launcher(module):
+            if importer == "xknxeditor.app.feedback" and _is_launcher(module):
                 errors.append(
                     f"{path.relative_to(_ROOT)}:{line}: {module}: "
                     "The app supplies the report context at startup."
@@ -280,9 +278,9 @@ os.environ["XDG_DATA_HOME"] = os.environ["WIN_PD_OVERRIDE_LOCAL_APPDATA"] = os.g
 sys.modules["imgui_bundle"] = None
 sys.modules["editor_gui.strings"] = None
 from editor_gui.plugins.monitor import persistence
-from editor_gui.settings import save_settings
-from editor_gui.runtime import RuntimeHooks, RuntimeOptions, build_runtime
-from editor_gui.runtime.projects import ProjectFiles
+from xknxeditor.app.settings import save_settings
+from xknxeditor.app.runtime import RuntimeHooks, RuntimeOptions, build_runtime
+from xknxeditor.app.runtime.projects import ProjectFiles
 from xknxeditor.prod import MasterData
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 
@@ -295,9 +293,9 @@ runtime = build_runtime(
     master=master,
 )
 try:
-    assert "editor_gui.plugins.mcp" not in sys.modules
-    from editor_gui.plugins.mcp import McpServerPlugin
-    from editor_gui.plugins.mcp.settings import McpSettings
+    assert "editor_mcp" not in sys.modules
+    from editor_mcp import McpServerPlugin
+    from editor_mcp.settings import McpSettings
     config = McpSettings(managed_endpoint=("localhost", 41000))
     mcp = McpServerPlugin.attach(runtime, config)
     assert config.host == "localhost"

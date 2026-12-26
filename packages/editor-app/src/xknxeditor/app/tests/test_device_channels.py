@@ -1,6 +1,6 @@
 """Where a parameter is found in a device's parameter tree."""
 
-from editor_gui.device_channels import find_parameter
+from xknxeditor.app.device_channels import find_parameter
 from xknxeditor.prod.parser_v2.ui import UiParameter, UiParameterBlock, UiTab
 from xknxeditor.prod.parser_v2.ui.parameter import TextWidget
 

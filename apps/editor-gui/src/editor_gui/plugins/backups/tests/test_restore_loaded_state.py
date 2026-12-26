@@ -14,20 +14,20 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.backups.service import BackupService
-from editor_gui.plugins.backups.settings import BackupSettings
-from editor_gui.plugins.backups.store import (
+from editor_gui.plugins.logger import LogService
+from editor_gui.plugins.project.tests import test_filter_table_unloaded_devices as two
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.backups.service import BackupService
+from xknxeditor.app.plugins.backups.settings import BackupSettings
+from xknxeditor.app.plugins.backups.store import (
     KIND_RESTORE,
     Backup,
     list_backups,
 )
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.health.service import HealthService
-from editor_gui.plugins.logger import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests import test_filter_table_unloaded_devices as two
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.health.service import HealthService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.scope import DownloadScope
 
 # The debounce time of the first channel: no group object depends on it.

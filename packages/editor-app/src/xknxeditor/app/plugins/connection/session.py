@@ -27,39 +27,39 @@ from xknx.io.self_description import request_description
 from xknx.knxip.knxip_enum import KNXMedium
 from xknx.telegram import IndividualAddress
 
-from editor_gui.cemi_diagnostics import DiagnosticCEMIHandler
-from editor_gui.error_text import without_credentials
-from editor_gui.plugins.base import Logger, PluginAPI
-from editor_gui.plugins.connection import bus_settings, settings_store
-from editor_gui.plugins.connection.attempt import ConnectAttempt
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.cemi_diagnostics import DiagnosticCEMIHandler
+from xknxeditor.app.error_text import without_credentials
+from xknxeditor.app.plugins.base import Logger, PluginAPI
+from xknxeditor.app.plugins.connection import bus_settings, settings_store
+from xknxeditor.app.plugins.connection.attempt import ConnectAttempt
+from xknxeditor.app.plugins.connection.busmonitor import (
     BusmonitorConnection,
     rejection_reason,
 )
-from editor_gui.plugins.connection.configured import (
+from xknxeditor.app.plugins.connection.configured import (
     ConfiguredConnection,
     parse_parameter,
 )
-from editor_gui.plugins.connection.connect_errors import connect_failure_reason
-from editor_gui.plugins.connection.controller import (
+from xknxeditor.app.plugins.connection.connect_errors import connect_failure_reason
+from xknxeditor.app.plugins.connection.controller import (
     TUNNEL_TYPES,
     ConnectionController,
     parse_connection_type,
 )
-from editor_gui.plugins.connection.discovery import (
+from xknxeditor.app.plugins.connection.discovery import (
     DEFAULT_CONTROLLER_IP as _DEFAULT_CONTROLLER_IP,
 )
-from editor_gui.plugins.connection.discovery import (
+from xknxeditor.app.plugins.connection.discovery import (
     default_transport,
     find_by_serial,
     join_endpoint,
     split_endpoint,
 )
-from editor_gui.plugins.connection.interface import (
+from xknxeditor.app.plugins.connection.interface import (
     ObservableKNXIPInterfaceThreaded,
     interface_apdu_limit,
 )
-from editor_gui.plugins.connection.ip_server import (
+from xknxeditor.app.plugins.connection.ip_server import (
     IpServer,
     IpServerSettings,
     OpenTunnel,
@@ -67,8 +67,8 @@ from editor_gui.plugins.connection.ip_server import (
     suggest_tunnel_addresses,
     valid_port,
 )
-from editor_gui.plugins.connection.messages import S
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.connection.messages import S
+from xknxeditor.app.plugins.connection.service import (
     LOG_ONLY,
     SHOWN_IN_WINDOW,
     TOLD,
@@ -78,7 +78,7 @@ from editor_gui.plugins.connection.service import (
     LocalDevice,
     SecureTunnel,
 )
-from editor_gui.plugins.connection.usb import (
+from xknxeditor.app.plugins.connection.usb import (
     ObservableUSBInterfaceThreaded,
     UsbBusmonitorConnection,
     UsbTarget,
@@ -91,19 +91,19 @@ from editor_gui.plugins.connection.usb import (
     search_usb_interfaces,
     supported_emi_type_names,
 )
-from editor_gui.plugins.connection.write_guard import (
+from xknxeditor.app.plugins.connection.write_guard import (
     parse_protected_entry,
     protected_patterns,
     set_protected,
 )
-from editor_gui.plugins.connection.xknx_usb import (
+from xknxeditor.app.plugins.connection.xknx_usb import (
     USBDeviceInfo,
     USBInterfaceInfo,
 )
 from xknxeditor.download.timeouts import bus_timeouts, set_bus_timeouts
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.program_queue import ProgramQueue
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue
 
 # Seconds between the attempts to reopen a lost connection.
 _REOPEN_SECONDS = 5.0
@@ -1332,8 +1332,8 @@ class ConnectionSession:
         then holds nothing back any more."""
         if self._state != ConnectionState.CONNECTED:
             return None
-        from editor_gui.plugins.project.operation_text import bus_operation_text
-        from editor_gui.plugins.project.program_queue import operations_pending
+        from xknxeditor.app.plugins.project.operation_text import bus_operation_text
+        from xknxeditor.app.plugins.project.program_queue import operations_pending
 
         connection = self._api.connection
         operations = getattr(self._api, "operations", None)
@@ -1347,7 +1347,7 @@ class ConnectionSession:
 
     def _operation_status_text(self, queue: ProgramQueue, /) -> str:
         """Name the operation even without the window's progress display."""
-        from editor_gui.plugins.project.operation_text import (
+        from xknxeditor.app.plugins.project.operation_text import (
             bus_operation_text,
             operation_text,
         )

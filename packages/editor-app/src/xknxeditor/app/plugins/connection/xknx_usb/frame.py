@@ -13,8 +13,8 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from .compat import CouldNotParseUSBFrame
-from .const import (
+from xknxeditor.app.plugins.connection.xknx_usb.compat import CouldNotParseUSBFrame
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     HID_REPORT_HEADER_LENGTH,
     HID_REPORT_LENGTH,
     MAX_REPORT_DATA_LENGTH,

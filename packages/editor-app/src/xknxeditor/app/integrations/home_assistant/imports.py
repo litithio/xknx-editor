@@ -15,10 +15,10 @@ from collections.abc import Mapping, Sequence, Set
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Literal, Protocol, cast
 
-from editor_gui.plugins.home_assistant.areas import PlannedSpace, by_id
+from xknxeditor.app.integrations.home_assistant.areas import PlannedSpace, by_id
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.service import GroupAddressInfo
+    from xknxeditor.app.plugins.project.service import GroupAddressInfo
 
 
 @dataclass(frozen=True)

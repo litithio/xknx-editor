@@ -9,7 +9,7 @@ encrypted (as stored). The values are not secret (identical everywhere), just no
 
 from __future__ import annotations
 
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj import reset_trace_key, set_trace_key
 
 _NAME = "trace_key"

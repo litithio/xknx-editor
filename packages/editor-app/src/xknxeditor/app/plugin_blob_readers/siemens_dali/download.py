@@ -12,8 +12,11 @@ from functools import lru_cache
 from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
 
-from editor_gui.plugin_blob_readers.siemens_dali.encoder import encode_date, encode_time
-from editor_gui.plugin_blob_readers.siemens_dali.layout import (
+from xknxeditor.app.plugin_blob_readers.siemens_dali.encoder import (
+    encode_date,
+    encode_time,
+)
+from xknxeditor.app.plugin_blob_readers.siemens_dali.layout import (
     Property,
     enum_values,
     line_count,

@@ -9,10 +9,10 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.device import device_label
-from editor_gui.plugins.project.messages import S as M
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import configure
+from xknxeditor.app.device import device_label
+from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.download.scope import DownloadScope
 
 from ._clicks import Clicks

@@ -9,11 +9,10 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S
-
-from .test_details import _device
-from .test_server import _FIXTURE, _build, _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_details import _device
+from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from xknxeditor.app.plugins.project.messages import S
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
@@ -122,7 +121,9 @@ async def test_a_value_that_is_never_right_is_refused_with_its_reason(
 async def test_health_reports_what_is_missing_or_does_not_fit_together(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     mcp, project = _build(tmp_path)
     _ip_device(monkeypatch, project)
     checks = [

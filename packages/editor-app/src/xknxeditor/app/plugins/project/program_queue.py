@@ -29,16 +29,16 @@ from enum import Enum
 from threading import Lock
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from editor_gui.canceled_operation import CanceledWithHint, gira_lock_hint
-from editor_gui.concurrency import raise_on_refusal
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.canceled_operation import CanceledWithHint, gira_lock_hint
+from xknxeditor.app.concurrency import raise_on_refusal
+from xknxeditor.app.plugins.connection.service import (
     ConnectionService,
     DownloadProgress,
     EndedBusOperation,
     OperationNotStarted,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.preflight_names import TestedProject
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.preflight_names import TestedProject
 from xknxeditor.download.errors import (
     PartialDownloadError,
     ProgrammingModeLeftOn,
@@ -53,8 +53,8 @@ if TYPE_CHECKING:
     import threading
     from typing import Literal
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download.scope import DownloadScope
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.prod.parser_v2.ui import UiButton
@@ -282,7 +282,7 @@ class QueueItem:
         )
 
     def conflict_message(self) -> str:
-        from editor_gui.plugins.connection.messages import S as connection_strings
+        from xknxeditor.app.plugins.connection.messages import S as connection_strings
 
         return connection_strings.PROGRAMMING_CONFLICT.format(
             device=self.address or self.name or str(self.node_id)

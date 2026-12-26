@@ -7,10 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.programming import download_image
+from xknxeditor.app.device import ComObject, Device
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.programming import download_image
 from xknxeditor.download.image import DownloadImage
 from xknxeditor.proj.core.knxproj_export import export_knxproj
 

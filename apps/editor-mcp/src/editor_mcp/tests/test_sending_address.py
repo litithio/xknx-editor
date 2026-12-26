@@ -9,8 +9,8 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from .test_group_address_forms import _device, _linkable
-from .test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.test_group_address_forms import _device, _linkable
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

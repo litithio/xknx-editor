@@ -93,9 +93,9 @@ def test_app_construction_defers_features(tmp_path: Path) -> None:
         "xknxeditor.dali.gira_test",
         "xknxeditor.dali.siemens",
         "xknxeditor.dali.siemens_dali2",
-        "editor_gui.gira_dali",
-        "editor_gui.programming_dali",
-        "editor_gui.programming_siemens_dali2",
+        "xknxeditor.app.gira_dali",
+        "xknxeditor.app.programming_dali",
+        "xknxeditor.app.programming_siemens_dali2",
         "editor_gui.plugins.project.ui.dali_commissioning",
         "editor_gui.plugins.project.ui.gira_dali",
         "editor_gui.plugins.project.ui.plugin_params_panel",
@@ -111,7 +111,7 @@ from unittest.mock import patch
 before = set(sys.modules)
 from editor_gui.main import KnxGuiApp
 
-with patch("editor_gui.runtime.load_master", side_effect=OSError):
+with patch("xknxeditor.app.runtime.load_master", side_effect=OSError):
     app = KnxGuiApp(Path("catalog.xknxcatalog"))
 assert app._home_assistant_plugin.service is app._runtime.home_assistant
 assert app._monitor_plugin.service is app._runtime.monitor

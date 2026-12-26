@@ -2,7 +2,7 @@
 
 import pytest
 
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
 from xknxeditor.proj import export_knxproj, import_knxproj
 from xknxeditor.vendor.powertool import BLOB_NAME
 from xknxeditor.vendor.powertool.native import compile_native, from_original
@@ -215,7 +215,7 @@ def test_write_failure_keeps_blobs_links_history_and_redo(
             raise ValueError("Cannot persist plugin state")
 
         monkeypatch.setattr(
-            "editor_gui.plugin_providers.powertool.write_project_blob", reject
+            "xknxeditor.app.plugin_providers.powertool.write_project_blob", reject
         )
     else:
         from xknxeditor.proj.core.events import UpsertDeviceBinaryData

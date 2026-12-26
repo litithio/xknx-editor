@@ -7,7 +7,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.project.smarttouch import is_panel_application
+from xknxeditor.app.plugins.project.smarttouch import is_panel_application
 from xknxeditor.vendor.smarttouch.recover import (
     Plan,
     editable_refs,
@@ -18,7 +18,7 @@ from xknxeditor.vendor.smarttouch.recover import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download import DeviceProgrammer
     from xknxeditor.prod import Application
     from xknxeditor.recover import RecoveredDevice

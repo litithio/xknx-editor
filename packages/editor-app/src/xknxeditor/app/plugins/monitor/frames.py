@@ -20,7 +20,7 @@ from xknx.telegram.apci import (
 )
 from xknx.telegram.tpci import TPCI, TAck, TConnect, TDataBroadcast, TDisconnect, TNak
 
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.plugins.connection.busmonitor import (
     L_BUSMON_IND,
     CEMIBusmonitorStatus,
     CEMIInfo,

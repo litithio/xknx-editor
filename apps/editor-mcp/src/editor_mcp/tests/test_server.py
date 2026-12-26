@@ -30,19 +30,19 @@ from xknx.telegram.apci import (
     GroupValueWrite,
 )
 
-from editor_gui.plugins.base import Logger, PluginAPI
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.monitor.address_filter import (
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from xknxeditor.app.plugins.base import Logger, PluginAPI
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.monitor.address_filter import (
     AddressFilter,
     AddressFilters,
     AddressKind,
 )
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import MonitorKind
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.runtime import RuntimeHooks, build_runtime
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import MonitorKind
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 from xknxeditor.namespaces.intermediate.application_program_static_t_extension import (
     ApplicationProgramStaticExtension,
 )
@@ -123,9 +123,9 @@ async def _headless_server() -> None:
     from fastmcp.exceptions import ToolError
     from xknx.io.gateway_scanner import GatewayDescriptor
 
-    from editor_gui.log_file import set_session_log
-    from editor_gui.plugins.connection import controller
-    from editor_gui.settings_model import Setting, SettingsModel, SettingsPage
+    from xknxeditor.app.log_file import set_session_log
+    from xknxeditor.app.plugins.connection import controller
+    from xknxeditor.app.settings_model import Setting, SettingsModel, SettingsPage
 
     # This process loads no conftest, which keeps the other tests out of the user's log folder.
     set_session_log(open(os.devnull, "w", encoding="utf-8"))  # noqa: SIM115 - kept for the run
@@ -181,7 +181,7 @@ async def test_server_without_imgui(tmp_path: Path) -> None:
     code = (
         "import asyncio, sys\n"
         "sys.modules['imgui_bundle'] = None\n"
-        "from editor_gui.plugins.mcp.tests.test_server import _headless_server\n"
+        "from editor_mcp.tests.test_server import _headless_server\n"
         "asyncio.run(_headless_server())"
     )
     subprocess.run([sys.executable, "-c", code], cwd=tmp_path, check=True, timeout=120)
@@ -192,7 +192,7 @@ async def test_server_without_imgui(tmp_path: Path) -> None:
 
 @pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 async def test_full_edit_flow(tmp_path: Path) -> None:
-    from editor_gui import __version__, build_info, feedback
+    from xknxeditor.app import __version__, build_info, feedback
 
     mcp, _project = _build(tmp_path)
     async with Client(mcp) as client:
@@ -1392,7 +1392,7 @@ async def test_an_untitled_project_is_told_apart(
     """A client can tell that the user has not chosen a file yet; leaving the project asks nothing,
     so no call waits for an answer, and its file stays."""
     monkeypatch.setattr(
-        "editor_gui.plugins.project.service_mixins.project_file.config_dir",
+        "xknxeditor.app.plugins.project.service_mixins.project_file.config_dir",
         lambda: tmp_path / "data",
     )
     mcp, project = _build(tmp_path)
@@ -1571,7 +1571,7 @@ async def test_catalog_docs_builds_manufacturer_links(tmp_path: Path) -> None:
 
 def test_manufacturer_domain_resolution() -> None:
     """Domain lookup is substring-based, so ordering and qualified keys matter (regression guard)."""
-    from editor_gui.plugins.mcp.tools.catalog import _domain_for
+    from editor_mcp.tools.catalog import _domain_for
 
     # more specific key wins where one catalog name contains another
     assert _domain_for("ABB AG - BUSCH-JAEGER") == "busch-jaeger.de"
@@ -1590,7 +1590,7 @@ async def test_catalog_docs_includes_resolved_document_url(
 ) -> None:
     """With a product_ref_id, catalog_docs returns a best-effort resolved document_url AND the
     search references as a fallback (the resolver is mocked -- no network)."""
-    import editor_gui.plugins.mcp.tools.catalog as catalog_tools
+    import editor_mcp.tools.catalog as catalog_tools
 
     monkeypatch.setattr(
         catalog_tools,
@@ -1612,7 +1612,7 @@ async def test_catalog_docs_includes_resolved_document_url(
 
 def test_extra_doc_hosts_allowed() -> None:
     """Manufacturer alternate / distributor doc hosts are fetchable; unknown hosts are not."""
-    import editor_gui.plugins.mcp.tools.catalog as catalog_tools
+    import editor_mcp.tools.catalog as catalog_tools
 
     for url in (
         "https://www.basalte.world/x.pdf",
@@ -1634,7 +1634,7 @@ def test_extra_doc_hosts_allowed() -> None:
 async def test_catalog_docs_checks_product_identity(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, has_match: bool
 ) -> None:
-    from editor_gui import doc_links
+    from xknxeditor.app import doc_links
     from xknxeditor.catalog.core.products import ProductSummary
 
     ctx = _build_ctx(tmp_path)
@@ -1691,7 +1691,7 @@ async def test_resolved_document_host_becomes_fetchable(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     """A host the resolver returned via catalog_docs becomes fetchable, without being hardcoded."""
-    import editor_gui.plugins.mcp.tools.catalog as catalog_tools
+    import editor_mcp.tools.catalog as catalog_tools
 
     catalog_tools._RESOLVED_DOC_HOSTS.discard("random-reseller.example")
     monkeypatch.setattr(
@@ -1726,7 +1726,7 @@ async def test_docs_fetch_reads_pages_without_dumping(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     """catalog_docs_fetch returns page count + outline, a single page, and rejects bad input."""
-    import editor_gui.plugins.mcp.tools.catalog as catalog_tools
+    import editor_mcp.tools.catalog as catalog_tools
 
     monkeypatch.setattr(
         catalog_tools, "_download_doc", lambda url, refresh=False: _two_page_pdf()
@@ -1750,7 +1750,7 @@ async def test_docs_fetch_reads_pages_without_dumping(
 
 def test_download_pdf_is_cached(tmp_path: Path, monkeypatch: Any) -> None:
     """A PDF URL is downloaded once, then served from the on-disk cache (and re-read offline)."""
-    import editor_gui.plugins.mcp.tools.catalog as catalog_tools
+    import editor_mcp.tools.catalog as catalog_tools
 
     monkeypatch.setattr(catalog_tools, "_docs_cache_dir", lambda: tmp_path)
     catalog_tools._MEM_CACHE.clear()
@@ -1772,7 +1772,7 @@ def test_download_pdf_is_cached(tmp_path: Path, monkeypatch: Any) -> None:
 
 def test_normalize_github_blob_url() -> None:
     """A github.com blob URL is rewritten to the raw file so the document (not HTML) is fetched."""
-    from editor_gui.plugins.mcp.tools.catalog import _normalize_doc_url
+    from editor_mcp.tools.catalog import _normalize_doc_url
 
     assert (
         _normalize_doc_url(
@@ -1786,7 +1786,7 @@ def test_normalize_github_blob_url() -> None:
 
 async def test_docs_fetch_reads_markdown(tmp_path: Path, monkeypatch: Any) -> None:
     """A markdown doc is read as text (heading outline + capped text), and find returns line hits."""
-    import editor_gui.plugins.mcp.tools.catalog as catalog_tools
+    import editor_mcp.tools.catalog as catalog_tools
 
     md = b"# Title\n\nintro line\n\n## Section A\n\nthe magic value is 42\n\n## Section B\n"
     monkeypatch.setattr(catalog_tools, "_download_doc", lambda url, refresh=False: md)
@@ -1860,7 +1860,7 @@ def _cemi(code: CEMIMessageCode, destination: Any, payload: Any, src: str) -> by
 
 
 async def test_monitor_telegrams_limits_matching_frames(tmp_path: Path) -> None:
-    from editor_gui.plugins.monitor import records
+    from xknxeditor.app.plugins.monitor import records
 
     ctx = _build_ctx(tmp_path)
     log = ctx.monitor.channels[MonitorKind.GROUP].log
@@ -2075,7 +2075,7 @@ async def test_network_statistics_detaches_before_decoding(tmp_path: Path) -> No
 async def test_network_statistics_reuses_cold_samples(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.monitor import records
+    from xknxeditor.app.plugins.monitor import records
 
     ctx = _build_ctx(tmp_path)
     log = ctx.monitor.channels[MonitorKind.GROUP].log
@@ -2305,7 +2305,7 @@ async def test_programming_tools_record_the_download(
 
         # A timeout waiting for the project must not suggest repeating the bus write.
         with monkeypatch.context() as patch:
-            patch.setattr("editor_gui.plugins.mcp.tools.connection._RECORD_TIMEOUT", 0)
+            patch.setattr("editor_mcp.tools.connection._RECORD_TIMEOUT", 0)
             with pytest.raises(
                 Exception,
                 match=r"device was programmed.*pending.*Do not retry.*bus again",
@@ -2396,7 +2396,7 @@ async def test_programming_runs_in_the_operations_queue(
 ) -> None:
     from concurrent.futures import Future
 
-    from editor_gui.plugins.project.program_queue import (
+    from xknxeditor.app.plugins.project.program_queue import (
         ORIGIN_MCP,
         OperationState,
         QueueItem,
@@ -2600,7 +2600,7 @@ async def test_parameters_of_a_plugin_dialog_device_cannot_be_changed(
 
         for module in ("project", "batch"):
             monkeypatch.setattr(
-                f"editor_gui.plugins.mcp.tools.{module}.parameters_in_plugin",
+                f"editor_mcp.tools.{module}.parameters_in_plugin",
                 lambda _device: True,
             )
         result = await client.call_tool(

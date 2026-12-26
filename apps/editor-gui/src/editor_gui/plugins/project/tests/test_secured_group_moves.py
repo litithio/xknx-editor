@@ -9,11 +9,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.plugins.project.messages import S
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests.test_rebuild_cancel import _project_with_device
 from editor_gui.plugins.project.ui.paste_special import PasteTarget
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_rebuild_cancel import (
+    _project_with_device,
+)
 
 
 @pytest.fixture

@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
 from packages.vendor.tests.test_mdt_firmware import metadata_archive
 from packages.vendor.tests.test_mdt_symbol_resources import symbol_archive
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.namespaces.intermediate.application_program_t import ApplicationProgram
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.mdt import encode_symbol

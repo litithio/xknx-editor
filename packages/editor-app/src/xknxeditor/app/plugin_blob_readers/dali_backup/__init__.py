@@ -19,7 +19,7 @@ from __future__ import annotations
 from typing import cast
 from xml.etree import ElementTree as ET
 
-from editor_gui.plugin_params import PluginParameter, PluginSectionView
+from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
 
 _CONTAINERS: tuple[tuple[str, str, str], ...] = (
     ("groups", "DALI Groups", "Group"),
@@ -278,7 +278,10 @@ def apply_edit(
     if new_value == target.get(attr, "" if names else None):
         return data
     if root.get("type") == "e64pro":
-        from .e64pro import apply, edit_from_ref
+        from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import (
+            apply,
+            edit_from_ref,
+        )
 
         edit = edit_from_ref(data, ref_id, new_value)
         if edit is not None:

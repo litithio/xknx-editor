@@ -7,11 +7,10 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tests.test_siemens_dali2_commissioning import setup
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _data
+from editor_mcp.tests.test_siemens_dali2_commissioning import setup
 from xknxeditor.dali.siemens import SiemensN141BusState
-
-from .test_server import _data
 
 
 async def test_twin_line_can_be_read_through_mcp(tmp_path, monkeypatch):

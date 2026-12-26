@@ -12,9 +12,9 @@ import pytest
 from imgui_bundle import imgui
 from imgui_bundle.imgui import internal
 
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import group_addresses, paste_special, topology
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 
 from ._clicks import Clicks
@@ -172,8 +172,8 @@ def test_topology_menus_are_grouped(
 
 @pytest.mark.usefixtures("context")
 def test_a_device_menu_is_grouped(monkeypatch: pytest.MonkeyPatch) -> None:
-    from editor_gui.device import Device
     from editor_gui.plugins.project.ui.topology import Area, Line, TopologyPanel
+    from xknxeditor.app.device import Device
 
     dialog = paste_special.PasteSpecialDialog(
         "test",

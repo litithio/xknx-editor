@@ -16,10 +16,10 @@ def test_service_imports_without_panels() -> None:
                 """
                 import sys
                 from editor_gui.plugins.project import ProjectService
-                from editor_gui.plugins.project.device_diff import diff_devices
-                from editor_gui.plugins.project.project_snapshot import read_project_snapshot
-                from editor_gui.device import priority_text
-                from editor_gui.i18n import set_locale
+                from xknxeditor.app.plugins.project.device_diff import diff_devices
+                from xknxeditor.app.plugins.project.project_snapshot import read_project_snapshot
+                from xknxeditor.app.device import priority_text
+                from xknxeditor.app.i18n import set_locale
 
                 set_locale("de")
                 assert priority_text("High") == "Hoch"
@@ -37,7 +37,7 @@ def test_service_imports_without_panels() -> None:
 def test_mcp_project_tools_load_no_widgets() -> None:
     code = """
         import sys
-        import editor_gui.plugins.mcp.tools.project
+        import editor_mcp.tools.project
 
         assert not [m for m in sys.modules if m.startswith("editor_gui.widgets")]
         assert "imgui_bundle" not in sys.modules
@@ -51,7 +51,7 @@ def test_project_edit_without_imgui(tmp_path: Path) -> None:
         from pathlib import Path
         sys.modules["imgui_bundle"] = None
 
-        from editor_gui.plugins.base import Logger
+        from xknxeditor.app.plugins.base import Logger
         from editor_gui.plugins.catalog import CatalogService
         from editor_gui.plugins.logger import LogService
         from editor_gui.plugins.project import ProjectService
@@ -95,7 +95,7 @@ def test_project_edit_without_imgui(tmp_path: Path) -> None:
 
 def test_project_service_members_have_one_owner() -> None:
     """Shadowed methods can silently share a revision cache key (the method name)."""
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
     owners: dict[str, type] = {}
     for cls in ProjectService.__mro__:

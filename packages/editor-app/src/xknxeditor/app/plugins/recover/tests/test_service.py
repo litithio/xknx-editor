@@ -20,19 +20,19 @@ from xknx.exceptions import (
     ManagementConnectionTimeout,
 )
 
-from editor_gui.device import ComObjectFlags
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.connection.lost_connection import InterfaceConnectionLost
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S as PROJECT_S
-from editor_gui.plugins.recover.messages import S
-from editor_gui.plugins.recover.service import (
+from xknxeditor.app.device import ComObjectFlags
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.connection.lost_connection import InterfaceConnectionLost
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S as PROJECT_S
+from xknxeditor.app.plugins.recover.messages import S
+from xknxeditor.app.plugins.recover.service import (
     RecoverEntry,
     RecoverService,
     Verification,
 )
-from editor_gui.programming import VERDICT_BENIGN, VERDICT_NOT_LOADED
+from xknxeditor.app.programming import VERDICT_BENIGN, VERDICT_NOT_LOADED
 from xknxeditor.download.errors import (
     CompareMismatch,
     DownloadError,
@@ -470,7 +470,7 @@ async def test_a_device_that_cannot_be_read_or_verified_says_why(
     error: Exception,
     text: str,
 ) -> None:
-    from editor_gui.plugins.recover import service as service_module
+    from xknxeditor.app.plugins.recover import service as service_module
 
     async def fail(*_args: Any, **_kwargs: Any) -> None:
         raise error
@@ -689,7 +689,7 @@ def test_search_again_replaces_the_device_it_added(
             effort=effort,
         )
 
-    monkeypatch.setattr("editor_gui.plugins.recover.service.search_again", search)
+    monkeypatch.setattr("xknxeditor.app.plugins.recover.service.search_again", search)
     service.effort = RecoveryEffort.MAXIMUM
     service.start_search_again()
     assert service.phase == "searching"
@@ -820,7 +820,7 @@ def _loaded_image() -> bytes:
 async def test_a_device_is_read_with_its_products_factory_image(
     application, monkeypatch: pytest.MonkeyPatch
 ) -> None:  # type: ignore[no-untyped-def]
-    from editor_gui.plugins.recover import service as service_module
+    from xknxeditor.app.plugins.recover import service as service_module
     from xknxeditor.catalog.core.hardware import FactoryData
 
     passed: list[object] = []
@@ -858,7 +858,7 @@ async def test_a_device_is_read_with_its_products_factory_image(
 
 
 def test_manual_apply_preserves_the_version_warning_in_the_project(application) -> None:
-    from editor_gui.plugins.recover.service import _app_id
+    from xknxeditor.app.plugins.recover.service import _app_id
 
     entry = _rf_entry(application)
     layout = _app_id(application.id)
@@ -884,7 +884,7 @@ def test_verify_counts_bytes_as_the_download_preview_does(
     # device; a flag byte of the group object table is configuration (issue #510).
     import asyncio
 
-    from editor_gui.plugins.recover import service as recover_service
+    from xknxeditor.app.plugins.recover import service as recover_service
 
     report = PreflightReport(
         segments=(

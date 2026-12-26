@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from editor_gui.plugins.mcp.tools.project import hidden_parameter_rows
+from editor_mcp.tools.project import hidden_parameter_rows
 from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI
 

@@ -7,9 +7,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.recover import siemens_dali2 as dali
-from editor_gui.plugins.recover.tests.test_dali_recover import _project, _recovered
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.recover import siemens_dali2 as dali
+from xknxeditor.app.plugins.recover.tests.test_dali_recover import _project, _recovered
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.proj import export_knxproj, import_knxproj
 from xknxeditor.recover import devices_from_snapshot, snapshots_json
@@ -318,8 +318,8 @@ def test_invalid_snapshot_fails_before_project_write(payload):
 async def test_service_uses_dali2_reader_and_rolls_back_malformed_replacement(
     tmp_path, monkeypatch, version
 ):
-    from editor_gui.plugins.recover import service as service_module
-    from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+    from xknxeditor.app.plugins.recover import service as service_module
+    from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 
     app = _application(True, version=version)
     programmer = _Programmer(2)

@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from editor_gui.plugins.catalog.plugin import CatalogPlugin
-    from editor_gui.plugins.catalog.service import CatalogService
     from editor_gui.plugins.catalog.ui import CatalogPanel
+    from xknxeditor.app.plugins.catalog.service import CatalogService
 
 __all__ = [
     "CatalogPanel",

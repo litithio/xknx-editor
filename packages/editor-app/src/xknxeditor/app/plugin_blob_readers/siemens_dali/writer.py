@@ -9,17 +9,17 @@ from importlib.resources import files
 from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
 
-from editor_gui.plugin_blob_readers.siemens_dali.reader import (
+from xknxeditor.app.plugin_blob_readers.siemens_dali.reader import (
     parse_ref_id,
 )
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.project.messages import S
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_blob_readers.siemens_dali.schema import (
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import (
         CollectionSpec,
         ItemTypeSpec,
     )
-    from editor_gui.plugin_params import CollectionBinding
+    from xknxeditor.app.plugin_params import CollectionBinding
 
 _N141_NS = "http://www.siemens.com/knx/N141_21_Parameters"
 _NS = f"{{{_N141_NS}}}"
@@ -253,7 +253,7 @@ def add_item(
     """Generic Add: fill the first free slot of ``binding.container_tag`` with ``name`` /
     ``type_id``. Dispatches to the Siemens-specific allocator for sensor-type side effects
     when the container is ``SensorList``; other containers just mark the slot active."""
-    from editor_gui.plugin_blob_readers.siemens_dali.schema import collection_for
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import collection_for
 
     spec = collection_for(binding.container_tag)
     if spec is None:
@@ -268,7 +268,7 @@ def add_item(
     # Allocate a new sensor-number across the line and apply type-specific side effects.
     line_idx = binding.container_locator[-1][1] if binding.container_locator else 0
     if binding.container_tag == "SensorList":
-        from editor_gui.plugin_blob_readers.siemens_dali.schema import SENSOR_TYPES
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import SENSOR_TYPES
 
         type_spec = next((t for t in SENSOR_TYPES if t.type_id == type_id), None)
         if type_spec is None:
@@ -332,7 +332,7 @@ def add_item(
 def _check_sensor_capacity(
     blob: ET.Element, line: int, sensors: ET.Element, new_type: ItemTypeSpec
 ) -> None:
-    from editor_gui.plugin_blob_readers.siemens_dali.schema import SENSOR_TYPES
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import SENSOR_TYPES
 
     current, addresses = new_type.max_current, new_type.address_count
     catalog = {sensor.type_id: sensor for sensor in SENSOR_TYPES}
@@ -365,7 +365,7 @@ def remove_item(blob: bytes, binding: CollectionBinding, item_id: str) -> bytes:
     """Generic Remove: clear every slot whose id_field equals ``item_id`` on the referenced
     container. For SensorList this also frees matching BinaryInput / Presence / Brightness
     channel slots on the same line."""
-    from editor_gui.plugin_blob_readers.siemens_dali.schema import collection_for
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import collection_for
 
     spec = collection_for(binding.container_tag)
     if spec is None:
@@ -442,7 +442,7 @@ def _allocate_in_sibling(
     channel_number: int,
     name: str,
 ) -> ET.Element:
-    from editor_gui.plugin_blob_readers.siemens_dali.schema import collection_for
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.schema import collection_for
 
     spec = collection_for(container_tag)
     container = _resolve_locator(blob_root, ((container_tag, line_idx),))

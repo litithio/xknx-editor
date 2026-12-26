@@ -2,7 +2,7 @@
 
 import pytest
 
-from editor_gui.word_search import (
+from xknxeditor.app.word_search import (
     has_words,
     matches,
     missing_words,

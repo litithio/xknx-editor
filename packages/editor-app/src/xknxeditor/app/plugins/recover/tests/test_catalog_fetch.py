@@ -11,11 +11,14 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.catalog.alternative import AlternativeCatalogError
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.catalog.alternative import AlternativeCatalogError
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.recover.tests.test_matching import (
+    Catalog,
+    master_data,
+    product,
+)
 from xknxeditor.recover import AppId
-
-from .test_matching import Catalog, master_data, product
 
 
 class Alternative:
@@ -280,7 +283,7 @@ class OnlineCatalog(FetchCatalog):
         ]
 
     def download_online_products(self, item_ids: list[str], **_: Any) -> list[Any]:
-        from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+        from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 
         self.requests.append(list(item_ids))
         if self.refused & set(item_ids):
@@ -345,7 +348,7 @@ def test_products_the_catalog_could_not_download_are_reported_once(
     failing: set[str],
 ) -> None:
     """The catalog repeats a refused request product by product itself (#396)."""
-    from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+    from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 
     service, catalog = _online_setup()
 
@@ -375,7 +378,7 @@ def online_item(
     manufacturer: int = 2,
     downloadable: bool = True,
 ) -> Any:
-    from editor_gui.plugins.catalog.online_catalog import OnlineCatalogItem
+    from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogItem
 
     return OnlineCatalogItem(
         item_id,
@@ -390,7 +393,7 @@ def online_item(
 
 
 def official_fetch(service: RecoverService) -> None:
-    from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+    from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 
     service._fetch_manufacturer(
         service.entries[0].app_id.manufacturer_id, OnlineCatalogError
@@ -463,7 +466,7 @@ def test_panel_identifier_does_not_download_unrelated_products(
 def test_market_rejection_does_not_block_other_application_product(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+    from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 
     service, catalog = setup()
     monkeypatch.setattr(
@@ -491,7 +494,7 @@ def test_market_rejection_does_not_block_other_application_product(
 def test_stop_between_official_products_keeps_imported_result(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+    from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 
     service, catalog = setup()
     monkeypatch.setattr(
@@ -523,7 +526,7 @@ def test_stop_between_official_products_keeps_imported_result(
 def test_index_identity_matches_the_identity_read_from_the_device(
     manufacturer: int, number: int, version: int, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.catalog.online_catalog import parse_catalog_items
+    from xknxeditor.app.plugins.catalog.online_catalog import parse_catalog_items
     from xknxeditor.recover.identify import parse_application_id
 
     service, catalog = setup()

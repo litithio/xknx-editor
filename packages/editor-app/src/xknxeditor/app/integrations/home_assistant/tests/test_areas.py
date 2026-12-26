@@ -3,7 +3,7 @@ Assistant has already."""
 
 from __future__ import annotations
 
-from editor_gui.plugins.home_assistant.areas import (
+from xknxeditor.app.integrations.home_assistant.areas import (
     AreaRow,
     AreaState,
     compare,

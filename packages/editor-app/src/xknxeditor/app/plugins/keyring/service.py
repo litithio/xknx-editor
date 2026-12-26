@@ -27,7 +27,7 @@ from xknxeditor.datasecure.files.knx_keyring import InterfaceType, Keyring
 from xknxeditor.proj.core.whole_file import write_whole
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger
+    from xknxeditor.app.plugins.base import Logger
     from xknxeditor.download.data_secure import DeviceSecurity
 
 

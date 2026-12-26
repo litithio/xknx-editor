@@ -9,10 +9,9 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from xknxeditor.prod.application import parse_application_xml
-
-from .test_server import _build_ctx, _data
 
 APP = "M-00FA_A-0003-01-0000"
 

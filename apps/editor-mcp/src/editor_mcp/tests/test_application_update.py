@@ -8,22 +8,21 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests.test_application_update_defaults import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build, _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.test_application_update_defaults import (
     NEW,
     OLD,
     STORED,
     project_with_device,
     ref,
 )
-from editor_gui.plugins.project.tests.test_application_update_loads import (
+from xknxeditor.app.plugins.project.tests.test_application_update_loads import (
     DEVICES,
     count_loads,
     fill_project,
 )
 from xknxeditor.prod import application as applications
-
-from .test_server import _build, _build_ctx, _data
 
 
 async def test_the_update_keeps_the_old_defaults_and_undoes_in_one_step(

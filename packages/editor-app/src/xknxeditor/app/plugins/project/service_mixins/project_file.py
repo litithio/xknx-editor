@@ -15,18 +15,18 @@ from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from editor_gui import exit_notes
-from editor_gui.concurrency import (
+from xknxeditor.app import exit_notes
+from xknxeditor.app.concurrency import (
     io_guarded,
 )
-from editor_gui.dali_lamps import LampNumbers
-from editor_gui.file_names import with_ending
-from editor_gui.messages import S as APP_S
-from editor_gui.plugins.project.group_address_files import (
+from xknxeditor.app.dali_lamps import LampNumbers
+from xknxeditor.app.file_names import with_ending
+from xknxeditor.app.messages import S as APP_S
+from xknxeditor.app.plugins.project.group_address_files import (
     csv_headings,
     explaining_csv,
 )
-from editor_gui.plugins.project.local_copy import (
+from xknxeditor.app.plugins.project.local_copy import (
     Choice,
     LocalCopy,
     OpenProblem,
@@ -34,15 +34,15 @@ from editor_gui.plugins.project.local_copy import (
     copy_atomic,
     is_damaged,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.history_labels import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.history_labels import (
     _History,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     _ProductSecurity,
 )
-from editor_gui.settings import config_dir
+from xknxeditor.app.settings import config_dir
 from xknxeditor.prod.application import unload_idle_applications
 from xknxeditor.prod.errors import ImportCancelled, check_cancelled
 from xknxeditor.prod.gc_pause import gc_paused, release_long_lived
@@ -67,7 +67,7 @@ from xknxeditor.proj.core.ga_export import write_ga_csv as _write_ga_csv
 from xknxeditor.proj.core.project_secrets import check_project_password
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.project_model import ProjectModelSnapshot
+    from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
 
 __all__ = [
     "_UNTITLED_NAME",
@@ -833,7 +833,7 @@ class ProjectFileMixin(Declared):
         ``copy`` is a copy of the project the caller has made (:meth:`copy_to`). Without one, the
         worker reads the project's file, or a copy made here when that file is not in its place
         any more."""
-        from editor_gui.plugins.project.project_model import ProjectModelSnapshot
+        from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
 
         if self._working_path is None or self.loading:
             return None
@@ -930,7 +930,7 @@ class ProjectFileMixin(Declared):
         # practice — it is config_dir()).
         working = self._mirror_path(dest) if self._needs_mirror(dest) else dest
         # Hold the shared lock for the whole import so per-frame UI reads on other threads bail to
-        # empty placeholders (see editor_gui.concurrency) instead of racing these writes. This method is
+        # empty placeholders (see xknxeditor.app.concurrency) instead of racing these writes. This method is
         # meant to run on a worker thread; the lock is re-entrant, so our own nested reads still work.
         with self.switching_project():
             self._log.debug(

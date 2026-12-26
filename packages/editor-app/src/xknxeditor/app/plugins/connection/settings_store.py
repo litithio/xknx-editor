@@ -9,17 +9,17 @@ from typing import Any, cast
 from xknx.io.connection import ConnectionType
 from xknx.io.const import DEFAULT_MCAST_GRP
 
-from editor_gui.plugins.connection.configured import (
+from xknxeditor.app.plugins.connection.configured import (
     ConfiguredConnection,
     parse_parameter,
 )
-from editor_gui.plugins.connection.discovery import (
+from xknxeditor.app.plugins.connection.discovery import (
     DEFAULT_CONTROLLER_IP,
     OLD_PLACEHOLDER_IP,
 )
-from editor_gui.plugins.connection.ip_server import IpServerSettings
-from editor_gui.plugins.connection.usb import UsbTarget
-from editor_gui.settings import (
+from xknxeditor.app.plugins.connection.ip_server import IpServerSettings
+from xknxeditor.app.plugins.connection.usb import UsbTarget
+from xknxeditor.app.settings import (
     SettingsProblem,
     has_settings,
     load_settings,

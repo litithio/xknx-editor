@@ -18,22 +18,7 @@ from typing import Any, cast
 import pytest
 from xknx import XKNX
 
-from editor_gui import gira_gateway, identifying, programming_dali
-from editor_gui import settings as app_settings
-from editor_gui.concurrency import MainThreadExecutor
-from editor_gui.dali_lamps import LampNumbers
-from editor_gui.gira_dali import GiraIdentified, gira_identifies, set_identifying
-from editor_gui.identifying import Identifies, IdentifyingOperation
-from editor_gui.plugins.base import API_VERSION, Logger, PluginAPI
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.connection.service import ConnectionService, ConnectionState
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.operations_service import OperationsService
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.program_queue import QueueItem
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import e64pro_bus
 from editor_gui.plugins.project.ui import gira_dali as ui
@@ -42,8 +27,23 @@ from editor_gui.plugins.project.ui.dali_commissioning import (
     _blink,
 )
 from editor_gui.plugins.project.ui.siemens_dali2 import SiemensDali2Panel
-from editor_gui.programming_dali import PreparedDaliOperation, blink_identifies
-from editor_gui.programming_siemens_dali2 import prepare_operation
+from xknxeditor.app import gira_gateway, identifying, programming_dali
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.dali_lamps import LampNumbers
+from xknxeditor.app.gira_dali import GiraIdentified, gira_identifies, set_identifying
+from xknxeditor.app.identifying import Identifies, IdentifyingOperation
+from xknxeditor.app.plugins.base import API_VERSION, Logger, PluginAPI
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.connection.service import ConnectionService, ConnectionState
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import QueueItem
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.programming_dali import PreparedDaliOperation, blink_identifies
+from xknxeditor.app.programming_siemens_dali2 import prepare_operation
 from xknxeditor.dali.profiles import GIRA_TW
 
 from .gira_dali_window import Gateway, GiraWindow, imgui_screen

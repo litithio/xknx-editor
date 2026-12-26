@@ -6,9 +6,9 @@ from dataclasses import InitVar, dataclass, field
 from enum import Enum
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.device_channels import ComObjectModule, com_object_modules
-from editor_gui.dpt import DPT
-from editor_gui.native_pages import native_pages
+from xknxeditor.app.device_channels import ComObjectModule, com_object_modules
+from xknxeditor.app.dpt import DPT
+from xknxeditor.app.native_pages import native_pages
 from xknxeditor.prod import Application
 
 if TYPE_CHECKING:
@@ -96,7 +96,7 @@ def device_label(device: Device | UnloadedDevice) -> str:
 
 def priority_text(priority: str) -> str:
     """The shown name of a group object priority (stored as Low, High or Alert)."""
-    from editor_gui.widgets.messages import S
+    from xknxeditor.app.widgets.messages import S
 
     names = {
         "Low": S.GROUP_OBJECTS_PRIORITY_LOW,
@@ -158,7 +158,7 @@ FLAG_LABELS = [
 
 def flag_letter(attr: str) -> str:
     """The flag's column letter in the current language (C R W T U I in English)."""
-    from editor_gui.messages import S
+    from xknxeditor.app.messages import S
 
     return {
         "communication": S.FLAG_LETTER_COMMUNICATION,
@@ -172,7 +172,7 @@ def flag_letter(attr: str) -> str:
 
 def flag_name(attr: str) -> str:
     """The flag's name in the current language."""
-    from editor_gui.messages import S
+    from xknxeditor.app.messages import S
 
     return {
         "communication": S.FLAG_NAME_COMMUNICATION,
@@ -478,7 +478,10 @@ class Device:
         return self.app is not None
 
     def __post_init__(self, visible: list[int] | None) -> None:
-        from editor_gui.plugin_providers import apply_stored_object_dpts, install_view
+        from xknxeditor.app.plugin_providers import (
+            apply_stored_object_dpts,
+            install_view,
+        )
 
         if visible is None:
             install_view(self)
@@ -601,8 +604,8 @@ class Device:
     def _create_com_objects_from_app(self) -> list[ComObject]:
         if self._dynamic_ui is None:
             return []
-        from editor_gui.dpt import lookup_or_make_dpt, primary_dpt
-        from editor_gui.plugin_providers import fixed_priority
+        from xknxeditor.app.dpt import lookup_or_make_dpt, primary_dpt
+        from xknxeditor.app.plugin_providers import fixed_priority
 
         ui_cos = _collect_ui_com_objects(self._dynamic_ui.ui())
         # An imported device carries the exact set of com objects it instantiated
@@ -701,7 +704,7 @@ class Device:
         dyn = self._ensure_dynamic_ui()
         if dyn is None:
             return list(self.com_objects)
-        from editor_gui.plugin_providers import fixed_priority
+        from xknxeditor.app.plugin_providers import fixed_priority
 
         fixed = fixed_priority(self)
         ui_cos = _collect_ui_com_objects(dyn.ui())

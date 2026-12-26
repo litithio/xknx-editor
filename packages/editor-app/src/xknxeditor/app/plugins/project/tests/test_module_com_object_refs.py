@@ -15,11 +15,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     _co_instance_ref_from_row,
 )
-from editor_gui.plugins.project.service_mixins.plugin_config import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_config import (
     _qualified_com_object_ref,
 )
 from xknxeditor.namespaces.intermediate.com_object_instance_ref_t import (

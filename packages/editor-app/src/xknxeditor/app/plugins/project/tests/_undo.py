@@ -5,8 +5,8 @@ from contextlib import contextmanager
 from types import SimpleNamespace
 from typing import Any, cast
 
-from editor_gui.plugins.base import PluginAPI
-from editor_gui.plugins.project.bulk_edits import BulkEdits
+from xknxeditor.app.plugins.base import PluginAPI
+from xknxeditor.app.plugins.project.bulk_edits import BulkEdits
 
 
 def recording_plugin(project: Any) -> BulkEdits:

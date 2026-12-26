@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from editor_gui.plugins.mcp.tools.connection import preflight_locations
+from editor_mcp.tools.connection import preflight_locations
 from xknxeditor.download.preflight import PreflightReport, PropertyDiff, SegmentDiff
 
 

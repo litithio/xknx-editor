@@ -4,14 +4,14 @@ from functools import cached_property
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from editor_gui.concurrency import MainThreadExecutor
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.connection.service import ConnectionService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.generic_plugin_views import GenericPluginViews
-    from editor_gui.plugins.project.operations_service import OperationsService
-    from editor_gui.plugins.project.program_queue import QueueItem
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.concurrency import MainThreadExecutor
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.generic_plugin_views import GenericPluginViews
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj import ProjectWriteError
 
 API_VERSION = 1
@@ -86,7 +86,9 @@ class PluginAPI:
     @cached_property
     def generic_views(self) -> "GenericPluginViews":
         """The project's Siemens Generic Plug-in views, shared by the editor and MCP."""
-        from editor_gui.plugins.project.generic_plugin_views import GenericPluginViews
+        from xknxeditor.app.plugins.project.generic_plugin_views import (
+            GenericPluginViews,
+        )
 
         return GenericPluginViews(self)
 
@@ -101,8 +103,8 @@ class PluginAPI:
             return
         for missing in project.unloaded_devices:
             if missing.node_id == node_id:
-                from editor_gui.device import device_label
-                from editor_gui.plugins.project.messages import S
+                from xknxeditor.app.device import device_label
+                from xknxeditor.app.plugins.project.messages import S
 
                 self.tell_refused(
                     f"{device_label(missing)}: {S.DEVICE_PRODUCT_DATA_MISSING}"

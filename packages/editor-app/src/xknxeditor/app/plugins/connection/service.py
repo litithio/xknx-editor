@@ -40,13 +40,13 @@ from xknx.management.procedures.network.nm_individual_address_serial_number_writ
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueRead, GroupValueWrite
 
-from editor_gui.canceled_operation import CanceledWithHint
-from editor_gui.error_text import without_credentials
-from editor_gui.identifying import Gateway, Identifying, RunnerKind
-from editor_gui.plugins.connection.messages import S
-from editor_gui.plugins.connection.state import ConnectionState as ConnectionState
-from editor_gui.plugins.connection.state import ConnectionStateMonitor
-from editor_gui.programming_led import (
+from xknxeditor.app.canceled_operation import CanceledWithHint
+from xknxeditor.app.error_text import without_credentials
+from xknxeditor.app.identifying import Gateway, Identifying, RunnerKind
+from xknxeditor.app.plugins.connection.messages import S
+from xknxeditor.app.plugins.connection.state import ConnectionState as ConnectionState
+from xknxeditor.app.plugins.connection.state import ConnectionStateMonitor
+from xknxeditor.app.programming_led import (
     CANCEL_TIMEOUT,
     STOP_TIMEOUT,
     Led,
@@ -60,15 +60,15 @@ if TYPE_CHECKING:
     from xknx import XKNX
     from xknx.secure.data_secure import DataSecure
 
-    from editor_gui.device import Device
-    from editor_gui.memory_read import MemoryReadRequest
-    from editor_gui.net import TelegramSource
-    from editor_gui.plugin_blob_readers.siemens_dali.download import Configuration
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.keyring.service import KeyringService
-    from editor_gui.plugins.project.service import RouteCoupler
-    from editor_gui.programming_led import Scan, Switch
-    from editor_gui.programming_siemens_dali2 import IdentificationControl
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.memory_read import MemoryReadRequest
+    from xknxeditor.app.net import TelegramSource
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.download import Configuration
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.keyring.service import KeyringService
+    from xknxeditor.app.plugins.project.service import RouteCoupler
+    from xknxeditor.app.programming_led import Scan, Switch
+    from xknxeditor.app.programming_siemens_dali2 import IdentificationControl
     from xknxeditor.catalog.core.hardware import FactoryData
     from xknxeditor.download.communication_path import Installation, KnxMedium
     from xknxeditor.download.data_secure import DeviceSecurity
@@ -179,7 +179,7 @@ def refusals_shown(shown: bool = True) -> Generator[None]:
 
 def send_failure_text(error: BaseException) -> str:
     """Why a telegram was not sent, for the user."""
-    from editor_gui.plugins.connection.write_guard import (
+    from xknxeditor.app.plugins.connection.write_guard import (
         BusWritesBlocked,
         ProtectedRefused,
     )
@@ -266,7 +266,7 @@ class OperationConnector(Protocol):
 
 
 def _siemens_dca_configuration(device: Device, blob: bytes) -> Configuration:
-    from editor_gui.plugin_blob_readers.siemens_dali.download import (
+    from xknxeditor.app.plugin_blob_readers.siemens_dali.download import (
         compile_configuration,
     )
 
@@ -322,7 +322,7 @@ def _connects[F: Callable[..., Any]](op: str) -> Callable[[F], F]:
                 and target is not None
                 and not (scope is not None and scope.individual_address_only)
             ):
-                from editor_gui.plugin_providers import prepared_for
+                from xknxeditor.app.plugin_providers import prepared_for
 
                 communication = (
                     args[2] if len(args) > 2 else kwargs.get("group_communication")
@@ -597,7 +597,7 @@ class ConnectionService(ConnectionStateMonitor):
     @functools.cached_property
     def siemens_dali2_identification(self) -> IdentificationControl:
         """Share the controller between the device editor and MCP on the UI thread."""
-        from editor_gui.programming_siemens_dali2 import IdentificationControl
+        from xknxeditor.app.programming_siemens_dali2 import IdentificationControl
 
         return IdentificationControl()
 
@@ -1190,7 +1190,7 @@ class ConnectionService(ConnectionStateMonitor):
             self._busmonitor_stop()
 
     def dispatch_raw_cemi(self, raw_cemi: bytes) -> None:
-        from editor_gui.net import TelegramSource
+        from xknxeditor.app.net import TelegramSource
 
         self._dispatch_cemi(raw_cemi, TelegramSource.CONNECTION)
 
@@ -1313,7 +1313,9 @@ class ConnectionService(ConnectionStateMonitor):
     def _sent_secured(self, address: str) -> bool:
         """Whether a device sends the open connection's group telegrams to the group address
         secured (see :meth:`data_secure`)."""
-        from .group_security import ConnectionDataSecure
+        from xknxeditor.app.plugins.connection.group_security import (
+            ConnectionDataSecure,
+        )
 
         if self._xknx is None:
             return False
@@ -1458,13 +1460,13 @@ class ConnectionService(ConnectionStateMonitor):
 
         Holds the exclusive bus slot for the whole scan (broadcast + per-device point-to-point
         reads) and releases it in the done-callback. The result is a list of
-        :class:`~editor_gui.programming.ScannedDevice`; the caller attaches its own callback to
+        :class:`~xknxeditor.app.programming.ScannedDevice`; the caller attaches its own callback to
         consume it."""
         if self.not_connected("scan_programming_mode") or self.local_device_refused(
             "scan_programming_mode", reaches="broadcast"
         ):
             return None
-        from editor_gui.programming import scan_programming_mode_devices
+        from xknxeditor.app.programming import scan_programming_mode_devices
 
         if not self.begin_operation("scan_progmode", "broadcast"):
             self._refuse_busy()
@@ -1644,7 +1646,7 @@ class ConnectionService(ConnectionStateMonitor):
     def switch_programming_led_on(self, device: Device) -> Future[Any] | None:
         """Switch the programming LED of ``device`` on, to find it among others of its kind;
         another one that is on goes off before. The future's result is the noted
-        :class:`~editor_gui.programming_led.Led`. See there for when it goes off again."""
+        :class:`~xknxeditor.app.programming_led.Led`. See there for when it goes off again."""
         op = "switch_programming_led_on"
         if self.writes_refused(op) or self.not_connected(op):
             return None
@@ -2051,7 +2053,9 @@ class ConnectionService(ConnectionStateMonitor):
         :class:`~.group_security.ConnectionDataSecure`)."""
         from xknx.telegram import GroupAddress, IndividualAddress
 
-        from .group_security import ConnectionDataSecure
+        from xknxeditor.app.plugins.connection.group_security import (
+            ConnectionDataSecure,
+        )
 
         self._data_secure_rf_domain = rf_domain_address
         tables = (
@@ -2162,8 +2166,8 @@ class ConnectionService(ConnectionStateMonitor):
                 None if overwrite else serial_number,
                 confirm_serial_number,
             )
-        from editor_gui.device_plugins import download_needs_plugin_confirmation
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.device_plugins import download_needs_plugin_confirmation
+        from xknxeditor.app.plugin_providers import provider_for
         from xknxeditor.download.scope import DownloadScope
 
         scope = scope or DownloadScope.FULL
@@ -2183,8 +2187,8 @@ class ConnectionService(ConnectionStateMonitor):
                 device=device.name,
                 shown=LOG_ONLY,  # the user has just confirmed it
             )
-        from editor_gui.memory_cap_cache import learned_memory_cap
-        from editor_gui.programming import download_device
+        from xknxeditor.app.memory_cap_cache import learned_memory_cap
+        from xknxeditor.app.programming import download_device
 
         # Before the bus slot is taken: a missing device certificate is reported to the caller.
         security = self._download_security(device, tool_key)
@@ -2312,7 +2316,7 @@ class ConnectionService(ConnectionStateMonitor):
         the same path finds one too, later ones start with it and skip the discovery retry."""
         if future.cancelled() or future.exception() is not None:
             return
-        from editor_gui.memory_cap_cache import note_download
+        from xknxeditor.app.memory_cap_cache import note_download
 
         result = future.result()
         cap = note_download(
@@ -2493,8 +2497,8 @@ class ConnectionService(ConnectionStateMonitor):
         reached with."""
         from xknx.telegram import IndividualAddress
 
-        from editor_gui.device import Device as ProjectDevice
-        from editor_gui.plugins.connection.usb import (
+        from xknxeditor.app.device import Device as ProjectDevice
+        from xknxeditor.app.plugins.connection.usb import (
             is_rf_multi_usb_connection,
             rf_multi_switch,
         )
@@ -2779,7 +2783,7 @@ class ConnectionService(ConnectionStateMonitor):
     def _log_connection_lost(self, error: BaseException, **payload: Any) -> bool:
         """Log that ``error`` comes from the lost connection to the interface; False when it
         does not."""
-        from editor_gui.plugins.connection.lost_connection import connection_lost
+        from xknxeditor.app.plugins.connection.lost_connection import connection_lost
 
         if not connection_lost(error):
             return False
@@ -2817,7 +2821,7 @@ class ConnectionService(ConnectionStateMonitor):
         if not device.individual_address:
             self._refuse_no_address(device)
             return None
-        from editor_gui.programming import eval_device
+        from xknxeditor.app.programming import eval_device
         from xknxeditor.download.scope import DownloadScope
 
         scope = scope or DownloadScope.FULL
@@ -2910,7 +2914,7 @@ class ConnectionService(ConnectionStateMonitor):
         """Read one preview range without changing the device or project."""
         if self.not_connected("read_memory") or not device.individual_address:
             return None
-        from editor_gui.memory_read import read_memory
+        from xknxeditor.app.memory_read import read_memory
         from xknxeditor.download.procedure import MemoryServices, memory_services
 
         security = self._security_for(device)
@@ -2951,13 +2955,13 @@ class ConnectionService(ConnectionStateMonitor):
         if asked, its group communication tables, secured with the device's tool key when the
         project or the loaded keyring has one. The keyring's is also used for a device the project
         has no loaded key for, when it only takes secured management. The future's result is an
-        :class:`~editor_gui.device_info.DeviceInfo`."""
+        :class:`~xknxeditor.app.device_info.DeviceInfo`."""
         if self.not_connected("device_info"):
             return None
         if not device.individual_address:
             self._refuse_no_address(device)
             return None
-        from editor_gui.device_info import read_device_info
+        from xknxeditor.app.device_info import read_device_info
 
         if self.local_device_refused("device_info", device.individual_address):
             return None
@@ -3027,7 +3031,7 @@ class ConnectionService(ConnectionStateMonitor):
 
     @_connects("mdt_firmware")
     def _read_mdt_firmware(self, device: Device) -> Future[Any] | None:
-        from editor_gui.programming_mdt import read_firmware_version
+        from xknxeditor.app.programming_mdt import read_firmware_version
 
         if self.not_connected("mdt_firmware"):
             return None
@@ -3081,7 +3085,7 @@ class ConnectionService(ConnectionStateMonitor):
 
     @_connects("mdt_symbols")
     def _read_mdt_symbols(self, device: Device) -> Future[Any] | None:
-        from editor_gui.programming_mdt import read_symbols
+        from xknxeditor.app.programming_mdt import read_symbols
 
         if self.not_connected("mdt_symbols"):
             return None
@@ -3146,7 +3150,7 @@ class ConnectionService(ConnectionStateMonitor):
         writes: bool,
         synchronize: bool = False,
     ) -> Future[Any] | None:
-        from editor_gui.programming_mdt import run_symbols
+        from xknxeditor.app.programming_mdt import run_symbols
 
         if (
             (writes or synchronize) and self.writes_refused("mdt_symbols")
@@ -3215,7 +3219,7 @@ class ConnectionService(ConnectionStateMonitor):
         if not device.individual_address:
             self._refuse_no_address(device)
             return None
-        from editor_gui.programming_dali import (
+        from xknxeditor.app.programming_dali import (
             dali_object_index_base,
             run_dali_operation,
         )
@@ -3321,7 +3325,7 @@ class ConnectionService(ConnectionStateMonitor):
         if not device.individual_address:
             self._refuse_no_address(device)
             return None
-        from editor_gui.programming_dali import run_siemens_dali_operation
+        from xknxeditor.app.programming_dali import run_siemens_dali_operation
 
         if self.local_device_refused("siemens_dali", device.individual_address):
             return None
@@ -3367,7 +3371,7 @@ class ConnectionService(ConnectionStateMonitor):
             return None
         if self.local_device_refused("siemens_dca", device.individual_address):
             return None
-        from editor_gui.plugin_blob_readers.siemens_dali.download import (
+        from xknxeditor.app.plugin_blob_readers.siemens_dali.download import (
             program_configuration,
         )
 
@@ -3376,7 +3380,7 @@ class ConnectionService(ConnectionStateMonitor):
             self._refuse_busy(device=device.name)
             return None
         security = self._security_for(device)
-        from editor_gui.programming_dali import run_siemens_dali_operation
+        from xknxeditor.app.programming_dali import run_siemens_dali_operation
 
         async def _runner(programmer: Any) -> int:
             return await program_configuration(programmer, config)
@@ -3414,7 +3418,7 @@ class ConnectionService(ConnectionStateMonitor):
         if not device.individual_address:
             self._refuse_no_address(device)
             return None
-        from editor_gui.programming_dali import run_gira_dali_operation
+        from xknxeditor.app.programming_dali import run_gira_dali_operation
 
         if self.local_device_refused("gira_dali", device.individual_address):
             return None
@@ -3455,7 +3459,7 @@ class ConnectionService(ConnectionStateMonitor):
         if not device.individual_address:
             self._refuse_no_address(device)
             return None
-        from editor_gui.programming_dali import run_gira_dali_operation
+        from xknxeditor.app.programming_dali import run_gira_dali_operation
 
         if self.local_device_refused("abb_ibus", device.individual_address):
             return None
@@ -3546,7 +3550,7 @@ async def _in_rf_domain(
 ) -> Any:
     """Run ``operation`` after a KNX RF USB interface got ``domain_address`` (the domain of a
     device on a KNX RF line), so it reaches the device; without one, as it is."""
-    from editor_gui.plugins.connection.usb import ensure_rf_domain_address
+    from xknxeditor.app.plugins.connection.usb import ensure_rf_domain_address
 
     try:
         if domain_address is not None:
@@ -3566,7 +3570,7 @@ def _connection_medium(xknx: XKNX | None) -> KnxMedium:
     routing, else TP1 (a tunnel, a TP USB interface)."""
     from xknx.io import ConnectionType
 
-    from editor_gui.plugins.connection.usb import is_rf_usb_connection
+    from xknxeditor.app.plugins.connection.usb import is_rf_usb_connection
     from xknxeditor.download.communication_path import KnxMedium
 
     if xknx is None:

@@ -10,13 +10,15 @@ from typing import Any
 
 import pytest
 
-from editor_gui.concurrency import raise_on_refusal
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.extended_copy import ExtendedCopyOptions, SourceKind
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.paste import PasteTarget
-from editor_gui.plugins.project.service import ProjectService, SecurityTablesFull
-from editor_gui.plugins.project.service_mixins.security_rules import flags_let_send
+from xknxeditor.app.concurrency import raise_on_refusal
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.extended_copy import ExtendedCopyOptions, SourceKind
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.paste import PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService, SecurityTablesFull
+from xknxeditor.app.plugins.project.service_mixins.security_rules import flags_let_send
 from xknxeditor.proj.core.paste import GroupAddressCopy, PasteOptions
 
 from .test_bulk_undo import _interface, _plugin, _secure_pair
@@ -1135,7 +1137,7 @@ def test_a_replacement_with_room_for_less_is_refused(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The table of the old device was not too large, its application allows more."""
-    from editor_gui.plugins.project.service_mixins import security
+    from xknxeditor.app.plugins.project.service_mixins import security
 
     _receiver, plain, template = replaceable
     _too_large(proj, plain)
@@ -1382,7 +1384,7 @@ def test_only_the_limits_of_tables_that_grow_are_read(
     proj: ProjectService, full: tuple[int, int, int], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The first time, they are read from the product's file."""
-    from editor_gui.plugins.project.service_mixins import security
+    from xknxeditor.app.plugins.project.service_mixins import security
 
     (unlinked,) = _addresses(proj, "Unlinked")
     read: list[int] = []
@@ -1488,11 +1490,11 @@ def _paste_objects(
     merge: bool = False,
 ) -> None:
     """Paste onto the device's objects (by row id) the links and flags copied for each."""
-    from editor_gui.device import FLAG_LABELS
     from editor_gui.widgets.group_objects_widgets import (
         GroupObjectsTable,
         _CopiedObject,
     )
+    from xknxeditor.app.device import FLAG_LABELS
 
     plugin = _plugin(proj)
     plugin._api.tell_refused = proj._refuse_edit  # pyright: ignore[reportPrivateUsage, reportAttributeAccessIssue]

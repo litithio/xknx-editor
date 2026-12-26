@@ -1,13 +1,13 @@
 from typing import TYPE_CHECKING
 
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_blob_readers.dali_backup.e64pro import Edit as E64Edit
+    from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import Edit as E64Edit
     from xknxeditor.dali.report import DiagnosticReport
 
 
@@ -32,7 +32,7 @@ class DaliMixin(Declared):
         without that parameter and a warning is logged, because the blob then records what a
         run on the bus has already done to the gateway.
         """
-        from editor_gui.plugin_blob_readers.dali_backup import gc16
+        from xknxeditor.app.plugin_blob_readers.dali_backup import gc16
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -47,7 +47,7 @@ class DaliMixin(Declared):
         """Edit the current GC16 backup with its parameter mirrors in the same step."""
         from copy import deepcopy
 
-        from editor_gui.plugin_blob_readers.dali_backup import (
+        from xknxeditor.app.plugin_blob_readers.dali_backup import (
             apply_edit,
             gc16,
             parse_device,
@@ -103,7 +103,7 @@ class DaliMixin(Declared):
         self, device: Device, expected: bytes, edit: "E64Edit | list[E64Edit]"
     ) -> bytes:
         """Store offline DCA edits as one undo step against the expected revision."""
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id)
@@ -131,7 +131,7 @@ class DaliMixin(Declared):
         self, device: Device, expected: bytes | None, data: bytes
     ) -> bytes:
         """Replace the offline DCA configuration in one undo step."""
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id)
@@ -152,7 +152,7 @@ class DaliMixin(Declared):
         self, device: Device, expected: bytes, data: bytes
     ) -> None:
         """Save verified gateway readback with parameter mirrors in one undo step."""
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id)
@@ -174,7 +174,7 @@ class DaliMixin(Declared):
     ) -> None:
         if self._edit_blocked(device.node_id):
             return
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         edits = e64pro.description_parameters(
             device, None if imported else before, data
@@ -212,7 +212,7 @@ class DaliMixin(Declared):
 
     def export_e64pro(self, device: Device) -> bytes:
         """Export the current offline DCA configuration as standalone device XML."""
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id)

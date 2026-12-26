@@ -14,15 +14,17 @@ import pytest
 from xknx import XKNX
 from xknx.exceptions import CommunicationError
 
-from editor_gui.plugins.connection.xknx_usb import USBTunnel, control_pipe
-from editor_gui.plugins.connection.xknx_usb import tunnel as usb_tunnel
-from editor_gui.plugins.connection.xknx_usb.const import EMIID
-from editor_gui.plugins.connection.xknx_usb.hid_device import (
+from xknxeditor.app.plugins.connection.tests.conftest import (
+    FakeHIDModule,
+    make_emi_interface,
+)
+from xknxeditor.app.plugins.connection.xknx_usb import USBTunnel, control_pipe
+from xknxeditor.app.plugins.connection.xknx_usb import tunnel as usb_tunnel
+from xknxeditor.app.plugins.connection.xknx_usb.const import EMIID
+from xknxeditor.app.plugins.connection.xknx_usb.hid_device import (
     HIDDevice,
     find_usb_interfaces,
 )
-
-from .conftest import FakeHIDModule, make_emi_interface
 
 # a Device Feature Get "supported EMI types" in one HID report
 REPORT = bytes.fromhex("011309000800010f01000001").ljust(64, b"\x00")
@@ -134,7 +136,7 @@ class TestFallback:
         """Test the control pipe is closed with the device, and a failure only logged."""
         pipe = Mock()
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_usb.hid_device.open_control_pipe",
+            "xknxeditor.app.plugins.connection.xknx_usb.hid_device.open_control_pipe",
             lambda device, backend, path: pipe,
         )
         fake_hid.interface.interrupt_out = False
@@ -157,7 +159,7 @@ class TestFallback:
         pipe.send.side_effect = OSError("stalled")
         pipe.close.side_effect = OSError("gone")
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_usb.hid_device.open_control_pipe",
+            "xknxeditor.app.plugins.connection.xknx_usb.hid_device.open_control_pipe",
             lambda device, backend, path: pipe,
         )
         fake_hid.interface.interrupt_out = False
@@ -184,7 +186,7 @@ class TestFallback:
             None,
         ]
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_usb.hid_device.open_control_pipe",
+            "xknxeditor.app.plugins.connection.xknx_usb.hid_device.open_control_pipe",
             lambda device, backend, path: pipe,
         )
         fake_hid.interface.interrupt_out = False
@@ -217,7 +219,7 @@ class TestFallback:
     ) -> None:
         """Test a write taking longer than usual is logged with its duration."""
         monkeypatch.setattr(
-            "editor_gui.plugins.connection.xknx_usb.hid_device.SLOW_WRITE", 0.0
+            "xknxeditor.app.plugins.connection.xknx_usb.hid_device.SLOW_WRITE", 0.0
         )
         device = HIDDevice(
             find_usb_interfaces()[0], report_received=Mock(), connection_lost=Mock()

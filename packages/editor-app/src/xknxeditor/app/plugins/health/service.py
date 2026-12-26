@@ -19,13 +19,13 @@ from typing import TYPE_CHECKING, Any, cast
 from xknx.exceptions import CouldNotParseAddress
 from xknx.telegram import IndividualAddress
 
-from editor_gui.csv_file import csv_text
-from editor_gui.device import UnloadedDevice, device_label
-from editor_gui.dpt import dpt_from_token
-from editor_gui.i18n import get_locale, in_locale
-from editor_gui.plugins.health.messages import S
-from editor_gui.plugins.project.ip_text import ip_fault_text
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.csv_file import csv_text
+from xknxeditor.app.device import UnloadedDevice, device_label
+from xknxeditor.app.dpt import dpt_from_token
+from xknxeditor.app.i18n import get_locale, in_locale
+from xknxeditor.app.plugins.health.messages import S
+from xknxeditor.app.plugins.project.ip_text import ip_fault_text
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj.core.addressing import is_group_address, parse_ia
 from xknxeditor.proj.core.ip_settings import (
     IpFault,
@@ -34,8 +34,8 @@ from xknxeditor.proj.core.ip_settings import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj.core.service import DeviceLinkInfo
 
 
@@ -436,7 +436,7 @@ class HealthService:
 
     def export_csv(self, findings: Iterable[Finding]) -> str:
         """``findings`` as CSV text for a spreadsheet in the user's region (see
-        :mod:`editor_gui.csv_file`): a header row, then one row per finding with its kind, check,
+        :mod:`xknxeditor.app.csv_file`): a header row, then one row per finding with its kind, check,
         category, message, device (individual address and name) and group address (address and
         name)."""
         rows = tuple(findings)

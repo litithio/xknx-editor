@@ -19,8 +19,8 @@ from xml.etree.ElementTree import ParseError
 
 import pytest
 
-from editor_gui import master_data
-from editor_gui.master_data import (
+from xknxeditor.app import master_data
+from xknxeditor.app.master_data import (
     _CACHE_LOOK_SECONDS,
     _FETCH_DELAYS,
     _MAX_CACHE_AGE_SECONDS,
@@ -275,7 +275,7 @@ from http.client import IncompleteRead
 from pathlib import Path
 
 from editor_gui import master_data
-from editor_gui.dpt_formats import cached_master_names
+from xknxeditor.app.dpt_formats import cached_master_names
 
 fetches = []
 
@@ -297,7 +297,7 @@ if start == "cached":
 elif start == "broken cache":
     cache.write_bytes(b"")
 
-from editor_gui.runtime import RuntimeHooks, build_runtime
+from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 
 runtime = build_runtime(Path("catalog.xknxcatalog"), RuntimeHooks())
 connection = runtime.connection

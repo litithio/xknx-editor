@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from editor_gui.device import Device
+from xknxeditor.app.device import Device
 from xknxeditor.download.errors import CompareMismatch
 from xknxeditor.download.merge import iter_load_controls
 from xknxeditor.namespaces.intermediate.ld_ctrl_compare_prop_t import LdCtrlCompareProp

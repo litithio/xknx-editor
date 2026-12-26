@@ -14,12 +14,11 @@ from contextlib import suppress
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast, get_args
 
-from editor_gui.device_plugins import parameters_in_plugin
-from editor_gui.plugins.mcp.context import McpContext, make_tool, require_project
-from editor_gui.plugins.mcp.full_tables import outgrown_tables
-from editor_gui.plugins.mcp.loaded_keys import removed_loaded_keys
-from editor_gui.plugins.mcp.tools import carel, griesser, smarttouch
-from editor_gui.plugins.mcp.tools.details import (
+from editor_mcp.context import McpContext, make_tool, require_project
+from editor_mcp.full_tables import outgrown_tables
+from editor_mcp.loaded_keys import removed_loaded_keys
+from editor_mcp.tools import carel, griesser, smarttouch
+from editor_mcp.tools.details import (
     CommentKind,
     Status,
     StatusKind,
@@ -28,7 +27,7 @@ from editor_gui.plugins.mcp.tools.details import (
     set_description,
     status_target,
 )
-from editor_gui.plugins.mcp.tools.project import (
+from editor_mcp.tools.project import (
     PLUGIN_PARAMETERS_ERROR,
     apply_parameter,
     change_bus_interface,
@@ -43,8 +42,9 @@ from editor_gui.plugins.mcp.tools.project import (
     resolve_in_scope,
     resolve_parameter_id,
 )
-from editor_gui.plugins.project.service import DeviceProduct
-from editor_gui.plugins.project.service_mixins.carel import CarelConfirmation
+from xknxeditor.app.device_plugins import parameters_in_plugin
+from xknxeditor.app.plugins.project.service import DeviceProduct
+from xknxeditor.app.plugins.project.service_mixins.carel import CarelConfirmation
 from xknxeditor.proj import GroupAddressInUseError
 from xknxeditor.proj.core.addressing import (
     GroupAddressStyle,
@@ -584,10 +584,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         }
 
     def _op_edit_gira_smartsensor(p: dict[str, Any]) -> dict[str, Any]:
-        from editor_gui.plugin_providers import PluginConfirmation, provider_for
-        from editor_gui.plugin_providers.gira_lkext import PROVIDER as SMARTSENSOR
-        from editor_gui.plugins.mcp.tools.gira_smartsensor import confirmation_message
-        from editor_gui.plugins.project.messages import S
+        from editor_mcp.tools.gira_smartsensor import confirmation_message
+        from xknxeditor.app.plugin_providers import PluginConfirmation, provider_for
+        from xknxeditor.app.plugin_providers.gira_lkext import PROVIDER as SMARTSENSOR
+        from xknxeditor.app.plugins.project.messages import S
 
         device = _device(p)
         if provider_for(device) is not SMARTSENSOR:
@@ -626,7 +626,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         }
 
     def _op_edit_e64pro(p: dict[str, Any]) -> dict[str, Any]:
-        from editor_gui.plugin_blob_readers.dali_backup import e64pro
+        from xknxeditor.app.plugin_blob_readers.dali_backup import e64pro
 
         device = _device(p)
         entry = e64pro.backup(device)
@@ -663,14 +663,14 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         }
 
     def _op_edit_gira_gateway(p: dict[str, Any]) -> dict[str, Any]:
-        from editor_gui.plugins.mcp.tools.gira_dali import apply_gira_gateway_edit
+        from editor_mcp.tools.gira_dali import apply_gira_gateway_edit
 
         return apply_gira_gateway_edit(
             project, _device(p), p["action"], p.get("options", {})
         )
 
     def _op_edit_gira_dali(p: dict[str, Any]) -> dict[str, Any]:
-        from editor_gui.plugins.mcp.tools.gira_dali import apply_gira_dali_edit
+        from editor_mcp.tools.gira_dali import apply_gira_dali_edit
 
         device = _device(p)
         action = p["action"]

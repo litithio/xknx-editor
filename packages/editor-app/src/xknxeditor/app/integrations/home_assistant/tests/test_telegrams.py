@@ -11,7 +11,10 @@ from xknx.dpt import DPTArray, DPTBinary
 from xknx.telegram import GroupAddress, IndividualAddress
 from xknx.telegram.apci import GroupValueRead, GroupValueResponse, GroupValueWrite
 
-from editor_gui.plugins.home_assistant.telegrams import link_info, telegram_frame
+from xknxeditor.app.integrations.home_assistant.telegrams import (
+    link_info,
+    telegram_frame,
+)
 
 
 def _telegram(**changes: Any) -> dict[str, Any]:

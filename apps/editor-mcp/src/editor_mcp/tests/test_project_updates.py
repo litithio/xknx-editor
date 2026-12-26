@@ -10,11 +10,10 @@ import pytest
 from fastmcp import Client
 from mcp.client.subscriptions import ResourceUpdated
 
-from editor_gui.plugins.mcp.tools.project import PROJECT_URI
-from editor_gui.runtime.projects import ProjectFiles
+from editor_mcp.tests.test_server import _build, _data
+from editor_mcp.tools.project import PROJECT_URI
 from packages.proj.tests.project_model_fixture import knxproj_fixture
-
-from .test_server import _build, _data
+from xknxeditor.app.runtime.projects import ProjectFiles
 
 
 async def test_project_updates(tmp_path: Path) -> None:

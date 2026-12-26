@@ -19,25 +19,25 @@ from xknx.dpt import DPTBinary
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueRead, GroupValueWrite
 
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.connection.write_guard import set_protected
 from editor_gui.plugins.monitor import table
-from editor_gui.plugins.monitor.formatting import (
+from editor_gui.plugins.monitor.strings import S
+from editor_gui.plugins.monitor.table import TelegramView
+from editor_gui.plugins.monitor.tests.screen import Screen
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.write_guard import set_protected
+from xknxeditor.app.plugins.monitor.formatting import (
     COLUMN_INDEX,
     COLUMNS,
     GroupAddressEntry,
     ProjectIndex,
 )
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor.records import (
     TICKS_PER_SECOND,
     MonitorRecord,
     RecordKind,
 )
-from editor_gui.plugins.monitor.service import MonitorKind, MonitorService
-from editor_gui.plugins.monitor.strings import S
-from editor_gui.plugins.monitor.table import TelegramView
-from editor_gui.plugins.monitor.tests.screen import Screen
-from editor_gui.plugins.monitor.xmlio import import_xml
+from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
+from xknxeditor.app.plugins.monitor.xmlio import import_xml
 
 _SECURE = bytes.fromhex("2900BCE0110108010A03F1100000000000")
 

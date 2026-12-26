@@ -10,7 +10,6 @@ from typing import Any
 from unittest.mock import AsyncMock
 
 import pytest
-from editor_gui.plugin_blob_readers.siemens_dali import download, writer
 from xknx.telegram.apci import (
     FunctionPropertyCommand,
     FunctionPropertyStateRead,
@@ -21,6 +20,7 @@ from xknx.telegram.apci import (
 )
 
 from packages.download.tests.conftest import FakeDevice
+from xknxeditor.app.plugin_blob_readers.siemens_dali import download, writer
 from xknxeditor.download import DeviceProgrammer, load_state
 from xknxeditor.download.errors import VerificationError
 
@@ -418,7 +418,7 @@ def test_service_refuses_invalid_plan_before_bus_slot(mode: str) -> None:
     from types import SimpleNamespace
     from typing import cast
 
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     called: list[str] = []
     service = SimpleNamespace(
@@ -453,7 +453,7 @@ def test_siemens_bus_write_guard_runs_before_connecting() -> None:
     from types import SimpleNamespace
     from typing import cast
 
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     called: list[str] = []
     service = SimpleNamespace(
@@ -532,7 +532,7 @@ def test_siemens_edit_during_connection_releases_the_connection() -> None:
 
 
 def _sensor_binding():
-    from editor_gui.plugin_blob_readers.siemens_dali import reader
+    from xknxeditor.app.plugin_blob_readers.siemens_dali import reader
 
     return next(
         s.collection

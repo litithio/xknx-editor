@@ -1,4 +1,4 @@
-from editor_gui.plugins.project.ga_name_template import (
+from xknxeditor.app.plugins.project.ga_name_template import (
     DEFAULT_GA_NAME_TEMPLATE,
     PLACEHOLDERS,
     render_name_template,

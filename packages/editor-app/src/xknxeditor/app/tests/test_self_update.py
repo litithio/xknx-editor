@@ -12,8 +12,8 @@ from typing import Any, ClassVar
 
 import pytest
 
-from editor_gui import self_update
-from editor_gui.update_check import ReleaseAsset
+from xknxeditor.app import self_update
+from xknxeditor.app.update_check import ReleaseAsset
 
 _ISS = Path(__file__).resolve().parents[3] / "packaging" / "windows" / "xknx-editor.iss"
 _PAYLOAD = b"installer bytes" * 1000

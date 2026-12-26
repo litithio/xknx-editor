@@ -4,7 +4,7 @@ documentation fetched for the AI tools.
 Everything in it is made again when needed (product data is parsed again from the catalog's
 product files, documentation downloaded again), so it can be cleared at any time; afterwards only
 the first use of each product is slower. Not for anything that has to survive, like the downloaded
-KNX master data an export needs offline (that stays in :func:`editor_gui.settings.config_dir`)."""
+KNX master data an export needs offline (that stays in :func:`xknxeditor.app.settings.config_dir`)."""
 
 from __future__ import annotations
 

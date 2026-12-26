@@ -6,7 +6,7 @@ import tracemalloc
 import zipfile
 from pathlib import Path
 
-from editor_gui.plugins.project.knxproj_manufacturer import read_manufacturer_bundle
+from xknxeditor.app.plugins.project.knxproj_manufacturer import read_manufacturer_bundle
 from xknxeditor.proj.core.manufacturer_xml import DeviceProduct
 
 _FILES = 24

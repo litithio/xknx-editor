@@ -8,15 +8,15 @@ from typing import TYPE_CHECKING, Any, cast
 
 from pydantic import StrictInt
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool, require_project
-from editor_gui.plugins.mcp.tools.project import require_device
+from editor_mcp.context import McpContext, make_tool, require_project
+from editor_mcp.tools.project import require_device
 from xknxeditor.vendor import griesser
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.project.service import ProjectService
-    from editor_gui.plugins.project.service_mixins.griesser import GriesserChannel
+    from xknxeditor.app.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service_mixins.griesser import GriesserChannel
 
 
 def _product(library: str, product: griesser.Product) -> dict[str, Any]:

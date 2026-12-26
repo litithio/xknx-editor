@@ -11,10 +11,9 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_configured_connections import _ctx
-from .test_server import _FIXTURE, _build, _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_configured_connections import _ctx
+from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
 
 _NONE = 987654
 

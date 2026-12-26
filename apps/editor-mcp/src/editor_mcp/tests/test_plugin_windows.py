@@ -13,19 +13,6 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from fastmcp import Client
-from imgui_bundle import imgui
-
-import editor_gui.settings as app_settings
-from editor_gui import plugin_params
-from editor_gui.plugin_blob_readers.siemens_dali import writer as siemens_writer
-from editor_gui.plugin_blob_readers.siemens_dali.writer import EditError
-from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
-from editor_gui.plugin_providers import gira_lkext as lkext
-from editor_gui.plugin_providers import powertool
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests.plugin_window import (
     Window,
@@ -47,12 +34,24 @@ from editor_gui.plugins.project.tests.test_rcp_exchange import (
     raw_project,
 )
 from editor_gui.strings import S as AppS
+from fastmcp import Client
+from imgui_bundle import imgui
+
+import xknxeditor.app.settings as app_settings
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _build_project_plugin, _data
 from packages.vendor.tests.rcp_fixtures import SWITCH_STATUS
+from xknxeditor.app import plugin_params
+from xknxeditor.app.plugin_blob_readers.siemens_dali import writer as siemens_writer
+from xknxeditor.app.plugin_blob_readers.siemens_dali.writer import EditError
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+from xknxeditor.app.plugin_providers import gira_lkext as lkext
+from xknxeditor.app.plugin_providers import powertool
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.powertool.nrbf import Record
 from xknxeditor.vendor.rcp.project import Project
-
-from .test_server import _build_ctx, _build_project_plugin, _data
 
 FIXTURES = Path(__file__).parents[5] / "tests/fixtures"
 

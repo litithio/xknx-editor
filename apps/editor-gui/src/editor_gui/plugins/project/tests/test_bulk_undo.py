@@ -17,20 +17,7 @@ from unittest.mock import Mock, patch
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.concurrency import raise_on_refusal
-from editor_gui.device import ComObject
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.extended_copy import ExtendedCopyOptions, General
-from editor_gui.plugins.project.medium_text import medium_error_text
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.paste import (
-    GroupAddressCopy,
-    PasteOptions,
-    PasteTarget,
-)
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.tests._mass_linker_frame import (
     frame,
@@ -38,6 +25,21 @@ from editor_gui.plugins.project.tests._mass_linker_frame import (
 )
 from editor_gui.plugins.project.ui import mass_linker
 from editor_gui.plugins.project.ui.mass_linker import _Row  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.concurrency import raise_on_refusal
+from xknxeditor.app.device import ComObject
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.extended_copy import ExtendedCopyOptions, General
+from xknxeditor.app.plugins.project.medium_text import medium_error_text
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.paste import (
+    GroupAddressCopy,
+    PasteOptions,
+    PasteTarget,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.medium import MediumError
 
@@ -817,7 +819,7 @@ def test_reserved_device_metadata_is_editable_in_both_directions(
 def test_reserved_device_project_settings(
     proj: ProjectService, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
     from xknxeditor.download.scope import DownloadScope
 
     device = _device(proj)
@@ -846,7 +848,7 @@ def test_reserved_device_project_settings(
 
 
 def test_certificate_guard_follows_serial_and_history(proj: ProjectService) -> None:
-    from editor_gui.device_info import serial_to_project
+    from xknxeditor.app.device_info import serial_to_project
     from xknxeditor.proj.core.fdsk import Fdsk
 
     device = _device(proj)
@@ -923,8 +925,8 @@ def test_deleting_a_secure_sender_checks_reserved_peers(
 def test_certificate_guard_checks_queue_only_serial(
     proj: ProjectService, source: str, secure: bool
 ) -> None:
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
-    from editor_gui.plugins.project.tests.test_code_page import add_text_device
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
+    from xknxeditor.app.plugins.project.tests.test_code_page import add_text_device
     from xknxeditor.download.scope import DownloadScope
     from xknxeditor.proj.core.fdsk import Fdsk
 
@@ -976,7 +978,7 @@ def test_gui_dali_read_fails_when_its_backup_would_change_a_reserved_device(
 ) -> None:
     from concurrent.futures import Future
 
-    from editor_gui.plugins.project.program_queue import (
+    from xknxeditor.app.plugins.project.program_queue import (
         OperationState,
         ProgramQueue,
         QueueItem,
@@ -1207,7 +1209,7 @@ def test_a_parameter_that_hides_a_linked_object_waits_for_the_peer(
 def test_an_import_the_devices_cannot_take_is_refused(
     proj: ProjectService, tmp_path: Path, on_group: bool
 ) -> None:
-    from editor_gui.plugins.project.messages import S as M
+    from xknxeditor.app.plugins.project.messages import S as M
 
     node = _device(proj).node_id
     ga = proj.create_group_address("0/0/1", "Test")
@@ -1265,7 +1267,7 @@ def test_a_button_script_that_is_refused_ends(
 ) -> None:
     from concurrent.futures import Future
 
-    from editor_gui.plugins.project import button_runner
+    from xknxeditor.app.plugins.project import button_runner
     from xknxeditor.prod.parser_v2.ui import UiButton
 
     first, second = _pair_on_a_group_address(proj)
@@ -1389,7 +1391,7 @@ def test_pasted_group_objects_are_undone_in_one_step(
 ) -> None:
     from dataclasses import replace
 
-    from editor_gui.plugins.mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.test_server import _build_ctx
 
     api = replace(_build_ctx(tmp_path_factory.mktemp("editor")).api, project=proj)
     api.operations = OperationsService(api)
@@ -1476,10 +1478,12 @@ def test_links_are_replaced_all_or_none(proj: ProjectService) -> None:
 
 def test_a_module_object_sends_by_its_own_flags(tmp_path: Path) -> None:
     """Its stored id has the module instance in it, that of the application has not."""
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.tests import test_module_instance_objects as modules
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.tests import (
+        test_module_instance_objects as modules,
+    )
     from xknxeditor.prod.application import parse_application_xml
 
     xml = modules._XML.replace(  # pyright: ignore[reportPrivateUsage]

@@ -16,17 +16,8 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.bus_diagram.flow import Scope
 from editor_gui.plugins.bus_diagram.plugin import BusDiagramPlugin
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.application_update import ApplicationChangeLoss
-from editor_gui.plugins.project.button_runner import ButtonRun
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.paste import PasteTarget
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import (
     add_dialog,
@@ -41,8 +32,17 @@ from editor_gui.plugins.project.ui import (
 from editor_gui.plugins.project.ui.mdt_dca import _LayoutState  # pyright: ignore[reportPrivateUsage]
 from editor_gui.plugins.project.ui.paste_special import ShortcutRow
 from editor_gui.plugins.project.ui.tree_drag import Dragged
-from editor_gui.runtime import RuntimeHooks, build_runtime
 from editor_gui.widgets.strings import S as WIDGETS_S
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.bus_diagram.flow import Scope
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.application_update import ApplicationChangeLoss
+from xknxeditor.app.plugins.project.button_runner import ButtonRun
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.paste import PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 from xknxeditor.prod import MasterData
 from xknxeditor.prod.parser_v2.ui import UiButton
 from xknxeditor.prod.script import AbortToken

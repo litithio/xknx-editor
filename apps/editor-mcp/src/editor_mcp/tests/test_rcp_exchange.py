@@ -1,14 +1,13 @@
 """RCP file operations use the same service transaction as the UI."""
 
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_rcp_exchange import (
     exchange_project,
     raw_project,
 )
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 
 
 async def test_setup_creates_a_project_from_local_product_data(tmp_path, monkeypatch):
@@ -31,7 +30,7 @@ async def test_setup_creates_a_project_from_local_product_data(tmp_path, monkeyp
 async def test_file_import_export_and_product_status(tmp_path, monkeypatch):
     from collections import OrderedDict
 
-    from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
+    from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
     from xknxeditor.vendor.rcp import project as rcp_project
     from xknxeditor.vendor.rcp import reader
     from xknxeditor.vendor.rcp.cache import ProductCache
@@ -85,11 +84,12 @@ async def test_compile_image_by_address_is_read_only_for_the_project(
 ):
     from types import SimpleNamespace
 
-    from editor_gui.plugin_providers.busch_jaeger_rcp import PROVIDER
     from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current
     from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
+
     from packages.vendor.tests.test_rcp_compiler import compiler_database
     from packages.vendor.tests.test_rcp_prepare import applications
+    from xknxeditor.app.plugin_providers.busch_jaeger_rcp import PROVIDER
     from xknxeditor.vendor.rcp.image import Image
 
     ctx = _build_ctx(tmp_path)
@@ -192,10 +192,11 @@ async def test_edit_options_and_batch_by_address(tmp_path, monkeypatch):
 async def test_recovery_evidence_by_address_has_explicit_losses(tmp_path, monkeypatch):
     from types import SimpleNamespace
 
-    from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
     from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current
     from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
+
     from packages.vendor.tests.test_rcp_recovery import sample
+    from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
     from xknxeditor.vendor.rcp.recovery_snapshot import Snapshot
 
     ctx = _build_ctx(tmp_path)

@@ -20,20 +20,23 @@ from typing import TYPE_CHECKING, Any, TypedDict, cast
 from sqlalchemy.exc import SQLAlchemyError
 from xknx.exceptions import CouldNotParseAddress
 
-from editor_gui.plugins.connection.service import SHOWN_IN_OPERATIONS, refusals_shown
-from editor_gui.plugins.recover.matching import (
+from xknxeditor.app.plugins.connection.service import (
+    SHOWN_IN_OPERATIONS,
+    refusals_shown,
+)
+from xknxeditor.app.plugins.recover.matching import (
     CatalogCandidate,
     OnlineVersion,
     catalog_candidates,
 )
-from editor_gui.plugins.recover.unanswered import (
+from xknxeditor.app.plugins.recover.unanswered import (
     ScanLists,
     ScanReport,
     scan_lists,
     watch_link,
 )
-from editor_gui.plugins.recover.unread import unread_text
-from editor_gui.programming import (
+from xknxeditor.app.plugins.recover.unread import unread_text
+from xknxeditor.app.programming import (
     VERDICT_BENIGN,
     VERDICT_DIFFERENT,
     VERDICT_INCOMPLETE,
@@ -66,9 +69,9 @@ if TYPE_CHECKING:
 
     from xknx.telegram import IndividualAddress
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.base import Logger, PluginAPI
-    from editor_gui.plugins.project.service import DeviceProduct
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.base import Logger, PluginAPI
+    from xknxeditor.app.plugins.project.service import DeviceProduct
     from xknxeditor.download.factory_image import FactoryImage
     from xknxeditor.download.preflight import PreflightReport
     from xknxeditor.prod import Application
@@ -179,7 +182,7 @@ class RecoverEntry:
 def _unknown_parts(unrecoverable: int, not_found: int) -> list[str]:
     """The parameters read without a value, as parts of a list of counts: those that cannot
     be recovered and those not found yet, each only when there are some."""
-    from editor_gui.plugins.recover.messages import S
+    from xknxeditor.app.plugins.recover.messages import S
 
     parts: list[str] = []
     if unrecoverable:
@@ -227,7 +230,7 @@ def _take_result(
 ) -> None:
     """Give ``entry`` what was read off its device. An earlier result is not replaced
     by a less complete one."""
-    from editor_gui.plugins.recover.messages import S
+    from xknxeditor.app.plugins.recover.messages import S
 
     earlier = entry.recovered
     if earlier is not None and _less_complete(recovered, earlier):
@@ -244,7 +247,7 @@ def _take_result(
 
 def _verify_text(entry: RecoverEntry) -> str:
     """What Verify found, or why it failed; empty before."""
-    from editor_gui.plugins.recover.messages import S
+    from xknxeditor.app.plugins.recover.messages import S
 
     if entry.verify_error is not None:
         return S.DETAIL_VERIFY_FAILED % {"error": entry.verify_error}
@@ -265,7 +268,7 @@ def _verify_text(entry: RecoverEntry) -> str:
 def _recovered_state(recovered: RecoveredDevice) -> str:
     """The state of a device read back: whether everything was read off it, and whether its
     parameters fit what was."""
-    from editor_gui.plugins.recover.messages import S
+    from xknxeditor.app.plugins.recover.messages import S
 
     if recovered.unread:
         return S.STATE_UNREAD
@@ -284,8 +287,8 @@ class _SearchHooks(TypedDict):
 def _search_hooks(application: Application) -> _SearchHooks:
     """What the search of the parameters of a device of ``application`` takes from the families
     with a configuration of their own (see ``recover_parameters``)."""
-    from editor_gui.plugin_providers import ParameterReader, device_reader
-    from editor_gui.plugins.recover import carel, mdt, smarttouch
+    from xknxeditor.app.plugin_providers import ParameterReader, device_reader
+    from xknxeditor.app.plugins.recover import carel, mdt, smarttouch
 
     reader = device_reader(application)
 
@@ -305,10 +308,10 @@ def _search_hooks(application: Application) -> _SearchHooks:
 def _error_text(error: BaseException) -> str:
     """The text of a failed read or add, as the editor shows it: in the user's language where it
     has one that fits. The technical details go to the log."""
-    from editor_gui.plugins.connection.lost_connection import connection_lost
-    from editor_gui.plugins.project.download_error_text import download_error_text
-    from editor_gui.plugins.project.medium_text import medium_error_text
-    from editor_gui.plugins.project.messages import S as PROJECT_S
+    from xknxeditor.app.plugins.connection.lost_connection import connection_lost
+    from xknxeditor.app.plugins.project.download_error_text import download_error_text
+    from xknxeditor.app.plugins.project.medium_text import medium_error_text
+    from xknxeditor.app.plugins.project.messages import S as PROJECT_S
     from xknxeditor.download.errors import (
         CompareMismatch,
         LoadStateError,
@@ -566,7 +569,7 @@ class RecoverService:
         self, entry: RecoverEntry, *, application_id: str | None = None
     ) -> None:
         """Match local layouts; different versions or multiple variants need confirmation."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         entry.catalog_candidates = []
         entry.candidates = 0
@@ -600,8 +603,8 @@ class RecoverService:
             self._use_candidate(entry, entry.catalog_candidates[0])
 
     def _use_candidate(self, entry: RecoverEntry, candidate: CatalogCandidate) -> None:
-        from editor_gui.plugins.project.service import DeviceProduct
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.project.service import DeviceProduct
+        from xknxeditor.app.plugins.recover.messages import S
 
         application = self._api.catalog.get_application(candidate.application_id)
         entry.application = application
@@ -736,7 +739,7 @@ class RecoverService:
     async def _recover(
         self, targets: list[RecoverEntry], origin: HistoryOrigin = "user"
     ) -> list[RecoverEntry]:
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         xknx = self._api.connection.xknx
         assert xknx is not None
@@ -748,8 +751,8 @@ class RecoverService:
             self.recover_done = done
             self.recover_stage = ""
             try:
-                from editor_gui.plugins.recover import dali, smarttouch
-                from editor_gui.plugins.recover.mdt import addin_reader
+                from xknxeditor.app.plugins.recover import dali, smarttouch
+                from xknxeditor.app.plugins.recover.mdt import addin_reader
 
                 # A device configured through a manufacturer's plug-in keeps that
                 # configuration of its own: it is read as well.
@@ -829,7 +832,7 @@ class RecoverService:
 
     def summary(self) -> str:
         """The overview line of every device read: how many, and what was read of them."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         totals = self.recovery_totals()
         parts = [
@@ -845,7 +848,7 @@ class RecoverService:
     def entry_detail(entry: RecoverEntry) -> str:
         """A short per-device summary of what was read (a device that can be read and is not
         read yet says so, or why reading it failed)."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         version_note = RecoverService.version_warning(entry)
         recovered = entry.recovered
@@ -911,7 +914,7 @@ class RecoverService:
     @staticmethod
     def version_warning(entry: RecoverEntry) -> str:
         """Keep the observed and decoding versions visible even after byte verification."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         if not entry.version_mismatch or entry.app_id is None:
             return ""
@@ -1102,7 +1105,7 @@ class RecoverService:
         """Replace the devices this recovery added to the project open now by their new results
         (one undo step each). One that was removed or changed since, or that holds a loaded KNX
         Secure key, is left alone."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         entries, self._searched = self._searched, []
         for entry in entries:
@@ -1236,7 +1239,7 @@ class RecoverService:
         manufacturer's plug-in off it; None for a product without one."""
         from types import SimpleNamespace
 
-        from editor_gui.plugin_providers import device_reader
+        from xknxeditor.app.plugin_providers import device_reader
 
         reader = device_reader(entry.application)
         if reader is None:
@@ -1258,7 +1261,7 @@ class RecoverService:
         against the catalog as a scanned one, and replaces a device of the same address in the
         list. Needs no bus. Returns how many devices it holds; one that is no snapshot leaves
         the list as it is and says why (``apply_error``)."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         self.apply_status = ""
         self.apply_error = ""
@@ -1335,7 +1338,7 @@ class RecoverService:
         thread.start()
 
     def _autofetch(self) -> None:
-        from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
+        from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 
         try:
             self._fetch_alternative()
@@ -1366,8 +1369,8 @@ class RecoverService:
             )
 
     def _fetch_alternative(self) -> None:
-        from editor_gui.plugins.catalog.alternative import AlternativeCatalogError
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.catalog.alternative import AlternativeCatalogError
+        from xknxeditor.app.plugins.recover.messages import S
 
         if self._cancel or not any(
             self._needs_catalog(entry) for entry in self.entries
@@ -1638,7 +1641,7 @@ class RecoverService:
     def entry_state(self, entry: RecoverEntry) -> str:
         """The state of ``entry`` as shown: that it was found in a project says nothing about
         another one opened since."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         if (
             entry.state == S.STATE_EXISTS
@@ -1662,7 +1665,7 @@ class RecoverService:
 
     def apply_warning(self) -> str:
         """What the user has to know of the devices added, "" when there is nothing."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         count = len(self.added_unread())
         return S.ADDED_UNREAD(count) % {"count": count} if count else ""
@@ -1692,7 +1695,7 @@ class RecoverService:
 
     def _report_apply(self, status: str, failed: int) -> None:
         """Show the outcome of an add-to-project action, and the devices it could not add."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         self.apply_status = status
         self.apply_failed = failed
@@ -1700,7 +1703,7 @@ class RecoverService:
 
     def apply_to_open_project(self) -> int:
         """Add recovered devices to the currently open project, with a status message."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         added, failed = self._apply_pending()
         path = self._api.project.path
@@ -1714,7 +1717,7 @@ class RecoverService:
         """Create a fresh project at ``path`` and add every selected recovered device to it.
         Raises ``FileExistsError`` for an existing file, unless ``replace`` is set, and always for
         the open project."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         if self.is_open_project(path):
             raise FileExistsError(f"{path} is the open project and is not replaced")
@@ -1740,7 +1743,7 @@ class RecoverService:
     def start_add_to_open_project(self) -> None:
         """:meth:`apply_to_open_project` on a worker thread; nothing when another project is open
         by the time it begins."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         project = self._api.project
         session = project.download_generation
@@ -1753,7 +1756,7 @@ class RecoverService:
 
     def start_new_project(self, path: Path, *, replace: bool = False) -> None:
         """:meth:`create_project_and_apply` on a worker thread; the window shows why it failed."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         def create() -> None:
             try:
@@ -1766,7 +1769,7 @@ class RecoverService:
 
     def start_import_snapshot(self, text: str, name: str) -> None:
         """:meth:`import_snapshot` on a worker thread."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         self._run_shortly(
             S.IMPORTING_SNAPSHOT, lambda: self.import_snapshot(text, name)
@@ -1799,7 +1802,7 @@ class RecoverService:
     ) -> bool:
         """Add a recovered device to the project; with ``replace`` instead of the device of
         that node id (in the same undo step). Returns whether it was added."""
-        from editor_gui.plugins.recover.messages import S
+        from xknxeditor.app.plugins.recover.messages import S
 
         project = self._api.project
         recovered = entry.recovered
@@ -1890,7 +1893,7 @@ class RecoverService:
                     )
                 if device_id is None or device is None:
                     raise RuntimeError(f"{entry.address} was not added")
-                from editor_gui.plugins.recover import (
+                from xknxeditor.app.plugins.recover import (
                     carel,
                     siemens,
                     siemens_dali2,
@@ -1919,7 +1922,7 @@ class RecoverService:
                     siemens_dali2.apply_recovered(project, device, recovered)
                     device = project.find_device_by_node_id(device_id) or device
                 elif dali_profile(application.id) is not None:
-                    from editor_gui.plugins.recover.dali import apply_recovered
+                    from xknxeditor.app.plugins.recover.dali import apply_recovered
 
                     if not recovered.addin_data and self._log is not None:
                         self._log.warning(
@@ -2017,7 +2020,7 @@ class RecoverService:
         object flags read off it, unless that configuration holds them (in the undo step of
         the device), and return the device and the reference of each slot of its object
         table; None for a device without one."""
-        from editor_gui.plugin_providers import ParameterReader, device_reader
+        from xknxeditor.app.plugin_providers import ParameterReader, device_reader
 
         native_image = recovered.native_image or getattr(recovered, "native_data", None)
         if native_image is None:

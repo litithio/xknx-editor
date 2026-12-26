@@ -6,16 +6,16 @@ from collections.abc import (
 )
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     raise_on_refusal,
     revision_cached,
     revision_cached_by_args,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.plugins.project.extended_copy import (
+from xknxeditor.app.plugins.project.extended_copy import (
     ExtendedCopyOptions,
     SourceKind,
     copy_sources,
@@ -25,22 +25,22 @@ from editor_gui.plugins.project.extended_copy import (
     plan_summary,
     range_level,
 )
-from editor_gui.plugins.project.history import HistoryEntry
-from editor_gui.plugins.project.medium_text import (
+from xknxeditor.app.plugins.project.history import HistoryEntry
+from xknxeditor.app.plugins.project.medium_text import (
     medium_error_text,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.paste import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.paste import (
     PasteError,
     PasteKind,
     Paster,
     PasteTarget,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.group_links import (
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.group_links import (
     is_powerline,
 )
-from editor_gui.plugins.project.service_mixins.history_labels import (
+from xknxeditor.app.plugins.project.service_mixins.history_labels import (
     _DEVICES_KEPT_EVENTS,
     _NOT_IN_DEVICES_EVENTS,
     _changed_devices,
@@ -52,20 +52,20 @@ from editor_gui.plugins.project.service_mixins.history_labels import (
     _StepKey,
     _uses_project_code_page,
 )
-from editor_gui.plugins.project.service_mixins.plugin_copy import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_copy import (
     OnLost,
     PluginData,
 )
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     _INSTALLATION,
 )
-from editor_gui.plugins.project.service_mixins.security import (
+from xknxeditor.app.plugins.project.service_mixins.security import (
     SecurityTablesFull,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     DeviceProduct,
 )
-from editor_gui.plugins.project.unlisted_edits import (
+from xknxeditor.app.plugins.project.unlisted_edits import (
     UnlistedEdit,
     loaded_devices,
     unlisted_edits,
@@ -838,7 +838,7 @@ class UndoPasteMixin(Declared):
 
     def _concerns(self, edit: UnlistedEdit, node_id: int) -> bool:
         """Whether the edit can change what the device would be programmed with."""
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import provider_for
 
         device = self.find_device_by_node_id(node_id)
         row = self._svc.device_row(self._pid, node_id) if self._pid else None

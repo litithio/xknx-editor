@@ -9,11 +9,10 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import keys
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools import keys
 from xknxeditor.proj import KeyExtractionError
-
-from .test_server import _build_ctx, _data
 
 
 @pytest.fixture

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import io
 
-from editor_gui.plugins.logger.service import _TeeStream
+from xknxeditor.app.plugins.logger.service import _TeeStream
 
 
 def test_text_the_console_cannot_show_is_replaced_there_and_kept_in_the_file() -> None:

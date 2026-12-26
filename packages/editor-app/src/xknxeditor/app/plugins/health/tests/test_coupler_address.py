@@ -7,15 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.health.service import (
+from xknxeditor.app.plugins.health.service import (
     CHECK_COUPLER_WITHOUT_FILTER_TABLE,
     CHECK_DOWNLOAD_PENDING,
     Finding,
     HealthService,
     Severity,
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests._couplers import (
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._couplers import (
     add,
     open_project,
     reopen_project,

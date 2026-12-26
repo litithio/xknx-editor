@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.project.knxproj_manufacturer import (
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.project.knxproj_manufacturer import (
     ManufacturerBundle,
     read_manufacturer_bundle,
 )

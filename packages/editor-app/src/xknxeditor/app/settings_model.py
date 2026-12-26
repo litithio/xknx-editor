@@ -6,8 +6,8 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from editor_gui.i18n import get_locale, in_english
-from editor_gui.word_search import matches as matches
+from xknxeditor.app.i18n import get_locale, in_english
+from xknxeditor.app.word_search import matches as matches
 
 Kind = Literal["bool", "choice", "text", "password", "int", "info", "custom"]
 

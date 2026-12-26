@@ -11,10 +11,13 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.connection.service import (
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.connection.service import (
     _factory_image,  # pyright: ignore[reportPrivateUsage]
 )
-from editor_gui.programming import (
+from xknxeditor.app.programming import (
     DeviceProgrammingError,
     _image_for,  # pyright: ignore[reportPrivateUsage]
 )
@@ -24,8 +27,6 @@ from xknxeditor.download.factory_image import (
     FactoryStamp,
     PropertyStamp,
 )
-
-from .test_delete_product import _project_with_device
 
 
 def _loaded_image() -> bytes:

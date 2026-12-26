@@ -12,8 +12,8 @@ from xknx.telegram import GroupAddress, IndividualAddress
 from xknx.telegram.apci import GroupValueWrite
 from xknx.telegram.tpci import TConnect
 
-from editor_gui.plugins.connection.xknx_usb import tunnel as usb_tunnel
-from editor_gui.plugins.connection.xknx_usb.compat import (
+from xknxeditor.app.plugins.connection.xknx_usb import tunnel as usb_tunnel
+from xknxeditor.app.plugins.connection.xknx_usb.compat import (
     CEMI_ERROR_ACCESS_DENIED,
     RFMediumInfo,
     RFSignalStrength,

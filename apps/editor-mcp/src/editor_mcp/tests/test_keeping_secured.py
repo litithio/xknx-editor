@@ -8,11 +8,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.device_info import serial_to_project
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests.test_bulk_undo import (
     _interface,
     _join_group,
@@ -23,10 +18,16 @@ from editor_gui.plugins.project.tests.test_keeping_secured import (
 )
 from editor_gui.plugins.project.tests.test_sending_address import _addresses, _output
 from editor_gui.plugins.project.tests.test_tunnel_group_addresses import with_tunnels
-from xknxeditor.proj.core.fdsk import Fdsk
+from fastmcp import Client
 
-from .test_security_tables_full import _server
-from .test_server import _data
+from editor_mcp.tests.test_security_tables_full import _server
+from editor_mcp.tests.test_server import _data
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.proj.core.fdsk import Fdsk
 
 _SERIAL = bytes.fromhex("00FA12345678")
 _CODE = Fdsk(_SERIAL, bytes(range(16))).label

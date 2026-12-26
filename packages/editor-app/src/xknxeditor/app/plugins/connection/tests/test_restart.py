@@ -13,14 +13,13 @@ from xknx.exceptions import CommunicationError
 from xknx.telegram import IndividualAddress, tpci
 from xknx.telegram.apci import Restart
 
-from editor_gui.cemi_diagnostics import DiagnosticCEMIHandler
-from editor_gui.device import Device
-from editor_gui.plugins.connection.service import ConnectionService
+from xknxeditor.app.cemi_diagnostics import DiagnosticCEMIHandler
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.tests.simulated_device import SimulatedDevice
 from xknxeditor.download import management_transport, secure_session
 from xknxeditor.download.data_secure import DeviceSecurity
 from xknxeditor.download.errors import ConnectionNotTaken, RestartUnconfirmed
-
-from .simulated_device import SimulatedDevice
 
 _ADDRESS = "1.1.9"
 _DEVICE = Device(node_id=1, name="Actuator", app=None, individual_address=_ADDRESS)

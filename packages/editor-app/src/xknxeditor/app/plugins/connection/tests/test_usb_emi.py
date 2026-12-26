@@ -16,12 +16,16 @@ from xknx.secure.keyring import sync_load_keyring
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.connection.xknx_usb import USBTunnel, emi
-from editor_gui.plugins.connection.xknx_usb import tunnel as usb_tunnel
-from editor_gui.plugins.connection.xknx_usb.const import EMIID, DeviceFeature
-from editor_gui.plugins.connection.xknx_usb.emi import EMILayer
-
-from .conftest import FakeHIDModule, FakeInterface, make_emi_interface, until
+from xknxeditor.app.plugins.connection.tests.conftest import (
+    FakeHIDModule,
+    FakeInterface,
+    make_emi_interface,
+    until,
+)
+from xknxeditor.app.plugins.connection.xknx_usb import USBTunnel, emi
+from xknxeditor.app.plugins.connection.xknx_usb import tunnel as usb_tunnel
+from xknxeditor.app.plugins.connection.xknx_usb.const import EMIID, DeviceFeature
+from xknxeditor.app.plugins.connection.xknx_usb.emi import EMILayer
 
 GROUP_WRITE = CEMIFrame(
     code=CEMIMessageCode.L_DATA_REQ,

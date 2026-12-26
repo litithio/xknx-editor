@@ -4,12 +4,12 @@ Linker and its MCP entry point."""
 from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.proj import GroupAddressInUseError
 
 if TYPE_CHECKING:
-    from editor_gui.device import ComObject
-    from editor_gui.plugins.project.service import Assignment, ProjectService
+    from xknxeditor.app.device import ComObject
+    from xknxeditor.app.plugins.project.service import Assignment, ProjectService
 
 
 def sending_first(links: Iterable[tuple[int, bool]]) -> list[tuple[int, bool]]:

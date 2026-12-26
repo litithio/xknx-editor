@@ -13,8 +13,8 @@ import httpx
 import pytest
 from fastmcp import FastMCP
 
-from editor_gui.plugins.mcp import plugin, server
-from editor_gui.plugins.mcp.context import McpContext
+from editor_mcp import plugin, server
+from editor_mcp.context import McpContext
 
 _MCP_PATH = "/mcp/"
 _BODY = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}

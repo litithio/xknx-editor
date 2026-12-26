@@ -1,6 +1,6 @@
 """Settings lookup without a window or ImGui context."""
 
-from editor_gui.settings_model import Setting, SettingsModel, SettingsPage
+from xknxeditor.app.settings_model import Setting, SettingsModel, SettingsPage
 
 
 def test_search_tracks_visibility_between_queries() -> None:

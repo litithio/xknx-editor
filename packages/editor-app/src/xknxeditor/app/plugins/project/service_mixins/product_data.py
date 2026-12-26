@@ -9,16 +9,16 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.device_snapshot import (
+from xknxeditor.app.device_snapshot import (
     snapshot_key,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
 from xknxeditor.prod import Application
 from xknxeditor.prod.errors import ImportCancelled, check_cancelled
 from xknxeditor.proj import (
@@ -472,7 +472,7 @@ class ProductDataMixin(Declared):
             carried = unknown & self._svc.product_data_programs(self._pid)
             if not carried:
                 return
-            from editor_gui.master_data import master_xml_bytes
+            from xknxeditor.app.master_data import master_xml_bytes
 
             # The app's master data only when the project has none of its own (it may download).
             own_master = self._svc.project(self._pid).knx_master_xml is not None
@@ -555,7 +555,9 @@ class ProductDataMixin(Declared):
             }
             if not missing:
                 return None
-            from editor_gui.plugins.project.knxproj_manufacturer import program_sources
+            from xknxeditor.app.plugins.project.knxproj_manufacturer import (
+                program_sources,
+            )
 
             needed, skipped = program_sources(missing, self._catalog)
             # What no product file has stays missing until the catalog changes.
@@ -576,7 +578,7 @@ class ProductDataMixin(Declared):
 
     def _product_rows(self, job: _ProductJob) -> dict[str, Row]:
         """The product data of each program ``job`` lacks (no lock needed)."""
-        from editor_gui.plugins.project.knxproj_manufacturer import (
+        from xknxeditor.app.plugins.project.knxproj_manufacturer import (
             read_manufacturer_bundle,
         )
 

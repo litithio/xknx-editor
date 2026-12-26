@@ -5,12 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from editor_gui.web.server import WebHub
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.web.server import WebHub
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 
 
 @pytest.fixture

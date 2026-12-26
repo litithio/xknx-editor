@@ -13,10 +13,10 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 _GA_EXPORT = """<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <GroupAddress-Export xmlns="http://knx.org/xml/ga-export/01">

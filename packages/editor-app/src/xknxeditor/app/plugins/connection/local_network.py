@@ -6,7 +6,7 @@ from __future__ import annotations
 import platform
 import sys
 
-from editor_gui.plugins.connection.messages import S
+from xknxeditor.app.plugins.connection.messages import S
 
 
 def _needs_permission() -> bool:

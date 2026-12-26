@@ -2,7 +2,7 @@
 
 import pytest
 
-from editor_gui.plugin_providers.powertool import PROVIDER
+from xknxeditor.app.plugin_providers.powertool import PROVIDER
 from xknxeditor.vendor.powertool import BLOB_NAME, ChannelConfig, PowerToolConfig
 from xknxeditor.vendor.powertool.project_writer import write_project_blob
 
@@ -89,7 +89,7 @@ def test_stored_dpt_never_replaces_an_explicit_type(tmp_path, monkeypatch, expli
 def test_replacing_only_stored_blob_invalidates_the_object_view(tmp_path, monkeypatch):
     from dataclasses import replace
 
-    from editor_gui.plugin_providers.powertool import configuration
+    from xknxeditor.app.plugin_providers.powertool import configuration
 
     project, nid, original = stored_project(tmp_path, monkeypatch, "switch_rocker")
     device = current(project, nid)
@@ -114,8 +114,8 @@ def test_replacing_only_stored_blob_invalidates_the_object_view(tmp_path, monkey
 
 
 def test_ambiguous_stored_role_does_not_supply_a_type(tmp_path, monkeypatch):
-    from editor_gui.dpt import lookup_or_make_dpt
-    from editor_gui.plugin_providers.powertool import apply_stored_object_dpts
+    from xknxeditor.app.dpt import lookup_or_make_dpt
+    from xknxeditor.app.plugin_providers.powertool import apply_stored_object_dpts
     from xknxeditor.namespaces.intermediate import ComObjectInstanceRef
 
     project, nid, _ = stored_project(tmp_path, monkeypatch, "blind_rocker")

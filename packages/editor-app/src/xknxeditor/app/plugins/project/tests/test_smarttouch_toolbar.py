@@ -7,9 +7,16 @@ from unittest.mock import patch
 
 import pytest
 
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.smarttouch import Live, link_fits, touch_of
-from editor_gui.plugins.project.tests.test_smarttouch import (
+from packages.vendor.tests.smarttouch_fixtures import (
+    PRODUCT,
+    fixture_path,
+    product,
+    synthetic_xml,
+)
+from packages.vendor.tests.smarttouch_fixtures import S as SYNTHETIC
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.smarttouch import Live, link_fits, touch_of
+from xknxeditor.app.plugins.project.tests.test_smarttouch import (
     APP_ID,
     blob,
     current,
@@ -20,14 +27,7 @@ from editor_gui.plugins.project.tests.test_smarttouch import (
     synthetic_app,
     values,
 )
-from editor_gui.plugins.project.tests.test_smarttouch_genuine import SOURCE
-from packages.vendor.tests.smarttouch_fixtures import (
-    PRODUCT,
-    fixture_path,
-    product,
-    synthetic_xml,
-)
-from packages.vendor.tests.smarttouch_fixtures import S as SYNTHETIC
+from xknxeditor.app.plugins.project.tests.test_smarttouch_genuine import SOURCE
 from xknxeditor.download.image import build_image, with_second_program
 from xknxeditor.prod import Application, load, parse_application_xml
 from xknxeditor.vendor.smarttouch import (
@@ -213,7 +213,7 @@ def test_import_replaces_the_configuration(synthetic):
 
 
 def test_import_uses_the_supplied_navigation(synthetic):
-    from editor_gui.plugins.project import smarttouch
+    from xknxeditor.app.plugins.project import smarttouch
 
     project, node_id = synthetic
     set_up(project, node_id)
@@ -474,7 +474,7 @@ def test_link_fits():
 
 
 def test_clear_all_keeps_the_favourites_and_is_undone(with_objects):
-    from editor_gui.plugins.project import smarttouch
+    from xknxeditor.app.plugins.project import smarttouch
 
     proj, node_id, _other = with_objects
     proj.smarttouch_add_main_homepage(node_id)
@@ -803,10 +803,10 @@ GENUINE = fixture_path("genuine_project.stpl")
     reason="Optional SmartTouch project and project file are not installed",
 )
 def test_genuine_project_file_reproduces_its_device(tmp_path):
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
     data = GENUINE.read_bytes()
     genuine = read_stpl(data)
@@ -1042,10 +1042,10 @@ def test_building_import_into_a_panel_with_controls_is_stored_as_single_edits_ar
 def test_genuine_project_file_into_a_panel_with_linked_controls(tmp_path, monkeypatch):
     """The genuine project file imported with its assignments into a panel with controls of
     its own, linked to group addresses, gives the device the file was made of."""
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
     data = GENUINE.read_bytes()
     proj = ProjectService(CatalogService(tmp_path / "catalog.xknxcatalog"))

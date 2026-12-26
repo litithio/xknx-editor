@@ -14,23 +14,29 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device_info import serial_to_project
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.object_linking import link_object_pairs
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.paste import PasteTarget
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui.secure_commissioning import (
     SecureCommissioningDialog,
+)
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.object_linking import link_object_pairs
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.paste import PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_application_change_tunnels import (
+    _PASSWORD,
+    _Interface,
+    interface,
 )
 from xknxeditor.download.errors import SerialNumberTakenOver
 from xknxeditor.proj import ProjectPasswordRequired
 from xknxeditor.proj.core.fdsk import Fdsk
 from xknxeditor.proj.models import Project
 
-from .test_application_change_tunnels import _PASSWORD, _Interface, interface
 from .test_bulk_undo import _interface as _tunnel_pair
 from .test_bulk_undo import _join_group, _plugin, _secure_pair
 from .test_secured_group_moves import _group, _shift

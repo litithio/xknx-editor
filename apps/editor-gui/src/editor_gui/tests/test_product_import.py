@@ -22,17 +22,14 @@ from typing import Any, cast
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui import main, master_data, settings
+from editor_gui import main
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.catalog import service as catalog_service
-from editor_gui.plugins.catalog.service import CatalogService
 from editor_gui.strings import S
 from editor_gui.tests.app_patch import patch_app_global
-from xknxeditor.prod import vd
-from xknxeditor.prod.openknx import monolithic_to_knxprod
-from xknxeditor.prod.vd import archive
-
-from ._product_files import (
+from xknxeditor.app import master_data, settings
+from xknxeditor.app.plugins.catalog import service as catalog_service
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.tests._product_files import (
     MASTER,
     import_and_die,
     knxprod,
@@ -40,6 +37,9 @@ from ._product_files import (
     release_zip,
     vd_file,
 )
+from xknxeditor.prod import vd
+from xknxeditor.prod.openknx import monolithic_to_knxprod
+from xknxeditor.prod.vd import archive
 
 # pyright: reportPrivateUsage=false
 

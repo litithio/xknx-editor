@@ -12,12 +12,6 @@ from typing import Any
 import pytest
 from sqlalchemy import event
 
-from editor_gui.device import Device
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests.test_device_resolution import (
     _APP_ID,
     _fixture,
@@ -29,6 +23,12 @@ from packages.download.tests.test_verify_mode_and_filter_clear import (
     _coupler,
     _filter_write,
 )
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download import filter_table
 from xknxeditor.download.filter_table import (
     FILTER_TABLE_SIZE,

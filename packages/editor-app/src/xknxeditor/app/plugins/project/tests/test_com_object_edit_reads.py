@@ -11,12 +11,12 @@ from pathlib import Path
 import pytest
 from sqlalchemy import event
 
-from editor_gui.device import ComObject, Device
-from editor_gui.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.device import ComObject, Device
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
     _APP_ID,
     _project_with_device,
 )
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.models import ComObject as ComObjectRow
 from xknxeditor.proj.models import Device as DeviceRow
 

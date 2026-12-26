@@ -17,8 +17,8 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 # A node: ("s", device id) sending, ("r", device id) receiving, ("g", group address id), and the
 # group objects of an opened device: ("so", group object id) sending, ("ro", group object id)
@@ -185,8 +185,8 @@ def device_group_objects(
     """The group objects of ``device`` by their id, with their channels from its parameters
     (``with_channels``; that needs the device's application). A device not evaluated before is
     released again afterwards."""
-    from editor_gui.device import com_object_display_name
-    from editor_gui.device_channels import com_object_channels
+    from xknxeditor.app.device import com_object_display_name
+    from xknxeditor.app.device_channels import com_object_channels
 
     channels: dict[str, tuple[str, str, int]] = {}
     if with_channels:

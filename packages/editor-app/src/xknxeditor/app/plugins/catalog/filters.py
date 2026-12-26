@@ -5,13 +5,13 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from editor_gui.languages import PRODUCT_LANGUAGES, product_language
-from editor_gui.plugins.catalog.online_catalog import market_for_region, offered
-from editor_gui.regional import os_region
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.languages import PRODUCT_LANGUAGES, product_language
+from xknxeditor.app.plugins.catalog.online_catalog import market_for_region, offered
+from xknxeditor.app.regional import os_region
+from xknxeditor.app.settings import load_settings, save_settings
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.catalog.online_catalog import (
+    from xknxeditor.app.plugins.catalog.online_catalog import (
         OnlineCatalogClient,
         OnlineCatalogItem,
         OnlineMarket,

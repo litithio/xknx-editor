@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.project_diff import (
+from xknxeditor.app.plugins.project.project_diff import (
     HIDDEN_SETTINGS,
     LINKS,
     DetailRow,
@@ -19,7 +19,7 @@ from editor_gui.plugins.project.project_diff import (
     diff_projects,
     match_devices,
 )
-from editor_gui.plugins.project.project_items import Item, Member
+from xknxeditor.app.plugins.project.project_items import Item, Member
 
 
 def _set(value: str) -> StoredSettings:
@@ -202,7 +202,7 @@ def test_devices_of_one_application_are_compared_one_after_the_other():
 def test_a_comparison_can_be_stopped():
     import pytest
 
-    from editor_gui.plugins.project.project_diff import DiffCanceled, DiffJob
+    from xknxeditor.app.plugins.project.project_diff import DiffCanceled, DiffJob
 
     job = DiffJob()
 

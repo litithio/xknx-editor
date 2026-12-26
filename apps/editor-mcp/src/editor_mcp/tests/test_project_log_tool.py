@@ -7,9 +7,8 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.project.service import ProjectTrace
-
-from .test_server import _build, _data
+from editor_mcp.tests.test_server import _build, _data
+from xknxeditor.app.plugins.project.service import ProjectTrace
 
 
 async def test_project_log_filters_and_pages_the_entries(

@@ -17,13 +17,13 @@ from xknx import XKNX
 from xknx.exceptions import ManagementConnectionError
 from xknx.management import management
 
-from editor_gui import programming, programming_led
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection import service
-from editor_gui.plugins.connection.service import LinkInfo, LocalDevice
-from editor_gui.plugins.connection.tests.led_bus import LedBus, LedDevice, no_pauses
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.program_queue import OperationState, QueueItem
+from xknxeditor.app import programming, programming_led
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection import service
+from xknxeditor.app.plugins.connection.service import LinkInfo, LocalDevice
+from xknxeditor.app.plugins.connection.tests.led_bus import LedBus, LedDevice, no_pauses
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
 from xknxeditor.download.data_secure import DeviceSecurity
 from xknxeditor.download.scope import DownloadScope
 

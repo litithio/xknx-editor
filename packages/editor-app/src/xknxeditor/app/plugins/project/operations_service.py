@@ -8,9 +8,9 @@ from collections.abc import Callable, Coroutine, Iterable, Mapping
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.canceled_operation import gira_lock_hint
-from editor_gui.device import device_label
-from editor_gui.device_info import (
+from xknxeditor.app.canceled_operation import gira_lock_hint
+from xknxeditor.app.device import device_label
+from xknxeditor.app.device_info import (
     application_of_id,
     application_program_label,
     same_application,
@@ -18,28 +18,31 @@ from editor_gui.device_info import (
     serial_text,
     serial_to_project,
 )
-from editor_gui.error_text import error_text
-from editor_gui.i18n import in_english
-from editor_gui.memory_read import MemoryReadRequest, MemoryReadResult
-from editor_gui.plugins.base import Logger, PluginAPI
-from editor_gui.plugins.connection.service import refusals_shown
-from editor_gui.plugins.project.abb_ibus.strings import S as IBUS
-from editor_gui.plugins.project.button_runner import ButtonOutcome, ButtonRunner
-from editor_gui.plugins.project.compare_match import compare_mismatch, matching_devices
-from editor_gui.plugins.project.device_info_view import device_info_sections
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.online_runner import OnlineButtonRunner
-from editor_gui.plugins.project.operation_text import (
+from xknxeditor.app.error_text import error_text
+from xknxeditor.app.i18n import in_english
+from xknxeditor.app.memory_read import MemoryReadRequest, MemoryReadResult
+from xknxeditor.app.plugins.base import Logger, PluginAPI
+from xknxeditor.app.plugins.connection.service import refusals_shown
+from xknxeditor.app.plugins.project.abb_ibus.strings import S as IBUS
+from xknxeditor.app.plugins.project.button_runner import ButtonOutcome, ButtonRunner
+from xknxeditor.app.plugins.project.compare_match import (
+    compare_mismatch,
+    matching_devices,
+)
+from xknxeditor.app.plugins.project.device_info_view import device_info_sections
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.online_runner import OnlineButtonRunner
+from xknxeditor.app.plugins.project.operation_text import (
     CONFIRMED_RESTART,
     reset_presets,
     scope_label,
 )
-from editor_gui.plugins.project.problem_report import (
+from xknxeditor.app.plugins.project.problem_report import (
     ProblemReport,
     problem_report,
     report_fields,
 )
-from editor_gui.plugins.project.program_queue import (
+from xknxeditor.app.plugins.project.program_queue import (
     BusAction,
     DownloadTarget,
     OperationState,
@@ -54,12 +57,12 @@ if TYPE_CHECKING:
     from concurrent.futures import Future
     from pathlib import Path
 
-    from editor_gui.device import Device, UnloadedDevice
-    from editor_gui.device_info import DeviceInfo
-    from editor_gui.identifying import Gateway, OnMainThread
-    from editor_gui.plugins.project.preflight_names import TestedProject
-    from editor_gui.plugins.project.service import ProjectService
-    from editor_gui.programming_led import Led
+    from xknxeditor.app.device import Device, UnloadedDevice
+    from xknxeditor.app.device_info import DeviceInfo
+    from xknxeditor.app.identifying import Gateway, OnMainThread
+    from xknxeditor.app.plugins.project.preflight_names import TestedProject
+    from xknxeditor.app.plugins.project.service import ProjectService
+    from xknxeditor.app.programming_led import Led
     from xknxeditor.download.errors import SerialNumberTakenOver
     from xknxeditor.download.image import GroupCommunication
     from xknxeditor.download.ip_secure import IpSecureConfig
@@ -395,7 +398,7 @@ class OperationsService:
 
         - ``"restart"``: a basic restart;
         - ``"reset"``: a master reset with ``erase_code``;
-        - ``"programming_mode_on"``: its programming LED on, see :mod:`editor_gui.programming_led`;
+        - ``"programming_mode_on"``: its programming LED on, see :mod:`xknxeditor.app.programming_led`;
           raises ValueError when the device is not at ``address`` (when given);
         - ``"programming_mode_off"``: that LED off again, whichever device has it on;
         - ``"dali"``: the DALI run ``op`` (a coroutine of the commissioner) on ``channel``, named
@@ -531,7 +534,7 @@ class OperationsService:
             ):
                 raise ValueError(S.DEVICE_CHANGED)
             if kind == "read_memory":
-                from editor_gui.memory_read import preview_segments
+                from xknxeditor.app.memory_read import preview_segments
 
                 segments = preview_segments(
                     current, self._api.project.prepared_download(current)
@@ -733,7 +736,7 @@ class OperationsService:
         self, node_id: int, segment: str, *, origin: str | None = None
     ) -> QueueItem:
         """Queue the same selected memory range for the GUI and MCP."""
-        from editor_gui.memory_read import preview_segments
+        from xknxeditor.app.memory_read import preview_segments
 
         device = self._api.project.find_device_by_node_id(node_id)
         if device is None or not device.individual_address:
@@ -776,14 +779,14 @@ class OperationsService:
 
     def dali_channel_count(self, device: "Device") -> int:
         """How many DALI bus channels this gateway has (1 for a 1x64, 2 for a 2x64)."""
-        from editor_gui.programming_dali import dali_channel_count
+        from xknxeditor.app.programming_dali import dali_channel_count
 
         info = self._api.project.get_device_info(device.node_id)
         order = getattr(info, "order_number", "") if info is not None else ""
         return dali_channel_count(order if isinstance(order, str) else "")
 
     def _generic_memory_request(self, device: "Device") -> MemoryReadRequest:
-        from editor_gui.plugin_providers.siemens_generic import blob, sources
+        from xknxeditor.app.plugin_providers.siemens_generic import blob, sources
         from xknxeditor.vendor.siemens_generic import parse_settings
         from xknxeditor.vendor.siemens_generic.image import compile_image
         from xknxeditor.vendor.siemens_generic.prepare import validate_profile
@@ -1116,9 +1119,11 @@ class OperationsService:
     @staticmethod
     def program_error_text(error: BaseException) -> str | None:
         """Translated text of the errors the editor explains itself."""
-        from editor_gui.plugins.connection.service import DeviceCertificateRequired
-        from editor_gui.plugins.project.download_error_text import download_error_text
-        from editor_gui.programming_led import ProgrammingLedStillOn
+        from xknxeditor.app.plugins.connection.service import DeviceCertificateRequired
+        from xknxeditor.app.plugins.project.download_error_text import (
+            download_error_text,
+        )
+        from xknxeditor.app.programming_led import ProgrammingLedStillOn
         from xknxeditor.download.errors import ProgrammingModeNotSwitchable
         from xknxeditor.vendor.mdt.firmware import NotMdtDevice
 
@@ -1165,8 +1170,8 @@ class OperationsService:
         that found it before."""
         from xknx.exceptions import ManagementConnectionTimeout
 
-        from editor_gui.plugins.connection.lost_connection import connection_lost
-        from editor_gui.plugins.connection.service import DeviceCertificateRequired
+        from xknxeditor.app.plugins.connection.lost_connection import connection_lost
+        from xknxeditor.app.plugins.connection.service import DeviceCertificateRequired
         from xknxeditor.download.errors import AddressInUseError
         from xknxeditor.download.mask_check import IncompatibleMaskVersion
         from xknxeditor.download.scope import DownloadScope
@@ -1216,7 +1221,7 @@ class OperationsService:
         return S.PROGRAM_COMPARE_MATCHES.format(devices=names)
 
     def _on_operation_finished(self, item: QueueItem, result: Any) -> None:
-        from editor_gui.device_info import DeviceInfo
+        from xknxeditor.app.device_info import DeviceInfo
         from xknxeditor.download.download import DownloadResult
         from xknxeditor.download.errors import RestartNotTaken, RestartUnconfirmed
         from xknxeditor.download.master_reset import MasterResetResult
@@ -1454,7 +1459,7 @@ class OperationsService:
             if item.read_serial == "required" and item.serial_number is None:
                 item.message = S.DEVICE_CHANGED
                 return None
-        from editor_gui.plugins.connection.service import DeviceCertificateRequired
+        from xknxeditor.app.plugins.connection.service import DeviceCertificateRequired
         from xknxeditor.proj import ProjectPasswordRequired
 
         try:
@@ -1503,7 +1508,7 @@ class OperationsService:
                 self.ask_certificate(device, item)
             return None
         if future is None:
-            from editor_gui.device_plugins import (
+            from xknxeditor.app.device_plugins import (
                 PluginConfirmation,
                 download_needs_plugin_confirmation,
                 plugin_confirmation,
@@ -1703,7 +1708,7 @@ class OperationsService:
     def stop_identifying(self) -> None:
         """Stop the lamps and sensors the editor made blink, and switch the programming LED off,
         before the project or the editor closes. It never keeps them from closing, and waits only
-        for a short time (see :data:`editor_gui.identifying.STOP_TIMEOUT`)."""
+        for a short time (see :data:`xknxeditor.app.identifying.STOP_TIMEOUT`)."""
         self.stop_programming_led()
         self._api.connection.programming_led.project_closed()
         try:
@@ -1736,7 +1741,7 @@ class OperationsService:
     ) -> Coroutine[Any, Any, None] | None:
         """What the bus loop awaits before it closes the open connection, so that nothing the
         editor made blink is left behind; None when there is nothing to stop on it. See
-        :meth:`editor_gui.identifying.Identifying.stop_before_disconnect`."""
+        :meth:`xknxeditor.app.identifying.Identifying.stop_before_disconnect`."""
         led = self._api.connection.stop_programming_led_first()
         stopping = self._api.connection.identifying.stop_before_disconnect(
             self._api.connection,
@@ -1826,7 +1831,7 @@ class OperationsService:
     def _start_test(self, item: QueueItem, device: "Device") -> "Future[Any] | None":
         """Start a queued test; one started in the editor shows its report in the result
         window."""
-        from editor_gui.plugins.project.preflight_names import (
+        from xknxeditor.app.plugins.project.preflight_names import (
             TestedProject,
             project_tested_with,
         )
@@ -1867,7 +1872,7 @@ class OperationsService:
         if item.origin is None:
             # The window gets it below: the list of operations does not hold on to it.
             item.test_view = replace(view, project=TestedProject())
-            from editor_gui.plugin_params import mapping_for_device
+            from xknxeditor.app.plugin_params import mapping_for_device
 
             mapping = mapping_for_device(device)
             powertool = mapping is not None and mapping.provider == "powertool"
@@ -1937,7 +1942,7 @@ class OperationsService:
     @staticmethod
     def _runtime_managed_addresses(device: "Device") -> set[int]:
         """Best-effort set of device-managed (runtime) memory addresses; empty on error."""
-        from editor_gui.programming import runtime_managed_addresses
+        from xknxeditor.app.programming import runtime_managed_addresses
 
         try:
             return runtime_managed_addresses(device)
@@ -1948,7 +1953,7 @@ class OperationsService:
     def _parameter_driven_bits(device: "Device") -> Mapping[int, int]:
         """{address: parameter-driven bitmask}; on an error every bit, as a difference must not
         pass for a mere default then."""
-        from editor_gui.programming import EveryBit, parameter_driven_bits
+        from xknxeditor.app.programming import EveryBit, parameter_driven_bits
 
         try:
             return parameter_driven_bits(device)

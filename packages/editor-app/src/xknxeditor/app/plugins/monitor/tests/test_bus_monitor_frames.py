@@ -6,21 +6,21 @@ import random
 
 import pytest
 
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.plugins.connection.busmonitor import (
     build_busmon_ind,
     encode_rf,
     encode_tp1,
 )
-from editor_gui.plugins.connection.service import BusmonitorState
-from editor_gui.plugins.monitor.formatting import (
+from xknxeditor.app.plugins.connection.service import BusmonitorState
+from xknxeditor.app.plugins.monitor.formatting import (
     COLUMN_INDEX,
     ProjectIndex,
     format_cells,
 )
-from editor_gui.plugins.monitor.messages import S
-from editor_gui.plugins.monitor.records import MonitorRecord, RecordKind
-from editor_gui.plugins.monitor.service import MonitorKind, MonitorService
-from editor_gui.plugins.monitor.tests.test_service import FakeConnection
+from xknxeditor.app.plugins.monitor.messages import S
+from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
+from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
+from xknxeditor.app.plugins.monitor.tests.test_service import FakeConnection
 
 _TP1 = encode_tp1(source=0x1101, destination=0x0A03, group=True, tpdu=b"\x00\x81")
 _RF = encode_rf(source=0x1101, destination=0x0A03, group=True, tpdu=b"\x00\x81")

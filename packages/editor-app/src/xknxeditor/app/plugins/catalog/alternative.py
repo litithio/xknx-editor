@@ -19,9 +19,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeGuard
 from urllib.parse import urlsplit
 
-from editor_gui.device_info import application_version_text
-from editor_gui.plugins.catalog.online_catalog import OnlineCatalogError
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.device_info import application_version_text
+from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
+from xknxeditor.app.settings import load_settings, save_settings
 from xknxeditor.proj.core.whole_file import write_whole
 
 if TYPE_CHECKING:

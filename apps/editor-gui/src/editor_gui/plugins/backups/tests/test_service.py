@@ -23,12 +23,16 @@ from unittest.mock import Mock
 import pytest
 from sqlalchemy.exc import OperationalError
 
-from editor_gui.device import Device
-from editor_gui.identifying import Identifying
-from editor_gui.plugins.backups import service as service_mod
-from editor_gui.plugins.backups.service import BackupService
-from editor_gui.plugins.backups.settings import BackupSettings
-from editor_gui.plugins.backups.store import (
+from editor_gui.plugins.logger import LogService
+from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
+    _two_lines,
+)
+from xknxeditor.app.device import Device
+from xknxeditor.app.identifying import Identifying
+from xknxeditor.app.plugins.backups import service as service_mod
+from xknxeditor.app.plugins.backups.service import BackupService
+from xknxeditor.app.plugins.backups.settings import BackupSettings
+from xknxeditor.app.plugins.backups.store import (
     KIND_CLOSE,
     KIND_INTERVAL,
     KIND_MANUAL,
@@ -38,15 +42,11 @@ from editor_gui.plugins.backups.store import (
     extract_project,
     list_backups,
 )
-from editor_gui.plugins.base import Logger, PluginAPI
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger import LogService
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import ORIGIN_MCP
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
-    _two_lines,
-)
+from xknxeditor.app.plugins.base import Logger, PluginAPI
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.scope import DownloadScope
 from xknxeditor.proj import InvalidProjectPassword, ProjectPasswordRequired
 from xknxeditor.proj import ProjectService as CoreProjectService

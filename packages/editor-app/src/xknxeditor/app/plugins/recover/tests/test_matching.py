@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.recover.matching import catalog_candidates
-from editor_gui.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.recover.matching import catalog_candidates
+from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
 from xknxeditor.catalog.core.products import ProductFacts, ProductSummary
 from xknxeditor.prod.master import MasterData, parse_master_xml
 from xknxeditor.recover import AppId
@@ -257,8 +257,8 @@ def test_a_product_without_a_name_shows_its_order_number() -> None:
 def test_a_recovered_device_gets_the_name_in_the_product_language(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui import languages
-    from editor_gui.plugins.catalog.tests.test_delete_product import (
+    from xknxeditor.app import languages
+    from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
         _project_with_device,  # pyright: ignore[reportPrivateUsage]
     )
     from xknxeditor.recover import RecoveredDevice, RecoveredParameters

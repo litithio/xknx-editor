@@ -3,10 +3,10 @@ parameters, the group objects' flags, data point types and links, and the import
 
 import pytest
 
-from editor_gui.plugins.project.service_mixins.carel import CarelConfirmation
-from editor_gui.plugins.project.tests.test_smarttouch import project_with
 from packages.vendor.tests.carel_fixtures import product, synthetic
 from packages.vendor.tests.test_carel import PLANT_2CF, PLANT_2CT
+from xknxeditor.app.plugins.project.service_mixins.carel import CarelConfirmation
+from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
 from xknxeditor.vendor.carel import rules
 from xknxeditor.vendor.carel.blob import BLOB_NAME, decode
 
@@ -31,7 +31,7 @@ def com_object(proj, node_id, number):
 
 
 def value(proj, node_id, name):
-    from editor_gui.plugins.project.service_mixins.carel import carel_keys
+    from xknxeditor.app.plugins.project.service_mixins.carel import carel_keys
 
     current = device(proj, node_id)
     return current.get_param_value(carel_keys(current)[name])
@@ -187,7 +187,7 @@ def test_a_refused_link_leaves_the_datapoints_as_they_were(carel, monkeypatch):
 def test_a_link_without_an_object_to_go_to_refuses_the_delete(carel, monkeypatch):
     import copy
 
-    from editor_gui.plugins.project.service_mixins import carel as mixin
+    from xknxeditor.app.plugins.project.service_mixins import carel as mixin
 
     proj, node_id = carel
     imported(proj, node_id)
@@ -220,7 +220,7 @@ def test_a_link_without_an_object_to_go_to_refuses_the_delete(carel, monkeypatch
 def test_a_datapoint_without_a_stored_object_moves_in_like_a_new_one(
     carel, monkeypatch
 ):
-    from editor_gui.plugins.project.service_mixins import carel as mixin
+    from xknxeditor.app.plugins.project.service_mixins import carel as mixin
 
     proj, node_id = carel
     imported(proj, node_id)
@@ -247,8 +247,8 @@ def test_a_datapoint_without_a_stored_object_moves_in_like_a_new_one(
 
 
 def test_descriptions_in_the_region_of_the_product_language(monkeypatch):
-    import editor_gui.languages as languages
-    from editor_gui.plugins.project.service_mixins import carel as mixin
+    import xknxeditor.app.languages as languages
+    from xknxeditor.app.plugins.project.service_mixins import carel as mixin
 
     for language, code in (("en-DE", "DE"), ("ja-JP", "JP"), ("de", "DE")):
         monkeypatch.setattr(

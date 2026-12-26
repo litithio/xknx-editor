@@ -13,13 +13,13 @@ from typing import Any
 
 import pytest
 
-from editor_gui.import_note_texts import note_text, notes_title
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.knxproj_manufacturer import catalog_export_sources
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.strings import S
+from xknxeditor.app.import_note_texts import note_text, notes_title
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.knxproj_manufacturer import catalog_export_sources
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_cache
 from xknxeditor.prod.errors import ImportCancelled
 from xknxeditor.proj import export_knxproj

@@ -15,82 +15,82 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
-    from editor_gui.concurrency import (
+    from xknxeditor.app.concurrency import (
         io_guarded,
         revision_cached,
         revision_cached_by_args,
     )
-    from editor_gui.dali_lamps import LampNumbers
-    from editor_gui.device import (
+    from xknxeditor.app.dali_lamps import LampNumbers
+    from xknxeditor.app.device import (
         ComObject,
         Device,
         UnloadedDevice,
     )
-    from editor_gui.device_plugins import ConfigurationApp
-    from editor_gui.plugin_providers import (
+    from xknxeditor.app.device_plugins import ConfigurationApp
+    from xknxeditor.app.plugin_providers import (
         NativeConfiguration,
         NativeObject,
         PluginProvider,
     )
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.keyring.service import KeyringService
-    from editor_gui.plugins.project.applications_ahead import (
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.keyring.service import KeyringService
+    from xknxeditor.app.plugins.project.applications_ahead import (
         ApplicationsAhead,
     )
-    from editor_gui.plugins.project.device_loading import DeviceLoader
-    from editor_gui.plugins.project.local_copy import (
+    from xknxeditor.app.plugins.project.device_loading import DeviceLoader
+    from xknxeditor.app.plugins.project.local_copy import (
         WriteBack,
     )
-    from editor_gui.plugins.project.paste import Shortfall
-    from editor_gui.plugins.project.project_diff import DetailRow, DeviceSnap
-    from editor_gui.plugins.project.project_model import ProjectModelSnapshot
-    from editor_gui.plugins.project.project_snapshot import ProjectRead
-    from editor_gui.plugins.project.service_mixins import ParamMode
-    from editor_gui.plugins.project.service_mixins.carry_over import (
+    from xknxeditor.app.plugins.project.paste import Shortfall
+    from xknxeditor.app.plugins.project.project_diff import DetailRow, DeviceSnap
+    from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
+    from xknxeditor.app.plugins.project.project_snapshot import ProjectRead
+    from xknxeditor.app.plugins.project.service_mixins import ParamMode
+    from xknxeditor.app.plugins.project.service_mixins.carry_over import (
         CopiedData,
         ObjectSettings,
     )
-    from editor_gui.plugins.project.service_mixins.device_compute import (
+    from xknxeditor.app.plugins.project.service_mixins.device_compute import (
         _Recheck,
     )
-    from editor_gui.plugins.project.service_mixins.downloads import IpSettings
-    from editor_gui.plugins.project.service_mixins.group_links import (
+    from xknxeditor.app.plugins.project.service_mixins.downloads import IpSettings
+    from xknxeditor.app.plugins.project.service_mixins.group_links import (
         Assignment,
         GroupAddressInfo,
         PassThrough,
     )
-    from editor_gui.plugins.project.service_mixins.history_labels import (
+    from xknxeditor.app.plugins.project.service_mixins.history_labels import (
         _History,
     )
-    from editor_gui.plugins.project.service_mixins.navigation import (
+    from xknxeditor.app.plugins.project.service_mixins.navigation import (
         _NavigationState,
     )
-    from editor_gui.plugins.project.service_mixins.plugin_copy import (
+    from xknxeditor.app.plugins.project.service_mixins.plugin_copy import (
         OnLost,
         OwnSettings,
         PluginData,
     )
-    from editor_gui.plugins.project.service_mixins.product_data import (
+    from xknxeditor.app.plugins.project.service_mixins.product_data import (
         _ProductJob,
     )
-    from editor_gui.plugins.project.service_mixins.project_info import (
+    from xknxeditor.app.plugins.project.service_mixins.project_info import (
         ProjectInfo,
     )
-    from editor_gui.plugins.project.service_mixins.security import OutgrownTables
-    from editor_gui.plugins.project.service_mixins.security_rules import (
+    from xknxeditor.app.plugins.project.service_mixins.security import OutgrownTables
+    from xknxeditor.app.plugins.project.service_mixins.security_rules import (
         IpSecureSettings,
     )
-    from editor_gui.plugins.project.service_mixins.topology import (
+    from xknxeditor.app.plugins.project.service_mixins.topology import (
         _Area,
         _Line,
         _Segment,
     )
-    from editor_gui.plugins.project.service_mixins.views import (
+    from xknxeditor.app.plugins.project.service_mixins.views import (
         DeviceProduct,
         RemovedLink,
     )
-    from editor_gui.programming_mdt import FirmwareReadTarget
+    from xknxeditor.app.programming_mdt import FirmwareReadTarget
     from xknxeditor.dali.report import DiagnosticReport
     from xknxeditor.download.image import GroupCommunication
     from xknxeditor.download.project_data import GroupObjectLink

@@ -8,10 +8,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from editor_gui.concurrency import revision_cached_by_args
-from editor_gui.device import Device, device_label
-from editor_gui.plugins.project.griesser.strings import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.concurrency import revision_cached_by_args
+from xknxeditor.app.device import Device, device_label
+from xknxeditor.app.plugins.project.griesser.strings import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
 from xknxeditor.vendor import griesser
 
 if TYPE_CHECKING:

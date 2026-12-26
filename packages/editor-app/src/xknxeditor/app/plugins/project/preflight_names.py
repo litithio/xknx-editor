@@ -4,7 +4,7 @@ object differs, with the device's and the project's value of each.
 A test compares octets (:class:`~xknxeditor.download.preflight.PreflightReport`).
 :func:`project_under_test` keeps what the project says about them when the test starts, cheaply;
 :func:`explain` turns the configured differences (``PREFLIGHT_CONFIG`` of
-:mod:`editor_gui.programming`, whose classes stay as they are) into :class:`Differences`. A setting
+:mod:`xknxeditor.app.programming`, whose classes stay as they are) into :class:`Differences`. A setting
 is only named where the download writes its value; a difference that belongs to nothing known is
 listed as such, with its octets. Without ImGui: the result window, its exported text and the MCP
 tools show the same.
@@ -22,9 +22,9 @@ from dataclasses import dataclass, field, replace
 from itertools import accumulate, groupby
 from typing import TYPE_CHECKING, Literal
 
-from editor_gui.device import com_object_display_name
-from editor_gui.plugins.project.device_diff import walk_parameters
-from editor_gui.programming import (
+from xknxeditor.app.device import com_object_display_name
+from xknxeditor.app.plugins.project.device_diff import walk_parameters
+from xknxeditor.app.programming import (
     PREFLIGHT_CONFIG,
     preflight_property_category,
     preflight_segment_ranges,
@@ -37,8 +37,8 @@ from xknxeditor.prod.parser_v2.ui import UiParameterBlock, UiTab
 from xknxeditor.proj.core.addressing import GroupAddressStyle, format_ga
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download.preflight import PreflightReport
     from xknxeditor.download.tables import GroupLink, GroupTableContents
     from xknxeditor.prod.parser_v2.encode import WrittenField, WrittenFields

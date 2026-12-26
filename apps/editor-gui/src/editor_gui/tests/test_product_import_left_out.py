@@ -13,11 +13,11 @@ from imgui_bundle import imgui
 from editor_gui.left_out import left_out_text
 from editor_gui.strings import S
 from editor_gui.theme import status_color
+from xknxeditor.app.tests._product_files import product_xml, vd_file
 from xknxeditor.prod import vd
 from xknxeditor.prod.openknx import monolithic_to_knxprod
 from xknxeditor.prod.vd import LeftOut, ProductWithoutProgram
 
-from ._product_files import product_xml, vd_file
 from .test_product_import import _App, _send, _Server, _write
 from .test_product_import import app as app
 from .test_product_import import server as server

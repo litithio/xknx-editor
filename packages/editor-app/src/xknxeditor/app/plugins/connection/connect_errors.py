@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from xknx.exceptions import IPSecureError, RequestResponseError
 
-from .busmonitor import rejection_reason
-from .messages import S
+from xknxeditor.app.plugins.connection.busmonitor import rejection_reason
+from xknxeditor.app.plugins.connection.messages import S
 
 
 def connect_failure_reason(error: BaseException) -> str | None:

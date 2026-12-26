@@ -11,10 +11,12 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.paste import PasteTarget
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.paste import PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
 
 from .test_bulk_undo import _interface, _join_group, _plugin
 from .test_security_tables_full import _set_address, _table

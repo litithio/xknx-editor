@@ -9,12 +9,13 @@ from typing import Any, cast
 
 import pytest
 
-import editor_gui.programming as programming
-from editor_gui.plugins.connection.service import (
+import xknxeditor.app.programming as programming
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.connection.service import (
     _second_application,  # pyright: ignore[reportPrivateUsage]
 )
-
-from .test_delete_product import _project_with_device
 
 
 def test_a_device_reads_its_products_second_application_once(tmp_path: Path) -> None:

@@ -10,9 +10,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from editor_gui.strings import get_locale, set_locale
 from fastmcp import Client
 
-from editor_gui.plugins.health.service import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools import health
+from xknxeditor.app.plugins.health.service import (
     CHECK_NO_DATAPOINT_TYPE,
     CHECK_NO_VALUE_SOURCE,
     Finding,
@@ -20,18 +24,15 @@ from editor_gui.plugins.health.service import (
     Severity,
     group_findings,
 )
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import health
-from editor_gui.strings import get_locale, set_locale
-
-from .test_server import _build_ctx, _data
 
 
 @pytest.mark.parametrize("tool", ["project_health", "project_health_export"])
 async def test_health_formats_one_revision_after_leaving_ui(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tool: str
 ) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project
     project.new(tmp_path / "health.xknx")
@@ -108,7 +109,9 @@ async def test_health_formats_one_revision_after_leaving_ui(
 async def test_group_checks_run_after_ui_read_even_if_project_closes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tool: str
 ) -> None:
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path / "settings")
+    monkeypatch.setattr(
+        "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"
+    )
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project
     project.new(tmp_path / "original.xknx")

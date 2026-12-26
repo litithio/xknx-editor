@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugins.project.service_mixins.security_rules import _bus_interfaces
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugins.project.service_mixins.security_rules import _bus_interfaces
 from xknxeditor.prod import Application
 from xknxeditor.prod.application import ApplicationSource, parse_application_xml
 from xknxeditor.proj.core import application_digest

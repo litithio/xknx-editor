@@ -16,7 +16,17 @@ from typing import TYPE_CHECKING, Annotated, Any, Literal
 from fastmcp.exceptions import ToolError
 from pydantic import Field
 
-from editor_gui.plugins.bus_diagram.flow import (
+from editor_mcp.context import McpContext, make_tool, require_project
+from editor_mcp.parts import check_part, list_part
+from editor_mcp.tools.project import (
+    Name,
+    check_com_objects,
+    check_datapoint_type,
+    com_object_dict,
+    require_device,
+    require_group_address_id,
+)
+from xknxeditor.app.plugins.bus_diagram.flow import (
     GroupObject,
     Member,
     Scope,
@@ -25,18 +35,8 @@ from editor_gui.plugins.bus_diagram.flow import (
     in_scope,
     project_hubs,
 )
-from editor_gui.plugins.mcp.context import McpContext, make_tool, require_project
-from editor_gui.plugins.mcp.parts import check_part, list_part
-from editor_gui.plugins.mcp.tools.project import (
-    Name,
-    check_com_objects,
-    check_datapoint_type,
-    com_object_dict,
-    require_device,
-    require_group_address_id,
-)
-from editor_gui.plugins.project.code_page import code_page_text
-from editor_gui.plugins.project.service import interface_bus_access
+from xknxeditor.app.plugins.project.code_page import code_page_text
+from xknxeditor.app.plugins.project.service import interface_bus_access
 from xknxeditor.proj.core.medium import MEDIUM_NAMES, medium_name
 from xknxeditor.proj.core.rich_text import (
     RichText,
@@ -50,7 +50,7 @@ from xknxeditor.proj.core.text_limits import MAX_PROJECT_NAME
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.proj.core.service import DeviceLinkInfo
 
 CommentKind = Literal[
@@ -457,7 +457,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         ]
 
     def _configured() -> list[dict[str, str]]:
-        from editor_gui.plugins.connection.controller import connection_label
+        from xknxeditor.app.plugins.connection.controller import connection_label
 
         return [
             {"parameter": c.to_parameter(), "text": connection_label(c)}

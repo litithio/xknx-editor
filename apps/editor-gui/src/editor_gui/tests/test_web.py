@@ -1877,7 +1877,7 @@ def test_work_for_the_main_thread_starts_a_frame(
     import threading
     from types import SimpleNamespace
 
-    from editor_gui.concurrency import MainThreadExecutor
+    from xknxeditor.app.concurrency import MainThreadExecutor
 
     wake = threading.Event()
     monkeypatch.setattr(web, "active_hub", SimpleNamespace(wake=wake))

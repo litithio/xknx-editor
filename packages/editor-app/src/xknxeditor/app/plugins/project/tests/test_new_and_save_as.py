@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 
 def _project(tmp_path: Path) -> ProjectService:
@@ -50,7 +50,7 @@ def test_a_failed_new_project_keeps_the_file_and_the_open_project(
             patch.setattr("xknxeditor.proj.core.service.seed_new_project", full)
         else:
             patch.setattr(
-                "editor_gui.plugins.project.service_mixins.project_file.os.replace",
+                "xknxeditor.app.plugins.project.service_mixins.project_file.os.replace",
                 full,
             )
         with pytest.raises(OSError, match="No space left"):

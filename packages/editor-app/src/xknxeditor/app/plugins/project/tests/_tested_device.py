@@ -7,9 +7,9 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from editor_gui.device import Device
-from editor_gui.programming import with_device_tables
 from packages.download.tests.conftest import FakeDevice
+from xknxeditor.app.device import Device
+from xknxeditor.app.programming import with_device_tables
 from xknxeditor.download import GroupCommunication, GroupObjectLink
 from xknxeditor.download.image import DownloadImage, build_image
 from xknxeditor.download.preflight import PreflightReport

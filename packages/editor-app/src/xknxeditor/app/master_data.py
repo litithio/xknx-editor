@@ -6,7 +6,7 @@ default in the master data (see :mod:`xknxeditor.download.merge`).
 The master data is proprietary KNX content, so it is NOT bundled with the app. We fetch the
 signed copy from the official KNX update server (the same file ETS downloads, and the same one
 shipped inside every ``.knxprod``) on first use and cache it per-user under
-:func:`editor_gui.settings.config_dir`. Subsequent launches read the cache (offline-capable);
+:func:`xknxeditor.app.settings.config_dir`. Subsequent launches read the cache (offline-capable);
 a first launch with no network and no cache leaves the master data unavailable, and the callers
 degrade with a clear message rather than crashing. :class:`MasterDataLoader` then loads it while
 the editor runs.
@@ -27,8 +27,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-from editor_gui.cache import product_cache_dir
-from editor_gui.settings import config_dir
+from xknxeditor.app.cache import product_cache_dir
+from xknxeditor.app.settings import config_dir
 from xknxeditor.prod import MasterData, parse_master_xml
 from xknxeditor.proj import (
     MASTER_MAX_AGE_SECONDS,
@@ -40,7 +40,7 @@ from xknxeditor.proj import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base.logger import Logger
+    from xknxeditor.app.plugins.base.logger import Logger
 
 # The project/23 master, matching the XML namespace used across the app (see online_catalog).
 _SCHEMA = "23"

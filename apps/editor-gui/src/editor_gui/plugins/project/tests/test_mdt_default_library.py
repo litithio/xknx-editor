@@ -135,10 +135,10 @@ def test_central_complete_custom_library_keeps_defaults_available(
 def test_all_devices_share_one_library_in_user_project(tmp_path):
     import sqlite3
 
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.logger.service import LogService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.logger.service import LogService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
     root = Path(__file__).resolve().parents[7] / ".references"
     source = root / "Gebaude01.xknx"

@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from xknx.io.connection import ConnectionType
 from xknx.io.gateway_scanner import GatewayDescriptor
 
-from .configured import ConfiguredConnection
-from .usb import UsbTarget
+from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
+from xknxeditor.app.plugins.connection.usb import UsbTarget
 
 
 @dataclass(frozen=True, slots=True)

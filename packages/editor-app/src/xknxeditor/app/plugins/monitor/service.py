@@ -26,26 +26,26 @@ from xknx.exceptions import CouldNotParseAddress
 from xknx.telegram import GroupAddress as XGroupAddress
 from xknx.telegram.apci import GroupValueRead, GroupValueResponse, GroupValueWrite
 
-from editor_gui.dpt import transcoder_for
-from editor_gui.local_time import time_text
-from editor_gui.plugins.connection.busmonitor import TP1Acknowledgement
-from editor_gui.plugins.connection.service import BusmonitorState
-from editor_gui.plugins.connection.write_guard import (
+from xknxeditor.app.dpt import transcoder_for
+from xknxeditor.app.local_time import time_text
+from xknxeditor.app.plugins.connection.busmonitor import TP1Acknowledgement
+from xknxeditor.app.plugins.connection.service import BusmonitorState
+from xknxeditor.app.plugins.connection.write_guard import (
     BusWritesBlocked,
     check_frame,
     is_bus_write,
     protected_allows,
     protected_reason,
 )
-from editor_gui.plugins.monitor.address_filter import AddressFilters
-from editor_gui.plugins.monitor.frames import (
+from xknxeditor.app.plugins.monitor.address_filter import AddressFilters
+from xknxeditor.app.plugins.monitor.frames import (
     L_DATA_CON,
     L_DATA_IND,
     L_DATA_REQ,
     FrameInfo,
     individual_address_text,
 )
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor.records import (
     LogPart,
     Mode,
     MonitorRecord,
@@ -54,12 +54,12 @@ from editor_gui.plugins.monitor.records import (
     datetime_to_ticks,
     now_ticks,
 )
-from editor_gui.plugins.monitor.replay import Replayer, ReplayPlan, build_plan
+from xknxeditor.app.plugins.monitor.replay import Replayer, ReplayPlan, build_plan
 
 if TYPE_CHECKING:
-    from editor_gui.net import TelegramSource
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.connection.service import ConnectionService, LinkInfo
+    from xknxeditor.app.net import TelegramSource
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.connection.service import ConnectionService, LinkInfo
 
 
 @dataclass
@@ -528,9 +528,9 @@ class MonitorService:
         """The last value seen on ``address`` as the Group Monitor shows it in ``dpt`` (with its
         unit), the time it arrived, and that time as a sortable epoch (to tell which of several
         addresses is the most recent); None when nothing has been seen there yet."""
-        from editor_gui.dpt_formats import cached_master_formats
-        from editor_gui.plugins.monitor.formatting import group_value_text
-        from editor_gui.regional import regional_format
+        from xknxeditor.app.dpt_formats import cached_master_formats
+        from xknxeditor.app.plugins.monitor.formatting import group_value_text
+        from xknxeditor.app.regional import regional_format
 
         value = self.latest(address)
         if value is None:

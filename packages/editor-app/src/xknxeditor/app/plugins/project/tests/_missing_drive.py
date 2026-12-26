@@ -9,7 +9,7 @@ from contextlib import contextmanager
 
 from sqlalchemy import event
 
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 # macOS, Windows and Linux do not all report the same.
 CODES = (sqlite3.SQLITE_IOERR_READ, sqlite3.SQLITE_CANTOPEN)

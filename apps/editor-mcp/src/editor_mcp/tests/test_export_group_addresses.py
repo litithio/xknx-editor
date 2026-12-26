@@ -8,14 +8,13 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.project.tests._replaced_file import (
+from editor_mcp.tests.test_server import _build, _data
+from xknxeditor.app.plugins.project.tests._replaced_file import (
     HOW,
     not_on_windows,
     take_file,
 )
 from xknxeditor.proj.core.ga_export import read_group_address_file
-
-from .test_server import _build, _data
 
 
 async def test_csv_names_what_loses_characters(tmp_path: Path) -> None:

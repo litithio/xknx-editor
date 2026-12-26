@@ -10,8 +10,8 @@ from typing import Any
 import pytest
 
 from editor_gui.plugins.bus_diagram import plugin as plugin_module
-from editor_gui.plugins.bus_diagram.flow import GroupObject
 from editor_gui.plugins.bus_diagram.plugin import BusDiagramPlugin
+from xknxeditor.app.plugins.bus_diagram.flow import GroupObject
 
 
 def test_group_objects_get_their_channels_once_the_application_is_loaded(

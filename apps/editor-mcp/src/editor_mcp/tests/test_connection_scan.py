@@ -9,11 +9,10 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.connection import local_network
-from editor_gui.plugins.connection.messages import S
-
-from .test_connection_usb import _server, _UsbConnection
-from .test_server import _data
+from editor_mcp.tests.test_connection_usb import _server, _UsbConnection
+from editor_mcp.tests.test_server import _data
+from xknxeditor.app.plugins.connection import local_network
+from xknxeditor.app.plugins.connection.messages import S
 
 _GATEWAY = SimpleNamespace(
     name="Office",

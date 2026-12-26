@@ -10,7 +10,7 @@ from concurrent.futures import Future
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
-from editor_gui.identifying import Identifies
+from xknxeditor.app.identifying import Identifies
 from xknxeditor.dali.siemens_dali2 import (
     ColorTemperatureState,
     GearState,
@@ -40,9 +40,9 @@ Target = tuple[int, int, str, str, int, bool]
 Result = Scan | GearState | ColorTemperatureState | RgbwState | None
 
 if TYPE_CHECKING:
-    from editor_gui.dali_lamps import LampNumbers
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.dali_lamps import LampNumbers
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 @dataclass(frozen=True)
@@ -55,7 +55,7 @@ class GuardedOperation:
     identifies: Identifies | None = None
 
     def validate_device(self, device: Device) -> None:
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         generation, node_id, app_id, address, _, _ = self.target
         current = self.project.find_device_by_node_id(node_id)
@@ -249,7 +249,7 @@ def with_lamp_numbers(
     result with the version that result is for."""
 
     async def run(programmer: Programmer) -> tuple[Result, int]:
-        from editor_gui.plugins.project.messages import S
+        from xknxeditor.app.plugins.project.messages import S
 
         current = lamps.version(node_id, operation.inventory)
         if operation.addressed and current != version:

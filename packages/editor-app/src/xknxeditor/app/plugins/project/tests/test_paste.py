@@ -8,11 +8,11 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.paste import PasteError, PasteTarget
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.paste import PasteError, PasteTarget
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.paste import Allocation, GroupAddressCopy, PasteOptions
 
 _APP_ID = "M-0008_A-7072-21-5CC3-O000A"
@@ -498,7 +498,7 @@ def test_a_group_is_only_pasted_on_its_own_level(
 def test_a_paste_that_fails_halfway_changes_nothing(
     setup: tuple[ProjectService, CatalogService], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.project.paste import Paster
+    from xknxeditor.app.plugins.project.paste import Paster
 
     proj, cat = setup
     node = _add(proj, cat, "Button")

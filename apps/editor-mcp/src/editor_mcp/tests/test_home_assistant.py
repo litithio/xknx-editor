@@ -10,32 +10,31 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
 from editor_gui import host
 from editor_gui.host import HostOptions
-from editor_gui.plugins.home_assistant.service import (
-    CREATED_BY,
-    GroupAddressUsage,
-    HomeAssistantService,
-)
-from editor_gui.plugins.mcp.context import ProjectBusyError
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools import home_assistant as tools
-from editor_gui.plugins.project.project_model import BuiltProjectModel
-from editor_gui.plugins.project.tests._replaced_file import (
-    HOW,
-    not_on_windows,
-    take_file,
-)
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
     _as_coupler,
     _two_lines,
     _with_filter_table,
 )
 from editor_gui.plugins.project.tests.test_tunnel_group_addresses import with_tunnels
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.context import ProjectBusyError
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tools import home_assistant as tools
+from xknxeditor.app.integrations.home_assistant.service import (
+    CREATED_BY,
+    GroupAddressUsage,
+    HomeAssistantService,
+)
+from xknxeditor.app.plugins.project.project_model import BuiltProjectModel
+from xknxeditor.app.plugins.project.tests._replaced_file import (
+    HOW,
+    not_on_windows,
+    take_file,
+)
 
 
 class _Link:
@@ -959,7 +958,7 @@ async def test_the_project_model_holds_the_trades(
 async def test_the_project_model_has_the_format_home_assistant_takes_after_the_build(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from editor_gui.plugins.project.project_model import ProjectModelSnapshot
+    from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
 
     mcp, service, _link = _server(tmp_path, monkeypatch)
     service.xknxproject_version = "3.12.0"
@@ -1000,7 +999,7 @@ async def test_the_project_model_is_that_of_the_open_project_without_its_file(
 async def test_the_project_model_is_built_once_more_after_an_edit_during_the_build(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, edits: int, builds: int
 ) -> None:
-    from editor_gui.plugins.project.project_model import ProjectModelSnapshot
+    from xknxeditor.app.plugins.project.project_model import ProjectModelSnapshot
 
     mcp, service, _link = _server(tmp_path, monkeypatch)
     project = service._project  # pyright: ignore[reportPrivateUsage]

@@ -19,10 +19,10 @@ from xknx.telegram import GroupAddress, IndividualAddress
 from xknx.telegram.apci import GroupValueRead, GroupValueWrite, SecureAPDU
 from xknx.telegram.tpci import TDataGroup
 
-from editor_gui.plugins.connection.group_security import ConnectionDataSecure
-from editor_gui.plugins.connection.service import ConnectionService, SecureTunnel
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.keyring.service import KeyringIpSecrets
+from xknxeditor.app.plugins.connection.group_security import ConnectionDataSecure
+from xknxeditor.app.plugins.connection.service import ConnectionService, SecureTunnel
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.keyring.service import KeyringIpSecrets
 
 _TUNNELS = [
     SecureTunnel(2, "1.1.250", "one", "auth"),
@@ -343,7 +343,7 @@ def test_the_interfaces_download_reopens_the_connection() -> None:
 
 
 def test_connected_once_the_credentials_are_there() -> None:
-    from editor_gui.plugins.connection.service import ConnectionState
+    from xknxeditor.app.plugins.connection.service import ConnectionState
 
     tunnels: list[SecureTunnel] = []
     plugin = _plugin(
@@ -368,7 +368,7 @@ def test_connected_once_the_credentials_are_there() -> None:
 
 def _waiting(project: Any) -> tuple[Any, list[tuple[str, str]]]:
     """A plugin whose connection failed for missing credentials, logging into the list."""
-    from editor_gui.plugins.connection.service import ConnectionState
+    from xknxeditor.app.plugins.connection.service import ConnectionState
 
     logged: list[tuple[str, str]] = []
     plugin = _plugin(None, secure_tunnel=lambda host, free: None)
@@ -385,7 +385,7 @@ def _waiting(project: Any) -> tuple[Any, list[tuple[str, str]]]:
 
 
 def test_missing_credentials_at_startup_wait_for_the_project() -> None:
-    from editor_gui.plugins.connection.session import MissingCredentialsError
+    from xknxeditor.app.plugins.connection.session import MissingCredentialsError
 
     # The project given at startup is still opening: no error (a toast) yet.
     project = SimpleNamespace(loading=True, is_open=False)
@@ -404,7 +404,7 @@ def test_missing_credentials_at_startup_wait_for_the_project() -> None:
 
 
 def test_missing_credentials_are_an_error_when_connecting_later() -> None:
-    from editor_gui.plugins.connection.session import MissingCredentialsError
+    from xknxeditor.app.plugins.connection.session import MissingCredentialsError
 
     # Connected by the user, or at startup with the project already open.
     for startup, project in (

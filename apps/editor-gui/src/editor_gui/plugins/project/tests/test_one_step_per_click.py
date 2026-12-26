@@ -8,12 +8,12 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import ComObject
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.operations_service import OperationsService
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.strings import S
+from xknxeditor.app.device import ComObject
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.fdsk import Fdsk
 
 from .test_bulk_undo import _device, _join_group, _reserve, _secure_pair

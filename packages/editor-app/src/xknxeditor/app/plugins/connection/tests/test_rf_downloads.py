@@ -14,12 +14,12 @@ import pytest
 from xknx.exceptions import CommunicationError
 from xknx.telegram import IndividualAddress
 
-import editor_gui.programming as programming
+import xknxeditor.app.programming as programming
 import xknxeditor.download.commissioning as commissioning
-from editor_gui.plugins.connection import service as service_module
-from editor_gui.plugins.connection import usb
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.project.service import RouteCoupler
+from xknxeditor.app.plugins.connection import service as service_module
+from xknxeditor.app.plugins.connection import usb
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.project.service import RouteCoupler
 from xknxeditor.download.scope import DownloadScope
 
 DOMAIN_ADDRESS = bytes.fromhex("00fa12345678")
@@ -139,7 +139,7 @@ async def test_download_device_sets_the_domain_address_first(
     monkeypatch.setattr(programming, "_image_for", lambda *args: None)
     monkeypatch.setattr(programming, "_application", lambda device: None)
     monkeypatch.setattr(programming, "_address", lambda device: "1.2.20")
-    from editor_gui import plugin_providers
+    from xknxeditor.app import plugin_providers
 
     monkeypatch.setattr(plugin_providers, "prepared_for", lambda *args, **kwargs: None)
     await programming.download_device(
@@ -163,7 +163,7 @@ class _Coupler:
 def test_the_projects_couplers_reach_the_connection(
     monkeypatch: pytest.MonkeyPatch, rf_connection: bool
 ) -> None:
-    from editor_gui import device as device_module
+    from xknxeditor.app import device as device_module
     from xknxeditor.download.communication_path import (
         KnxMedium,
         communication_paths,
@@ -284,7 +284,7 @@ async def test_download_device_keeps_a_local_interfaces_domain(
     monkeypatch.setattr(programming, "_image_for", lambda *args: None)
     monkeypatch.setattr(programming, "_application", lambda device: None)
     monkeypatch.setattr(programming, "_address", lambda device: "1.2.20")
-    from editor_gui import plugin_providers
+    from xknxeditor.app import plugin_providers
 
     monkeypatch.setattr(plugin_providers, "prepared_for", lambda *args, **kwargs: None)
     await programming.download_device(
@@ -376,7 +376,7 @@ async def test_download_device_commissions_an_ip_device(
     monkeypatch.setattr(programming, "_image_for", lambda *args: None)
     monkeypatch.setattr(programming, "_application", lambda device: None)
     monkeypatch.setattr(programming, "_address", lambda device: "1.2.20")
-    from editor_gui import plugin_providers
+    from xknxeditor.app import plugin_providers
 
     monkeypatch.setattr(plugin_providers, "prepared_for", lambda *args, **kwargs: None)
     domain = bytes((224, 0, 23, 12))

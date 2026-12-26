@@ -3,7 +3,7 @@
 """Project editing tools: lifecycle, reads, mutations, undo/redo, export.
 
 Every tool body runs on the imgui main thread via ``ctx.run_on_ui`` because the project/catalog
-services are not thread-safe (see :mod:`editor_gui.plugins.mcp.context`). The .knxproj exports only
+services are not thread-safe (see :mod:`editor_mcp.context`). The .knxproj exports only
 copy the project there and work on the copy.
 
 ID conventions: ``node_id`` (int, from project_list_devices) identifies a device; a com-object is
@@ -27,30 +27,7 @@ from typing import TYPE_CHECKING, Annotated, Any, Literal, overload
 from fastmcp.exceptions import ToolError
 from pydantic import Field
 
-from editor_gui import running_tasks
-from editor_gui.device import (
-    UnloadedDevice,
-    com_object_display_name,
-    com_object_search_texts,
-    object_size_text,
-)
-from editor_gui.device import (
-    collect_ui_parameters as _collect_ui_parameters,
-)
-from editor_gui.device_plugins import parameters_in_plugin
-from editor_gui.dpt_formats import cached_master_names
-from editor_gui.export_snapshot import (
-    ExportSnapshot,
-    OtherProjectOpen,
-    capture_export,
-)
-from editor_gui.file_names import with_ending
-from editor_gui.import_note_texts import notes_data
-from editor_gui.instances import others, with_project
-from editor_gui.messages import S as APP_S
-from editor_gui.parameter_search import is_changed, parameter_matches
-from editor_gui.plugins.backups.store import BackupError
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     ProjectBusyError,
     change_project,
@@ -58,23 +35,46 @@ from editor_gui.plugins.mcp.context import (
     require_project,
     writing,
 )
-from editor_gui.plugins.mcp.full_tables import outgrown_tables
-from editor_gui.plugins.mcp.loaded_keys import removed_loaded_keys
-from editor_gui.plugins.mcp.parts import check_part, list_part, part_of
-from editor_gui.plugins.project.code_page import code_page_text
-from editor_gui.plugins.project.element_status import usage_label, usage_options
-from editor_gui.plugins.project.local_copy import Choice, LocalCopyConflict
-from editor_gui.plugins.project.messages import S as PROJECT_S
-from editor_gui.plugins.project.paste import PasteTarget
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
-from editor_gui.plugins.project.schema_products import devices_of_manufacturers
-from editor_gui.plugins.project.service import DeviceProduct
-from editor_gui.plugins.project.space_text import default_name, space_error_text
-from editor_gui.plugins.project.space_usages import SPACE_USAGES
-from editor_gui.runtime.projects import OpenFailed, ProjectFiles
-from editor_gui.settings import config_dir, export_schema
-from editor_gui.time_format import time_pattern, time_text, unit_text
-from editor_gui.word_search import (
+from editor_mcp.full_tables import outgrown_tables
+from editor_mcp.loaded_keys import removed_loaded_keys
+from editor_mcp.parts import check_part, list_part, part_of
+from xknxeditor.app import running_tasks
+from xknxeditor.app.device import (
+    UnloadedDevice,
+    com_object_display_name,
+    com_object_search_texts,
+    object_size_text,
+)
+from xknxeditor.app.device import (
+    collect_ui_parameters as _collect_ui_parameters,
+)
+from xknxeditor.app.device_plugins import parameters_in_plugin
+from xknxeditor.app.dpt_formats import cached_master_names
+from xknxeditor.app.export_snapshot import (
+    ExportSnapshot,
+    OtherProjectOpen,
+    capture_export,
+)
+from xknxeditor.app.file_names import with_ending
+from xknxeditor.app.import_note_texts import notes_data
+from xknxeditor.app.instances import others, with_project
+from xknxeditor.app.messages import S as APP_S
+from xknxeditor.app.parameter_search import is_changed, parameter_matches
+from xknxeditor.app.plugins.backups.store import BackupError
+from xknxeditor.app.plugins.project.code_page import code_page_text
+from xknxeditor.app.plugins.project.element_status import usage_label, usage_options
+from xknxeditor.app.plugins.project.local_copy import Choice, LocalCopyConflict
+from xknxeditor.app.plugins.project.messages import S as PROJECT_S
+from xknxeditor.app.plugins.project.paste import PasteTarget
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.schema_products import devices_of_manufacturers
+from xknxeditor.app.plugins.project.service import DeviceProduct
+from xknxeditor.app.plugins.project.space_text import default_name, space_error_text
+from xknxeditor.app.plugins.project.space_usages import SPACE_USAGES
+from xknxeditor.app.runtime.projects import OpenFailed, ProjectFiles
+from xknxeditor.app.settings import config_dir, export_schema
+from xknxeditor.app.time_format import time_pattern, time_text, unit_text
+from xknxeditor.app.word_search import (
     Words,
     has_words,
     missing_words,
@@ -103,9 +103,11 @@ PLUGIN_PARAMETERS_ERROR = (
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.device import ComObject, Device
-    from editor_gui.plugins.project.service import BusInterfaceInfo, ProjectService
-    from editor_gui.plugins.project.service_mixins.group_links import GroupAddressUse
+    from xknxeditor.app.device import ComObject, Device
+    from xknxeditor.app.plugins.project.service import BusInterfaceInfo, ProjectService
+    from xknxeditor.app.plugins.project.service_mixins.group_links import (
+        GroupAddressUse,
+    )
     from xknxeditor.prod.parser_v2.activation import ActivationPlan, PlanStep
     from xknxeditor.prod.parser_v2.ui import UiParameter
     from xknxeditor.proj import CompactResult, ExportInputs
@@ -955,7 +957,7 @@ def _dotted_dpt(value: str | None) -> str | None:
     (``DPST-1-1``) or a value already dotted; the raw value if it cannot be parsed."""
     if not value:
         return value
-    from editor_gui.dpt import dpt_from_token
+    from xknxeditor.app.dpt import dpt_from_token
 
     try:
         return dpt_from_token(value).code or value
@@ -972,7 +974,7 @@ def _dpt_filter(value: str | None) -> tuple[int, int | None] | None:
     text = value.strip()
     if text.casefold() == "none":
         return (0, None)
-    from editor_gui.dpt import dpt_from_token
+    from xknxeditor.app.dpt import dpt_from_token
 
     parsed = dpt_from_token(text)
     if not parsed.major:
@@ -986,7 +988,7 @@ def _dpt_filter(value: str | None) -> tuple[int, int | None] | None:
 def _dpt_matches(datapoint_type: str | None, wanted: tuple[int, int | None]) -> bool:
     """Whether a group address's datapoint type (one token or several, space-separated)
     matches a ``_dpt_filter`` result."""
-    from editor_gui.dpt import dpt_from_token
+    from xknxeditor.app.dpt import dpt_from_token
 
     major, minor = wanted
     tokens = (datapoint_type or "").split()
@@ -1399,7 +1401,7 @@ def apply_parameter(
     # internally-active and read-only parameters.
     require_editable_param(device, parameter_ref_id)
     before = visible_state(device)
-    from editor_gui.native_pages import confirmed_native_changes
+    from xknxeditor.app.native_pages import confirmed_native_changes
 
     with confirmed_native_changes(confirm):
         changes = project.edit_params(device, [(parameter_ref_id, value)], mode="edit")
@@ -2055,7 +2057,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         address like "1.0.30") the certificate is for that device: one without a serial number
         takes the certificate's (refused when another device has that one), one with another is
         refused. One undo step. Needs a password-protected project."""
-        from editor_gui.device_info import serial_from_project, serial_to_project
+        from xknxeditor.app.device_info import serial_from_project, serial_to_project
         from xknxeditor.proj import ProjectPasswordRequired
         from xknxeditor.proj.core.fdsk import InvalidFdskError, parse_fdsk
 
@@ -3858,7 +3860,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         sending, only the address differs). In their a/b text a group address the object sends on
         is followed by the letter of the Transmit flag. With only_differences=true (default) the 'same' rows are
         omitted to keep the result small."""
-        from editor_gui.plugins.project.device_diff import (
+        from xknxeditor.app.plugins.project.device_diff import (
             diff_devices,
             snapshot_device,
         )
@@ -4654,7 +4656,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         when its number is set again.
         Returns {node_id, serial_number}. Undoable with project_undo; this records metadata without
         writing hardware. connection_program_device can use it with use_serial_number=true."""
-        from editor_gui.device_info import (
+        from xknxeditor.app.device_info import (
             parse_serial_text,
             serial_text,
             serial_to_project,
@@ -4821,7 +4823,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             ref = parameter_ref_id or resolve_parameter_id(device, parameter_id or "")
             if not all_channels:
                 return apply_parameter(project, device, ref, value, confirm=confirm)
-            from editor_gui.native_pages import confirmed_native_changes
+            from xknxeditor.app.native_pages import confirmed_native_changes
 
             def edit_primary(
                 current: Device, target: str, requested: str

@@ -23,7 +23,7 @@ def no_desktop_dialogs() -> Iterator[None]:
 @pytest.fixture(autouse=True)
 def no_tasks_of_other_tests() -> Iterator[None]:
     """A task a test never ends is not asked about at the exit in the next one."""
-    from editor_gui import running_tasks
+    from xknxeditor.app import running_tasks
 
     yield
     running_tasks._running.clear()  # pyright: ignore[reportPrivateUsage]

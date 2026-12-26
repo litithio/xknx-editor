@@ -3,10 +3,10 @@ from zipfile import ZipFile
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download import build_image
 from xknxeditor.vendor.mdt.visucontrol import (
     Configuration,
@@ -385,7 +385,7 @@ def test_symbol_write_guard_and_invalid_profile_never_connect(mdt_project):
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     device = mdt_project.devices[2]
     view = mdt_project.mdt_symbols(device.node_id)
@@ -440,8 +440,8 @@ def test_queued_symbol_transfer_rechecks_target(change):
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from editor_gui.plugins.project.operations_service import OperationsService
-    from editor_gui.plugins.project.program_queue import ProgramQueue
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue
 
     device = SimpleNamespace(
         node_id=1,
@@ -646,7 +646,7 @@ def test_library_failure_is_atomic_and_sync_guard_precedes_connection(
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     project = mdt_project
     device = project.devices[2]
@@ -713,8 +713,8 @@ def test_queued_full_library_rejects_changed_default_selection(mdt_project):
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from editor_gui.plugins.project.operations_service import OperationsService
-    from editor_gui.plugins.project.program_queue import ProgramQueue
+    from xknxeditor.app.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue
 
     project = mdt_project
     node = project.devices[2].node_id

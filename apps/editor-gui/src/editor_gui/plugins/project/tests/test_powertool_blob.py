@@ -2,9 +2,9 @@
 
 import pytest
 
-from editor_gui.plugin_params import collect_from_device, mapping_for_device
-from editor_gui.plugin_providers.powertool import PROVIDER, configuration
 from packages.vendor.tests.powertool_fixtures import open_archive
+from xknxeditor.app.plugin_params import collect_from_device, mapping_for_device
+from xknxeditor.app.plugin_providers.powertool import PROVIDER, configuration
 from xknxeditor.vendor.powertool import BLOB_NAME
 
 from .test_powertool import assert_current_blob, current, native_project
@@ -118,8 +118,8 @@ def test_mismatched_or_corrupt_original_cannot_be_converted(tmp_path, monkeypatc
 def test_gui_selects_stored_without_an_import_button_or_mutation(tmp_path, monkeypatch):
     from imgui_bundle import imgui
 
-    from editor_gui.plugins.project.messages import S as M
     from editor_gui.plugins.project.ui.native_plugin import NativePluginPanel
+    from xknxeditor.app.plugins.project.messages import S as M
 
     project, nid = native_project(tmp_path, monkeypatch)
     project.persist_device_blob(current(project, nid), "PT2EtsPlugin", original_blob())
@@ -154,8 +154,8 @@ async def test_original_blob_never_allows_unknown_device_to_reach_bus(
 ):
     from unittest.mock import AsyncMock
 
-    from editor_gui import programming
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app import programming
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     project, nid = native_project(tmp_path, monkeypatch)
     device = current(project, nid)
@@ -213,7 +213,7 @@ def host_blob(device="DI-12"):
 
 
 def test_host_rtc_view_groups_settings_and_collapses_internal_values():
-    from editor_gui.plugin_blob_readers.powertool import read_original
+    from xknxeditor.app.plugin_blob_readers.powertool import read_original
 
     sections = read_original(host_blob())
     rtc = next(s for s in sections if s.section == "2: Room Temperature Control")
@@ -527,7 +527,7 @@ def test_gui_reports_readable_profile_without_generic_unsupported_banner(
 def test_device_parameters_have_a_distinct_section_identity(monkeypatch):
     from dataclasses import replace
 
-    from editor_gui.plugin_blob_readers import powertool
+    from xknxeditor.app.plugin_blob_readers import powertool
     from xknxeditor.vendor.powertool.project_blob import read_project_blob
 
     data = host_blob()

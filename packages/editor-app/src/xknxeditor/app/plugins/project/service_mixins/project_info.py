@@ -4,15 +4,15 @@ from collections.abc import (
 )
 from typing import TYPE_CHECKING, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     revision_cached,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.views import (
     BuildingsView,
     ProjectInfo,
     ProjectTrace,
@@ -24,8 +24,8 @@ from xknxeditor.proj.core.export_inputs import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.manufacturer_help import HelpFile
-    from editor_gui.plugins.project.project_diff import (
+    from xknxeditor.app.manufacturer_help import HelpFile
+    from xknxeditor.app.plugins.project.project_diff import (
         DetailRow,
         DeviceSnap,
         DiffProgress,
@@ -143,12 +143,12 @@ class ProjectInfoMixin(Declared):
         It reads nothing of the open project's session, so it runs on any thread: ``resolve_app``
         finds an application (default: here, on this thread), ``progress`` learns how many
         devices are compared, and it stops with ``DiffCanceled`` once ``canceled()``."""
-        from editor_gui.plugins.project.project_diff import (
+        from xknxeditor.app.plugins.project.project_diff import (
             DiffCanceled,
             diff_projects,
             renumbered_addresses,
         )
-        from editor_gui.plugins.project.project_snapshot import read_project
+        from xknxeditor.app.plugins.project.project_snapshot import read_project
 
         resolve = resolve_app or self._resolve_app
         base = read_project(mine, mine_pid, "current")
@@ -196,7 +196,7 @@ class ProjectInfoMixin(Declared):
         """The project log (ProjectInformation/ProjectTraces), in document order.
 
         Comments are stored verbatim (they are encrypted on disk); ``comment_plain`` is filled with
-        the decrypted text when a trace key has been installed (see :mod:`editor_gui.trace_key`).
+        the decrypted text when a trace key has been installed (see :mod:`xknxeditor.app.trace_key`).
         Read once while the project is open and per installed key, not again after an edit: only an
         import writes the log, and a project ETS programmed for years has many thousands of entries.
         """
@@ -247,7 +247,7 @@ class ProjectInfoMixin(Declared):
         self, device: Device, filenames: Mapping[str, str], language: str
     ) -> "HelpFile":
         """Cache help from this device's imported product, with language fallback."""
-        from editor_gui.manufacturer_help import extract_help
+        from xknxeditor.app.manufacturer_help import extract_help
 
         info = self.get_device_info(device.node_id)
         program = info.hardware2program_ref_id if info is not None else None

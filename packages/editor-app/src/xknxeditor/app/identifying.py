@@ -24,8 +24,8 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
 # How long closing (the project or the connection) waits for the gateways altogether. A gateway that is there answers in well
 # under a second, also with KNX Data Secure or behind couplers. One that is not would take four

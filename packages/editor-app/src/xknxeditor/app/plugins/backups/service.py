@@ -22,11 +22,11 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from editor_gui import __version__, exit_notes, running_tasks
-from editor_gui.plugins.backups import settings as settings_store
-from editor_gui.plugins.backups.messages import S
-from editor_gui.plugins.backups.settings import BackupSettings
-from editor_gui.plugins.backups.store import (
+from xknxeditor.app import __version__, exit_notes, running_tasks
+from xknxeditor.app.plugins.backups import settings as settings_store
+from xknxeditor.app.plugins.backups.messages import S
+from xknxeditor.app.plugins.backups.settings import BackupSettings
+from xknxeditor.app.plugins.backups.store import (
     KIND_CLOSE,
     KIND_INTERVAL,
     KIND_MANUAL,
@@ -53,8 +53,8 @@ from editor_gui.plugins.backups.store import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 # How often (seconds) the interval backup looks whether one is due.
 _INTERVAL_CHECK = 60.0

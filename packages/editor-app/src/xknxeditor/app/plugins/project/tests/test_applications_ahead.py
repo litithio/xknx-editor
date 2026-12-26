@@ -14,16 +14,19 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project import applications_ahead
-from editor_gui.plugins.project.applications_ahead import (
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project import applications_ahead
+from xknxeditor.app.plugins.project.applications_ahead import (
     ApplicationsAhead,
     applications_by_use,
 )
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.tests.test_device_snapshots import _project, _service
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+    _project,
+    _service,
+)
 from xknxeditor.prod import application as residency
 
 

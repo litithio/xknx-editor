@@ -3,7 +3,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from editor_gui.device import Device, _collect_ui_com_objects
+from xknxeditor.app.device import Device, _collect_ui_com_objects
 from xknxeditor.prod import load
 
 _APP_ID = "M-0008_A-7072-21-5CC3-O000A"

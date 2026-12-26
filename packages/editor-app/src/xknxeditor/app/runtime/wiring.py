@@ -4,23 +4,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.plugins.base import Logger, PluginAPI
-from editor_gui.plugins.home_assistant.messages import S as ha_strings
-from editor_gui.plugins.home_assistant.service import HomeAssistantService
-from editor_gui.plugins.home_assistant.telegrams import link_info, telegram_frame
-from editor_gui.plugins.monitor import frames
-from editor_gui.plugins.monitor.persistence import ProjectLog
-from editor_gui.plugins.monitor.service import MonitorKind, MonitorService
-from editor_gui.settings import load_settings, save_settings
+from xknxeditor.app.integrations.home_assistant.messages import S as ha_strings
+from xknxeditor.app.integrations.home_assistant.service import HomeAssistantService
+from xknxeditor.app.integrations.home_assistant.telegrams import (
+    link_info,
+    telegram_frame,
+)
+from xknxeditor.app.plugins.base import Logger, PluginAPI
+from xknxeditor.app.plugins.monitor import frames
+from xknxeditor.app.plugins.monitor.persistence import ProjectLog
+from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
+from xknxeditor.app.settings import load_settings, save_settings
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from editor_gui.plugins.connection.service import ConnectionService
-    from editor_gui.plugins.health.service import HealthService
-    from editor_gui.plugins.keyring.service import KeyringService
-    from editor_gui.plugins.project.service import ProjectService
-    from editor_gui.web.host_link import HostLink
+    from xknxeditor.app.integrations.home_assistant.host_link import HostLink
+    from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.health.service import HealthService
+    from xknxeditor.app.plugins.keyring.service import KeyringService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 def use_project_lookups(

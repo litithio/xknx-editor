@@ -8,17 +8,16 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from fastmcp import Client
-
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
     _as_coupler,
     _two_lines,
     _with_filter_table,
 )
 from editor_gui.plugins.project.tests.test_tunnel_group_addresses import with_tunnels
+from fastmcp import Client
 
-from .test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

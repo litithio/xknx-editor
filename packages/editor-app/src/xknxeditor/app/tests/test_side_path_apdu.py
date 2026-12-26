@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from editor_gui import programming_dali, programming_mdt
+from xknxeditor.app import programming_dali, programming_mdt
 
 
 def _patch_session(

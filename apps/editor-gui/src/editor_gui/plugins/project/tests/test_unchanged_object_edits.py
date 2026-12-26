@@ -7,8 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.catalog.tests.test_delete_product import _project_with_device
-from editor_gui.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
 
 
 def _opened(tmp_path: Path) -> ProjectService:

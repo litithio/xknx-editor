@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.prod.parser_v2.text_encoding import PROJECT_CODE_PAGES
 
 __all__ = ["PROJECT_CODE_PAGES", "code_page_text"]

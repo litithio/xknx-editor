@@ -18,7 +18,7 @@ from typing import IO, Any
 
 import platformdirs
 
-from editor_gui.settings import SettingsProblem, report_problem
+from xknxeditor.app.settings import SettingsProblem, report_problem
 
 _APP_NAME = "xknx-editor"
 # Session log files kept, the current one included.

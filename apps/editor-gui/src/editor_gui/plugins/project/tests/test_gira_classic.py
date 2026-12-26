@@ -2,8 +2,10 @@
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.gira_gateway import (
+from editor_gui.plugins.project.tests.test_gira_gateway import project as project
+from editor_gui.plugins.project.tests.test_gira_gateway import synthetic_application
+from xknxeditor.app.device import Device
+from xknxeditor.app.gira_gateway import (
     configuration,
     edit_configuration,
     export_report,
@@ -13,8 +15,6 @@ from editor_gui.gira_gateway import (
     tree_action,
     tree_actions,
 )
-from editor_gui.plugins.project.tests.test_gira_gateway import project as project
-from editor_gui.plugins.project.tests.test_gira_gateway import synthetic_application
 from xknxeditor.dali.gira_xml import parse
 from xknxeditor.dali.profiles import GIRA_CLASSIC
 from xknxeditor.namespaces.intermediate import Access
@@ -108,7 +108,7 @@ def test_classic_transactions_xml_links_report_and_undo(project):
     report = export_report(project, restored)
     assert "Window" in report and "Evening" in report and "Reading" in report
     assert "Color Temperature" not in report and "2700 K" not in report
-    from editor_gui.plugins.project.messages import S as M
+    from xknxeditor.app.plugins.project.messages import S as M
 
     for overview in (False, True):
         report = export_report(project, restored, overview=overview)
@@ -191,7 +191,7 @@ def test_classic_pages_expose_hidden_group16_fields_without_duplicates():
 
     walk(device.get_ui())
     # Page construction is also checked with the hidden fields in their own groups.
-    from editor_gui.gira_gateway import _ParameterPages
+    from xknxeditor.app.gira_gateway import _ParameterPages
 
     builder = DynamicTreeBuilder(app.program)
     pages = _ParameterPages(builder)
@@ -254,8 +254,8 @@ async def test_app_routes_bus_profile_and_rejects_unsupported_operations(project
 
 @pytest.mark.asyncio
 async def test_discovery_reports_shared_counts_and_discards_old_project(project):
-    from editor_gui.gira_gateway import discovery_callback, discovery_counts
     from packages.dali.tests.test_gira_classic import ClassicConnection
+    from xknxeditor.app.gira_gateway import discovery_callback, discovery_counts
     from xknxeditor.dali.gira_gateway import GiraGateway
     from xknxeditor.download import DeviceProgrammer
 
@@ -276,9 +276,9 @@ async def test_discovery_reports_shared_counts_and_discards_old_project(project)
 def test_classic_panel_renders_only_supported_controls(project, monkeypatch):
     from imgui_bundle import imgui
 
-    from editor_gui.plugins.project.messages import S as M
     from editor_gui.plugins.project.strings import S
     from editor_gui.plugins.project.ui import gira_gateway as ui
+    from xknxeditor.app.plugins.project.messages import S as M
 
     device = add_classic(project)
     panel = ui.GiraGatewayPanel(lambda *_: None, project)

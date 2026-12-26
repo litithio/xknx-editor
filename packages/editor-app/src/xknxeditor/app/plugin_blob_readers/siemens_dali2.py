@@ -5,16 +5,16 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.plugins.project.messages import S
-from editor_gui.title_case import title_case
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.title_case import title_case
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_params import PluginSectionView
+    from xknxeditor.app.plugin_params import PluginSectionView
 
 
 def read(data: bytes, name: str = "") -> list[PluginSectionView]:
     """Return read-only cached gear and sensor metadata from its named JSON blob."""
-    from editor_gui.plugin_params import PluginParameter, PluginSectionView
+    from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
 
     if name != "Dali2DcaBinaryData":
         return []

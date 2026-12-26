@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugin_providers import PluginConfirmation, provider_for
-from editor_gui.plugin_providers.gira_lkext import PROVIDER
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     make_tool,
     require_project,
     write_file,
 )
-from editor_gui.plugins.mcp.tools.project import require_device
-from editor_gui.plugins.project.messages import S
+from editor_mcp.tools.project import require_device
+from xknxeditor.app.plugin_providers import PluginConfirmation, provider_for
+from xknxeditor.app.plugin_providers.gira_lkext import PROVIDER
+from xknxeditor.app.plugins.project.messages import S
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
 
 
 def confirmation_message(question: PluginConfirmation) -> str:

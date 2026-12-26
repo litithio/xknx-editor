@@ -10,11 +10,16 @@ from dataclasses import fields, is_dataclass, replace
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.device import ComObject, ComObjectFlags
-from editor_gui.device_channels import ComObjectModule
-from editor_gui.dpt import lookup_or_make_dpt
-from editor_gui.languages import product_language
-from editor_gui.plugin_params import PluginParameter, PluginSectionView
+from xknxeditor.app.device import ComObject, ComObjectFlags
+from xknxeditor.app.device_channels import ComObjectModule
+from xknxeditor.app.dpt import lookup_or_make_dpt
+from xknxeditor.app.languages import product_language
+from xknxeditor.app.plugin_params import PluginParameter, PluginSectionView
+from xknxeditor.app.plugin_providers import (
+    NativeConfiguration,
+    NativeObject,
+    PluginCapabilities,
+)
 from xknxeditor.prod.errors import ArchiveError
 from xknxeditor.prod.parser_v2.application_indexer import ApplicationIndexer
 from xknxeditor.vendor.siemens_generic import (
@@ -44,10 +49,8 @@ from xknxeditor.vendor.siemens_generic.recover import (
 )
 from xknxeditor.vendor.siemens_generic.view import same_application
 
-from . import NativeConfiguration, NativeObject, PluginCapabilities
-
 if TYPE_CHECKING:
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.download.image import GroupCommunication
     from xknxeditor.download.prepared import PreparedDownload
 

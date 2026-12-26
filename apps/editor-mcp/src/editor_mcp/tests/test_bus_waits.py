@@ -16,17 +16,16 @@ from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tools.connection import (
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_operations import _devices
+from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tools.connection import (
     await_operation,
     finished,
     not_started,
     wait_for_operation,
 )
-
-from .test_operations import _devices
-from .test_server import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.connection.service import ConnectionService
 
 
 class _Service:
@@ -202,7 +201,7 @@ def test_a_progress_wait_ticks_until_the_operation_ends(
 ) -> None:
     """With a tick callback the wait wakes every poll interval (to push progress) instead of
     blocking on one long ``result`` call, and still returns the result once it arrives."""
-    from editor_gui.plugins.mcp.tools import connection
+    from editor_mcp.tools import connection
 
     monkeypatch.setattr(connection, "_PROGRESS_POLL", 0.01)
     future: Future[Any] = Future()
@@ -219,9 +218,9 @@ def test_a_progress_wait_ticks_until_the_operation_ends(
 
 
 def test_a_progress_wait_still_times_out(monkeypatch: pytest.MonkeyPatch) -> None:
-    from editor_gui.plugins.mcp.tools.connection import _await_result
+    from editor_mcp.tools.connection import _await_result
 
-    monkeypatch.setattr("editor_gui.plugins.mcp.tools.connection._PROGRESS_POLL", 0.01)
+    monkeypatch.setattr("editor_mcp.tools.connection._PROGRESS_POLL", 0.01)
     future: Future[Any] = Future()
     with pytest.raises(TimeoutError):
         _await_result(future, 0.05, lambda: None)
@@ -231,7 +230,7 @@ def test_a_progress_wait_returns_a_future_that_finished_just_past_the_deadline()
     None
 ):
     """A result set during a (possibly slow) tick must be returned, not reported as a timeout."""
-    from editor_gui.plugins.mcp.tools.connection import _await_result
+    from editor_mcp.tools.connection import _await_result
 
     future: Future[Any] = Future()
     future.set_result("done")
@@ -243,7 +242,7 @@ def test_a_progress_wait_surfaces_a_future_that_raised_timeout_without_spinning(
 ) -> None:
     """A future that itself completed with a TimeoutError must surface at once, not spin the poll
     loop (which cannot tell that exception from a per-poll timeout) until the deadline."""
-    from editor_gui.plugins.mcp.tools import connection
+    from editor_mcp.tools import connection
 
     monkeypatch.setattr(connection, "_PROGRESS_POLL", 0.01)
     future: Future[Any] = Future()
@@ -264,7 +263,7 @@ def test_the_download_progress_reporter_forwards_the_running_progress(
 ) -> None:
     """The reporter reads the running download's ``(done, total)`` for its own address and forwards
     it; it is None without a client context or an address, and sends nothing while nothing runs."""
-    from editor_gui.plugins.mcp.tools import connection
+    from editor_mcp.tools import connection
 
     sent: list[tuple[float, float | None, str | None]] = []
     monkeypatch.setattr(
@@ -298,14 +297,14 @@ def test_a_queued_operation_does_not_report_another_operations_progress(
 ) -> None:
     """``busy_progress_for`` ties the ownership check to the read, so a wait for device B reports
     nothing while device A holds the bus, and only B's own progress once B runs."""
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     sent: list[tuple[float, float | None, str | None]] = []
     monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.connection.send_progress",
+        "editor_mcp.tools.connection.send_progress",
         lambda ctx, p, t, m: sent.append((p, t, m)),
     )
-    from editor_gui.plugins.mcp.tools import connection
+    from editor_mcp.tools import connection
 
     service = ConnectionService()
     assert service.begin_operation("program", "1.1.1")
@@ -324,7 +323,7 @@ def test_a_queued_operation_does_not_report_another_operations_progress(
 
 
 def test_send_progress_without_a_context_is_a_noop() -> None:
-    from editor_gui.plugins.mcp.context import send_progress
+    from editor_mcp.context import send_progress
 
     assert send_progress(None, 1.0, 2.0, "x") is None
 
@@ -332,15 +331,14 @@ def test_send_progress_without_a_context_is_a_noop() -> None:
 def test_timeout_after_a_successful_download_does_not_claim_cancellation(
     tmp_path: Path,
 ) -> None:
-    from editor_gui.plugins.mcp.tools.connection import wait_for_operation
-    from editor_gui.plugins.project.program_queue import (
+    from editor_mcp.tests.test_server import _hold_project_lock
+    from editor_mcp.tools.connection import wait_for_operation
+    from xknxeditor.app.plugins.project.program_queue import (
         OperationState,
         ProgramQueue,
         QueueItem,
     )
     from xknxeditor.download.scope import DownloadScope
-
-    from .test_server import _hold_project_lock
 
     ctx = _build_ctx(tmp_path)
     bus: Future[bytes] = Future()
@@ -369,8 +367,8 @@ def test_timeout_after_a_successful_download_does_not_claim_cancellation(
 def test_queued_timeout_rechecks_completion_before_canceling(
     tmp_path: Path, completed: bool
 ) -> None:
-    from editor_gui.plugins.mcp.tools.connection import wait_for_operation
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
+    from editor_mcp.tools.connection import wait_for_operation
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
     from xknxeditor.download.scope import DownloadScope
 
     ctx = _build_ctx(tmp_path)
@@ -416,7 +414,7 @@ def test_queued_timeout_rechecks_completion_before_canceling(
 def test_a_timeout_names_the_question_nobody_answered(
     tmp_path: Path, asked: str | None, reason: str | None, unwind: float
 ) -> None:
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
     from xknxeditor.download.scope import DownloadScope
 
     ctx = _build_ctx(tmp_path)
@@ -453,9 +451,9 @@ def test_a_reset_that_was_sent_is_not_told_as_canceled(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sent: bool | None
 ) -> None:
     """The timeout ends the wait for the device's answer, but not a reset that is on its way."""
-    from editor_gui.plugins.mcp.tools import connection as connection_tools
-    from editor_gui.plugins.mcp.tools.connection import run_queued_action
-    from editor_gui.plugins.project.program_queue import (
+    from editor_mcp.tools import connection as connection_tools
+    from editor_mcp.tools.connection import run_queued_action
+    from xknxeditor.app.plugins.project.program_queue import (
         BusAction,
         ProgramQueue,
         QueueItem,
@@ -498,7 +496,7 @@ def test_a_reset_that_was_sent_is_not_told_as_canceled(
 
 
 def test_a_canceled_operation_that_ended_all_the_same_tells_its_result() -> None:
-    from editor_gui.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.connection.service import ConnectionService
 
     future: Future[Any] = Future()
 
@@ -516,7 +514,7 @@ async def test_an_unload_running_too_long_tells_that_its_reset_was_sent(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, scope: str, queued: bool
 ) -> None:
     """Canceled after the reset was sent, it ends as not confirmed a moment later."""
-    from editor_gui.plugins.project.program_queue import OperationState, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
     from xknxeditor.download.download import DownloadResult
 
     ctx = _build_ctx(tmp_path)
@@ -573,9 +571,9 @@ async def test_an_overwrite_running_too_long_tells_of_the_programming_mode(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, queued: bool
 ) -> None:
     """Canceled, it could not switch the device off again."""
-    from editor_gui.plugins.project.download_error_text import download_error_text
-    from editor_gui.plugins.project.messages import S
-    from editor_gui.plugins.project.program_queue import ProgramQueue, QueueItem
+    from xknxeditor.app.plugins.project.download_error_text import download_error_text
+    from xknxeditor.app.plugins.project.messages import S
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue, QueueItem
     from xknxeditor.download.errors import ProgrammingModeLeftOn
 
     ctx = _build_ctx(tmp_path)
@@ -626,7 +624,7 @@ async def test_an_overwrite_running_too_long_tells_of_the_programming_mode(
 
 def test_an_unload_that_could_not_be_recorded_is_not_called_canceled() -> None:
     """Another project was opened meanwhile: its reset was sent all the same."""
-    from editor_gui.plugins.project.program_queue import OperationState, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
 
     item = QueueItem(1, "1.1.5", "D", None, ended=Future())
 

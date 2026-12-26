@@ -1,16 +1,15 @@
 """The SMARTtouch (RCP) through MCP: read-only view, capabilities and the import of the
 stored configuration, on a made-up panel."""
 
-from fastmcp import Client
-
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import (
     current,
     links,
     rcp_project,
 )
+from fastmcp import Client
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 
 
 async def test_panel_capabilities_and_import(tmp_path, monkeypatch):
@@ -92,8 +91,9 @@ async def test_panel_of_another_device_is_refused(tmp_path, monkeypatch):
 async def test_capabilities_name_the_product_data_download(tmp_path, monkeypatch):
     from types import SimpleNamespace
 
-    from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
     from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
+
+    from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
 
     ctx = _build_ctx(tmp_path)
     _, nid = fresh_project(tmp_path, monkeypatch, ctx.api.project)

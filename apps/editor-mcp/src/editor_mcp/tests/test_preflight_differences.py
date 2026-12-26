@@ -5,20 +5,20 @@ from __future__ import annotations
 
 from typing import Any
 
-from editor_gui.plugins.mcp.tests.test_evaluate_result import (
+from editor_mcp.tests.test_evaluate_result import (
     evaluate as evaluate,
 )
-from editor_gui.plugins.mcp.tools.connection import preflight_differences
-from editor_gui.plugins.project.preflight_names import (
+from editor_mcp.tools.connection import preflight_differences
+from xknxeditor.app.plugins.project.preflight_names import (
     Differences,
     TestedProject,
     UnassignedBytes,
     explain,
     project_under_test,
 )
-from editor_gui.plugins.project.program_queue import TestView
-from editor_gui.plugins.project.tests import _tested_device as t
-from editor_gui.programming import parameter_driven_bits, runtime_managed_addresses
+from xknxeditor.app.plugins.project.program_queue import TestView
+from xknxeditor.app.plugins.project.tests import _tested_device as t
+from xknxeditor.app.programming import parameter_driven_bits, runtime_managed_addresses
 from xknxeditor.download.preflight import PreflightReport, PropertyDiff, SegmentDiff
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 

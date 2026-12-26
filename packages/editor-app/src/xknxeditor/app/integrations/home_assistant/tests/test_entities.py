@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from editor_gui.plugins.home_assistant.entities import (
+from xknxeditor.app.integrations.home_assistant.entities import (
     SOURCE_EDITOR,
     SOURCE_HOME_ASSISTANT,
     addresses_differ,

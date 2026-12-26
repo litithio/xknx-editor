@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from editor_gui.languages import TRANSLATED
+
+from xknxeditor.app.languages import TRANSLATED
 
 _ROOT = Path(__file__).resolve().parents[1] / "src" / "editor_gui"
 _LANGUAGES = TRANSLATED

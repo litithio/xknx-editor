@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui import __version__, build_info
+from xknxeditor.app import __version__, build_info
 
 
 def test_a_stored_commit_wins(tmp_path: Path) -> None:

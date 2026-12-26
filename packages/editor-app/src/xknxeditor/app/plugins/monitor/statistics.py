@@ -10,9 +10,9 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.monitor.formatting import ProjectIndex
-from editor_gui.plugins.monitor.frames import individual_address_text
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor.formatting import ProjectIndex
+from xknxeditor.app.plugins.monitor.frames import individual_address_text
+from xknxeditor.app.plugins.monitor.records import (
     TICKS_PER_SECOND,
     GroupSample,
     RawSample,
@@ -20,7 +20,7 @@ from editor_gui.plugins.monitor.records import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.monitor.records import MonitorRecord
+    from xknxeditor.app.plugins.monitor.records import MonitorRecord
 
 
 @dataclass(frozen=True, slots=True)

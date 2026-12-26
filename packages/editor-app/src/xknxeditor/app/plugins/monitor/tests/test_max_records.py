@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.monitor.records import DEFAULT_MAX_RECORDS
-from editor_gui.plugins.monitor.service import MonitorKind, MonitorService
-from editor_gui.runtime import RuntimeHooks, build_runtime, wiring
+from xknxeditor.app.plugins.monitor.records import DEFAULT_MAX_RECORDS
+from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
+from xknxeditor.app.runtime import RuntimeHooks, build_runtime, wiring
 from xknxeditor.prod import MasterData
 
 

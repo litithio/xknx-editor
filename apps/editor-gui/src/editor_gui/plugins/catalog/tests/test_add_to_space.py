@@ -11,10 +11,10 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.catalog.messages import S as M
 from editor_gui.plugins.catalog.plugin import CatalogPlugin
 from editor_gui.plugins.catalog.strings import S
-from editor_gui.plugins.project.medium_text import medium_error_text
+from xknxeditor.app.plugins.catalog.messages import S as M
+from xknxeditor.app.plugins.project.medium_text import medium_error_text
 from xknxeditor.catalog import ProductSummary
 from xknxeditor.prod.errors import ParseError
 from xknxeditor.proj.core.medium import MediumError
@@ -469,8 +469,8 @@ def test_the_catalog_names_a_product_in_the_product_language(
 ) -> None:
     import threading
 
-    from editor_gui import languages
-    from editor_gui.plugins.catalog.service import CatalogService
+    from xknxeditor.app import languages
+    from xknxeditor.app.plugins.catalog.service import CatalogService
 
     catalog = CatalogService(tmp_path / "c.xknxcatalog")
     asked: list[tuple[str, str, str]] = []

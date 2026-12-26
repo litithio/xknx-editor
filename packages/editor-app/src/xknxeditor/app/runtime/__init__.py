@@ -5,35 +5,35 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
 
-from editor_gui.cache import product_cache_dir
-from editor_gui.concurrency import MainThreadExecutor
-from editor_gui.master_data import MasterDataInfo, MasterDataLoader, load_master
-from editor_gui.plugins.backups.service import BackupService
-from editor_gui.plugins.base import API_VERSION, Logger, PluginAPI
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.connection.session import ConnectionSession
-from editor_gui.plugins.health.service import HealthService
-from editor_gui.plugins.home_assistant.service import HomeAssistantService
-from editor_gui.plugins.keyring.service import KeyringService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.monitor.persistence import ProjectLog
-from editor_gui.plugins.monitor.service import MonitorService
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.recover.service import RecoverService
-from editor_gui.runtime.wiring import (
+from xknxeditor.app.cache import product_cache_dir
+from xknxeditor.app.concurrency import MainThreadExecutor
+from xknxeditor.app.integrations.home_assistant.service import HomeAssistantService
+from xknxeditor.app.master_data import MasterDataInfo, MasterDataLoader, load_master
+from xknxeditor.app.plugins.backups.service import BackupService
+from xknxeditor.app.plugins.base import API_VERSION, Logger, PluginAPI
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.connection.session import ConnectionSession
+from xknxeditor.app.plugins.health.service import HealthService
+from xknxeditor.app.plugins.keyring.service import KeyringService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.monitor.persistence import ProjectLog
+from xknxeditor.app.plugins.monitor.service import MonitorService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.recover.service import RecoverService
+from xknxeditor.app.runtime.wiring import (
     build_home_assistant,
     build_monitor,
     use_health_senders,
     use_project_lookups,
 )
-from editor_gui.settings import config_dir
+from xknxeditor.app.settings import config_dir
 from xknxeditor.prod import MasterData
 from xknxeditor.proj import ProjectWriteError
 
 if TYPE_CHECKING:
-    from editor_gui.web.host_link import HostLink
+    from xknxeditor.app.integrations.home_assistant.host_link import HostLink
 
 
 @dataclass(frozen=True)
@@ -256,7 +256,7 @@ def build_runtime(
     else:
         hooks.wake()
 
-    from editor_gui.programming_abb_ibus import restore_descriptions
+    from xknxeditor.app.programming_abb_ibus import restore_descriptions
 
     restore_descriptions(config_dir())
     return runtime

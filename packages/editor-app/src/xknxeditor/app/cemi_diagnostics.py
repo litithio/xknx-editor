@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from xknx.cemi.const import CEMIMessageCode
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from editor_gui.plugins.connection.xknx_server.compat import CEMIHandlerWithHooks
+from xknxeditor.app.plugins.connection.xknx_server.compat import CEMIHandlerWithHooks
 
 if TYPE_CHECKING:
     from xknx import XKNX
@@ -114,8 +114,10 @@ class DiagnosticCEMIHandler(CEMIHandlerWithHooks):
         # Block Bus Writes judges the plain telegram, before Data Secure encrypts it; the
         # interface lets its frame through then. Imported here: the connection package
         # imports this module.
-        from editor_gui.plugins.connection.lost_connection import tells_lost_connection
-        from editor_gui.plugins.connection.write_guard import (
+        from xknxeditor.app.plugins.connection.lost_connection import (
+            tells_lost_connection,
+        )
+        from xknxeditor.app.plugins.connection.write_guard import (
             check_telegram,
             checked_telegram,
         )

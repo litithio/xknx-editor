@@ -7,10 +7,9 @@ from zipfile import ZipFile
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugin_providers.siemens_generic import PROVIDER, blob
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx, _build_project_plugin, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _build_project_plugin, _data
+from xknxeditor.app.plugin_providers.siemens_generic import PROVIDER, blob
 
 ROOT = next(p for p in Path(__file__).parents if (p / "packages/vendor").is_dir())
 ARCHIVE = ROOT / ".references/siemens-generic/~siemens2.knxproj"
@@ -92,7 +91,7 @@ async def test_formatted_values_share_gui_mcp_and_raw_import_contracts(tmp_path)
                 project.export_plugin_config(project.find_device_by_node_id(node))
                 == exported
             )
-            from editor_gui.plugin_providers.siemens_generic import sources
+            from xknxeditor.app.plugin_providers.siemens_generic import sources
             from xknxeditor.vendor.siemens_generic.presentation import value_format
 
             percentage = next(
@@ -244,9 +243,9 @@ async def test_direct_device_memory_comparison_preserves_blob_and_project(
 ):
     from concurrent.futures import Future
 
-    from editor_gui.memory_read import MemoryReadResult
-    from editor_gui.plugin_providers.siemens_generic import sources
-    from editor_gui.plugins.project.program_queue import ProgramQueue
+    from xknxeditor.app.memory_read import MemoryReadResult
+    from xknxeditor.app.plugin_providers.siemens_generic import sources
+    from xknxeditor.app.plugins.project.program_queue import ProgramQueue
     from xknxeditor.vendor.siemens_generic import MemoryCheck, parse_settings
     from xknxeditor.vendor.siemens_generic.image import compile_image
 
@@ -322,7 +321,7 @@ async def test_direct_device_memory_comparison_preserves_blob_and_project(
 def test_comparison_cache_tracks_revision_language_and_device_identity(
     tmp_path, monkeypatch
 ):
-    from editor_gui.plugins.project import generic_plugin_views as module
+    from xknxeditor.app.plugins.project import generic_plugin_views as module
 
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project
@@ -393,7 +392,7 @@ def test_comparison_cache_tracks_revision_language_and_device_identity(
 
 
 def test_unrecognised_comparison_is_cached(tmp_path, monkeypatch):
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
 
     ctx = _build_ctx(tmp_path)
     views = ctx.api.generic_views

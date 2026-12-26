@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from xml.etree import ElementTree as ET
 
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.plugins.project.messages import S
 
 ROOTS = {
     "groups": "GRP_TEXT",
@@ -30,7 +30,7 @@ def entries(root: ET.Element, section: str) -> dict[int, ET.Element]:
 
 def export_descriptions(data: bytes, section: str, format: str = "xml") -> bytes:
     """Export one controller category; XML numbers are one-based."""
-    from .e64pro import document
+    from xknxeditor.app.plugin_blob_readers.dali_backup.e64pro import document
 
     items = entries(document(data), section)
     if format == "xml":

@@ -6,8 +6,8 @@ import sys
 
 import pytest
 
-from editor_gui import regional
-from editor_gui.local_time import date_time_text
+from xknxeditor.app import regional
+from xknxeditor.app.local_time import date_time_text
 from xknxeditor.prod.script.compat import runtime
 
 

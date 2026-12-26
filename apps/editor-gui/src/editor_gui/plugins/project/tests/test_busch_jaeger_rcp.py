@@ -11,14 +11,6 @@ from typing import Any
 
 import pytest
 
-from editor_gui.device import Device
-from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
-from editor_gui.plugin_providers import provider_for
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.plugin_export import binary_data_for_export
-from editor_gui.plugins.project.service import ProjectService
 from packages.vendor.tests.rcp_fixtures import (
     DIM_VALUE,
     NIGHT,
@@ -27,6 +19,14 @@ from packages.vendor.tests.rcp_fixtures import (
     panel_blob,
     system_b_download,
 )
+from xknxeditor.app.device import Device
+from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+from xknxeditor.app.plugin_providers import provider_for
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_application_xml
 from xknxeditor.proj import export_knxproj, import_knxproj
 

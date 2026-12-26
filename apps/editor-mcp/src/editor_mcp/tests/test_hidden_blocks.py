@@ -9,8 +9,7 @@ from typing import Any
 import pytest
 from fastmcp.exceptions import ToolError
 
-from editor_gui.device import collect_ui_parameters
-from editor_gui.plugins.mcp.tools.project import (
+from editor_mcp.tools.project import (
     _count_leaves,
     _find_subtree,
     _outline_node,
@@ -18,6 +17,7 @@ from editor_gui.plugins.mcp.tools.project import (
     _ui_node,
     require_editable_param,
 )
+from xknxeditor.app.device import collect_ui_parameters
 from xknxeditor.prod.parser_v2.ui import (
     CheckBoxWidget,
     UiParameter,

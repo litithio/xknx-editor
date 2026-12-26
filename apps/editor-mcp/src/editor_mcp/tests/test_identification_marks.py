@@ -12,11 +12,14 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.identifying import Identifies
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_gira_dali import _attach_fake_gira_device, _build_ctx, _FakeGiraProgrammer
-from .test_siemens_dali2_commissioning import setup
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_gira_dali import (
+    _attach_fake_gira_device,
+    _build_ctx,
+    _FakeGiraProgrammer,
+)
+from editor_mcp.tests.test_siemens_dali2_commissioning import setup
+from xknxeditor.app.identifying import Identifies
 
 
 async def _marks(ctx: Any, tool: str, **arguments: Any) -> Identifies | None:

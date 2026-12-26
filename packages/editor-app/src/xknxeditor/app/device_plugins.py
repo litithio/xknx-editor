@@ -11,11 +11,11 @@ from dataclasses import dataclass
 from enum import Enum, auto
 from typing import TYPE_CHECKING
 
-from editor_gui.native_pages import native_pages
+from xknxeditor.app.native_pages import native_pages
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugin_providers import PluginCapabilities
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugin_providers import PluginCapabilities
 
 
 # An application program id without its hash: manufacturer, number and version.
@@ -190,7 +190,7 @@ def download_needs_plugin_confirmation(
 ) -> bool:
     """Whether a standard download must be confirmed; ``plugin_confirmation`` says why."""
     if read_capabilities is None:
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import provider_for
 
         provider = provider_for(device)
         capabilities = provider.capabilities(device) if provider is not None else None

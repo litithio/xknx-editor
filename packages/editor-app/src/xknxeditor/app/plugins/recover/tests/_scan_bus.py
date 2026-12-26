@@ -20,8 +20,8 @@ from xknx.exceptions import CommunicationError
 from xknx.management import management
 from xknx.telegram import IndividualAddress, apci, tpci
 
-from editor_gui.plugins.recover import service as recover_service
-from editor_gui.plugins.recover.service import RecoverService
+from xknxeditor.app.plugins.recover import service as recover_service
+from xknxeditor.app.plugins.recover.service import RecoverService
 from xknxeditor.download import management_transport, response_matching
 
 # What is at an address: a device, one that takes the connection and then says nothing, one that

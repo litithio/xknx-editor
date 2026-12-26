@@ -6,18 +6,17 @@ from concurrent.futures import Future
 from types import SimpleNamespace
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
-
-from editor_gui.plugins.mcp.server import build_server
 from editor_gui.plugins.project.tests.test_abb_ibus import (
     REPORT,
     REPORT_PAGE,
     FakeDevice,
 )
-from editor_gui.programming_abb_ibus import report_text
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.programming_abb_ibus import report_text
 
 APP = "M-0002_A-A0AB-14-D37B"
 
@@ -36,7 +35,7 @@ def setup(tmp_path, monkeypatch):
     monkeypatch.setattr(ctx.api.connection, "can_reach_bus", lambda: True)
     found = FakeDevice()
     monkeypatch.setattr(
-        "editor_gui.programming_abb_ibus.device_for",
+        "xknxeditor.app.programming_abb_ibus.device_for",
         lambda app_id: found if app_id == APP else None,
     )
     calls = []
@@ -245,7 +244,7 @@ async def test_describe_the_real_dali_gateway(tmp_path, monkeypatch):
 def test_every_device_is_described_as_json():
     import json
 
-    from editor_gui.plugins.mcp.tools.abb_ibus import describe
+    from editor_mcp.tools.abb_ibus import describe
     from xknxeditor.vendor.ibus import families
 
     for family in families():
@@ -261,8 +260,10 @@ async def test_descriptions_are_loaded_and_kept(tmp_path, monkeypatch):
 
     ctx, _, _, calls = setup(tmp_path, monkeypatch)
     example = sahs.examples()[0]
-    monkeypatch.setattr("editor_gui.programming_abb_ibus.device_for", lambda _: example)
-    monkeypatch.setattr("editor_gui.settings.config_dir", lambda: tmp_path)
+    monkeypatch.setattr(
+        "xknxeditor.app.programming_abb_ibus.device_for", lambda _: example
+    )
+    monkeypatch.setattr("xknxeditor.app.settings.config_dir", lambda: tmp_path)
     files = description_files(
         sahs.FAMILY, example.definition, (Fn(0xE001),), {1: (0xE001,)}
     )

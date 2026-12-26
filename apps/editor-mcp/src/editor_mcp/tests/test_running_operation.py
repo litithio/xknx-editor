@@ -9,17 +9,16 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from fastmcp import Client
-from fastmcp.exceptions import ToolError
-
 from editor_gui.plugins.connection.plugin import ConnectionState
 from editor_gui.plugins.connection.tests.downloading_editor import (
     DownloadingEditor,
     downloading_editor,
 )
-from editor_gui.plugins.mcp.server import build_server
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
 
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 
 _CALLS: list[tuple[str, dict[str, Any]]] = [
     ("connection_disconnect", {}),

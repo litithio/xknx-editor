@@ -13,21 +13,21 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     make_tool,
     no_connection,
     note_operation,
     require_project,
 )
-from editor_gui.plugins.mcp.tools.project import hidden_block, require_device
+from editor_mcp.tools.project import hidden_block, require_device
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.button_runner import ButtonOutcome
-    from editor_gui.plugins.project.program_queue import QueueItem
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.button_runner import ButtonOutcome
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.prod.parser_v2.ui import UiButton
 
@@ -112,8 +112,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         }
 
     def _online(item: QueueItem, button: UiButton, wait: float) -> dict[str, Any]:
-        from editor_gui.plugins.mcp.tools.operations import item_dict
-        from editor_gui.plugins.project.program_queue import OperationState
+        from editor_mcp.tools.operations import item_dict
+        from xknxeditor.app.plugins.project.program_queue import OperationState
 
         note_operation(item)
         assert item.ended is not None and item.script is not None
@@ -187,7 +187,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         finished = ctx.on_script_finished()
 
         def _press() -> tuple[Device, UiButton, Future[ButtonOutcome] | QueueItem]:
-            from editor_gui.plugins.project.program_queue import ORIGIN_MCP
+            from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 
             require_project(ctx)
             device = require_device(ctx.api.project, node_id, device_address)

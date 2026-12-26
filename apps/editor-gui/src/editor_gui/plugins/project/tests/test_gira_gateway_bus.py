@@ -8,13 +8,13 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.connection.service import ConnectionService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.messages import S as M
-from editor_gui.plugins.project.program_queue import OperationState
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import gira_gateway as ui
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.connection.service import ConnectionService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.messages import S as M
+from xknxeditor.app.plugins.project.program_queue import OperationState
 from xknxeditor.dali.gira_gateway_model import (
     COMMISSIONING_COMPLETE,
     GiraGatewayEcg,

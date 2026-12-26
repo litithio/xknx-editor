@@ -8,13 +8,13 @@ from unittest.mock import Mock
 import pytest
 from xknx.exceptions import ConfirmationError, ManagementConnectionTimeout
 
-from editor_gui.device_info import serial_to_project
-from editor_gui.identifying import Identifying
-from editor_gui.plugins.base import PluginAPI
-from editor_gui.plugins.connection.service import DeviceCertificateRequired
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.operations_service import OperationsService
-from editor_gui.plugins.project.program_queue import ORIGIN_MCP, OperationState
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.identifying import Identifying
+from xknxeditor.app.plugins.base import PluginAPI
+from xknxeditor.app.plugins.connection.service import DeviceCertificateRequired
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP, OperationState
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.download.errors import (
     DownloadError,

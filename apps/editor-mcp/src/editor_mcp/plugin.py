@@ -17,24 +17,24 @@ import threading
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.plugins.base import Logger
-from editor_gui.ports import PortInUseError, bind_port
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.ports import PortInUseError, bind_port
 
 if TYPE_CHECKING:
     import uvicorn
 
-    from editor_gui.browser_files import BrowserFiles
-    from editor_gui.plugins.backups.service import BackupService
-    from editor_gui.plugins.base import PluginAPI
-    from editor_gui.plugins.connection.controller import ConnectionController
-    from editor_gui.plugins.home_assistant.service import HomeAssistantService
-    from editor_gui.plugins.keyring.service import KeyringService
-    from editor_gui.plugins.mcp.context import McpContext
-    from editor_gui.plugins.mcp.settings import McpSettings
-    from editor_gui.plugins.monitor.service import MonitorService
-    from editor_gui.plugins.recover.service import RecoverService
-    from editor_gui.runtime import Runtime
-    from editor_gui.settings_model import SettingsModel
+    from editor_mcp.context import McpContext
+    from editor_mcp.settings import McpSettings
+    from xknxeditor.app.browser_files import BrowserFiles
+    from xknxeditor.app.integrations.home_assistant.service import HomeAssistantService
+    from xknxeditor.app.plugins.backups.service import BackupService
+    from xknxeditor.app.plugins.base import PluginAPI
+    from xknxeditor.app.plugins.connection.controller import ConnectionController
+    from xknxeditor.app.plugins.keyring.service import KeyringService
+    from xknxeditor.app.plugins.monitor.service import MonitorService
+    from xknxeditor.app.plugins.recover.service import RecoverService
+    from xknxeditor.app.runtime import Runtime
+    from xknxeditor.app.settings_model import SettingsModel
 
 
 def _primary_lan_address() -> str | None:
@@ -119,7 +119,7 @@ def build_http_app(ctx: McpContext, auth: Any) -> Any:
     server is bound to loopback (the default, and the only case a browser can reach), and stays out
     of the way of a deliberate non-loopback bind, which the bearer token is there to cover instead.
     """
-    from editor_gui.plugins.mcp.server import build_server
+    from editor_mcp.server import build_server
 
     return build_server(ctx, auth=auth).http_app(host_origin_protection="auto")
 
@@ -213,7 +213,7 @@ class McpServerPlugin:
 
     def _context(self) -> McpContext:
         if self._ctx is None:
-            from editor_gui.plugins.mcp.context import McpContext
+            from editor_mcp.context import McpContext
 
             self._ctx = McpContext(**self._context_args)
         return self._ctx

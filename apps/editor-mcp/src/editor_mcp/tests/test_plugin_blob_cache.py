@@ -3,13 +3,12 @@
 from pathlib import Path
 
 import pytest
+from editor_gui.plugins.project.tests.test_powertool import current, native_project
 from fastmcp import Client
 
-from editor_gui import plugin_params
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests.test_powertool import current, native_project
-
-from .test_server import _build_ctx, _build_project_plugin, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _build_project_plugin, _data
+from xknxeditor.app import plugin_params
 
 FIXTURES = Path(__file__).parents[5] / "tests/fixtures"
 
@@ -40,7 +39,7 @@ async def test_dali_fade_choice_keeps_wire_code_through_mcp(tmp_path, monkeypatc
                 value="9",
             )
             data = project.device_binary_data(current(project, node), name)
-            from editor_gui.plugin_blob_readers.dali_backup import read
+            from xknxeditor.app.plugin_blob_readers.dali_backup import read
 
             changed = next(
                 p

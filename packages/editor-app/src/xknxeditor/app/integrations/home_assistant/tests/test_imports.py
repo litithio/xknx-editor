@@ -4,16 +4,16 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from editor_gui.plugins.home_assistant.areas import PlannedSpace
-from editor_gui.plugins.home_assistant.imports import (
+from xknxeditor.app.integrations.home_assistant.areas import PlannedSpace
+from xknxeditor.app.integrations.home_assistant.imports import (
     HomeAssistantAddress,
     HomeAssistantSpace,
     addresses_to_add,
     addresses_to_assign,
     spaces_to_add,
 )
-from editor_gui.plugins.home_assistant.service import GroupAddressUsage
-from editor_gui.plugins.project.service import GroupAddressInfo
+from xknxeditor.app.integrations.home_assistant.service import GroupAddressUsage
+from xknxeditor.app.plugins.project.service import GroupAddressInfo
 
 
 def _planned(kind: Literal["floor", "area"], name: str) -> PlannedSpace:

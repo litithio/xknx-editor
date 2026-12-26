@@ -53,8 +53,8 @@ from xknx.secure.data_secure import is_data_secure
 from xknx.secure.keyring import InterfaceType, Keyring
 from xknx.telegram import IndividualAddress
 
-from . import emi
-from .compat import (
+from xknxeditor.app.plugins.connection.xknx_usb import emi
+from xknxeditor.app.plugins.connection.xknx_usb.compat import (
     CEMI_ERROR_ACCESS_DENIED,
     CEMI_ERROR_ACCESS_DENIED_NAME,
     CEMIServerPropertyId,
@@ -66,7 +66,7 @@ from .compat import (
     with_rf_medium_info,
     with_rf_npdu_length,
 )
-from .const import (
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     BCU_ADDRESS_MASKS,
     CEMI_SERVER_ADDRESS_MASKS,
     DEVICE_FEATURE_GET_TIMEOUT,
@@ -77,17 +77,24 @@ from .const import (
     ProtocolID,
     SupportedEMIType,
 )
-from .emi import EMILayer
-from .frame import ReportAssembler, USBTransferFrame, device_feature_frame
-from .hid_device import (
+from xknxeditor.app.plugins.connection.xknx_usb.emi import EMILayer
+from xknxeditor.app.plugins.connection.xknx_usb.frame import (
+    ReportAssembler,
+    USBTransferFrame,
+    device_feature_frame,
+)
+from xknxeditor.app.plugins.connection.xknx_usb.hid_device import (
     KNX_USB_INTERFACE_TIMING,
     KNX_USB_INTERFACES_WITHOUT_SUSPEND,
     HIDDevice,
     USBDeviceInfo,
     find_usb_interfaces,
 )
-from .rf import medium_of_mask_version, medium_of_medium_type
-from .transport_layer import (
+from xknxeditor.app.plugins.connection.xknx_usb.rf import (
+    medium_of_mask_version,
+    medium_of_medium_type,
+)
+from xknxeditor.app.plugins.connection.xknx_usb.transport_layer import (
     KEEP_ALIVE_INTERVAL,
     KEEP_ALIVE_RETRY_WAIT,
     ServerConnection,

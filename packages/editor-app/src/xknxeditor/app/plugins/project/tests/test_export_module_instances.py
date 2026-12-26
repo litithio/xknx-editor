@@ -10,12 +10,12 @@ from threading import Event
 
 import pytest
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.project_model import build_project_model
-from editor_gui.plugins.project.service import BuildCancelled, ProjectService
-from editor_gui.plugins.project.tests.test_module_instance_objects import (
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.project_model import build_project_model
+from xknxeditor.app.plugins.project.service import BuildCancelled, ProjectService
+from xknxeditor.app.plugins.project.tests.test_module_instance_objects import (
     _XML,
     APP,
     INSTANCE,

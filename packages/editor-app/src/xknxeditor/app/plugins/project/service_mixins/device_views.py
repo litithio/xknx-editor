@@ -11,30 +11,30 @@ from collections.abc import (
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
     UnloadedDevice,
     address_order,
     device_label,
 )
-from editor_gui.device_info import device_app_version_text
-from editor_gui.device_plugins import ConfigurationApp, configuration_apps
-from editor_gui.device_snapshot import (
+from xknxeditor.app.device_info import device_app_version_text
+from xknxeditor.app.device_plugins import ConfigurationApp, configuration_apps
+from xknxeditor.app.device_snapshot import (
     SnapshotState,
     decode_snapshot,
     encode_snapshot,
     snapshot_key,
     snapshot_state,
 )
-from editor_gui.plugin_providers import native_blob_names
-from editor_gui.plugins.project.applications_ahead import (
+from xknxeditor.app.plugin_providers import native_blob_names
+from xknxeditor.app.plugins.project.applications_ahead import (
     applications_by_use,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.device_compute import (
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.device_compute import (
     _ComObjectOverrides,
     _compute_device,
     _DeviceInputs,
@@ -43,14 +43,14 @@ from editor_gui.plugins.project.service_mixins.device_compute import (
     _Recheck,
     _without_objects_of,
 )
-from editor_gui.plugins.project.service_mixins.plugin_config import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_config import (
     _qualified_com_object_ref,
 )
-from editor_gui.plugins.project.service_mixins.product_data import (
+from xknxeditor.app.plugins.project.service_mixins.product_data import (
     BuildCancelled,
     _device_source_key,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     _ProductSecurity,
     flags_let_send,
 )
@@ -66,11 +66,11 @@ from xknxeditor.proj.core.export_inputs import (
 from xknxeditor.proj.core.service import BinaryDataEntry
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.project.project_diff import (
+    from xknxeditor.app.plugins.project.project_diff import (
         DetailRow,
         DeviceSnap,
     )
-    from editor_gui.plugins.project.project_snapshot import ProjectRead
+    from xknxeditor.app.plugins.project.project_snapshot import ProjectRead
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.proj.core.service import (
         GroupAddressInfo as CoreGroupAddressInfo,
@@ -1096,13 +1096,13 @@ class DeviceViewsMixin(Declared):
         cannot be built from its application, and None when what is stored for them differs only
         in how a decimal number is written. ``names`` is what a group address of the other
         project is called in the open one where that differs: a link with it is the same."""
-        from editor_gui.plugins.project.application_update import is_decimal_ref
-        from editor_gui.plugins.project.device_diff import (
+        from xknxeditor.app.plugins.project.application_update import is_decimal_ref
+        from xknxeditor.app.plugins.project.device_diff import (
             DeviceSnapshot,
             diff_devices,
             snapshot_device,
         )
-        from editor_gui.plugins.project.project_diff import DetailRow
+        from xknxeditor.app.plugins.project.project_diff import DetailRow
 
         settings, other_settings = mine[1].settings, theirs[1].settings
         # The parameters stored with another value, then those of them that are decimal numbers

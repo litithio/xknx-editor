@@ -9,14 +9,14 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.monitor import persistence
-from editor_gui.plugins.monitor.persistence import LogSaver
-from editor_gui.plugins.monitor.records import (
+from xknxeditor.app.plugins.monitor import persistence
+from xknxeditor.app.plugins.monitor.persistence import LogSaver
+from xknxeditor.app.plugins.monitor.records import (
     MonitorRecord,
     RecordKind,
     TelegramLog,
 )
-from editor_gui.plugins.monitor.xmlio import export_row, export_xml, import_xml
+from xknxeditor.app.plugins.monitor.xmlio import export_row, export_xml, import_xml
 
 _RAW = bytes.fromhex("2900BCE0102F1820010081")
 

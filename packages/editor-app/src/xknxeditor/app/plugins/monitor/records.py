@@ -12,8 +12,11 @@ from enum import Enum
 from functools import cached_property
 from typing import Literal, NamedTuple
 
-from editor_gui.plugins.connection.busmonitor import L_BUSMON_IND, TP1Acknowledgement
-from editor_gui.plugins.monitor.frames import (
+from xknxeditor.app.plugins.connection.busmonitor import (
+    L_BUSMON_IND,
+    TP1Acknowledgement,
+)
+from xknxeditor.app.plugins.monitor.frames import (
     L_DATA_IND,
     FrameInfo,
     decode_cemi,

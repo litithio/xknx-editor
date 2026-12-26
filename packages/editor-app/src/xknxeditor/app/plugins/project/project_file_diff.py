@@ -9,9 +9,9 @@ from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from editor_gui.plugins.project.local_copy import copy_to_read
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.project_diff import (
+from xknxeditor.app.plugins.project.local_copy import copy_to_read
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.project_diff import (
     DiffCanceled,
     DiffJob,
     DiffOutcome,
@@ -19,7 +19,7 @@ from editor_gui.plugins.project.project_diff import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import PluginAPI
+    from xknxeditor.app.plugins.base import PluginAPI
     from xknxeditor.prod import Application
 
 
@@ -99,7 +99,7 @@ def _compare_with_file(
     """Open a project file and compare the open project (its file ``current[0]``, opened
     with ``current[1]``) with it (a .xknx is copied first, a .knxproj converted, the project of
     a backup .zip read out). ``password`` opens a password-protected project or archive."""
-    from editor_gui.plugins.backups.store import extract_project
+    from xknxeditor.app.plugins.backups.store import extract_project
     from xknxeditor.proj import ProjectService as CoreProjectService
     from xknxeditor.proj import import_knxproj
 

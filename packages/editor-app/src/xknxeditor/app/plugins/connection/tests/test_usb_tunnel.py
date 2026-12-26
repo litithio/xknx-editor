@@ -25,29 +25,36 @@ from xknx.secure.keyring import sync_load_keyring
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.connection.xknx_usb import (
+from xknxeditor.app.plugins.connection.tests.conftest import (
+    SPACELOGIC_ENUMERATION,
+    FakeHIDModule,
+    FakeInterface,
+    until,
+)
+from xknxeditor.app.plugins.connection.xknx_usb import (
     USBTunnel,
     find_usb_interfaces,
     hid_device,
     is_knx_usb_interface,
 )
-from editor_gui.plugins.connection.xknx_usb import (
+from xknxeditor.app.plugins.connection.xknx_usb import (
     tunnel as usb_tunnel,
 )
-from editor_gui.plugins.connection.xknx_usb.const import (
+from xknxeditor.app.plugins.connection.xknx_usb.const import (
     EMIID,
     DeviceFeature,
     DeviceFeatureService,
     ProtocolID,
     SupportedEMIType,
 )
-from editor_gui.plugins.connection.xknx_usb.frame import (
+from xknxeditor.app.plugins.connection.xknx_usb.frame import (
     USBTransferFrame,
     device_feature_frame,
 )
-from editor_gui.plugins.connection.xknx_usb.hid_device import HIDDevice, USBDeviceInfo
-
-from .conftest import SPACELOGIC_ENUMERATION, FakeHIDModule, FakeInterface, until
+from xknxeditor.app.plugins.connection.xknx_usb.hid_device import (
+    HIDDevice,
+    USBDeviceInfo,
+)
 
 
 def _group_write(source: IndividualAddress) -> CEMIFrame:

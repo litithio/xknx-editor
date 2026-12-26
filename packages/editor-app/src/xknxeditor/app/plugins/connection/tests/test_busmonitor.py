@@ -8,7 +8,7 @@ from xknx.knxip import ErrorCode
 from xknx.telegram import GroupAddress, IndividualAddress
 from xknx.telegram.apci import GroupValueWrite
 
-from editor_gui.plugins.connection.busmonitor import (
+from xknxeditor.app.plugins.connection.busmonitor import (
     CEMIAdditionalInfoType,
     CEMIFrameType,
     CEMIPriority,

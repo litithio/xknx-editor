@@ -9,21 +9,21 @@ from typing import TYPE_CHECKING, Any
 
 from fastmcp.exceptions import ToolError
 
-from editor_gui.file_names import with_ending
-from editor_gui.plugins.backups.settings import BackupSettings, default_folder
-from editor_gui.plugins.backups.store import Backup, BackupError, list_backups
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     change_project,
     make_tool,
     require_project,
 )
+from xknxeditor.app.file_names import with_ending
+from xknxeditor.app.plugins.backups.settings import BackupSettings, default_folder
+from xknxeditor.app.plugins.backups.store import Backup, BackupError, list_backups
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.backups.service import BackupService
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.backups.service import BackupService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 # Restoring replaces and reopens the project, which takes a while on a large one.
 _SLOW = 600.0

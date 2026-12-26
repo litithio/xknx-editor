@@ -14,13 +14,12 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui import running_tasks
-from editor_gui.plugins.mcp.context import McpContext
-from editor_gui.plugins.mcp.server import build_server
+from editor_mcp.context import McpContext
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 from packages.proj.tests.project_model_fixture import knxproj_fixture
+from xknxeditor.app import running_tasks
 from xknxeditor.proj import EtsExportError, export_knxproj
-
-from .test_server import _build_ctx, _data
 
 
 @pytest.mark.parametrize(("chosen", "placeholder"), [("20", True), ("23", False)])
@@ -43,9 +42,7 @@ async def test_export_uses_the_export_format(
         )
     )
     monkeypatch.setattr("xknxeditor.proj.export_knxproj", export)
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.project.export_schema", lambda: chosen
-    )
+    monkeypatch.setattr("editor_mcp.tools.project.export_schema", lambda: chosen)
     try:
         async with Client(build_server(ctx)) as client:
             result = await _data(
@@ -110,9 +107,7 @@ async def test_local_export_uses_the_export_format(
         signer,
     )
     monkeypatch.setattr("xknxeditor.proj.export_knxproj", stage)
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.project.export_schema", lambda: chosen
-    )
+    monkeypatch.setattr("editor_mcp.tools.project.export_schema", lambda: chosen)
     try:
         async with Client(build_server(ctx)) as client:
             result = await _data(
@@ -192,9 +187,7 @@ async def test_export_names_devices_whose_product_data_is_too_new(
     monkeypatch.setattr(
         "xknxeditor.proj.export_knxproj", partial(_export_offline, export_knxproj)
     )
-    monkeypatch.setattr(
-        "editor_gui.plugins.mcp.tools.project.export_schema", lambda: chosen
-    )
+    monkeypatch.setattr("editor_mcp.tools.project.export_schema", lambda: chosen)
     dest = tmp_path / "out.knxproj"
     try:
         async with Client(build_server(ctx)) as client:

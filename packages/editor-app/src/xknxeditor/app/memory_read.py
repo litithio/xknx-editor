@@ -16,7 +16,7 @@ from xknxeditor.download.session import apdu_overhead, management_session
 if TYPE_CHECKING:
     from xknx import XKNX
 
-    from editor_gui.device import Device
+    from xknxeditor.app.device import Device
     from xknxeditor.download.data_secure import DeviceSecurity
     from xknxeditor.download.prepared import PreparedDownload
 

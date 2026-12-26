@@ -5,13 +5,13 @@ from collections.abc import (
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
 )
-from editor_gui.plugins.project.application_update import (
+from xknxeditor.app.plugins.project.application_update import (
     ApplicationChangeLoss,
     ApplicationUpdateLoss,
     LostParameter,
@@ -20,12 +20,12 @@ from editor_gui.plugins.project.application_update import (
     has_carried_settings,
     has_other_value,
 )
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     object_history_target,
 )
-from editor_gui.plugins.project.service_mixins.parameters import parameter_place
-from editor_gui.plugins.project.service_mixins.views import RemovedLink
+from xknxeditor.app.plugins.project.service_mixins.parameters import parameter_place
+from xknxeditor.app.plugins.project.service_mixins.views import RemovedLink
 from xknxeditor.prod import Application
 
 if TYPE_CHECKING:
@@ -157,7 +157,7 @@ class AppChangeMixin(Declared):
         Group objects of the same size carry over by ComObjectRef number with their flags,
         priority, datapoint type, description and links. Returns the outcome, or
         ``None`` when there is no such version or it cannot be resolved."""
-        from editor_gui.plugins.project.application_update import (
+        from xknxeditor.app.plugins.project.application_update import (
             carry_com_objects,
             carry_parameters,
             carry_values,

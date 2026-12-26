@@ -8,9 +8,12 @@ from collections.abc import Iterator
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.plugins.catalog.online_catalog import OnlineCatalogItem, search_index
 from editor_gui.plugins.catalog.ui import panel as panel_module
 from editor_gui.plugins.catalog.ui.panel import CatalogPanel
+from xknxeditor.app.plugins.catalog.online_catalog import (
+    OnlineCatalogItem,
+    search_index,
+)
 from xknxeditor.catalog import ProductSummary
 
 # Drives the panel's own state in place of typing.

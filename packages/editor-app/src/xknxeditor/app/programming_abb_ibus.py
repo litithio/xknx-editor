@@ -35,9 +35,9 @@ from xknxeditor.vendor.ibus.model import (
 Target = tuple[int, int, str, str]
 
 if TYPE_CHECKING:
-    from editor_gui.dali_lamps import LampNumbers
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.dali_lamps import LampNumbers
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 
 # The device descriptions read from a file of the i-bus Tool, kept in the config folder.
@@ -97,7 +97,7 @@ class GuardedOperation:
     execute: Callable[[Programmer], Awaitable[PageState | Report | None]]
 
     def validate_device(self, device: Device) -> None:
-        from editor_gui.plugins.project.abb_ibus.strings import S
+        from xknxeditor.app.plugins.project.abb_ibus.strings import S
 
         generation, node_id, app_id, address = self.target
         current = self.project.find_device_by_node_id(node_id)
@@ -239,7 +239,7 @@ def with_lamp_numbers(
     """``operation`` for the addresses of ``version``: an action on a row, an item or changed
     cells is refused when the DALI devices may have got other addresses since, and one that
     gives them other addresses makes what was read before old."""
-    from editor_gui.plugins.project.abb_ibus.strings import S
+    from xknxeditor.app.plugins.project.abb_ibus.strings import S
 
     line = operation.channel
     run: Callable[[Programmer], Awaitable[PageState | Report | None]] = operation
@@ -274,7 +274,7 @@ def format_value(value: Value, translate: Callable[[str], str], unit: str = "") 
     if value is None:
         return ""
     if isinstance(value, bool):
-        from editor_gui.plugins.project.abb_ibus.strings import yes_no
+        from xknxeditor.app.plugins.project.abb_ibus.strings import yes_no
 
         return yes_no(value, translate)
     if isinstance(value, Label):
@@ -294,7 +294,7 @@ def report_text(
 ) -> str:
     """A report as a text file: the device, then each part under its heading, values as
     lines and tables as aligned columns; the labels translated by ``translate``."""
-    from editor_gui.plugins.project.abb_ibus.strings import individual_address
+    from xknxeditor.app.plugins.project.abb_ibus.strings import individual_address
 
     lines = [device_name] if device_name else []
     lines.append(f"{individual_address(translate)}: {address}")

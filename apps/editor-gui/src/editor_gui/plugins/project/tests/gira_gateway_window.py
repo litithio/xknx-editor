@@ -10,16 +10,16 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui import gira_gateway as model
-from editor_gui.device import Device
-from editor_gui.gira_gateway import configuration
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.program_queue import OperationState, QueueItem
-from editor_gui.plugins.project.service import ProjectService
 from editor_gui.plugins.project.ui import gira_gateway as ui
 from editor_gui.tests.slider_input import taken
+from xknxeditor.app import gira_gateway as model
+from xknxeditor.app.device import Device
+from xknxeditor.app.gira_gateway import configuration
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.dali.gira_gateway import GiraGatewayBusState
 from xknxeditor.dali.gira_gateway_model import (
     CHANNEL_ENABLED,

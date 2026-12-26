@@ -7,19 +7,19 @@ from collections.abc import (
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.device import (
+from xknxeditor.app.device import (
     Device,
     device_label,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.security_rules import SENDING_FLAGS
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.security_rules import SENDING_FLAGS
 from xknxeditor.proj.core.dpt import normalize_datapoint_type
 from xknxeditor.proj.core.identity import qualified_com_object_ref
 
 if TYPE_CHECKING:
-    from editor_gui.plugin_params import PluginMapping, PluginSectionView
-    from editor_gui.plugin_providers import (
+    from xknxeditor.app.plugin_params import PluginMapping, PluginSectionView
+    from xknxeditor.app.plugin_providers import (
         NativeConfiguration,
         NativeObject,
         PluginCapabilities,
@@ -64,8 +64,8 @@ class PluginConfigMixin(Declared):
         return None
 
     def _plugin_read[T](self, name: str, device: Device, read: Callable[[], T]) -> T:
-        from editor_gui.i18n import get_locale
-        from editor_gui.languages import plugin_language, product_language
+        from xknxeditor.app.i18n import get_locale
+        from xknxeditor.app.languages import plugin_language, product_language
 
         stamp = (
             self.generation,
@@ -98,7 +98,7 @@ class PluginConfigMixin(Declared):
 
     def plugin_mapping(self, device: Device) -> "PluginMapping | None":
         """The display mapping, cached until project or product data changes."""
-        from editor_gui.plugin_params import mapping_for_device
+        from xknxeditor.app.plugin_params import mapping_for_device
 
         return self._plugin_read("mapping", device, lambda: mapping_for_device(device))
 
@@ -107,8 +107,8 @@ class PluginConfigMixin(Declared):
     ) -> "list[PluginSectionView]":
         """Current parameter rows shared by the GUI and MCP, with the provider's status
         section (computed with the device's group links) last."""
-        from editor_gui.plugin_params import collect_from_device
-        from editor_gui.plugin_providers import StatusSectionProvider, providers
+        from xknxeditor.app.plugin_params import collect_from_device
+        from xknxeditor.app.plugin_providers import StatusSectionProvider, providers
 
         def read() -> "list[PluginSectionView]":
             sections = collect_from_device(device, mapping)
@@ -123,7 +123,7 @@ class PluginConfigMixin(Declared):
 
     def plugin_capabilities(self, device: Device) -> "PluginCapabilities | None":
         """Cached display eligibility; execution still validates the current image."""
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import provider_for
 
         def read() -> "PluginCapabilities | None":
             provider = provider_for(device)
@@ -133,7 +133,7 @@ class PluginConfigMixin(Declared):
 
     def setup_plugin(self, device: Device) -> list[dict[str, Any]]:
         """Explicitly initialize the mapped native provider in one undo step."""
-        from editor_gui.plugin_providers import require_provider
+        from xknxeditor.app.plugin_providers import require_provider
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -144,7 +144,7 @@ class PluginConfigMixin(Declared):
         self, device: Device, ref_id: str, value: str
     ) -> list[dict[str, Any]]:
         """Edit one native parameter through its mapped provider."""
-        from editor_gui.plugin_providers import LinkedEditProvider, require_provider
+        from xknxeditor.app.plugin_providers import LinkedEditProvider, require_provider
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -174,7 +174,7 @@ class PluginConfigMixin(Declared):
 
     def export_insta_dgwd(self, device: Device) -> bytes:
         """Export the current typed DALI parameters without changing the project."""
-        from editor_gui import insta_dgwd
+        from xknxeditor.app import insta_dgwd
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id)
@@ -191,7 +191,7 @@ class PluginConfigMixin(Declared):
         """Validate all DALI exchange values before persisting them as one undo step."""
         if reason := self.programming_conflict(device.node_id):
             raise ValueError(reason)
-        from editor_gui import insta_dgwd
+        from xknxeditor.app import insta_dgwd
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id)
@@ -228,7 +228,7 @@ class PluginConfigMixin(Declared):
 
     def import_plugin_config(self, device: Device, data: bytes) -> list[dict[str, Any]]:
         """Validate and persist a provider's configuration in one undo step."""
-        from editor_gui.plugin_providers import require_provider
+        from xknxeditor.app.plugin_providers import require_provider
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -239,7 +239,7 @@ class PluginConfigMixin(Declared):
 
     def export_plugin_config(self, device: Device) -> bytes:
         """Return the mapped provider's current validated configuration."""
-        from editor_gui.plugin_providers import require_provider
+        from xknxeditor.app.plugin_providers import require_provider
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -253,7 +253,10 @@ class PluginConfigMixin(Declared):
         ``MissingGroupAddresses`` when the project lacks some of its group addresses, "create"
         creates those first, "none" imports the objects without links (only where the
         provider's capabilities have ``import_without_links``)."""
-        from editor_gui.plugin_providers import ProjectFileProvider, require_provider
+        from xknxeditor.app.plugin_providers import (
+            ProjectFileProvider,
+            require_provider,
+        )
 
         if group_addresses not in ("link", "create", "none"):
             raise ValueError(f"Unknown group address handling {group_addresses!r}")
@@ -299,7 +302,10 @@ class PluginConfigMixin(Declared):
         self, device: Device, *, require_readable: bool = False
     ) -> bytes:
         """Export the provider's project file without changing the project."""
-        from editor_gui.plugin_providers import ProjectFileProvider, require_provider
+        from xknxeditor.app.plugin_providers import (
+            ProjectFileProvider,
+            require_provider,
+        )
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -316,7 +322,7 @@ class PluginConfigMixin(Declared):
         self, device: Device, edits: Sequence[Mapping[str, Any]]
     ) -> list[dict[str, Any]]:
         """Apply native actions atomically, including changed objects and links."""
-        from editor_gui.plugin_providers import (
+        from xknxeditor.app.plugin_providers import (
             LinkedEditProvider,
             NativeActionProvider,
             require_provider,
@@ -350,8 +356,8 @@ class PluginConfigMixin(Declared):
         """The configuration of a Busch-Jaeger/ABB SMARTtouch (RCP), read-only from its
         stored SystemBDownload data. Raises ValueError for another
         device or unreadable data."""
-        from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
-        from editor_gui.plugin_providers import provider_for
+        from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+        from xknxeditor.app.plugin_providers import provider_for
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -361,7 +367,10 @@ class PluginConfigMixin(Declared):
 
     def export_plugin_image(self, device: Device) -> bytes:
         """Compile a provider's image from current project state without changing it."""
-        from editor_gui.plugin_providers import CompiledImageProvider, require_provider
+        from xknxeditor.app.plugin_providers import (
+            CompiledImageProvider,
+            require_provider,
+        )
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -378,7 +387,7 @@ class PluginConfigMixin(Declared):
     def rcp_link_check(self, device: Device) -> list[dict[str, Any]]:
         """Per object size, the group addresses of the SMARTtouch's objects against those its
         group objects of that size are linked to (see ``busch_jaeger_rcp.compare_links``)."""
-        from editor_gui.plugin_providers import busch_jaeger_rcp as rcp
+        from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
 
         value = self.rcp_panel(device)
         current = self.find_device_by_node_id(device.node_id) or device
@@ -395,7 +404,7 @@ class PluginConfigMixin(Declared):
 
     def import_stored_plugin_config(self, device: Device) -> list[dict[str, Any]]:
         """Explicitly convert the provider's supported stored blob as one undo step."""
-        from editor_gui.plugin_providers import require_provider
+        from xknxeditor.app.plugin_providers import require_provider
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -425,7 +434,7 @@ class PluginConfigMixin(Declared):
     ) -> list[dict[str, Any]]:
         from xknx.telegram import GroupAddress
 
-        from editor_gui.plugin_providers import compatible_dpt
+        from xknxeditor.app.plugin_providers import compatible_dpt
 
         if self._pid is None:
             raise ValueError("No project open")
@@ -627,7 +636,10 @@ class PluginConfigMixin(Declared):
     ) -> bool:
         """Change the same ``fields`` of several group objects of a device configured through a
         plug-in, all at once and checked as those of a single one; False for any other device."""
-        from editor_gui.plugin_providers import NativeObjectEditValidator, provider_for
+        from xknxeditor.app.plugin_providers import (
+            NativeObjectEditValidator,
+            provider_for,
+        )
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -657,7 +669,7 @@ class PluginConfigMixin(Declared):
     ) -> None:
         """Raise ``RemovesLinks`` with the links ``lost`` as the user reads them;
         ``object_ids``: the stored group objects by their reference."""
-        from editor_gui.plugins.project.service import RemovedLink, RemovesLinks
+        from xknxeditor.app.plugins.project.service import RemovedLink, RemovesLinks
 
         objects = {co.db_id: co for co in device.com_objects}
         links: list[RemovedLink] = []
@@ -703,7 +715,7 @@ class PluginConfigMixin(Declared):
     def prepared_download(self, device: Device) -> "PreparedDownload | None":
         """Build the mapped provider's complete image for preview and preflight; None for a
         device without a provider."""
-        from editor_gui.plugin_providers import prepared_for, provider_for
+        from xknxeditor.app.plugin_providers import prepared_for, provider_for
 
         current = self.find_device_by_node_id(device.node_id) or device
         # Asked first: the Memory Preview asks in every frame, and the links, filter table and
@@ -716,7 +728,7 @@ class PluginConfigMixin(Declared):
         self, device: Device, master: "MasterData | None" = None
     ) -> dict[str, Any]:
         """Return the same complete plan used for read-only preflight."""
-        from editor_gui.plugin_providers import preview
+        from xknxeditor.app.plugin_providers import preview
 
         current = self.find_device_by_node_id(device.node_id) or device
         prepared = self.prepared_download(current)
@@ -806,7 +818,7 @@ class PluginConfigMixin(Declared):
         file re-reads to the same configuration; every byte the layout analysis left unresolved is
         zero (see :func:`blank_prj`), so it is not a byte-copy of a file LVS itself saved.
         """
-        from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+        from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
         from xknxeditor.vendor.triton import blank_prj, from_json_bytes
 
         device = self.find_device_by_node_id(device.node_id) or device
@@ -825,7 +837,7 @@ class PluginConfigMixin(Declared):
         Raises :class:`PrjError` on a structurally invalid file, an invalid configuration, or when
         the file holds several displays and none matches this device's address.
         """
-        from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+        from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
         from xknxeditor.vendor.triton import (
             LineDataType,
             PrjError,
@@ -878,7 +890,7 @@ class PluginConfigMixin(Declared):
         addresses are skipped. Byte-identical configurations create no undo step and are not reported
         as imported. All configurations are checked before the first write.
         """
-        from editor_gui.plugin_blob_readers.triton_lcd import BLOB_NAME
+        from xknxeditor.app.plugin_blob_readers.triton_lcd import BLOB_NAME
         from xknxeditor.vendor.triton import (
             LineDataType,
             PrjError,

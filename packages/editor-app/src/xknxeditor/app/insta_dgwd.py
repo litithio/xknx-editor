@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from xml.etree import ElementTree as ET
 
-from editor_gui.device import Device
+from xknxeditor.app.device import Device
 from xknxeditor.prod.script.values import check_value
 
 _APP = re.compile(

@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui import cache
-from editor_gui.log_file import log_dir
-from editor_gui.settings import config_dir
+from xknxeditor.app import cache
+from xknxeditor.app.log_file import log_dir
+from xknxeditor.app.settings import config_dir
 
 
 @pytest.fixture

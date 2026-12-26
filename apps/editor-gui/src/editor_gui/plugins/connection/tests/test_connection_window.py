@@ -16,6 +16,9 @@ from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_connection_usb import _DEVICE
+from editor_mcp.tests.test_server import _build_ctx, _data
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from imgui_bundle import imgui
@@ -28,29 +31,30 @@ from xknx.knxip.dib import TunnelingSlotStatus
 from xknx.knxip.error_code import ErrorCode
 from xknx.telegram import IndividualAddress
 
-from editor_gui import settings as app_settings
-from editor_gui.plugins.connection import controller
 from editor_gui.plugins.connection import plugin as plugin_module
-from editor_gui.plugins.connection import session as session_module
-from editor_gui.plugins.connection.configured import ConfiguredConnection
-from editor_gui.plugins.connection.messages import S as M
 from editor_gui.plugins.connection.plugin import ConnectionPlugin, ConnectionState
-from editor_gui.plugins.connection.service import SecureTunnel
 from editor_gui.plugins.connection.strings import S
-from editor_gui.plugins.connection.tests.editor_session import editor_session
-from editor_gui.plugins.connection.usb import UsbTarget, usb_device_name
-from editor_gui.plugins.connection.write_guard import protected_patterns, set_protected
-from editor_gui.plugins.connection.xknx_server import KNXIPTunnellingServer
-from editor_gui.plugins.keyring.service import KeyringIpSecrets
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.mcp.tests.test_connection_usb import _DEVICE
-from editor_gui.plugins.mcp.tests.test_server import _build_ctx, _data
 from editor_gui.plugins.project.tests._clicks import Clicks
 from editor_gui.strings import S as app_strings
+from xknxeditor.app import settings as app_settings
+from xknxeditor.app.plugins.connection import controller
+from xknxeditor.app.plugins.connection import session as session_module
+from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
+from xknxeditor.app.plugins.connection.messages import S as M
+from xknxeditor.app.plugins.connection.service import SecureTunnel
+from xknxeditor.app.plugins.connection.tests.conftest import until
+from xknxeditor.app.plugins.connection.tests.editor_session import editor_session
+from xknxeditor.app.plugins.connection.tests.server.conftest import (
+    FakeInterface as FakeBus,
+)
+from xknxeditor.app.plugins.connection.usb import UsbTarget, usb_device_name
+from xknxeditor.app.plugins.connection.write_guard import (
+    protected_patterns,
+    set_protected,
+)
+from xknxeditor.app.plugins.connection.xknx_server import KNXIPTunnellingServer
+from xknxeditor.app.plugins.keyring.service import KeyringIpSecrets
 from xknxeditor.download.timeouts import bus_timeouts, set_bus_timeouts
-
-from .conftest import until
-from .server.conftest import FakeInterface as FakeBus
 
 # pyright: reportPrivateUsage=false
 
@@ -2729,7 +2733,7 @@ async def _server() -> KNXIPTunnellingServer:
 
 @pytest.fixture
 def real_interface(network: _Network, monkeypatch: pytest.MonkeyPatch) -> None:
-    from editor_gui.plugins.connection import interface
+    from xknxeditor.app.plugins.connection import interface
 
     monkeypatch.setattr(
         session_module,

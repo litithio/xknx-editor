@@ -5,10 +5,9 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.catalog.online_catalog import parse_catalog_items
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.catalog.online_catalog import parse_catalog_items
 
 
 async def test_online_items_report_full_application_identity(
@@ -39,8 +38,8 @@ async def test_online_items_report_full_application_identity(
 async def test_recovery_offers_and_loads_one_other_version(
     tmp_path, monkeypatch
 ) -> None:
-    from editor_gui.plugins.recover.matching import OnlineVersion
-    from editor_gui.plugins.recover.service import RecoverEntry
+    from xknxeditor.app.plugins.recover.matching import OnlineVersion
+    from xknxeditor.app.plugins.recover.service import RecoverEntry
     from xknxeditor.recover import AppId
 
     ctx = _build_ctx(tmp_path)

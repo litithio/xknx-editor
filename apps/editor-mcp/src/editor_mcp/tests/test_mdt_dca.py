@@ -5,9 +5,8 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
 
 
 async def test_default_library_import_and_read_from_device_share_service(tmp_path):
@@ -68,6 +67,7 @@ async def test_recovered_symbols_snapshot_and_project_share_the_gui_service(tmp_
     import json
 
     from editor_gui.plugins.recover.tests.test_mdt_recover import _entry, _recovered
+
     from xknxeditor.vendor.mdt.symbols import recovered_symbol_entries
 
     root = next(p for p in Path(__file__).parents if (p / "packages/vendor").is_dir())

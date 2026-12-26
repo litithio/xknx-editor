@@ -15,23 +15,23 @@ from xknx.cemi.cemi_frame import CEMIFrame, CEMILData
 from xknx.cemi.const import CEMIMessageCode
 from xknx.telegram import GroupAddress, Telegram, TelegramDirection
 
-from editor_gui.plugins.mcp.context import McpContext, make_tool
-from editor_gui.plugins.monitor.formatting import (
+from editor_mcp.context import McpContext, make_tool
+from xknxeditor.app.plugins.monitor.formatting import (
     DeviceEntry,
     GroupAddressEntry,
     ProjectIndex,
     build_index,
 )
-from editor_gui.plugins.monitor.frames import individual_address_text
-from editor_gui.plugins.monitor.records import ticks_to_datetime
-from editor_gui.plugins.monitor.service import LINK_LAYER_KINDS, MonitorKind
-from editor_gui.plugins.monitor.statistics import compute_snapshot
+from xknxeditor.app.plugins.monitor.frames import individual_address_text
+from xknxeditor.app.plugins.monitor.records import ticks_to_datetime
+from xknxeditor.app.plugins.monitor.service import LINK_LAYER_KINDS, MonitorKind
+from xknxeditor.app.plugins.monitor.statistics import compute_snapshot
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.monitor.records import MonitorRecord, StatisticsSample
-    from editor_gui.plugins.monitor.service import MonitorService
+    from xknxeditor.app.plugins.monitor.records import MonitorRecord, StatisticsSample
+    from xknxeditor.app.plugins.monitor.service import MonitorService
     from xknxeditor.proj.core.addressing import GroupAddressStyle
 
 # Every frame of these recordings comes from the normal connection.

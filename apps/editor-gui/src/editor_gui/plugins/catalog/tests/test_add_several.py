@@ -12,13 +12,13 @@ from typing import Any
 import pytest
 from imgui_bundle import imgui
 
-from editor_gui.languages import LANGUAGES
-from editor_gui.plugins.catalog.messages import S as M
 from editor_gui.plugins.catalog.strings import S
 from editor_gui.plugins.catalog.ui import panel as panel_module
-from editor_gui.plugins.project.medium_text import medium_error_text
-from editor_gui.plugins.project.service import AddedDevices
 from editor_gui.strings import get_locale, set_locale
+from xknxeditor.app.languages import LANGUAGES
+from xknxeditor.app.plugins.catalog.messages import S as M
+from xknxeditor.app.plugins.project.medium_text import medium_error_text
+from xknxeditor.app.plugins.project.service import AddedDevices
 from xknxeditor.catalog import ProductSummary
 from xknxeditor.prod.errors import ParseError
 from xknxeditor.proj.core.medium import MediumError

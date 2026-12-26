@@ -6,15 +6,15 @@ from collections.abc import (
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.device import (
+from xknxeditor.app.device import (
     ComObject,
     Device,
 )
-from editor_gui.dpt import dpt_from_token
-from editor_gui.plugin_providers import fixed_priority
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.dpt import dpt_from_token
+from xknxeditor.app.plugin_providers import fixed_priority
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     flags_let_send,
 )
 from xknxeditor.namespaces.intermediate import (
@@ -255,7 +255,10 @@ class ComObjectsMixin(Declared):
     ) -> bool:
         """Change a group object of a device configured through a plug-in; ``label_as`` names
         the step in the history as that event (worded when shown)."""
-        from editor_gui.plugin_providers import NativeObjectEditValidator, provider_for
+        from xknxeditor.app.plugin_providers import (
+            NativeObjectEditValidator,
+            provider_for,
+        )
 
         with self._io_lock:
             current = self.find_device_by_node_id(device.node_id) or device
@@ -414,7 +417,7 @@ class ComObjectsMixin(Declared):
     def _plugin_decides_sending(self, com_object_id: int) -> bool:
         """Whether the plug-in configuration of the group object's device decides on which
         address the object sends, so that the project's choice would not reach the device."""
-        from editor_gui.plugin_providers import SendingAddressProvider, provider_for
+        from xknxeditor.app.plugin_providers import SendingAddressProvider, provider_for
 
         entry = self._objects_by_id().get(com_object_id)
         if entry is None:

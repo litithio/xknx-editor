@@ -31,8 +31,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypeGuard, cast
 
-from editor_gui.languages import culture, ui_cultures
-from editor_gui.plugins.catalog.search_words import search_words, squash
+from xknxeditor.app.languages import culture, ui_cultures
+from xknxeditor.app.plugins.catalog.search_words import search_words, squash
 from xknxeditor.proj.core.whole_file import write_whole
 
 DEFAULT_BASE_URL = "https://onlinecatalog.knx.org"

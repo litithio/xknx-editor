@@ -11,17 +11,16 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from editor_gui.plugins.project.tests._abb_ibus_window import Window, window
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.abb_ibus.strings import S
-from editor_gui.plugins.project.messages import S as PROJECT
-from editor_gui.plugins.project.program_queue import ORIGIN_MCP, OperationState
-from editor_gui.plugins.project.tests._abb_ibus_window import Window, window
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.project.abb_ibus.strings import S
+from xknxeditor.app.plugins.project.messages import S as PROJECT
+from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP, OperationState
 from xknxeditor.vendor.ibus.model import IbusError
-
-from .test_server import _build_ctx, _data
 
 _READ = "connection_abb_ibus_read"
 _RUN = "connection_abb_ibus_run"

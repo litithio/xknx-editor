@@ -12,21 +12,21 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, cast, get_args
 
-from editor_gui.plugins.mcp.context import (
+from editor_mcp.context import (
     McpContext,
     make_tool,
     require_project,
     write_file,
 )
-from editor_gui.plugins.mcp.tools.project import parameter_dict, require_device
-from editor_gui.plugins.project.smarttouch import parameter_rows
+from editor_mcp.tools.project import parameter_dict, require_device
+from xknxeditor.app.plugins.project.smarttouch import parameter_rows
 from xknxeditor.namespaces.intermediate import Access
 from xknxeditor.vendor.smarttouch import ROOT
 
 if TYPE_CHECKING:
     from fastmcp import FastMCP
 
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.plugins.project.service import ProjectService
 
 ItemKind = Literal[
     "main_homepage",

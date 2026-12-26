@@ -12,8 +12,11 @@ the raw send and receive of ``CEMIHandler`` and the frame fixes of ``xknx.knxip`
 release with it.
 """
 
-from .connection import TunnelInfo
-from .tunnelling_server import KNXIPTunnellingServer, ServerDeviceInformation
+from xknxeditor.app.plugins.connection.xknx_server.connection import TunnelInfo
+from xknxeditor.app.plugins.connection.xknx_server.tunnelling_server import (
+    KNXIPTunnellingServer,
+    ServerDeviceInformation,
+)
 
 __all__ = [
     "KNXIPTunnellingServer",

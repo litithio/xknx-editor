@@ -7,10 +7,9 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_gui.plugins.mcp.server import build_server
-from editor_gui.plugins.project.tests.test_smarttouch import synthetic_app
-
-from .test_server import _build_ctx, _data
+from editor_mcp.server import build_server
+from editor_mcp.tests.test_server import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.test_smarttouch import synthetic_app
 
 _TOOLS = {
     "project_smarttouch": (True, False),
@@ -347,7 +346,7 @@ async def test_item_parameters_read_and_set(panel_server) -> None:
 
 
 async def test_other_devices_are_refused(tmp_path: Path) -> None:
-    from .test_server import _FIXTURE
+    from editor_mcp.tests.test_server import _FIXTURE
 
     if not _FIXTURE.exists():
         pytest.skip("knxprod fixture missing")

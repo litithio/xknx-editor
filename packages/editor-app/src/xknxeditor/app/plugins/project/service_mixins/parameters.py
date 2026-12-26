@@ -7,24 +7,24 @@ from collections.abc import (
 )
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import io_guarded
-from editor_gui.device import (
+from xknxeditor.app.concurrency import io_guarded
+from xknxeditor.app.device import (
     Device,
     device_label,
 )
-from editor_gui.device_channels import find_parameter
-from editor_gui.parameter_search import value_display
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins import ParamMode
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.device_channels import find_parameter
+from xknxeditor.app.parameter_search import value_display
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins import ParamMode
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     object_history_target,
 )
-from editor_gui.plugins.project.service_mixins.device_compute import (
+from xknxeditor.app.plugins.project.service_mixins.device_compute import (
     _module_instance_changes,
     _without_objects_of,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     ChannelEdit,
     ChannelsOfDevicesEdit,
     RemovedLink,
@@ -101,7 +101,7 @@ class ParametersMixin(Declared):
         try:
             self.edit_params(device, [(param_id, value)], mode="edit")
         except ValueError as exc:
-            from editor_gui.native_pages import NativeConfirmationRequired
+            from xknxeditor.app.native_pages import NativeConfirmationRequired
 
             if isinstance(exc, NativeConfirmationRequired):
                 raise
@@ -150,7 +150,7 @@ class ParametersMixin(Declared):
         ``edit_peer`` edits them one by one otherwise, so it must check no more than that.
         A primary failure or a native confirmation request aborts the whole operation.
         """
-        from editor_gui.native_pages import NativeConfirmationRequired
+        from xknxeditor.app.native_pages import NativeConfirmationRequired
 
         dyn = device.dynamic_ui
         found = (
@@ -185,7 +185,7 @@ class ParametersMixin(Declared):
         builds the whole device again, which adds up to seconds for the channels of a large one.
         ``False`` when that is not possible and nothing was changed, as when one of them does not
         take the value: they are then edited one by one, which tells which."""
-        from editor_gui.native_pages import native_pages
+        from xknxeditor.app.native_pages import native_pages
 
         device = self.find_device_by_node_id(node_id)
         if device is None or device.app is None or len(targets) < 2:
@@ -221,7 +221,7 @@ class ParametersMixin(Declared):
 
     def _retry_rejected_inputs(self, node_id: int) -> None:
         """Submit the inputs still shown in rejected fields again, as after every edit."""
-        from editor_gui.native_pages import (
+        from xknxeditor.app.native_pages import (
             NativeConfirmationRequired,
             unconfirmed_native_changes,
         )
@@ -316,7 +316,7 @@ class ParametersMixin(Declared):
                 together=together,
             )
         try:
-            from editor_gui.native_pages import (
+            from xknxeditor.app.native_pages import (
                 NativeConfirmationRequired,
                 native_changes_confirmed,
                 native_pages,
@@ -728,7 +728,7 @@ class ParametersMixin(Declared):
         node_ids = self._matching_devices(device)
         if any(self._edit_blocked(n) for n in node_ids):
             return None
-        from editor_gui.native_pages import NativeConfirmationRequired
+        from xknxeditor.app.native_pages import NativeConfirmationRequired
 
         # Read before the first edit, which can change what the device shows.
         dyn = device.dynamic_ui
@@ -794,7 +794,7 @@ class ParametersMixin(Declared):
         devices that did not take the value are added to ``left_out``."""
         if self._pid is None or any(self._edit_blocked(n) for n in node_ids):
             return 0
-        from editor_gui.native_pages import NativeConfirmationRequired
+        from xknxeditor.app.native_pages import NativeConfirmationRequired
 
         count = 0
         with self.one_undo_step(atomic=True):

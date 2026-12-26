@@ -8,8 +8,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
 
-from editor_gui.plugins.keyring.service import KeyringIpSecrets, KeyringService
-from editor_gui.plugins.project.service import (
+from xknxeditor.app.plugins.keyring.service import KeyringIpSecrets, KeyringService
+from xknxeditor.app.plugins.project.service import (
     ProjectService,
     ip_secure_users,
     tunnelling_users,
@@ -230,7 +230,7 @@ def test_keyring_ip_secrets() -> None:
 
 
 def test_secured_service_families() -> None:
-    from editor_gui.plugins.project.service_mixins.security_rules import (
+    from xknxeditor.app.plugins.project.service_mixins.security_rules import (
         _secured_families,  # pyright: ignore[reportPrivateUsage]
     )
 
@@ -258,7 +258,7 @@ def test_secured_service_families() -> None:
 def test_export_keyring(tmp_path: Path) -> None:
     from contextlib import nullcontext
 
-    from editor_gui.plugins.project.service import (
+    from xknxeditor.app.plugins.project.service import (
         IpSecureInterface,
         IpSecureSettings,
         ProjectService,

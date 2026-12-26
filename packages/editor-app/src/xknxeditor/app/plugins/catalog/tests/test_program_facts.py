@@ -13,12 +13,14 @@ from typing import Any, cast
 import pytest
 from sqlalchemy import event
 
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-
-from .test_delete_product import _fixture, _project_with_device
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    _fixture,
+    _project_with_device,
+)
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 
 _FACTS: dict[str, Callable[[CatalogService, str], object]] = {
     "without an application": lambda c, p: c.is_program_without_application(p),

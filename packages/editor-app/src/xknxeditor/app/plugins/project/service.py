@@ -14,183 +14,193 @@ from collections.abc import (
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     raise_on_refusal,
 )
-from editor_gui.dali_lamps import LampNumbers
-from editor_gui.device import (
+from xknxeditor.app.dali_lamps import LampNumbers
+from xknxeditor.app.device import (
     ComObject,
     Device,
     UnloadedDevice,
 )
-from editor_gui.device_plugins import ConfigurationApp
-from editor_gui.plugins.project.applications_ahead import (
+from xknxeditor.app.device_plugins import ConfigurationApp
+from xknxeditor.app.plugins.project.applications_ahead import (
     ApplicationsAhead,
 )
-from editor_gui.plugins.project.device_loading import DeviceLoader
-from editor_gui.plugins.project.local_copy import (
+from xknxeditor.app.plugins.project.device_loading import DeviceLoader
+from xknxeditor.app.plugins.project.local_copy import (
     WriteBack,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins import ParamMode as ParamMode
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.app_change import AppChangeMixin
-from editor_gui.plugins.project.service_mixins.app_change import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins import ParamMode as ParamMode
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.app_change import AppChangeMixin
+from xknxeditor.app.plugins.project.service_mixins.app_change import (
     UpdateApplicationResult as UpdateApplicationResult,
 )
-from editor_gui.plugins.project.service_mixins.buildings import BuildingsMixin
-from editor_gui.plugins.project.service_mixins.buildings import (
+from xknxeditor.app.plugins.project.service_mixins.buildings import BuildingsMixin
+from xknxeditor.app.plugins.project.service_mixins.buildings import (
     format_bus_access as format_bus_access,
 )
-from editor_gui.plugins.project.service_mixins.buildings import (
+from xknxeditor.app.plugins.project.service_mixins.buildings import (
     interface_bus_access as interface_bus_access,
 )
-from editor_gui.plugins.project.service_mixins.carel import CarelMixin
-from editor_gui.plugins.project.service_mixins.carry_over import (
+from xknxeditor.app.plugins.project.service_mixins.carel import CarelMixin
+from xknxeditor.app.plugins.project.service_mixins.carry_over import (
     CarryOverMixin,
 )
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     ComObjectsMixin,
 )
-from editor_gui.plugins.project.service_mixins.com_objects import (
+from xknxeditor.app.plugins.project.service_mixins.com_objects import (
     object_history_target as object_history_target,
 )
-from editor_gui.plugins.project.service_mixins.dali import DaliMixin
-from editor_gui.plugins.project.service_mixins.device_compute import (
+from xknxeditor.app.plugins.project.service_mixins.dali import DaliMixin
+from xknxeditor.app.plugins.project.service_mixins.device_compute import (
     _Recheck,
 )
-from editor_gui.plugins.project.service_mixins.device_views import (
+from xknxeditor.app.plugins.project.service_mixins.device_views import (
     DeviceViewsMixin,
 )
-from editor_gui.plugins.project.service_mixins.devices import DevicesMixin
-from editor_gui.plugins.project.service_mixins.downloads import (
+from xknxeditor.app.plugins.project.service_mixins.devices import DevicesMixin
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
     DownloadsMixin,
 )
-from editor_gui.plugins.project.service_mixins.downloads import IpSettings as IpSettings
-from editor_gui.plugins.project.service_mixins.functions import FunctionsMixin
-from editor_gui.plugins.project.service_mixins.griesser import GriesserMixin
-from editor_gui.plugins.project.service_mixins.group_addresses import (
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
+    IpSettings as IpSettings,
+)
+from xknxeditor.app.plugins.project.service_mixins.functions import FunctionsMixin
+from xknxeditor.app.plugins.project.service_mixins.griesser import GriesserMixin
+from xknxeditor.app.plugins.project.service_mixins.group_addresses import (
     GroupAddressesMixin,
     _addresses_in,
     _find_range,
 )
-from editor_gui.plugins.project.service_mixins.group_links import (
+from xknxeditor.app.plugins.project.service_mixins.group_links import (
     GroupLinksMixin,
 )
-from editor_gui.plugins.project.service_mixins.history_labels import (
+from xknxeditor.app.plugins.project.service_mixins.history_labels import (
     _History,
     _uses_project_code_page,
 )
-from editor_gui.plugins.project.service_mixins.mdt import MdtMixin
-from editor_gui.plugins.project.service_mixins.navigation import (
+from xknxeditor.app.plugins.project.service_mixins.mdt import MdtMixin
+from xknxeditor.app.plugins.project.service_mixins.navigation import (
     NavigationMixin,
     _NavigationState,
 )
-from editor_gui.plugins.project.service_mixins.parameters import ParametersMixin
-from editor_gui.plugins.project.service_mixins.parameters import (
+from xknxeditor.app.plugins.project.service_mixins.parameters import ParametersMixin
+from xknxeditor.app.plugins.project.service_mixins.parameters import (
     rejection_text as rejection_text,
 )
-from editor_gui.plugins.project.service_mixins.plugin_config import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_config import (
     MissingGroupAddresses as MissingGroupAddresses,
 )
-from editor_gui.plugins.project.service_mixins.plugin_config import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_config import (
     PluginConfigMixin,
 )
-from editor_gui.plugins.project.service_mixins.plugin_copy import (
+from xknxeditor.app.plugins.project.service_mixins.plugin_copy import (
     PluginCopyMixin,
 )
-from editor_gui.plugins.project.service_mixins.product_data import (
+from xknxeditor.app.plugins.project.service_mixins.product_data import (
     BuildCancelled as BuildCancelled,
 )
-from editor_gui.plugins.project.service_mixins.product_data import (
+from xknxeditor.app.plugins.project.service_mixins.product_data import (
     ProductDataMixin,
     _ProductJob,
 )
-from editor_gui.plugins.project.service_mixins.project_file import (
+from xknxeditor.app.plugins.project.service_mixins.project_file import (
     ProjectFileMixin,
     _with_save_as,
     _write_error_text,
 )
-from editor_gui.plugins.project.service_mixins.project_info import (
+from xknxeditor.app.plugins.project.service_mixins.project_info import (
     ProjectInfoMixin,
 )
-from editor_gui.plugins.project.service_mixins.security import (
+from xknxeditor.app.plugins.project.service_mixins.security import (
     FACTORY_RESET as FACTORY_RESET,
 )
-from editor_gui.plugins.project.service_mixins.security import SecurityMixin
-from editor_gui.plugins.project.service_mixins.security import (
+from xknxeditor.app.plugins.project.service_mixins.security import SecurityMixin
+from xknxeditor.app.plugins.project.service_mixins.security import (
     SecurityTablesFull as SecurityTablesFull,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     IpSecureInterface as IpSecureInterface,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     IpSecureSettings as IpSecureSettings,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     ip_secure_users as ip_secure_users,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     tunnelling_users as tunnelling_users,
 )
-from editor_gui.plugins.project.service_mixins.smarttouch import SmartTouchMixin
-from editor_gui.plugins.project.service_mixins.topology import (
+from xknxeditor.app.plugins.project.service_mixins.smarttouch import SmartTouchMixin
+from xknxeditor.app.plugins.project.service_mixins.topology import (
     TopologyMixin,
     _Area,
     _Line,
 )
-from editor_gui.plugins.project.service_mixins.topology import (
+from xknxeditor.app.plugins.project.service_mixins.topology import (
     additional_address_error_text as additional_address_error_text,
 )
-from editor_gui.plugins.project.service_mixins.topology import (
+from xknxeditor.app.plugins.project.service_mixins.topology import (
     line_display_name as line_display_name,
 )
-from editor_gui.plugins.project.service_mixins.undo_paste import UndoPasteMixin
-from editor_gui.plugins.project.service_mixins.views import AddedDevices as AddedDevices
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.undo_paste import UndoPasteMixin
+from xknxeditor.app.plugins.project.service_mixins.views import (
+    AddedDevices as AddedDevices,
+)
+from xknxeditor.app.plugins.project.service_mixins.views import (
     Assignment as Assignment,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     BuildingsView as BuildingsView,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     BusInterfaceInfo as BusInterfaceInfo,
 )
-from editor_gui.plugins.project.service_mixins.views import ChannelEdit as ChannelEdit
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
+    ChannelEdit as ChannelEdit,
+)
+from xknxeditor.app.plugins.project.service_mixins.views import (
     CouplerFilterTable as CouplerFilterTable,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     CouplerRouting as CouplerRouting,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     DeviceConfigClipboard as DeviceConfigClipboard,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     DeviceProduct as DeviceProduct,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     ElementDetails as ElementDetails,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     FilterTableEntry as FilterTableEntry,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     GroupAddressInfo as GroupAddressInfo,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     ProjectInfo as ProjectInfo,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     ProjectTrace as ProjectTrace,
 )
-from editor_gui.plugins.project.service_mixins.views import RemovedLink as RemovedLink
-from editor_gui.plugins.project.service_mixins.views import RemovesLinks as RemovesLinks
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
+    RemovedLink as RemovedLink,
+)
+from xknxeditor.app.plugins.project.service_mixins.views import (
+    RemovesLinks as RemovesLinks,
+)
+from xknxeditor.app.plugins.project.service_mixins.views import (
     RouteCoupler as RouteCoupler,
 )
-from editor_gui.plugins.project.service_mixins.views import (
+from xknxeditor.app.plugins.project.service_mixins.views import (
     SuggestedGroupAddresses as SuggestedGroupAddresses,
 )
 from xknxeditor.prod import Application
@@ -205,10 +215,10 @@ from xknxeditor.proj.core.medium import (
 from xknxeditor.proj.core.product_data import Row
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import Logger
-    from editor_gui.plugins.catalog.service import CatalogService
-    from editor_gui.plugins.keyring.service import KeyringService
-    from editor_gui.programming_mdt import FirmwareReadTarget
+    from xknxeditor.app.plugins.base import Logger
+    from xknxeditor.app.plugins.catalog.service import CatalogService
+    from xknxeditor.app.plugins.keyring.service import KeyringService
+    from xknxeditor.app.programming_mdt import FirmwareReadTarget
     from xknxeditor.dali.report import DiagnosticReport
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.proj.core.service import (
@@ -660,7 +670,7 @@ class ProjectService(
         return None
 
     def _certificate_conflict(self, serial: bytes) -> str | None:
-        from editor_gui.device_info import serial_from_project
+        from xknxeditor.app.device_info import serial_from_project
 
         if self._pid is None or self.programming_conflict(None) is None:
             return None

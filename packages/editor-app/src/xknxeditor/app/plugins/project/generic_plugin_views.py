@@ -6,10 +6,10 @@ import zipfile
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.device import Device, address_order, device_label
-from editor_gui.languages import product_language
-from editor_gui.memory_read import MemoryReadResult
-from editor_gui.plugins.project.messages import S
+from xknxeditor.app.device import Device, address_order, device_label
+from xknxeditor.app.languages import product_language
+from xknxeditor.app.memory_read import MemoryReadResult
+from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.prod.baggage import Baggages
 from xknxeditor.prod.errors import ArchiveError
 from xknxeditor.vendor.siemens_generic import (
@@ -25,7 +25,7 @@ from xknxeditor.vendor.siemens_generic import (
 )
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.base import PluginAPI
+    from xknxeditor.app.plugins.base import PluginAPI
 
 
 class GenericPluginViews:

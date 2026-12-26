@@ -12,13 +12,14 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.recover import service as recover_service
-from editor_gui.plugins.recover.messages import S
-from editor_gui.plugins.recover.service import (
+from xknxeditor.app.plugins.recover import service as recover_service
+from xknxeditor.app.plugins.recover.messages import S
+from xknxeditor.app.plugins.recover.service import (
     RecoverEntry,
     RecoverService,
     Verification,
 )
+from xknxeditor.app.plugins.recover.tests.test_matching import Catalog
 from xknxeditor.catalog.core.products import ProductFacts, ProductSummary
 from xknxeditor.download.preflight import PreflightReport
 from xknxeditor.prod import parse_application_xml
@@ -27,8 +28,6 @@ from xknxeditor.recover import (
     RecoveredParameters,
     snapshots_json,
 )
-
-from .test_matching import Catalog
 
 _APP = "M-00FA_A-0009-01-0000"
 # A channel, and its delay, which only a channel in use shows: both in one property.

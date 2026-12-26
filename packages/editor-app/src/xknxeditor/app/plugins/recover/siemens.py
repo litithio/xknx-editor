@@ -11,7 +11,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Any, cast
 from xml.etree import ElementTree as ET
 
-from editor_gui.plugin_blob_readers.siemens_dali.layout import (
+from xknxeditor.app.plugin_blob_readers.siemens_dali.layout import (
     Property,
     enum_values,
     line_count,
@@ -20,8 +20,8 @@ from editor_gui.plugin_blob_readers.siemens_dali.layout import (
 from xknxeditor.dali.siemens import read_table, scan_n141_03
 
 if TYPE_CHECKING:
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service import ProjectService
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download import DeviceProgrammer
     from xknxeditor.prod import Application
     from xknxeditor.recover import RecoveredDevice

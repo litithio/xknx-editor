@@ -23,8 +23,8 @@ from xknxeditor.prod.script import CalculationError
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 
-    from editor_gui.device import Device
-    from editor_gui.plugins.project.service_mixins.views import RemovedLink
+    from xknxeditor.app.device import Device
+    from xknxeditor.app.plugins.project.service_mixins.views import RemovedLink
     from xknxeditor.prod.parser_v2.application_indexer import ApplicationIndexer
     from xknxeditor.prod.parser_v2.dynamic import DynamicUI
     from xknxeditor.proj.models import ComObject as ComObjectRow

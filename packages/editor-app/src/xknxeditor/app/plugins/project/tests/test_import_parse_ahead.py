@@ -12,11 +12,11 @@ import pytest
 from xknxproject.exceptions import InvalidPasswordException
 
 import xknxeditor.proj
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
 from packages.proj.tests.project_model_fixture import knxproj_fixture, knxproj_variant
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod import parse_cache
 from xknxeditor.prod.errors import ImportCancelled
 

@@ -11,18 +11,19 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from editor_gui import file_dialogs, settings
+from editor_gui import file_dialogs
 from editor_gui.app import lifecycle
-from editor_gui.file_names import file_name, with_ending
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.base import Logger
-from editor_gui.plugins.catalog.service import CatalogService
-from editor_gui.plugins.logger.service import LogService
-from editor_gui.plugins.project.service import ProjectService
-from editor_gui.plugins.project.service_mixins import project_file
 from editor_gui.strings import S
 from editor_gui.tests.app_patch import patch_app_global
 from editor_gui.widgets.toasts import Toasts
+from xknxeditor.app import settings
+from xknxeditor.app.file_names import file_name, with_ending
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.service_mixins import project_file
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 
 # pyright: reportPrivateUsage=false

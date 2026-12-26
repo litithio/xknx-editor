@@ -14,22 +14,22 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
-from editor_gui.concurrency import (
+from xknxeditor.app.concurrency import (
     io_guarded,
     revision_cached,
 )
-from editor_gui.device import (
+from xknxeditor.app.device import (
     ComObject,
     Device,
     UnloadedDevice,
 )
-from editor_gui.plugins.project.messages import S
-from editor_gui.plugins.project.service_mixins._declared import Declared
-from editor_gui.plugins.project.service_mixins.downloads import (
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.service_mixins._declared import Declared
+from xknxeditor.app.plugins.project.service_mixins.downloads import (
     _ALL_LOADED,
     _parse_individual_address,
 )
-from editor_gui.plugins.project.service_mixins.security_rules import (
+from xknxeditor.app.plugins.project.service_mixins.security_rules import (
     IpSecureInterface,
     IpSecureSettings,
     _app_bus_interfaces,
@@ -46,7 +46,7 @@ from xknxeditor.proj.core.ip_secure import PASSWORD_ACCESS_TYPES
 from xknxeditor.proj.core.whole_file import write_whole
 
 if TYPE_CHECKING:
-    from editor_gui.plugins.connection.service import SecureTunnel
+    from xknxeditor.app.plugins.connection.service import SecureTunnel
     from xknxeditor.download.secure_config import GroupSecurity
     from xknxeditor.proj import ProjectService as _ProjectService
     from xknxeditor.proj.core.fdsk import Fdsk
@@ -880,7 +880,7 @@ class SecurityMixin(Declared):
     def secure_tunnels(self, host_address: str) -> "list[SecureTunnel]":
         """The KNX IP Secure tunnels of the project's interface at ``host_address`` (secure
         commissioning activated), with their passwords."""
-        from editor_gui.plugins.connection.service import SecureTunnel
+        from xknxeditor.app.plugins.connection.service import SecureTunnel
 
         device = next(
             (d for d in self.devices if d.individual_address == host_address), None
@@ -1338,7 +1338,7 @@ class SecurityMixin(Declared):
         ]
 
     def _device_serial(self, node_id: int) -> bytes | None:
-        from editor_gui.device_info import serial_from_project
+        from xknxeditor.app.device_info import serial_from_project
 
         info = self.get_device_info(node_id)
         return serial_from_project(info.serial_number) if info is not None else None

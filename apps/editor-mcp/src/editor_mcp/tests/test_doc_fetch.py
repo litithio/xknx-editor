@@ -14,7 +14,7 @@ import httpx
 import pytest
 from fastmcp.exceptions import ToolError
 
-from editor_gui.plugins.mcp.tools import catalog
+from editor_mcp.tools import catalog
 
 _ALLOWED = "https://knx.org/manual.pdf"
 _ALLOWED_ELSEWHERE = "https://raw.githubusercontent.com/o/r/main/manual.md"

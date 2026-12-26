@@ -16,7 +16,10 @@ from xknx.cemi.const import CEMIMessageCode
 from xknx.exceptions import CouldNotParseCEMI
 from xknx.telegram import GroupAddress, IndividualAddress
 
-from .compat import RF_MEDIUM_INFO_TYPE, CEMIInfo
+from xknxeditor.app.plugins.connection.xknx_server.compat import (
+    RF_MEDIUM_INFO_TYPE,
+    CEMIInfo,
+)
 
 # control field 1: confirm flag, 0 = no error - KNX v01.04.02 - External Message
 # Interface 03.06.03 - §4.1.5.3.4

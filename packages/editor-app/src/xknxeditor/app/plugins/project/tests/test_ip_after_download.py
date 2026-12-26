@@ -8,7 +8,7 @@ from concurrent.futures import Future
 from types import SimpleNamespace
 from typing import Any, cast
 
-from editor_gui.plugins.project.operations_service import OperationsService
+from xknxeditor.app.plugins.project.operations_service import OperationsService
 
 
 def _plugin(serial: bytes | None, search: Future[str | None] | None) -> Any:
