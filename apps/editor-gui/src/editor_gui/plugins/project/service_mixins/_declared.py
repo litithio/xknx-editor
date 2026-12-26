@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from editor_gui.plugins.project.local_copy import (
         WriteBack,
     )
+    from editor_gui.plugins.project.paste import Shortfall
     from editor_gui.plugins.project.project_diff import DetailRow, DeviceSnap
     from editor_gui.plugins.project.project_model import ProjectModelSnapshot
     from editor_gui.plugins.project.project_snapshot import ProjectRead
@@ -381,8 +382,12 @@ class Declared:
         def copied_data(
             self, source: DeviceRow, *, include_active: bool
         ) -> CopiedData: ...
-        def tell_on_no_line(
-            self, source: DeviceRow, *, on_lost: "OnLost | None"
+        def tell_shortfall(
+            self,
+            source: DeviceRow,
+            shortfall: Shortfall,
+            *,
+            on_lost: "OnLost | None",
         ) -> None: ...
         def tell_not_copied(
             self,
@@ -829,7 +834,7 @@ class Declared:
             theirs: "tuple[ProjectRead, DeviceSnap]",
             resolve_app: "Callable[[str | None, str | None], Application | None]",
             names: Mapping[str, str],
-        ) -> "list[DetailRow]": ...
+        ) -> "list[DetailRow] | None": ...
         def _committed_device(self, row: Any) -> Device | None: ...
         def _export_tree_rows(self) -> list[TreeRow]: ...
         def _retain_tree_evaluator(self, device_id: int) -> bool: ...
