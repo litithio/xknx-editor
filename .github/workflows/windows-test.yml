@@ -102,6 +102,11 @@ jobs:
         run: |
           Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem LongPathsEnabled | Format-List LongPathsEnabled
           Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem LongPathsEnabled 0
+      - name: Classic console windows, so the test can close them
+        shell: pwsh
+        run: |
+          New-Item -Path 'HKCU:\Console\%%Startup' -Force | Out-Null
+          foreach ($n in "DelegationConsole","DelegationTerminal") { Set-ItemProperty 'HKCU:\Console\%%Startup' $n "{B23D10C0-E52E-411E-9D5B-C09FDF709C7D}" }
       - name: Run
         shell: pwsh
         env:

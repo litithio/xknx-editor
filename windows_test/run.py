@@ -660,28 +660,14 @@ async def installer(exe: list[str], work: Path) -> None:
   assert shown.process
   check("old editor was closed", shown.process.poll() is not None, shown.process.poll())
   await asyncio.sleep(1)
-  try:
-    shown.process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(400)"])
-    shown.ready(time.time(), 90)
-    async with shown.client() as c:
-      status: object = None
-      for _ in range(60):
-        status = await call(c, "project_status")
-        if isinstance(status, dict) and status.get("open"):
-          break
-        await asyncio.sleep(0.5)
-      check("new version started by itself with the project", isinstance(status, dict) and bool(status.get("open")), str(status)[:300])
-      after = await everything(c)
-      check("addresses are the same after the update", after["addresses"] == before["addresses"])
-      gone = [k for k in before if k not in after]
-      check("devices are the same after the update", not gone, gone)
-      check("catalog is there after the update", bool((await good(c, "catalog_list_products"))["items"]))  # type: ignore[index]
-      check("backup is there after the update", '"alt"' in json.dumps(await good(c, "backup_list")))
-      check("the project can be changed", not failed(await good(c, "project_create_group_address", name="aus der neuen Version")))
-  except Exception as e:
-    check("new version started by itself with the project", False, e)
+  # The installer starts it as the signed-in user, with the usual data folder instead of this test's.
+  for _ in range(60):
+    if any("Mein Haus" in t for p in editors() for t in windows_of(p)):
+      break
+    await asyncio.sleep(1)
+  titles = [t for p in editors() for t in windows_of(p)]
+  check("new version started by itself with the project", any("Mein Haus" in t for t in titles), titles)
   screenshot(work / "after-update.png")
-  shown.process.kill()
   for pid in editors():
     subprocess.run(["taskkill", "/PID", str(pid)], capture_output=True)
   for _ in range(40):
@@ -701,6 +687,17 @@ async def installer(exe: list[str], work: Path) -> None:
         status = await call(c, "project_status")
       if name.endswith(".xknx"):
         check(f"double click on {name}", isinstance(status, dict) and bool(status.get("open")), str(status)[:300])
+        async with shown.client() as c:
+          after = await everything(c)
+          differs = [k for k in before if after.get(k) != before[k]]
+          NOTES["read differently by the new version"] = [json.dumps([before[k], after.get(k)], ensure_ascii=False)[:1500] for k in differs]
+          check("addresses are the same after the update", after["addresses"] == before["addresses"] and "aus der alten Version" in after["addresses"], len(after["addresses"]))
+          check("devices are the same after the update", after.keys() == before.keys())
+          strip = lambda d: [[(i.get("ref_id"), i.get("value"), i.get("group_addresses")) for i in part["items"]] for part in d]  # noqa: E731
+          check("parameters and links are the same after the update", all(strip(after[k]) == strip(before[k]) for k in before if k != "addresses"))
+          check("catalog is there after the update", bool((await good(c, "catalog_list_products"))["items"]))  # type: ignore[index]
+          check("backup is there after the update", '"alt"' in json.dumps(await good(c, "backup_list")))
+          check("the project can be changed", not failed(await good(c, "project_create_group_address", name="aus der neuen Version")))
       else:
         NOTES["double click on .knxproj"] = str(status)[:300]
         check("double click on a .knxproj shows a window", any(windows_of(p) for p in editors()))
@@ -811,6 +808,7 @@ async def ctrlc(exe: list[str], work: Path) -> None:
   app.process.stdin.flush()
   gone, alive = psutil.wait_procs([psutil.Process(app.pid)], 20)
   NOTES["terminal closed"] = {"seconds": round(time.time() - began, 1), "alive": bool(alive), "clean": "MCP server stopped" in app.log().split("editor started")[-1]}
+  check("closing the terminal ends the editor properly", NOTES["terminal closed"]["clean"] and not alive, NOTES["terminal closed"])  # type: ignore[index]
   if alive:
     app.kill()
   # The menu of the tray icon
