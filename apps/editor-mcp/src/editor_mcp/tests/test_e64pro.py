@@ -28,7 +28,7 @@ async def test_replacement_mcp_requires_revision_and_saves_readback(
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project
     data = (
-        Path(__file__).parents[7]
+        Path(__file__).parents[5]
         / "packages/dali/tests/fixtures/ipas_e64pro_backup.dat"
     ).read_bytes()
     channel = 1 if mdt else 0
@@ -124,7 +124,7 @@ async def test_dali_workspace_mcp_uses_revision_and_shared_operations(
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
 
-    root = Path(__file__).parents[7]
+    root = Path(__file__).parents[5]
     data = (root / "packages/dali/tests/fixtures/ipas_e64pro_backup.dat").read_bytes()
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project
@@ -227,7 +227,7 @@ async def test_dali_workspace_mcp_uses_revision_and_shared_operations(
 async def test_e64pro_mcp_round_trip(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    root = Path(__file__).parents[7]
+    root = Path(__file__).parents[5]
     sample = parse_application_xml(
         (root / "packages/download/tests/fixtures/powertool/21.xml").read_bytes(),
         "M-0007",

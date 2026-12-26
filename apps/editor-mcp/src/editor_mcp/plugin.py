@@ -163,7 +163,9 @@ class McpServerPlugin:
             settings=settings,
             browser_files=browser_files,
             recover=runtime.recover,
-            home_assistant=runtime.home_assistant,
+            home_assistant=runtime.home_assistant
+            if runtime.options.home_assistant
+            else None,
             tool_discovery=lambda: config.discovery,
         )
         runtime.stop_clients = server.stop

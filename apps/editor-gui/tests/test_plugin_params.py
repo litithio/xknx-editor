@@ -217,8 +217,9 @@ def test_insta_k_prefix_lands_in_channel_section() -> None:
 def test_mapping_directory_lives_next_to_module() -> None:
     # Guard against accidental moves of the mapping bundle, which would silently disable every
     # Plugin Config tab (mapping_for() would return None for every device).
+    assert _MAPPINGS_DIR.is_dir()
     assert _MAPPINGS_DIR.name == "plugin_mappings"
-    assert _MAPPINGS_DIR.parent.name == "editor_gui"
+    assert _MAPPINGS_DIR.parent == Path(plugin_params.__file__).parent
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -54,10 +54,10 @@ def code_fingerprint() -> str:
     """Identifies the code that evaluates applications into group objects (so a changed evaluation
     is never served from an older snapshot): the fingerprint of the sources stored in a frozen
     build, else that of the sources it runs from."""
-    import xknxeditor.app as editor_gui
+    import xknxeditor.app
 
     try:
-        bundled = Path(editor_gui.__file__).parent / BUNDLED_FINGERPRINT
+        bundled = Path(xknxeditor.app.__file__).parent / BUNDLED_FINGERPRINT
         return bundled.read_text(encoding="ascii").strip()
     except OSError:
         return source_fingerprint()
@@ -65,16 +65,16 @@ def code_fingerprint() -> str:
 
 def source_fingerprint() -> str:
     """The editor version and the content of the sources that evaluate applications."""
-    import xknxeditor.app as editor_gui
+    import xknxeditor.app
     import xknxeditor.prod
 
-    digest = hashlib.sha256(editor_gui.__version__.encode())
-    gui = Path(editor_gui.__file__).parent
+    digest = hashlib.sha256(xknxeditor.app.__version__.encode())
+    app = Path(xknxeditor.app.__file__).parent
     sources = [
         *sorted(Path(xknxeditor.prod.__file__).parent.rglob("*.py")),
-        gui / "device.py",
-        gui / "dpt.py",
-        gui / "device_snapshot.py",
+        app / "device.py",
+        app / "dpt.py",
+        app / "device_snapshot.py",
     ]
     for source in sources:
         try:

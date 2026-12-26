@@ -279,7 +279,13 @@ class LogService:
             if isinstance(h, _StdlibBridgeHandler):
                 h.retarget(self)
                 return
-        logger.addHandler(_StdlibBridgeHandler(self, level))
+        handler = _StdlibBridgeHandler(self, level)
+        if logger.name == "xknxeditor":
+            # Only the application loggers listed in _BRIDGED_LOGGERS belong in the panel.
+            handler.addFilter(
+                lambda record: not record.name.startswith("xknxeditor.app.")
+            )
+        logger.addHandler(handler)
 
     def ingest_stdlib(self, record: logging.LogRecord) -> None:
         """Convert a stdlib ``LogRecord`` into our ``LogRecord`` and store it."""

@@ -10,7 +10,7 @@ def test_ets_folders_preserve_hierarchy_and_parent_selection() -> None:
     from xknxeditor.prod.application import parse_application_xml
 
     fixture = (
-        Path(__file__).parents[5]
+        Path(__file__).parents[6]
         / "packages/prod/tests/fixtures/object_tree_application.xml"
     )
     app = parse_application_xml(fixture.read_bytes(), "M-00FA")[0]
@@ -53,7 +53,7 @@ def test_module_instances_filter_by_identity_and_keep_object_order() -> None:
     from xknxeditor.prod import load
 
     fixture = (
-        Path(__file__).parents[5]
+        Path(__file__).parents[6]
         / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
     )
     app_id = "M-0008_A-7072-21-5CC3-O000A"
@@ -84,7 +84,7 @@ def test_equal_module_labels_remain_distinguishable() -> None:
     from xknxeditor.prod import load
 
     fixture = (
-        Path(__file__).parents[5]
+        Path(__file__).parents[6]
         / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
     )
     app = next(iter(load(fixture.read_bytes()).applications.values()))
@@ -109,7 +109,7 @@ def test_module_names_follow_parameter_edits() -> None:
     from xknxeditor.prod import load
 
     fixture = (
-        Path(__file__).parents[5]
+        Path(__file__).parents[6]
         / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
     )
     app = next(iter(load(fixture.read_bytes()).applications.values()))
@@ -132,7 +132,7 @@ def test_filter_does_not_restore_channels_absent_from_imported_instances() -> No
     from xknxeditor.prod import load
 
     fixture = (
-        Path(__file__).parents[5]
+        Path(__file__).parents[6]
         / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
     )
     app = next(iter(load(fixture.read_bytes()).applications.values()))

@@ -12,7 +12,6 @@ from types import ModuleType
 from typing import Any
 
 import pytest
-from editor_gui import host
 from fastmcp import Client, FastMCP
 
 from editor_mcp.server import build_server
@@ -813,7 +812,6 @@ async def test_every_tool_without_a_project_and_with_a_busy_one(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, module: ModuleType
 ) -> None:
     ctx = _build_ctx(tmp_path)
-    monkeypatch.setattr(host, "home_assistant", lambda: True)
     ctx.home_assistant = HomeAssistantService(
         ctx.api.project, lambda: None, persist=False
     )

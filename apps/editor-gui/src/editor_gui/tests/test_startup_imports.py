@@ -158,7 +158,11 @@ print(json.dumps([loaded, packages]))
         check=True,
     )
     loaded, packages = json.loads(result.stdout.strip().splitlines()[-1])
-    third_party = set(packages) - sys.stdlib_module_names - {"editor_gui", "xknxeditor"}
+    third_party = (
+        set(packages)
+        - sys.stdlib_module_names
+        - {"editor_gui", "editor_mcp", "xknxeditor"}
+    )
     unexpected = third_party - _STARTUP - _PLATFORM_STARTUP.get(sys.platform, set())
     assert not unexpected, (
         f"Unexpected startup imports on {sys.platform}: {sorted(unexpected)}. "

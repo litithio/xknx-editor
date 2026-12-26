@@ -30,7 +30,7 @@ from xknxeditor.namespaces.intermediate.load_procedure_style_t import (
 )
 from xknxeditor.prod import load
 
-_REPO = Path(__file__).parents[7]
+_REPO = Path(__file__).parents[8]
 _PRODUCT = _REPO / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
 
 

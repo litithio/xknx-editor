@@ -61,12 +61,10 @@ def _refuse_unknown[K: (int, str)](
 
 
 def register(mcp: FastMCP, ctx: McpContext) -> None:
-    from editor_gui import host
-
     tool = make_tool(mcp, ctx)
 
     def service() -> HomeAssistantService:
-        if not host.home_assistant() or ctx.home_assistant is None:
+        if ctx.home_assistant is None:
             raise ToolError("the editor does not run inside Home Assistant")
         return ctx.home_assistant
 
@@ -874,7 +872,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             project.store_model_export_cache(built.export_cache)
             # Home Assistant can reconnect with another version during the build: read the
             # destination now, so the result has the format it takes at this moment.
-            ha = ctx.home_assistant if host.home_assistant() else None
+            ha = ctx.home_assistant
             if ha is None:
                 return None, INSTALLED_VERSION
             return ha.xknxproject_format, ha.xknxproject_version or INSTALLED_VERSION

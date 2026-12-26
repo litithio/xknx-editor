@@ -56,7 +56,7 @@ def add_device(
     # DCA profiles are selected by application ID. Reuse a small application
     # for the device and keep all symbol data in the real project store.
     fixture = (
-        Path(__file__).resolve().parents[7]
+        Path(__file__).resolve().parents[8]
         / "packages/prod/tests/fixtures/calculations_application.xml"
     )
     xml = fixture.read_text(encoding="utf-8").replace("M-00FA_A-0001-01-0000", app_id)

@@ -10,7 +10,7 @@ from editor_mcp.server import build_server
 from editor_mcp.tests.test_server import _build_ctx, _build_project_plugin, _data
 from xknxeditor.app import plugin_params
 
-FIXTURES = Path(__file__).parents[5] / "tests/fixtures"
+FIXTURES = Path(__file__).parents[5] / "apps/editor-gui" / "tests/fixtures"
 
 
 async def test_dali_fade_choice_keeps_wire_code_through_mcp(tmp_path, monkeypatch):

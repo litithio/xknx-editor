@@ -61,7 +61,7 @@ from xknxeditor.recover.recover import com_object_ref_by_number
 from xknxeditor.recover.tables_decode import DecodedGroupObject, DecodedLink
 
 _FIXTURE = (
-    Path(__file__).resolve().parents[7]
+    Path(__file__).resolve().parents[8]
     / "packages"
     / "prod"
     / "tests"

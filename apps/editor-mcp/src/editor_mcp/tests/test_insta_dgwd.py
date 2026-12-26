@@ -15,7 +15,11 @@ from xknxeditor.prod import parse_application_xml
 def setup(tmp_path, monkeypatch):
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project
-    source = Path(__file__).parents[5] / "tests/fixtures/insta_dgwd_parameters.xml"
+    source = (
+        Path(__file__).parents[5]
+        / "apps/editor-gui"
+        / "tests/fixtures/insta_dgwd_parameters.xml"
+    )
     app = parse_application_xml(source.read_bytes(), "M-0009")[0]
     project.new(tmp_path / "project.xknx")
     monkeypatch.setattr(project, "_resolve_app", lambda *args: app)

@@ -18,7 +18,7 @@ from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.service import ProjectService
 
 _SOURCE = (
-    Path(__file__).resolve().parents[7]
+    Path(__file__).resolve().parents[8]
     / "packages/proj/tests/fixtures/xknx_test_project_no_password.knxproj"
 )
 

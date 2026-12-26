@@ -19,7 +19,7 @@ from xknxeditor.proj import export_knxproj
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 
 _IMPORTED = (
-    Path(__file__).parents[7]
+    Path(__file__).parents[5]
     / "packages/proj/tests/fixtures/xknx_test_project_no_password.knxproj"
 )
 _SAME: dict[str, Any] = {

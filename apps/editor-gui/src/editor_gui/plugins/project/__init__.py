@@ -26,13 +26,13 @@ def __getattr__(name: str) -> Any:
     from importlib import import_module
 
     modules = {
-        "HistoryEntry": "history",
-        "ProjectPlugin": "plugin",
-        "ProjectService": "service",
-        "ConfigurePanel": "ui",
-        "HistoryPanel": "ui",
-        "TopologyPanel": "ui",
+        "HistoryEntry": "xknxeditor.app.plugins.project.history",
+        "ProjectPlugin": "editor_gui.plugins.project.plugin",
+        "ProjectService": "xknxeditor.app.plugins.project.service",
+        "ConfigurePanel": "editor_gui.plugins.project.ui",
+        "HistoryPanel": "editor_gui.plugins.project.ui",
+        "TopologyPanel": "editor_gui.plugins.project.ui",
     }
     if name not in modules:
         raise AttributeError(name)
-    return getattr(import_module(f"{__name__}.{modules[name]}"), name)
+    return getattr(import_module(modules[name]), name)

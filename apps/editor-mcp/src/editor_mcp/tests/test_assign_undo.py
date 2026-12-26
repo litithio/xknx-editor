@@ -19,7 +19,7 @@ _OTHER = f"{_APP}_P-4_R-4"
 
 def _fixture() -> Path:
     return (
-        Path(__file__).parents[7]
+        Path(__file__).parents[5]
         / "packages/prod/tests/fixtures/fan_coil_application.xml"
     )
 
