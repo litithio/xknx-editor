@@ -790,6 +790,10 @@ class ProjectMessages:
         return _("The address is a number from 0 to 15.")
 
     @property
+    def TOOLS_SHIFT_INVALID(self) -> str:
+        return _("(out of range)")
+
+    @property
     def TOPOLOGY_ADDRESS_IN_USE(self) -> str:
         return _("Address {address} is already in use.")
 
