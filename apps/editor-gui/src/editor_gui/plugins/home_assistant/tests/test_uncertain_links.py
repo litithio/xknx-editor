@@ -13,10 +13,10 @@ from typing import Any, cast
 import pytest
 
 from editor_gui.plugins.home_assistant.strings import S
-from editor_gui.plugins.home_assistant.tests.test_window import (
-    _applied,  # pyright: ignore[reportPrivateUsage]
-    _Env,  # pyright: ignore[reportPrivateUsage]
-    _id,  # pyright: ignore[reportPrivateUsage]
+from editor_gui.plugins.home_assistant.tests.window_support import (
+    _applied,
+    _Env,
+    _id,
     window_env,
 )
 from editor_gui.strings import S as app_strings

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from fastmcp import Client
 from sqlalchemy import event
 
@@ -17,7 +17,7 @@ from editor_gui.plugins.cockpit.service import (
     _commissioning,  # pyright: ignore[reportPrivateUsage]
 )
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _fixture,
     _project_with_device,
 )

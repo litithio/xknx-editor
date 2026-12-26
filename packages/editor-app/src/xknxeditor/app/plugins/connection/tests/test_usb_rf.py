@@ -18,7 +18,7 @@ from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
 from xknxeditor.app.plugins.connection.tests.conftest import FakeHIDModule, until
-from xknxeditor.app.plugins.connection.tests.test_usb_tunnel import GROUP_WRITE
+from xknxeditor.app.plugins.connection.tests.usb_tunnel_support import GROUP_WRITE
 from xknxeditor.app.plugins.connection.usb import (
     ObservableUSBInterfaceThreaded,
     UsbTarget,

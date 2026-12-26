@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_mcp.tests.test_segments import _line
-from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.segments_support import _line
+from editor_mcp.tests.server_support import _FIXTURE, _build, _data
 
 
 async def test_a_line_and_a_segment_move(tmp_path: Path) -> None:

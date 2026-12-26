@@ -16,46 +16,16 @@ from sqlalchemy import event
 from xknxeditor.app.device_snapshot import code_fingerprint
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.app.plugins.project.service_mixins import device_views
-from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+from xknxeditor.app.plugins.project.tests.device_snapshots_support import (
     _evaluated,
     _project,
     _service,
     _state,
 )
-
-
-def _from_other_code(proj: ProjectService, change: Any = None) -> None:
-    """Make every stored snapshot look made by another editor version (``change`` may alter the
-    data too)."""
-    pid = proj._pid
-    assert pid is not None
-    snapshots = proj._svc.device_snapshots(pid)
-    proj._svc.store_device_snapshots(
-        pid,
-        {
-            device_id: (
-                f"{key.partition('.')[0]}.{'f' * 64}",
-                change(data) if change is not None else data,
-            )
-            for device_id, (key, data) in snapshots.items()
-        },
-    )
-
-
-def _rechecked(proj: ProjectService, timeout: float = 30.0) -> None:
-    """Wait for the background evaluation and take its results over, as the frame loop does."""
-    end = time.monotonic() + timeout
-    while True:
-        proj.take_rechecked_devices()
-        with proj._recheck_lock:
-            if (
-                not proj._recheck_queue
-                and not proj._rechecked
-                and proj._recheck_generation == -1
-            ):
-                return
-        assert time.monotonic() < end, "timed out"
-        time.sleep(0.02)
+from xknxeditor.app.plugins.project.tests.snapshot_recheck_support import (
+    _from_other_code,
+    _rechecked,
+)
 
 
 def _stored_fingerprints(proj: ProjectService) -> set[str]:

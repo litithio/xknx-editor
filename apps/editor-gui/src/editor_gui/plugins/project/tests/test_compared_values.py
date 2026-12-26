@@ -11,10 +11,7 @@ from typing import Any
 
 import pytest
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import (
-    _build_ctx,  # pyright: ignore[reportPrivateUsage]
-    _data,  # pyright: ignore[reportPrivateUsage]
-)
+from editor_mcp.tests.server_support import _build_ctx, _data
 from fastmcp import Client
 
 from editor_gui import strings
@@ -36,7 +33,7 @@ from xknxeditor.app.plugins.project.device_diff import (
 from xknxeditor.app.plugins.project.project_diff import HIDDEN_SETTINGS
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.app.plugins.project.tests import (
-    test_application_update_loads as products,
+    application_update_loads_support as products,
 )
 from xknxeditor.prod.parser_v2.ui import UiParameter
 from xknxeditor.prod.parser_v2.ui.parameter import CheckBoxWidget, TextWidget

@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_extended_copy import (
+from editor_gui.plugins.project.tests.extended_copy_support import (
     _ga,
     _objects,
     _plugin,

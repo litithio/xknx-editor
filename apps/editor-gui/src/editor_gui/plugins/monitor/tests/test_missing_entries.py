@@ -12,7 +12,7 @@ from imgui_bundle import imgui
 
 from editor_gui.plugins.monitor.strings import S
 from editor_gui.plugins.monitor.tests.screen import Screen
-from editor_gui.plugins.monitor.tests.test_telegram_view import Monitor, telegram
+from editor_gui.plugins.monitor.tests.telegram_view_support import Monitor, telegram
 from editor_gui.theme import status_color
 from editor_gui.widgets.icon_button import ICON_INFO
 from xknxeditor.app.plugins.connection.service import LinkInfo

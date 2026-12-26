@@ -1,57 +1,17 @@
 """DALI-2 tools use shared operations and the connection write guard."""
 
 import asyncio
-from concurrent.futures import Future
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
 
 import pytest
-from editor_gui.plugins.project.tests.test_siemens_dali2 import APP, inventory
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
-from xknxeditor.dali.siemens_dali2 import ColorTemperatureState, GearState, RgbwState
-
-
-def setup(tmp_path, monkeypatch):
-    ctx = _build_ctx(tmp_path)
-    gateway = SimpleNamespace(
-        node_id=7, individual_address="1.1.20", app=SimpleNamespace(id=APP)
-    )
-    project = ctx.api.project
-    monkeypatch.setattr(project, "find_device_by_node_id", lambda _: gateway)
-    monkeypatch.setattr(type(project), "devices", property(lambda _: [gateway]))
-    monkeypatch.setattr(ctx.api.connection, "can_reach_bus", lambda: True)
-    commissioner = SimpleNamespace(
-        read_cached=AsyncMock(return_value=inventory()),
-        discover=AsyncMock(return_value=inventory()),
-        identify=AsyncMock(),
-        identify_legacy=AsyncMock(),
-        change_short_address=AsyncMock(return_value=inventory()),
-        read_gear_state=AsyncMock(return_value=GearState(1, 7, 2, None, 0, 1)),
-        set_level=AsyncMock(return_value=GearState(1, 7, 0, 180, 0, 0)),
-        color_temperature=AsyncMock(return_value=ColorTemperatureState(1, 7, 370)),
-        rgbw=AsyncMock(return_value=RgbwState(1, 7, 12, 34, 56, 78)),
-    )
-    monkeypatch.setattr(
-        "xknxeditor.app.programming_siemens_dali2.SiemensDali2Commissioner",
-        lambda *args: commissioner,
-    )
-    calls = []
-
-    def run(device, op, *, writes=False):
-        calls.append((device, op, writes))
-        future = Future()
-        try:
-            future.set_result(asyncio.run(op(object())))
-        except Exception as exc:
-            future.set_exception(exc)
-        return future
-
-    monkeypatch.setattr(ctx.api.connection, "run_siemens_dali", run)
-    return ctx, gateway, commissioner, calls
+from editor_mcp.tests.server_support import _data
+from editor_mcp.tests.siemens_dali2_commissioning_support import setup
+from xknxeditor.app.plugins.project.tests.siemens_dali2_support import inventory
+from xknxeditor.dali.siemens_dali2 import ColorTemperatureState
 
 
 async def test_modern_tools_run_shared_operations_and_expose_inventory(

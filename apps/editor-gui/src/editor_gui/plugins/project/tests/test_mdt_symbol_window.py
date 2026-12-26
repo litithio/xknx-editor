@@ -10,7 +10,7 @@ import pytest
 
 from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import mdt_dca
-from packages.vendor.tests.test_mdt_symbol_resources import symbol_archive
+from packages.vendor.tests.mdt_symbol_resources_support import symbol_archive
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.base.api import PluginAPI
 from xknxeditor.app.plugins.connection.service import ConnectionService

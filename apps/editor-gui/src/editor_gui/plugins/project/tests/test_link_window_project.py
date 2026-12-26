@@ -16,9 +16,9 @@ from xknxeditor.app import settings
 from xknxeditor.app.settings import load_settings, save_settings
 
 from ._tree_user import KEY
-from .test_object_drop import _refuse_security, _User
-from .test_object_drop import files as files
-from .test_object_drop import user as user
+from .object_drop_support import _refuse_security, _User
+from .object_drop_support import files as files
+from .object_drop_support import user as user
 
 
 def _open(user: _User, index: int = 0) -> Any:

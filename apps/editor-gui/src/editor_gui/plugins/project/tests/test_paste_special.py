@@ -25,8 +25,8 @@ from xknxeditor.proj.core.paste import Allocation, GroupAddressCopy, PasteOption
 
 from ._clicks import Clicks
 from ._drops import drop_on
-from .test_buildings_actions import _device
-from .test_buildings_view import _panel as _buildings
+from .buildings_actions_support import _device
+from .buildings_view_support import _panel as _buildings
 
 Pasted = tuple[PasteKind, list[int], PasteTarget, PasteOptions]
 

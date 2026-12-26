@@ -20,7 +20,7 @@ from imgui_bundle import imgui
 from xknx import XKNX
 from xknx.core.connection_state import XknxConnectionState
 
-from editor_gui.plugins.project.tests.test_device_config_copy_paste import _APP_ID
+from editor_gui.plugins.project.tests.device_config_copy_paste_support import _APP_ID
 from editor_gui.plugins.recover import ui
 from editor_gui.plugins.recover.plugin import RecoverPlugin
 from xknxeditor.app.plugins.base import API_VERSION, Logger, PluginAPI
@@ -39,7 +39,7 @@ from xknxeditor.recover import (
     RecoveredParameters,
 )
 
-from .test_project_switch import files
+from .project_switch_support import files
 
 __all__ = ["KNOWN", "Bus", "Window", "device_names", "files", "window"]
 

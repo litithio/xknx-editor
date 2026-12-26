@@ -6,16 +6,16 @@ from concurrent.futures import Future
 from types import SimpleNamespace
 
 import pytest
-from editor_gui.plugins.project.tests.test_abb_ibus import (
-    REPORT,
-    REPORT_PAGE,
-    FakeDevice,
-)
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.abb_ibus_support import (
+    REPORT,
+    REPORT_PAGE,
+    FakeDevice,
+)
 from xknxeditor.app.programming_abb_ibus import report_text
 
 APP = "M-0002_A-A0AB-14-D37B"
@@ -255,7 +255,7 @@ def test_every_device_is_described_as_json():
 
 
 async def test_descriptions_are_loaded_and_kept(tmp_path, monkeypatch):
-    from packages.vendor.tests.test_ibus_epos import Fn, description_files
+    from packages.vendor.tests.ibus_epos_support import Fn, description_files
     from xknxeditor.vendor.ibus import _epos, sahs
 
     ctx, _, _, calls = setup(tmp_path, monkeypatch)

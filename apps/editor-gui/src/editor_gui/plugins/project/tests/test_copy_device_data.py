@@ -12,8 +12,8 @@ import pytest
 
 from editor_gui.plugins.project.plugin import ProjectPlugin
 from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.tests.test_additional_addresses import _app
-from editor_gui.plugins.project.tests.test_replace_device import _plugin
+from editor_gui.plugins.project.tests.additional_addresses_support import _app
+from editor_gui.plugins.project.tests.replace_device_support import _plugin
 from xknxeditor.app.device import device_label
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService

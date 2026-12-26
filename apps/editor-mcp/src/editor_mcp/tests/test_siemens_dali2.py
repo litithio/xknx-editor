@@ -7,11 +7,11 @@ from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app.plugin_blob_readers.siemens_dali2 import read
 from xknxeditor.app.plugins.recover import siemens_dali2
-from xknxeditor.app.plugins.recover.tests.test_dali_recover import _recovered
-from xknxeditor.app.plugins.recover.tests.test_siemens_dali2_recover import (
+from xknxeditor.app.plugins.recover.tests.dali_recover_support import _recovered
+from xknxeditor.app.plugins.recover.tests.siemens_dali2_recover_support import (
     _application,
     _Programmer,
 )

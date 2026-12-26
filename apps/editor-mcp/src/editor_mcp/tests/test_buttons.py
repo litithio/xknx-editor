@@ -11,71 +11,29 @@ from typing import Any
 from unittest.mock import Mock
 
 import pytest
-from editor_gui.plugins.project.plugin import ProjectPlugin
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.buttons_support import APP, ONLINE, _queue, _setup
+from editor_mcp.tests.buttons_support import (
+    _offline_handlers_end_in_start as _offline_handlers_end_in_start,
+)
+from editor_mcp.tests.server_support import _data
 from xknxeditor.app.plugins.project import button_runner
 from xknxeditor.app.plugins.project.messages import S
-from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.program_queue import (
-    ProgramQueue,
     QueueItem,
     ScriptRun,
 )
 from xknxeditor.download.scope import DownloadScope
-from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.prod.parser_v2.ui import UiButton
 from xknxeditor.prod.script import ScriptError
 
-APP = "M-00FA_A-0001-01-0000"
 RUN = f"{APP}_B-1"
-ONLINE = f"{APP}_B-2"
 
 
 def _ref(n: int) -> str:
     return f"{APP}_P-{n}_R-{n}"
-
-
-def _fixture() -> Path:
-    for parent in Path(__file__).resolve().parents:
-        cand = (
-            parent
-            / "packages"
-            / "prod"
-            / "tests"
-            / "fixtures"
-            / "calculations_application.xml"
-        )
-        if cand.exists():
-            return cand
-    raise FileNotFoundError("calculations_application.xml not found")
-
-
-@pytest.fixture(autouse=True)
-def _offline_handlers_end_in_start(monkeypatch: pytest.MonkeyPatch) -> None:
-    """An offline handler that is not done within ``ButtonRunner.WAIT`` ends when the app's
-    frame loop polls the runner; there is no frame loop here, so the press waits until the
-    handler has ended (on a busy machine 0.2 s is not always enough)."""
-    monkeypatch.setattr(button_runner.ButtonRunner, "WAIT", 30.0)
-
-
-def _setup(tmp_path: Path) -> tuple[Any, OperationsService, int]:
-    ctx = _build_ctx(tmp_path)
-    assert ctx.api.operations is not None
-    project = ctx.api.project
-    project.new(tmp_path / "p.xknx")
-    app = parse_application_xml(_fixture().read_bytes(), "M-00FA")[0]
-    node_id = project.add_device("P-1", "HP-1", "Calc", app, address=5)
-    assert node_id is not None
-    return ctx, ctx.api.operations, node_id
-
-
-def _queue(
-    operations: OperationsService, start: Callable[[QueueItem], Future[Any]]
-) -> None:
-    operations.program_queue = ProgramQueue(is_busy=lambda: False, start=start)
 
 
 async def _refused(client: Client, match: str, **args: Any) -> None:
@@ -237,16 +195,6 @@ async def test_wait_returns_while_an_online_handler_still_runs(
         running.set_result(None)
         history = (await _data(client, "connection_operations"))["history"]
     assert [(e["state"], e["origin"]) for e in history] == [("finished", "MCP")]
-
-
-def test_a_click_queues_an_online_button_without_an_origin(tmp_path: Path) -> None:
-    ctx, operations, node_id = _setup(tmp_path)
-    started: list[QueueItem] = []
-    _queue(operations, lambda item: started.append(item) or Future())
-    device = ctx.api.project.find_device_by_node_id(node_id)
-    button = UiButton(id=ONLINE, text="Online", online="ConnectionOriented")
-    ProjectPlugin(ctx.api)._handle_button(device, button)  # pyright: ignore[reportPrivateUsage]
-    assert [(i.origin, i.ended) for i in started] == [(None, None)]
 
 
 def test_a_script_run_keeps_the_value_before_the_run() -> None:

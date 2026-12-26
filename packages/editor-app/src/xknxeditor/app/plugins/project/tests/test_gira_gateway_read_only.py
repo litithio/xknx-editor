@@ -10,7 +10,7 @@ import pytest
 from xknx.telegram.apci import PropertyValueRead
 
 from xknxeditor.app.plugins.connection.write_guard import BusWritesBlocked
-from xknxeditor.app.plugins.project.tests.test_online_runner_ends import (
+from xknxeditor.app.plugins.project.tests.online_runner_ends_support import (
     _Connection,
     _Device,
 )

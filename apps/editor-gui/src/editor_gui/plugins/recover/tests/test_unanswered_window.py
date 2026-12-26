@@ -12,7 +12,7 @@ from editor_mcp.tools.recover import (
 )
 from xknx.telegram import IndividualAddress
 
-from editor_gui.plugins.project.tests.test_device_config_copy_paste import _add
+from editor_gui.plugins.project.tests.device_config_copy_paste_support import _add
 from editor_gui.plugins.recover.strings import S
 from xknxeditor.app.plugins.recover.unanswered import ScannedDevice
 

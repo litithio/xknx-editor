@@ -15,7 +15,7 @@ from sqlalchemy import event
 
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _fixture,
     _project_with_device,
 )

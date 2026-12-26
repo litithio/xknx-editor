@@ -2,10 +2,8 @@
 local file, ``XKNX_SMARTTOUCH_PROJECT``): the panel read from the parameters matches the tool's
 navigation data, which the editor rebuilds alike."""
 
-import os
 import re
 from dataclasses import fields, is_dataclass
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -14,7 +12,11 @@ from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.service import ProjectService
-from xknxeditor.app.plugins.project.tests.test_smarttouch import (
+from xknxeditor.app.plugins.project.tests.smarttouch_genuine_support import (
+    SOURCE,
+    _blob_structure,
+)
+from xknxeditor.app.plugins.project.tests.smarttouch_support import (
     blob,
     current,
     expected_blob,
@@ -22,13 +24,6 @@ from xknxeditor.app.plugins.project.tests.test_smarttouch import (
 )
 from xknxeditor.vendor.smarttouch import ROOT
 from xknxeditor.vendor.smarttouch.blob import BLOB_NAME, ProjectData, read_project_data
-
-_REPO = next(p for p in Path(__file__).parents if (p / "packages/vendor").is_dir())
-SOURCE = Path(
-    os.environ.get(
-        "XKNX_SMARTTOUCH_PROJECT", _REPO / ".references/bjtouch/~touch.knxproj"
-    )
-)
 
 pytestmark = pytest.mark.skipif(
     not SOURCE.is_file(), reason="Optional SmartTouch project is not installed"
@@ -48,32 +43,6 @@ def _diff(path: str, ours: Any, theirs: Any, out: list[tuple[str, Any, Any]]) ->
             _diff(f"{path}[{i}]", a, b, out)
     elif ours != theirs:
         out.append((path, ours, theirs))
-
-
-def _name(item: Any) -> str:
-    return next(
-        (
-            str(p.value)
-            for p in item.parameters
-            if p.name.endswith("-ControlName") and "oPtr" not in p.name
-        ),
-        "",
-    )
-
-
-def _blob_structure(data: ProjectData) -> dict[str, Any]:
-    pages = (*data.start_pages, *data.pages)
-    return {
-        "homepages": [(p.id, _name(p)) for p in data.start_pages],
-        "rooms": {r.id: (r.parent_id, _name(r)) for r in data.rooms},
-        "floors": [(f.id, _name(f)) for f in data.floors],
-        "pages": {p.id: (p.parent_id, _name(p)) for p in data.pages},
-        "controls": {
-            (p.id, c.index, c.position, c.display_name, c.function_code)
-            for p in pages
-            for c in p.controls or ()
-        },
-    }
 
 
 def _panel_structure(panel: dict[str, Any]) -> dict[str, Any]:

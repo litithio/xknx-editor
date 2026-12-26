@@ -15,8 +15,8 @@ from editor_gui.widgets import group_objects_widgets as widgets
 from editor_gui.widgets.strings import S
 from xknxeditor.app.device import ComObject, Device
 
-from .test_link_window_rows import _OBJECT, _TYPES, _Window
-from .test_link_window_rows import _context as _context
+from .link_window_rows_support import _OBJECT, _TYPES, _Window
+from .link_window_rows_support import _context as _context
 
 KEY = imgui.Key
 # The size the window opens with.

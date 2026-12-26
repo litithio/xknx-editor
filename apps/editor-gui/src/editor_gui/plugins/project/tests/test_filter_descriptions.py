@@ -9,10 +9,7 @@ from types import ModuleType
 from typing import Any
 
 import pytest
-from editor_mcp.tests.test_server import (
-    _build,  # pyright: ignore[reportPrivateUsage]
-    _data,  # pyright: ignore[reportPrivateUsage]
-)
+from editor_mcp.tests.server_support import _build, _data
 from fastmcp import Client
 from imgui_bundle import imgui
 

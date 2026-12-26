@@ -3,49 +3,30 @@ changes nothing then."""
 
 from __future__ import annotations
 
-from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_security_tables_full import (
+from fastmcp import Client
+
+from editor_mcp.tests.security_tables_full_support import _server
+from editor_mcp.tests.security_tables_full_support import proj as proj
+from editor_mcp.tests.server_support import _data
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.security_tables_full_support import (
     _couplers,
     _main_segment,
     _replaceable,
     _separated,
 )
-from editor_gui.plugins.project.tests.test_sending_address import (
+from xknxeditor.app.plugins.project.tests.sending_address_support import (
     _full_receiver,
     _output,
     _TableLimits,
 )
-from fastmcp import Client
-
-from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
-    _project_with_device,
-)
-from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod.application import pin_program
 
 _FULL = r"The security tables of 1\.1\.\d+ .* (cannot hold this link|have no room)"
-
-
-@pytest.fixture
-def proj(tmp_path: Path) -> Iterator[ProjectService]:
-    _, service, _ = _project_with_device(tmp_path)
-    yield service
-    service.close()
-
-
-def _server(tmp_path: Path, proj: ProjectService) -> Any:
-    folder = tmp_path / "server"
-    folder.mkdir()
-    ctx = _build_ctx(folder)
-    ctx.api.project = proj
-    ctx.api.catalog = proj._catalog  # pyright: ignore[reportPrivateUsage]
-    return build_server(ctx)
 
 
 async def _refused(client: Client, tool: str, **args: Any) -> None:

@@ -35,7 +35,7 @@ from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.medium import MEDIUM_TP
 
-from .test_device_config_copy_paste import _add, _fixture
+from .device_config_copy_paste_support import _add, _fixture
 
 KEY = imgui.Key
 CTRL = KEY.mod_ctrl

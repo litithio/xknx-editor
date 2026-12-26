@@ -474,7 +474,9 @@ def test_siemens_validation_precedes_automatic_connection(mode: str) -> None:
     from types import SimpleNamespace
     from typing import cast
 
-    from editor_gui.plugins.connection.tests.test_operation_connection import _service
+    from editor_gui.plugins.connection.tests.operation_connection_support import (
+        _service,
+    )
 
     service, connector = _service()
     service.block_bus_writes = mode in ("blocked", "modern_blocked")
@@ -507,7 +509,9 @@ def test_siemens_edit_during_connection_releases_the_connection() -> None:
     from types import SimpleNamespace
     from typing import cast
 
-    from editor_gui.plugins.connection.tests.test_operation_connection import _service
+    from editor_gui.plugins.connection.tests.operation_connection_support import (
+        _service,
+    )
     from xknx import XKNX
 
     service, connector = _service()

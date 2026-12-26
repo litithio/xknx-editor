@@ -9,8 +9,11 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_powertool import current, native_project
 from xknxeditor.app.plugin_providers import device_reader
+from xknxeditor.app.plugins.project.tests.powertool_support import (
+    current,
+    native_project,
+)
 from xknxeditor.app.plugins.recover.service import RecoverService
 from xknxeditor.vendor.powertool.native import compile_native, for_product, load
 from xknxeditor.vendor.powertool.recover import DeviceImage, image_of

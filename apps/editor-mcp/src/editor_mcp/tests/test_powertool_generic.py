@@ -1,11 +1,13 @@
 """Generic panel configuration uses the shared service and atomic batch API."""
 
-from editor_gui.plugins.project.tests.test_powertool import current
-from editor_gui.plugins.project.tests.test_powertool_generic import generic_project
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.powertool_generic_support import (
+    generic_project,
+)
+from xknxeditor.app.plugins.project.tests.powertool_support import current
 from xknxeditor.vendor.powertool.family import FamilyEvaluation
 from xknxeditor.vendor.powertool.native import load
 

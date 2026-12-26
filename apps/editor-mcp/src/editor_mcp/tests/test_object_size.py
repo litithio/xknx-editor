@@ -9,7 +9,7 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
 from xknxeditor.app.device import ComObject, Device
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI
 

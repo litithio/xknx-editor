@@ -9,7 +9,7 @@ from typing import Any, cast
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_application_change import _setup
+from editor_gui.plugins.project.tests.application_change_support import _setup
 from editor_gui.strings import in_locale
 from xknxeditor.app.plugins.health.messages import S
 from xknxeditor.app.plugins.health.service import (
@@ -24,7 +24,7 @@ from xknxeditor.app.plugins.health.service import (
     HealthService,
     Severity,
 )
-from xknxeditor.app.plugins.health.tests.test_service import _Device, _Project
+from xknxeditor.app.plugins.health.tests.service_support import _Device, _Project
 from xknxeditor.app.plugins.project.messages import S as PS
 from xknxeditor.proj.models import Device
 

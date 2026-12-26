@@ -4,8 +4,8 @@ from pathlib import Path
 
 from fastmcp import Client
 
-from editor_mcp.tests.test_lookup_filters import _project_with_device
-from editor_mcp.tests.test_server import _build, _data
+from editor_mcp.tests.lookup_filters_support import _project_with_device
+from editor_mcp.tests.server_support import _build, _data
 
 
 async def test_modules_are_discoverable_and_filter_group_objects(

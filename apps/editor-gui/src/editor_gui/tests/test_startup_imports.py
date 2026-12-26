@@ -170,3 +170,14 @@ print(json.dumps([loaded, packages]))
         "Otherwise load them on first use."
     )
     assert not loaded, f"Load these modules on first use: {loaded}"
+
+
+def test_the_editor_does_not_import_fastmcp_to_start() -> None:
+    code = (
+        "import sys, editor_gui.main; "
+        "print(sorted(m for m in ('fastmcp', 'mcp', 'uvicorn') if m in sys.modules))"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, check=True
+    )
+    assert result.stdout.strip() == "[]"

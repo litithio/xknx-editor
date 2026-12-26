@@ -18,9 +18,9 @@ from imgui_bundle import imgui
 from editor_gui.app import palette, palette_search
 from editor_gui.app.palette_search import PaletteItem, PaletteSearch
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.project.tests.test_device_config_copy_paste import (
-    _add,  # pyright: ignore[reportPrivateUsage]
-    _fixture,  # pyright: ignore[reportPrivateUsage]
+from editor_gui.plugins.project.tests.device_config_copy_paste_support import (
+    _add,
+    _fixture,
 )
 from editor_gui.settings_window import SettingsWindow
 from editor_gui.strings import S, set_locale

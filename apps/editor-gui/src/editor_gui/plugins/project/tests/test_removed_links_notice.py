@@ -12,16 +12,14 @@ from typing import Any
 import pytest
 from editor_mcp.context import McpContext
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import (
-    _build_ctx,
-    _build_project_plugin,
-)
+from editor_mcp.tests.server_support import _build_ctx
 from fastmcp import Client
 from imgui_bundle import imgui
 
 from editor_gui import web
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.tests.test_device_reuse import _APP_ID, _fixture
+from editor_gui.plugins.project.tests.device_reuse_support import _APP_ID, _fixture
+from editor_gui.tests.mcp.server_support import _build_project_plugin
 from editor_gui.web import frames
 from editor_gui.web.server import WebHub
 from editor_gui.widgets.toasts import Toasts

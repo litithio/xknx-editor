@@ -55,7 +55,7 @@ from xknxeditor.app.plugins.connection.xknx_usb.frame import (
 from xknxeditor.app.plugins.connection.xknx_usb.hid_device import HIDDevice
 
 from .downloading_editor import _BLOCKS, _DEVICE, _write_blocks
-from .test_interrupted import _real_service_plugin
+from .interrupted_support import _real_service_plugin
 
 CONNECTED = XknxConnectionState.CONNECTED
 DISCONNECTED = XknxConnectionState.DISCONNECTED

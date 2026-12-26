@@ -6,17 +6,17 @@ from functools import partial
 from pathlib import Path
 
 import pytest
-from editor_gui.plugins.project.tests.test_import_unreadable_product import (
+from fastmcp import Client
+
+from editor_mcp.server import build_server
+from editor_mcp.tests.export_schema_support import _export_offline
+from editor_mcp.tests.server_support import _build_ctx, _data
+from packages.proj.tests.project_model_fixture import knxproj_fixture, knxproj_variant
+from xknxeditor.app.plugins.project.tests.import_unreadable_product_support import (
     broken,
     exported_project,
     product_file,
 )
-from fastmcp import Client
-
-from editor_mcp.server import build_server
-from editor_mcp.tests.test_export_schema import _export_offline
-from editor_mcp.tests.test_server import _build_ctx, _data
-from packages.proj.tests.project_model_fixture import knxproj_fixture, knxproj_variant
 from xknxeditor.proj import export_knxproj
 from xknxeditor.proj.core.import_notes import NEWEST_SCHEMA
 

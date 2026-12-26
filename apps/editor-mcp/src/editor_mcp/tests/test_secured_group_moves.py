@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_mcp.tests.test_project_tools import _device, _server
-from editor_mcp.tests.test_server import _data
+from editor_mcp.tests.project_tools_support import _device, _server
+from editor_mcp.tests.server_support import _data
 from xknxeditor.app.plugins.project.messages import S
 
 

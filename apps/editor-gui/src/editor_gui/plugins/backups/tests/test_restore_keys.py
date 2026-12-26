@@ -14,11 +14,8 @@ import pytest
 from sqlalchemy.exc import OperationalError
 
 import xknxeditor.app.plugins.backups.service as service_mod
-from editor_gui.plugins.backups.tests import test_service
-from editor_gui.plugins.backups.tests.test_service import Env, _errors, _wait
-from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
-    _two_lines,
-)
+from editor_gui.plugins.backups.tests import service_support as test_service
+from editor_gui.plugins.backups.tests.service_support import Env, _errors, _wait
 from xknxeditor.app.identifying import Identifying
 from xknxeditor.app.plugins.backups.store import (
     KIND_CLOSE,
@@ -38,6 +35,9 @@ from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
 from xknxeditor.app.plugins.project.service_mixins.project_file import (
     DeviceWithKey,
     KeysLost,
+)
+from xknxeditor.app.plugins.project.tests.filter_table_unloaded_devices_support import (
+    _two_lines,
 )
 from xknxeditor.download.scope import DownloadScope
 from xknxeditor.proj import ProjectPasswordRequired

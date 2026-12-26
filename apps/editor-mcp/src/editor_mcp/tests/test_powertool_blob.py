@@ -1,22 +1,22 @@
 """Stored-blob inspection and conversion through MCP and batch."""
 
 import pytest
-from editor_gui.plugins.project.tests.test_powertool import (
+from fastmcp import Client
+
+from editor_mcp.server import build_server
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugin_providers.powertool import configuration
+from xknxeditor.app.plugins.project.tests.powertool_blob_support import (
+    original_blob,
+    stored_linked_project,
+)
+from xknxeditor.app.plugins.project.tests.powertool_dpts_support import stored_project
+from xknxeditor.app.plugins.project.tests.powertool_samples_support import flag_project
+from xknxeditor.app.plugins.project.tests.powertool_support import (
     assert_current_blob,
     current,
     native_project,
 )
-from editor_gui.plugins.project.tests.test_powertool_blob import (
-    original_blob,
-    stored_linked_project,
-)
-from editor_gui.plugins.project.tests.test_powertool_dpts import stored_project
-from editor_gui.plugins.project.tests.test_powertool_samples import flag_project
-from fastmcp import Client
-
-from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
-from xknxeditor.app.plugin_providers.powertool import configuration
 from xknxeditor.vendor.powertool import BLOB_NAME
 
 
@@ -252,9 +252,8 @@ async def test_mcp_edits_saved_config_directly_and_batch_undoes_conversion(
 
 
 async def test_mcp_rtc_pages_raw_values_and_search_match_gui(tmp_path, monkeypatch):
-    from editor_gui.plugins.project.tests.test_powertool_blob import host_blob
-
     from xknxeditor.app.plugin_blob_readers.powertool import read_original
+    from xknxeditor.app.plugins.project.tests.powertool_blob_support import host_blob
 
     ctx = _build_ctx(tmp_path)
     project, nid = native_project(tmp_path, monkeypatch, ctx.api.project)

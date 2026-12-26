@@ -5,8 +5,12 @@ import pytest
 
 from packages.vendor.tests.griesser_fixtures import synthetic
 from xknxeditor.app.plugins.project.griesser.strings import S
-from xknxeditor.app.plugins.project.service_mixins.griesser import griesser_refs
-from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
+from xknxeditor.app.plugins.project.tests.griesser_support import (
+    device,
+    set_value,
+    value,
+)
+from xknxeditor.app.plugins.project.tests.smarttouch_support import project_with
 from xknxeditor.vendor.griesser import (
     MOTOR,
     MOTORS,
@@ -22,23 +26,6 @@ def griesser(tmp_path, monkeypatch):
     proj, node_id = project_with(tmp_path, monkeypatch, synthetic())
     yield proj, node_id
     proj.close()
-
-
-def device(proj, node_id):
-    found = proj.find_device_by_node_id(node_id)
-    assert found is not None
-    return found
-
-
-def value(proj, node_id, name):
-    current = device(proj, node_id)
-    return current.get_param_value(griesser_refs(current)[name])
-
-
-def set_value(proj, node_id, name, text):
-    current = device(proj, node_id)
-    ref = griesser_refs(current)[name]
-    proj.set_param(current, ref, text)
 
 
 def test_the_channels_start_with_the_default_product(griesser):

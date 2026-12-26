@@ -30,7 +30,7 @@ from xknxeditor.download.unload import unloaded_address
 from xknxeditor.prod.master import MasterData
 
 from ._clicks import Clicks
-from .test_project_switch import _frames, _popup_open
+from .project_switch_support import _frames, _popup_open
 
 
 @pytest.fixture(scope="module")

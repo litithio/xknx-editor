@@ -10,7 +10,7 @@ from typing import NamedTuple
 
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import _fixture
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod.master import MasterData, parse_master_xml

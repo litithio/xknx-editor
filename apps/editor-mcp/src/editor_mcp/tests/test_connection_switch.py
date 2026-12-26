@@ -8,12 +8,12 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from editor_gui.plugins.connection.plugin import ConnectionState
 from fastmcp import Client
 from xknx.io.connection import ConnectionType
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.connection.service import ConnectionState
 
 
 class _Connected:

@@ -11,12 +11,12 @@ import pytest
 
 from xknxeditor.app.plugins.catalog.online_catalog import OnlineCatalogError
 from xknxeditor.app.plugins.recover.matching import OnlineVersion
-from xknxeditor.app.plugins.recover.tests.test_catalog_fetch import (
+from xknxeditor.app.plugins.recover.tests.catalog_fetch_support import (
     official_fetch,
     online_item,
     setup,
 )
-from xknxeditor.app.plugins.recover.tests.test_matching import (
+from xknxeditor.app.plugins.recover.tests.matching_support import (
     Catalog,
     identify,
     master_data,

@@ -19,10 +19,10 @@ from xknx import XKNX
 from xknx.management import management
 from xknx.telegram import IndividualAddress
 
-from packages.download.tests.test_wire_audit import capture_master
+from packages.download.tests.wire_audit_support import capture_master
 from xknxeditor.app.device_info import serial_to_project
 from xknxeditor.app.plugins.base import Logger, PluginAPI
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _project_with_device,
 )
 from xknxeditor.app.plugins.connection.service import ConnectionService

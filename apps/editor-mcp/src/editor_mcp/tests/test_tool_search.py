@@ -22,7 +22,7 @@ from editor_mcp.server import (
     _tool_inventory,
     build_server,
 )
-from editor_mcp.tests.test_server import _build_ctx
+from editor_mcp.tests.server_support import _build_ctx
 
 
 def _server(tmp_path: Path, mode: list[str]) -> FastMCP:

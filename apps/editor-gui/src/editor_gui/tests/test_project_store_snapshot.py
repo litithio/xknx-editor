@@ -184,7 +184,10 @@ def test_store_export_uses_snapshot_during_live_edit(
 
 
 def _native_app(tmp_path, monkeypatch):
-    from editor_gui.plugins.project.tests.test_powertool import current, native_project
+    from xknxeditor.app.plugins.project.tests.powertool_support import (
+        current,
+        native_project,
+    )
 
     project, nid = native_project(tmp_path, monkeypatch)
     # The copy the export evaluates is another service, with the same products.
@@ -243,7 +246,7 @@ def _start_export(app, mode, tmp_path):
 def test_export_keeps_tree_and_blob_when_edit_precedes_worker(
     tmp_path, monkeypatch, mode, fail
 ):
-    from editor_gui.plugins.project.tests.test_powertool import current
+    from xknxeditor.app.plugins.project.tests.powertool_support import current
     from xknxeditor.proj.core.knxproj_export import (
         group_object_tree_instances,
         relidref,

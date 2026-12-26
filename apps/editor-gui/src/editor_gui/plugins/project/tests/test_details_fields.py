@@ -11,11 +11,7 @@ from typing import Any
 import pytest
 from editor_mcp.context import McpContext
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import (
-    _build_ctx,  # pyright: ignore[reportPrivateUsage]
-    _build_project_plugin,  # pyright: ignore[reportPrivateUsage]
-    _data,  # pyright: ignore[reportPrivateUsage]
-)
+from editor_mcp.tests.server_support import _build_ctx, _data
 from fastmcp import Client
 from imgui_bundle import imgui
 
@@ -26,6 +22,7 @@ from editor_gui.plugins.project.ui.finished_edit import (
     _entered,  # pyright: ignore[reportPrivateUsage]
 )
 from editor_gui.strings import get_locale, in_locale, set_locale
+from editor_gui.tests.mcp.server_support import _build_project_plugin
 from editor_gui.widgets.tests._field_input import Fields, fields
 from xknxeditor.app.plugins.project.element_status import status_label, usage_label
 from xknxeditor.app.plugins.project.messages import S as M

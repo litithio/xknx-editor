@@ -20,8 +20,8 @@ from xknxeditor.app.plugins.project.service import ProjectService
 
 from ._clicks import Clicks
 from ._drops import drop_on
-from .test_buildings_actions import _device
-from .test_buildings_view import _panel as _buildings
+from .buildings_actions_support import _device
+from .buildings_view_support import _panel as _buildings
 
 
 @pytest.fixture

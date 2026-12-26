@@ -24,7 +24,7 @@ from xknxeditor.app.plugins.connection.write_guard import (
     set_protected,
 )
 
-from .test_write_guard import _frame, _interface
+from .write_guard_support import _frame, _interface
 
 
 @pytest.fixture(autouse=True)

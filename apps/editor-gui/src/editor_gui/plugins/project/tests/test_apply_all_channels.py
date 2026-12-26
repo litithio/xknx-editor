@@ -13,6 +13,11 @@ from typing import Any
 import pytest
 
 from editor_gui.plugins.project.plugin import ProjectPlugin
+from editor_gui.plugins.project.tests.apply_all_channels_support import (
+    _DEBOUNCE,
+    _FUNCTION_SECOND,
+    _PROG,
+)
 from xknxeditor.app.device import Device
 from xknxeditor.app.native_pages import NativeConfirmationRequired
 from xknxeditor.app.plugins.base import Logger
@@ -26,15 +31,12 @@ from xknxeditor.prod.parser_v2.dynamic import DynamicUI
 from xknxeditor.prod.parser_v2.ui import UiNode, UiParameter, UiParameterBlock, UiTab
 from xknxeditor.prod.parser_v2.ui.channel_parameters import flatten_parameters
 
-_PROG = "M-0008_A-7072-21-5CC3-O000A_MD-1"
 # "Use disabling function" (a checkbox) of the two channels, M-100 and M-200.
 _FIRST = f"{_PROG}_M-100_MI-1_P-135_R-136"
 _SECOND = f"{_PROG}_M-200_MI-1_P-135_R-136"
 # "Debounce time" (a number) of the two channels.
-_DEBOUNCE = f"{_PROG}_M-100_MI-1_UP-35_R-137"
 _DEBOUNCE_SECOND = f"{_PROG}_M-200_MI-1_UP-35_R-137"
 # "Function" of the second channel, and "When pressed" of both for "Switching".
-_FUNCTION_SECOND = f"{_PROG}_M-200_MI-1_P-2_R-2"
 _PRESSED = f"{_PROG}_M-100_MI-1_UP-3_R-6"
 _PRESSED_SECOND = f"{_PROG}_M-200_MI-1_UP-3_R-6"
 _FORCED_SECOND = f"{_PROG}_M-200_MI-1_UP-151_R-1002"  # with "Forced position"

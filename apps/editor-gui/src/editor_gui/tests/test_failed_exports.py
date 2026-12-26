@@ -10,9 +10,7 @@ from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pytest
-from editor_mcp.tests.test_server import (
-    _build_ctx,  # pyright: ignore[reportPrivateUsage]
-)
+from editor_mcp.tests.server_support import _build_ctx
 from editor_mcp.tools import (
     catalog,
     gira_smartsensor,
@@ -27,7 +25,6 @@ from imgui_bundle import imgui
 
 from editor_gui.plugins.connection.configured_ui import ConfiguredConnectionsDialog
 from editor_gui.plugins.health.ui import HealthPanel
-from editor_gui.plugins.keyring.tests.rings import PASSWORD, write_keyring
 from editor_gui.plugins.monitor.table import TelegramView
 from editor_gui.plugins.project.plugin import ProjectPlugin
 from editor_gui.plugins.project.ui import gira_gateway
@@ -47,6 +44,7 @@ from editor_gui.plugins.project.ui.tools import ToolsPanel
 from editor_gui.plugins.recover.ui import RecoverPanel
 from xknxeditor.app.plugins.catalog.export import ProductExport
 from xknxeditor.app.plugins.keyring.service import KeyringService
+from xknxeditor.app.plugins.keyring.tests.rings import PASSWORD, write_keyring
 
 # pyright: reportPrivateUsage=false
 

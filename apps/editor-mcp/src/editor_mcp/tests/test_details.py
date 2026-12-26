@@ -8,18 +8,19 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
+from fastmcp import Client
+
+from editor_mcp.server import build_server
+from editor_mcp.tests.details_support import _device
+from editor_mcp.tests.server_support import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.catalog.messages import S as CatalogS
+from xknxeditor.app.plugins.project.tests.filter_table_unloaded_devices_support import (
     _as_coupler,
     _link_across,
     _lose_product,
     _two_lines,
     _with_filter_table,
 )
-from fastmcp import Client
-
-from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build, _data
-from xknxeditor.app.plugins.catalog.messages import S as CatalogS
 
 _needs_fixture = pytest.mark.skipif(
     not _FIXTURE.exists(), reason="knxprod fixture missing"
@@ -38,16 +39,6 @@ def _find_space(spaces: list[dict[str, Any]], space_id: int) -> dict[str, Any]:
         with contextlib.suppress(LookupError):
             return _find_space(space.get("children", []), space_id)
     raise LookupError(space_id)
-
-
-async def _device(client: Client) -> int:
-    await _data(client, "catalog_import_product", path=str(_FIXTURE))
-    product = (await _data(client, "catalog_list_products"))["items"][0]
-    return (
-        await _data(
-            client, "project_add_device", product_ref_id=product["product_ref_id"]
-        )
-    )["node_id"]
 
 
 @_needs_fixture
@@ -522,7 +513,9 @@ async def test_project_code_page(tmp_path: Path) -> None:
         await _data(client, "project_set_code_page", code_page="utf-8")
         system = await _data(client, "project_set_code_page")
         assert system == {"code_page": None, "name": "System language"}
-        from xknxeditor.app.plugins.project.tests.test_code_page import add_text_device
+        from xknxeditor.app.plugins.project.tests.code_page_support import (
+            add_text_device,
+        )
 
         add_text_device(project)
         project.set_programming_guard(lambda _: "busy", lambda _: None)
@@ -574,7 +567,7 @@ async def test_catalog_export_leaves_out_the_project(tmp_path: Path) -> None:
     import io
     import zipfile
 
-    from editor_mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.server_support import _build_ctx
 
     def knxproj(*, catalog: bool) -> bytes:
         buffer = io.BytesIO()
@@ -623,7 +616,7 @@ async def test_catalog_export_leaves_out_the_project(tmp_path: Path) -> None:
 async def test_a_product_without_application_is_added(tmp_path: Path) -> None:
     from dataclasses import replace
 
-    from editor_mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.server_support import _build_ctx
 
     ctx = _build_ctx(tmp_path)
     catalog, project = ctx.api.catalog, ctx.api.project
@@ -671,7 +664,7 @@ async def test_a_product_without_application_is_added(tmp_path: Path) -> None:
 async def test_imported_products_resolve_the_project_devices(tmp_path: Path) -> None:
     import base64
 
-    from editor_mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.server_support import _build_ctx
 
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project

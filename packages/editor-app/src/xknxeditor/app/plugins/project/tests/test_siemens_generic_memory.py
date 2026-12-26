@@ -9,7 +9,7 @@ from typing import Any, cast
 
 import pytest
 
-from packages.vendor.tests.test_siemens_generic_download import (
+from packages.vendor.tests.siemens_generic_download_support import (
     DESCRIPTION_ID,
     application_xml,
     description_xml,

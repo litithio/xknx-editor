@@ -21,7 +21,7 @@ from editor_gui.plugins.project.tests._clicks import Clicks
 from editor_gui.plugins.project.ui.project_info import ProjectInfoPanel
 from editor_gui.strings import S
 from editor_gui.tests.app_patch import patch_app_global
-from editor_gui.tests.test_project_switch_dialogs import _App, _FileDialog
+from editor_gui.tests.project_switch_dialogs_support import _App, _FileDialog
 from packages.proj.tests.project_model_fixture import knxproj_fixture, knxproj_variant
 from xknxeditor.app.import_note_texts import note_text, notes_title
 from xknxeditor.app.plugins.project.service import ProjectService

@@ -10,8 +10,8 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_segments import _line
-from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from editor_mcp.tests.segments_support import _line
+from editor_mcp.tests.server_support import _FIXTURE, _build, _build_ctx, _data
 
 
 async def _refused(client: Client, tool: str, match: str, **args: Any) -> None:

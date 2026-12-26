@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import gc
-import threading
 from collections.abc import Callable, Iterator
 from dataclasses import astuple
 from pathlib import Path
@@ -12,11 +11,14 @@ import pytest
 from sqlalchemy import event
 
 from xknxeditor.app.device import ComObject, Device
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _APP_ID,
     _project_with_device,
 )
 from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.com_object_edit_reads_support import (
+    _wait_for_product_data,
+)
 from xknxeditor.proj.models import ComObject as ComObjectRow
 from xknxeditor.proj.models import Device as DeviceRow
 
@@ -92,16 +94,6 @@ def _other_objects(proj: ProjectService) -> list[tuple[object, ...]]:
         if device.node_id != changed.node_id
         for co in device.com_objects
     ]
-
-
-def _wait_for_product_data(proj: ProjectService) -> None:
-    """Let the background sync of the product data end and store what it read. A clearing edit asks
-    for a sync: that takes two statements, but none while the sync of an earlier edit runs."""
-    while proj._product_running or proj._product_results or proj._product_again:
-        for thread in threading.enumerate():
-            if thread.name == "product-data":
-                thread.join()
-        proj.take_product_data()
 
 
 def _statements(proj: ProjectService, edit: Edit) -> int:

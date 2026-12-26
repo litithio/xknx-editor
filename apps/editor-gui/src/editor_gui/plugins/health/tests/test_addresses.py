@@ -10,7 +10,7 @@ import pytest
 from xknx.dpt.dpt import DPTBase
 from xknx.dpt.payload import DPTBinary
 
-from editor_gui.plugins.project.tests.test_application_change import _setup
+from editor_gui.plugins.project.tests.application_change_support import _setup
 from xknxeditor.app.device import UnloadedDevice
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
@@ -27,7 +27,7 @@ from xknxeditor.app.plugins.health.service import (
     Severity,
     datapoint_type_size,
 )
-from xknxeditor.app.plugins.health.tests.test_service import (
+from xknxeditor.app.plugins.health.tests.service_support import (
     _ComObject,
     _Device,
     _Ga,

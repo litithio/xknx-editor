@@ -38,7 +38,7 @@ from xknxeditor.app.plugins.connection.tests.server.conftest import RawClient, l
 from xknxeditor.app.plugins.connection.usb import UsbTarget
 from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
 
-from .test_usb_connection import _DEVICE, _plugin
+from .usb_connection_support import _DEVICE, _plugin
 
 _INTERFACE = IndividualAddress("1.0.2")
 

@@ -40,7 +40,7 @@ from xknxeditor.app.plugins.connection.tests.conftest import FakeHIDModule
 from xknxeditor.app.plugins.connection.usb import UsbTarget
 from xknxeditor.download.scope import DownloadScope
 
-from .test_usb_connection import _DEVICE, _connected, _plugin, _property_writes
+from .usb_connection_support import _DEVICE, _connected, _plugin, _property_writes
 
 _ACTUATOR = Device(node_id=1, name="Actuator", app=None, individual_address="1.0.2")
 _OTHER = Device(node_id=2, name="Sensor", app=None, individual_address="1.1.9")

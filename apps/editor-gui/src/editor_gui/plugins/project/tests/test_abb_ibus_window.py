@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from editor_gui.plugins.project.tests._abb_ibus_window import Window, window
-from editor_gui.plugins.project.tests.test_abb_ibus import APP
+from editor_gui.plugins.project.tests.abb_ibus_support import APP
 from editor_gui.plugins.project.ui.abb_ibus import AbbIbusPanel
 from xknxeditor.app.plugins.project.abb_ibus.strings import S
 from xknxeditor.app.plugins.project.messages import S as PROJECT

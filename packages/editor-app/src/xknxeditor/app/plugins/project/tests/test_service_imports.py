@@ -34,17 +34,6 @@ def test_service_imports_without_panels() -> None:
     )
 
 
-def test_mcp_project_tools_load_no_widgets() -> None:
-    code = """
-        import sys
-        import editor_mcp.tools.project
-
-        assert not [m for m in sys.modules if m.startswith("editor_gui.widgets")]
-        assert "imgui_bundle" not in sys.modules
-    """
-    subprocess.run([sys.executable, "-c", dedent(code)], check=True)
-
-
 def test_project_edit_without_imgui(tmp_path: Path) -> None:
     code = """
         import sys

@@ -30,7 +30,7 @@ from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.paste import Paster
 from xknxeditor.proj import ProjectWriteError, WriteProblem
 
-from .test_short_tasks import _Tasks
+from .short_tasks_support import _Tasks
 
 # pyright: reportPrivateUsage=false
 

@@ -14,7 +14,7 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
 from xknxeditor.app.plugins.recover.messages import S
 from xknxeditor.app.plugins.recover.service import (
     RecoverEntry,
@@ -692,7 +692,7 @@ async def test_only_devices_tried_and_not_added_count_as_failed(
 async def test_the_product_of_a_device_read_can_be_chosen(
     tmp_path: Path,
 ) -> None:
-    from xknxeditor.app.plugins.recover.tests.test_choose_product import (
+    from xknxeditor.app.plugins.recover.tests.choose_product_support import (
         _image,
         _imported,
         _Products,

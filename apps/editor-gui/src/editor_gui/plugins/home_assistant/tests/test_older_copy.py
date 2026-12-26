@@ -24,9 +24,9 @@ from xknxeditor.app.integrations.home_assistant.service import (
     HomeAssistantService,
     LinkState,
 )
-from xknxeditor.app.integrations.home_assistant.tests.test_service import (
-    _Clock,  # pyright: ignore[reportPrivateUsage]
-    _Link,  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.integrations.home_assistant.tests.service_support import (
+    _Clock,
+    _Link,
 )
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService

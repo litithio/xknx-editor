@@ -14,7 +14,7 @@ from xknx.telegram import GroupAddress, IndividualAddress
 
 from editor_gui.plugins.monitor import table
 from editor_gui.plugins.monitor.strings import S
-from editor_gui.plugins.monitor.tests.test_telegram_table import SHIFT, Table
+from editor_gui.plugins.monitor.tests.telegram_table_support import SHIFT, Table
 from xknxeditor.app.plugins.connection.busmonitor import build_busmon_ind, encode_tp1
 from xknxeditor.app.plugins.monitor import address_filter
 from xknxeditor.app.plugins.monitor.address_filter import (

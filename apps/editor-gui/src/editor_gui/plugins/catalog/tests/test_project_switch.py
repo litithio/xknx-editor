@@ -19,7 +19,7 @@ from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 from xknxeditor.catalog import ProductSummary
 from xknxeditor.prod import MasterData
 
-from .test_add_to_space import _plugin, _SyncThread
+from .add_to_space_support import _plugin, _SyncThread
 
 # pyright: reportPrivateUsage=false
 

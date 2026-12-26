@@ -1,17 +1,17 @@
 """RCP file operations use the same service transaction as the UI."""
 
-from editor_gui.plugins.project.tests.test_rcp_exchange import (
-    exchange_project,
-    raw_project,
-)
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.rcp_exchange_support import (
+    exchange_project,
+    raw_project,
+)
 
 
 async def test_setup_creates_a_project_from_local_product_data(tmp_path, monkeypatch):
-    from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
+    from xknxeditor.app.plugins.project.tests.rcp_create_support import fresh_project
 
     ctx = _build_ctx(tmp_path)
     project, node_id = fresh_project(tmp_path, monkeypatch, ctx.api.project)
@@ -84,12 +84,11 @@ async def test_compile_image_by_address_is_read_only_for_the_project(
 ):
     from types import SimpleNamespace
 
-    from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current
-    from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
-
-    from packages.vendor.tests.test_rcp_compiler import compiler_database
-    from packages.vendor.tests.test_rcp_prepare import applications
+    from packages.vendor.tests.rcp_compiler_support import compiler_database
+    from packages.vendor.tests.rcp_prepare_support import applications
     from xknxeditor.app.plugin_providers.busch_jaeger_rcp import PROVIDER
+    from xknxeditor.app.plugins.project.tests.busch_jaeger_rcp_support import current
+    from xknxeditor.app.plugins.project.tests.rcp_create_support import fresh_project
     from xknxeditor.vendor.rcp.image import Image
 
     ctx = _build_ctx(tmp_path)
@@ -131,8 +130,8 @@ async def test_compile_image_by_address_is_read_only_for_the_project(
 
 
 async def test_edit_options_and_batch_by_address(tmp_path, monkeypatch):
-    from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current
-    from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
+    from xknxeditor.app.plugins.project.tests.busch_jaeger_rcp_support import current
+    from xknxeditor.app.plugins.project.tests.rcp_create_support import fresh_project
 
     ctx = _build_ctx(tmp_path)
     project, node_id = fresh_project(tmp_path, monkeypatch, ctx.api.project)
@@ -192,11 +191,10 @@ async def test_edit_options_and_batch_by_address(tmp_path, monkeypatch):
 async def test_recovery_evidence_by_address_has_explicit_losses(tmp_path, monkeypatch):
     from types import SimpleNamespace
 
-    from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current
-    from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
-
-    from packages.vendor.tests.test_rcp_recovery import sample
+    from packages.vendor.tests.rcp_recovery_support import sample
     from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+    from xknxeditor.app.plugins.project.tests.busch_jaeger_rcp_support import current
+    from xknxeditor.app.plugins.project.tests.rcp_create_support import fresh_project
     from xknxeditor.vendor.rcp.recovery_snapshot import Snapshot
 
     ctx = _build_ctx(tmp_path)

@@ -10,7 +10,7 @@ import pytest
 from fastmcp import Client
 from mcp.client.subscriptions import ResourceUpdated
 
-from editor_mcp.tests.test_server import _build, _data
+from editor_mcp.tests.server_support import _build, _data
 from editor_mcp.tools.project import PROJECT_URI
 from packages.proj.tests.project_model_fixture import knxproj_fixture
 from xknxeditor.app.runtime.projects import ProjectFiles

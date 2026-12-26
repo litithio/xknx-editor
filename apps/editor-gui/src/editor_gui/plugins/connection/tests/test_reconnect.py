@@ -27,7 +27,7 @@ from xknxeditor.app.plugins.connection.xknx_server import KNXIPTunnellingServer
 from xknxeditor.app.plugins.monitor.records import RecordKind
 from xknxeditor.app.plugins.monitor.service import LINK_LAYER_KINDS, MonitorService
 
-from .test_usb_connection import _plugin as _connectable_plugin
+from .usb_connection_support import _plugin as _connectable_plugin
 
 
 def _plugin(*, usb: bool = False) -> Any:

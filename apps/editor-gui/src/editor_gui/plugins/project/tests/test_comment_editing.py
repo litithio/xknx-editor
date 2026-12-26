@@ -28,7 +28,7 @@ from xknxeditor.proj.core.rich_text import (
     rich_text_rtf,
 )
 
-from .test_device_config_copy_paste import _add, _fixture
+from .device_config_copy_paste_support import _add, _fixture
 
 
 class _Tab(RichTextInput):

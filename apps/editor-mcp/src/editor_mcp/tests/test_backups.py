@@ -16,19 +16,19 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
-    _lose_product,
-    _two_lines,
-)
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app import exit_notes
 from xknxeditor.app import settings as app_settings
 from xknxeditor.app.plugins.backups import settings as backup_settings
 from xknxeditor.app.plugins.backups.store import read_backup, write_backup
 from xknxeditor.app.plugins.backups.tests.secure_device import PASSWORD, give_key, held
+from xknxeditor.app.plugins.project.tests.filter_table_unloaded_devices_support import (
+    _lose_product,
+    _two_lines,
+)
 
 _needs_permissions = pytest.mark.skipif(
     os.name == "nt" or (hasattr(os, "geteuid") and os.geteuid() == 0),

@@ -5,13 +5,13 @@ from pathlib import Path
 from threading import get_ident
 from typing import Any
 
-from editor_gui.plugins.connection.plugin import ConnectionState
 from fastmcp import Client
 from xknx.io.connection import ConnectionType
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_connection_usb import _IpServerConnection, _UsbConnection
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.connection_usb_support import _IpServerConnection, _UsbConnection
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.connection.service import ConnectionState
 
 
 async def test_connection_commands_on_ui_thread(tmp_path: Path) -> None:

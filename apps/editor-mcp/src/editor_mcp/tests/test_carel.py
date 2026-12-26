@@ -8,10 +8,10 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from editor_mcp.tools.carel import state_dict
 from packages.vendor.tests.carel_fixtures import synthetic
-from packages.vendor.tests.test_carel import PLANT_2CF, PLANT_2CT
+from packages.vendor.tests.carel_support import PLANT_2CF, PLANT_2CT
 
 # Read only, destructive.
 _TOOLS = {

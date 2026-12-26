@@ -16,9 +16,9 @@ from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.download.scope import DownloadScope
 
 from ._clicks import Clicks
-from .test_project_switch import _FIRST, _SECOND, Editor, _frames, _popup_open
-from .test_project_switch import editor as editor
-from .test_project_switch import files as files
+from .project_switch_support import _FIRST, _SECOND, Editor, _frames, _popup_open
+from .project_switch_support import editor as editor
+from .project_switch_support import files as files
 
 # What asks, as (scope, whether the plugin is missing, whether the serial number is used twice).
 _ASKING = pytest.mark.parametrize(

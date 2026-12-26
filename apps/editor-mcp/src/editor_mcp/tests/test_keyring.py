@@ -12,20 +12,20 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.keyring.tests.rings import (
+from fastmcp import Client
+
+from editor_mcp.server import build_server
+from editor_mcp.tests.server_support import _build_ctx
+from xknxeditor.app.plugins.base import Logger
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.keyring.tests.rings import (
     PASSWORD,
     PROJECT,
     material,
     secrets_in,
     write_keyring,
-)
-from fastmcp import Client
-
-from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx
-from xknxeditor.app.plugins.base import Logger
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
-    _project_with_device,
 )
 from xknxeditor.app.plugins.logger.service import log_text
 from xknxeditor.app.plugins.project.service import ProjectService

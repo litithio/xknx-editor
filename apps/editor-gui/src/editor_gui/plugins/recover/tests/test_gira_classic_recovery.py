@@ -4,8 +4,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_gira_gateway import data
-from editor_mcp.tests.test_server import _build_ctx
+from editor_mcp.tests.gira_gateway_support import data
+from editor_mcp.tests.server_support import _build_ctx
 from fastmcp import Client
 from xknx import XKNX
 from xknx.telegram.apci import MemoryWrite, PropertyValueWrite

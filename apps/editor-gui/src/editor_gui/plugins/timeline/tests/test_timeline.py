@@ -23,7 +23,7 @@ from xknxeditor.app.plugins.monitor.records import (
     RecordKind,
     TelegramLog,
 )
-from xknxeditor.app.plugins.monitor.tests.test_service import _raw
+from xknxeditor.app.plugins.monitor.tests.service_support import _raw
 
 # The panel's points are checked where they are made, not in the drawn picture.
 # pyright: reportPrivateUsage=false

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastmcp import Client
 
-from editor_mcp.tests.test_server import _build, _data
+from editor_mcp.tests.server_support import _build, _data
 
 
 async def test_space_names_sorted_after_rename_and_undo(tmp_path: Path) -> None:

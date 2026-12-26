@@ -11,12 +11,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import pytest
 
-from packages.vendor.tests.test_mdt_symbol_resources import symbol_archive
+from packages.vendor.tests.mdt_symbol_resources_support import symbol_archive
 from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.program_queue import OperationState, ProgramQueue
 from xknxeditor.app.plugins.project.service import ProjectService
-from xknxeditor.app.plugins.project.tests.test_mdt_service import add_device
-from xknxeditor.app.plugins.project.tests.test_mdt_service import project as project
+from xknxeditor.app.plugins.project.tests.mdt_service_support import add_device
+from xknxeditor.app.plugins.project.tests.mdt_service_support import project as project
 from xknxeditor.vendor.mdt import encode_symbol, profile_for_application
 from xknxeditor.vendor.mdt.layout import parameter_map
 from xknxeditor.vendor.mdt.symbols import export_symbol_library

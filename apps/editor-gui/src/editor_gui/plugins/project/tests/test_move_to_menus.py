@@ -11,6 +11,7 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui.plugins.project.strings import S
+from editor_gui.plugins.project.tests.move_to_menus_support import _frames
 from editor_gui.plugins.project.ui import group_addresses
 from editor_gui.plugins.project.ui import topology as topology_ui
 from editor_gui.plugins.project.ui.group_addresses import GroupAddressesPanel
@@ -41,17 +42,6 @@ def context() -> Iterator[None]:
     io.backend_flags |= imgui.BackendFlags_.renderer_has_textures
     yield
     imgui.destroy_context(ctx)
-
-
-def _frames(render: object, count: int = 3) -> None:
-    for _ in range(count):
-        imgui.new_frame()
-        imgui.set_next_window_pos(imgui.ImVec2(0, 0))
-        imgui.set_next_window_size(imgui.ImVec2(900, 700))
-        imgui.begin("Tree")
-        render.render()  # type: ignore[attr-defined]
-        imgui.end()
-        imgui.end_frame()
 
 
 @pytest.mark.usefixtures("context")
@@ -184,8 +174,8 @@ def test_a_device_moves_to_another_room_or_trade(
 ) -> None:
     from editor_gui.plugins.project.ui import spaces
 
-    from .test_buildings_actions import _device
-    from .test_buildings_view import _panel
+    from .buildings_actions_support import _device
+    from .buildings_view_support import _panel
 
     building = project.get_space_tree()[0]
     floor = project.create_space(building.id, "Floor", "Ground")

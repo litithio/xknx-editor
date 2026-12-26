@@ -2,12 +2,15 @@
 
 import json
 
-from editor_gui.plugins.project.tests.test_powertool import current, native_project
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app.plugin_providers.powertool import configuration
+from xknxeditor.app.plugins.project.tests.powertool_support import (
+    current,
+    native_project,
+)
 
 
 async def test_native_tools_share_project_state(tmp_path, monkeypatch):
@@ -121,9 +124,9 @@ async def test_preview_enabled_and_corrupt_configuration_refusal(tmp_path, monke
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from editor_gui.plugins.project.tests.test_powertool import ROOT
     from xsdata.formats.dataclass.parsers import XmlParser
 
+    from xknxeditor.app.plugins.project.tests.powertool_support import ROOT
     from xknxeditor.namespaces.intermediate.mask_version_t import MaskVersion
     from xknxeditor.prod import MasterData
 

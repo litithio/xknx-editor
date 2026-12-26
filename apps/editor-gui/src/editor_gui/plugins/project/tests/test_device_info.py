@@ -300,9 +300,9 @@ _PLACEHOLDER = bytes(6)
 def test_another_serial_number_is_marked(
     tmp_path: Path, version: int, stored: bytes | None, read: bytes, text: str | None
 ) -> None:
-    from editor_mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.server_support import _build_ctx
 
-    from editor_gui.plugins.project.tests.test_device_reuse import _project
+    from editor_gui.plugins.project.tests.device_reuse_support import _project
     from xknxeditor.app.plugins.project.operations_service import OperationsService
 
     project, (node_id, _other) = _project(tmp_path)
@@ -349,9 +349,9 @@ def test_another_serial_number_is_marked(
 
 
 def test_another_application_names_the_one_of_the_project(tmp_path: Path) -> None:
-    from editor_mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.server_support import _build_ctx
 
-    from editor_gui.plugins.project.tests.test_device_reuse import _project
+    from editor_gui.plugins.project.tests.device_reuse_support import _project
     from xknxeditor.app.plugins.project.operations_service import OperationsService
 
     project, (node_id, _other) = _project(tmp_path)

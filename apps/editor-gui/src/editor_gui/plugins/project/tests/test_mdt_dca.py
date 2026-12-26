@@ -3,6 +3,7 @@ from zipfile import ZipFile
 
 import pytest
 
+from editor_gui.plugins.project.tests.mdt_dca_support import mdt_project as mdt_project
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
@@ -141,18 +142,6 @@ def test_visucontrol_import_image_and_undo(tmp_path: Path) -> None:
         )
     finally:
         service.close()
-
-
-@pytest.fixture
-def mdt_project(tmp_path):
-    source = Path(__file__).resolve().parents[7] / ".references/mdtdca/~mdtdca.knxproj"
-    if not source.exists():
-        pytest.skip("Optional MDT project not installed")
-    service = ProjectService(CatalogService(tmp_path / "catalog.xknxcatalog"))
-    service.set_logger(Logger(LogService(), "project"))
-    service.import_knxproj(source, tmp_path / "project.xknx")
-    yield service
-    service.close()
 
 
 def test_original_project_symbols_edit_export_and_undo(mdt_project, tmp_path):

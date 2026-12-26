@@ -85,7 +85,10 @@ def test_plugin_cache_refreshes_values_errors_and_product_changes(
 
 
 def test_native_sections_and_capabilities_follow_edit_undo_redo(tmp_path, monkeypatch):
-    from .test_powertool import current, native_project
+    from xknxeditor.app.plugins.project.tests.powertool_support import (
+        current,
+        native_project,
+    )
 
     project, node_id = native_project(tmp_path, monkeypatch)
 

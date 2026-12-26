@@ -21,7 +21,7 @@ from xknxeditor.app.plugins.monitor.records import (
     RecordKind,
 )
 from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
-from xknxeditor.app.plugins.monitor.tests.test_service import FakeConnection, _raw
+from xknxeditor.app.plugins.monitor.tests.service_support import FakeConnection, _raw
 
 # pyright: reportPrivateUsage=false
 

@@ -20,13 +20,14 @@ from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.base.api import API_VERSION, PluginAPI
 from xknxeditor.app.plugins.catalog import online_catalog as oc
 from xknxeditor.app.plugins.catalog.service import CatalogService
+from xknxeditor.app.plugins.catalog.tests._catalog_window import OLD, WHITE, knxprod
 from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.service import ProjectService
 
 from ._bad_server import FAILURES, BadServer, bad_server, zipped
-from ._catalog_window import OLD, WHITE, WHITE_ITEM, CatalogWindow, knxprod
-from .test_local_rows import context as context
+from ._catalog_window import WHITE_ITEM, CatalogWindow
+from .local_rows_support import context as context
 
 MASTER = (
     b'<KNX><Manufacturer KnxManufacturerId="8" Name="Gira"/>'

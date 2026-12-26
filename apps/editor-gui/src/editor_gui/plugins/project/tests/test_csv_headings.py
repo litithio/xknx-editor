@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_group_address_import import _import
+from editor_gui.plugins.project.tests.group_address_import_support import _import
 from editor_gui.strings import in_locale
 from xknxeditor.app.languages import LANGUAGES
 from xknxeditor.app.plugins.base import Logger

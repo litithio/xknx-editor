@@ -17,7 +17,7 @@ from xknxeditor.app.plugins.connection.busmonitor import (
 from xknxeditor.app.plugins.monitor.formatting import COLUMN_INDEX, format_cells
 from xknxeditor.app.plugins.monitor.frames import decode_cemi
 from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
-from xknxeditor.app.plugins.monitor.tests.test_formatting import _index
+from xknxeditor.app.plugins.monitor.tests.formatting_support import _index
 
 DOMAIN_ADDRESS = bytes.fromhex("00fa12345678")
 

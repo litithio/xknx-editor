@@ -28,7 +28,7 @@ from xknxeditor.app.plugins.connection.usb import (
 from xknxeditor.app.plugins.connection.xknx_usb.const import DeviceFeature
 from xknxeditor.proj.core.medium import MEDIUM_RF, MEDIUM_TP
 
-from .test_usb_connection import _connected, _property_writes
+from .usb_connection_support import _connected, _property_writes
 
 DOMAIN_ADDRESS = bytes.fromhex("00fa12345678")
 

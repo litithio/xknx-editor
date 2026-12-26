@@ -19,11 +19,11 @@ from xknx.telegram.apci import AuthorizeRequest, PropertyValueResponse
 
 from editor_gui.app import product_import
 from editor_gui.main import KnxGuiApp
-from editor_gui.plugins.keyring.tests import rings
 from editor_gui.tests.app_patch import patch_app_global
 from xknxeditor.app.concurrency import MainThreadExecutor
 from xknxeditor.app.log_file import session_log, set_session_log
 from xknxeditor.app.plugins.keyring.service import KeyringService
+from xknxeditor.app.plugins.keyring.tests import rings
 from xknxeditor.app.plugins.logger.service import LogService, log_text
 from xknxeditor.datasecure import KeyringSignatureError
 from xknxeditor.proj.db import make_engine, url_for

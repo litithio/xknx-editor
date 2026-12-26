@@ -6,13 +6,13 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
-from editor_gui.plugins.catalog.tests.test_search_words import PRODUCTS
-from editor_gui.plugins.catalog.tests.test_translated_names import product_file
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app.languages import set_product_language
+from xknxeditor.app.plugins.catalog.tests.search_words_support import PRODUCTS
+from xknxeditor.app.plugins.catalog.tests.translated_names_support import product_file
 
 
 @pytest.fixture

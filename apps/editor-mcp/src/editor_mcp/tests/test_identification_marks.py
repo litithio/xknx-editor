@@ -13,12 +13,12 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_gira_dali import (
+from editor_mcp.tests.gira_dali_support import (
     _attach_fake_gira_device,
-    _build_ctx,
     _FakeGiraProgrammer,
 )
-from editor_mcp.tests.test_siemens_dali2_commissioning import setup
+from editor_mcp.tests.server_support import _build_ctx
+from editor_mcp.tests.siemens_dali2_commissioning_support import setup
 from xknxeditor.app.identifying import Identifies
 
 

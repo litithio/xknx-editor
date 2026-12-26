@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-from editor_gui.plugins.project.tests.test_programming_led import LedEditor
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
@@ -23,6 +22,7 @@ from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.connection.tests.editor_session import editor_session
 from xknxeditor.app.plugins.connection.tests.led_bus import no_pauses
 from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
+from xknxeditor.app.plugins.project.tests.programming_led_support import LedEditor
 
 _FIRST, _SECOND = "1.1.30", "1.1.31"
 _WAIT = 20.0

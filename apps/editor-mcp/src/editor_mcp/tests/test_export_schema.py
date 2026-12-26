@@ -16,7 +16,8 @@ from fastmcp.exceptions import ToolError
 
 from editor_mcp.context import McpContext
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.export_schema_support import _export_offline
+from editor_mcp.tests.server_support import _build_ctx, _data
 from packages.proj.tests.project_model_fixture import knxproj_fixture
 from xknxeditor.app import running_tasks
 from xknxeditor.proj import EtsExportError, export_knxproj
@@ -204,10 +205,6 @@ async def test_export_names_devices_whose_product_data_is_too_new(
     assert device.name in incompatible["name"]
     assert "newer ETS" in result["warning"]
     assert "M-0002" in result["warning"]
-
-
-def _export_offline(export: Any, *args: Any, **kwargs: Any) -> Any:
-    return export(*args, **{**kwargs, "fetch_master": False})
 
 
 async def test_a_failed_local_export_names_files_without_a_reliable_signature(

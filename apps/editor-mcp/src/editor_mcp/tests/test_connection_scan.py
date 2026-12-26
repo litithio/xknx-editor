@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from fastmcp import Client
 
-from editor_mcp.tests.test_connection_usb import _server, _UsbConnection
-from editor_mcp.tests.test_server import _data
+from editor_mcp.tests.connection_usb_support import _server, _UsbConnection
+from editor_mcp.tests.server_support import _data
 from xknxeditor.app.plugins.connection import local_network
 from xknxeditor.app.plugins.connection.messages import S
 

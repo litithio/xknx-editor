@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from xknx.exceptions import ManagementConnectionError
 
-from editor_gui.plugins.project.tests.test_mdt_dca import mdt_project
+from editor_gui.plugins.project.tests.mdt_dca_support import mdt_project
 from editor_gui.plugins.project.ui.mdt_dca import MdtDcaPanel, _SymbolState
 from xknxeditor.app.plugins.project.program_queue import (
     BusAction,

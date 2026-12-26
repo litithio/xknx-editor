@@ -11,8 +11,8 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
-from editor_mcp.tests.test_structure import _device
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
+from editor_mcp.tests.structure_support import _device
 from xknxeditor.app.plugins.project.service import ProjectService
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")

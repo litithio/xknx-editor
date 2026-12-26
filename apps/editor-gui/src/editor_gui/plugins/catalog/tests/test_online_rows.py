@@ -15,8 +15,8 @@ from xknxeditor.app.plugins.catalog.online_catalog import (
     OnlineManufacturer,
 )
 
+from .local_rows_support import context as context
 from .online_rows import _rows
-from .test_local_rows import context as context
 
 pytestmark = pytest.mark.usefixtures("context")
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_mcp.tests.test_server import _build, _data
+from editor_mcp.tests.server_support import _build, _data
 
 
 async def test_group_address_and_middle_group_move(tmp_path: Path) -> None:

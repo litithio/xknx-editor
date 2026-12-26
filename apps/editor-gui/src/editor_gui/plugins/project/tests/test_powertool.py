@@ -1,68 +1,17 @@
 """Native role rebinding, roundtrip state and the editor's read/write boundary."""
 
 import json
-from dataclasses import replace
-from pathlib import Path
 from typing import Any, cast
 
 import pytest
 
 from xknxeditor.app.plugin_providers.powertool import configuration
-from xknxeditor.app.plugins.base import Logger
-from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.logger.service import LogService
-from xknxeditor.app.plugins.project.service import ProjectService
-from xknxeditor.prod import parse_application_xml
-from xknxeditor.vendor.powertool import BLOB_NAME
-from xknxeditor.vendor.powertool.family import FamilyConfig
-from xknxeditor.vendor.powertool.native import compile_native, from_original, load
-
-ROOT = (
-    next(
-        p
-        for p in Path(__file__).parents
-        if (p / "packages/download/tests/fixtures/powertool").exists()
-    )
-    / "packages/download/tests/fixtures/powertool"
+from xknxeditor.app.plugins.project.tests.powertool_support import (
+    assert_current_blob,
+    current,
+    native_project,
 )
-
-
-def native_project(tmp_path, monkeypatch, service=None, variant="01"):
-    app, pei = [
-        parse_application_xml((ROOT / f"{v}.xml").read_bytes(), "M-0007")[0]
-        for v in (["21", "31"] if variant == "01" else ["22", "32"])
-    ]
-    proj = service or ProjectService(CatalogService(tmp_path / "catalog.xknxcatalog"))
-    proj.set_logger(Logger(LogService(), "project"))
-    proj.new(tmp_path / "project.xknx")
-    monkeypatch.setattr(proj, "_second_application_source", lambda _: lambda: pei)
-    monkeypatch.setattr(proj, "_resolve_app", lambda *args: app)
-    monkeypatch.setattr(proj, "_application_source", lambda *args: None)
-    node_id = proj.add_device("P-1", "HP-1", "Button", app)
-    assert node_id is not None
-    return proj, node_id
-
-
-def current(proj, node_id):
-    result = proj.find_device_by_node_id(node_id)
-    assert result is not None
-    return result
-
-
-def assert_current_blob(proj, node_id):
-    device = current(proj, node_id)
-    data = proj.device_binary_data(device, "PT2EtsPlugin")
-    assert data
-    native = load(proj.export_plugin_config(device))
-    restored = from_original(data)
-    if isinstance(native, FamilyConfig):
-        assert isinstance(restored, FamilyConfig)
-        restored = replace(
-            restored, program_ids=native.program_ids, mask_version=native.mask_version
-        )
-    assert compile_native(restored).pid == compile_native(native).pid
-    assert proj.device_binary_data(device, "PowerTool-Original") is None
-    return data
+from xknxeditor.vendor.powertool import BLOB_NAME
 
 
 @pytest.mark.parametrize("variant", ["01", "02"])
@@ -93,7 +42,9 @@ def test_connected_download_prepares_once_and_rechecks_after_connecting(
 
     from xknx import XKNX
 
-    from editor_gui.plugins.connection.tests.test_operation_connection import _Connector
+    from editor_gui.plugins.connection.tests.operation_connection_support import (
+        _Connector,
+    )
     from xknxeditor.app import programming
     from xknxeditor.app.plugin_providers import powertool
     from xknxeditor.app.plugins.connection.service import ConnectionService
@@ -198,7 +149,9 @@ def test_native_prepare_and_sections_read_configuration_once(tmp_path, monkeypat
 def test_setup_updates_stored_format_and_undo_restores_original(tmp_path, monkeypatch):
     proj, nid = native_project(tmp_path, monkeypatch)
     dev = current(proj, nid)
-    from .test_powertool_blob import original_blob
+    from xknxeditor.app.plugins.project.tests.powertool_blob_support import (
+        original_blob,
+    )
 
     original = original_blob("matrix/01-00001-default")
     proj.persist_device_blob(dev, "PT2EtsPlugin", original)

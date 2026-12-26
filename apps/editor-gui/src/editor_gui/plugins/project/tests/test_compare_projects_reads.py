@@ -11,9 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_mcp.tests.test_server import (
-    _build_ctx,  # pyright: ignore[reportPrivateUsage]
-)
+from editor_mcp.tests.server_support import _build_ctx
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
@@ -33,7 +31,7 @@ from xknxeditor.app.plugins.project.project_snapshot import read_project_snapsho
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.app.plugins.project.service_mixins import device_views
 from xknxeditor.app.plugins.project.tests import (
-    test_application_update_loads as products,
+    application_update_loads_support as products,
 )
 from xknxeditor.prod import application as applications
 from xknxeditor.prod.parser_v2.dynamic import DynamicUI

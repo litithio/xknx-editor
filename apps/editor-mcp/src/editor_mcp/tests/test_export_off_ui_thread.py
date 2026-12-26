@@ -16,22 +16,18 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from editor_gui.tests.test_export_evaluation import (
-    _content,  # pyright: ignore[reportPrivateUsage]
-    _device,  # pyright: ignore[reportPrivateUsage]
-)
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
 from editor_mcp.context import McpContext
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app import running_tasks
 from xknxeditor.app.concurrency import MainThreadExecutor
-from xknxeditor.app.integrations.home_assistant.tests.test_project_model_integration import (
-    _activate_tree_objects,  # pyright: ignore[reportPrivateUsage]
-    _with_allocator_application,  # pyright: ignore[reportPrivateUsage]
-    _with_tree_application,  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.integrations.home_assistant.tests.project_model_integration_support import (
+    _activate_tree_objects,
+    _with_allocator_application,
+    _with_tree_application,
 )
 from xknxeditor.app.plugins.project.knxproj_manufacturer import catalog_export_sources
 from xknxeditor.app.plugins.project.plugin_export import binary_data_for_export
@@ -41,6 +37,7 @@ from xknxeditor.app.plugins.project.tests._replaced_file import (
     not_on_windows,
     take_file,
 )
+from xknxeditor.app.tests.export_evaluation_support import _content, _device
 from xknxeditor.proj.core import export_inputs
 from xknxeditor.proj.core.knxproj_export import export_knxproj
 

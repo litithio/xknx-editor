@@ -21,7 +21,6 @@ from editor_gui.plugins.home_assistant.tests.integration import (
     Server,
     wait_until,
 )
-from editor_gui.plugins.keyring.tests.rings import secrets_in
 from xknxeditor.app.integrations.home_assistant.areas import (
     AreaRow,
     AreaState,
@@ -34,15 +33,16 @@ from xknxeditor.app.integrations.home_assistant.service import (
     HomeAssistantService,
     LinkState,
 )
-from xknxeditor.app.integrations.home_assistant.tests.test_service import (
-    _Clock,  # pyright: ignore[reportPrivateUsage]
-    _ours,  # pyright: ignore[reportPrivateUsage]
-    _Project,  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.integrations.home_assistant.tests.service_support import (
+    _Clock,
+    _ours,
+    _Project,
 )
 from xknxeditor.app.plugins.base import Logger
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
-    _project_with_device,  # pyright: ignore[reportPrivateUsage]
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
+    _project_with_device,
 )
+from xknxeditor.app.plugins.keyring.tests.rings import secrets_in
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.project_model import BuiltProjectModel
 from xknxeditor.app.plugins.project.service import ProjectService

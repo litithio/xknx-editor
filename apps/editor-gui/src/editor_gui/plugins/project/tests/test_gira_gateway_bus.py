@@ -22,9 +22,9 @@ from xknxeditor.dali.gira_gateway_model import (
     read_ecgs,
 )
 
+from .gira_dali_clicks_support import _queued_plugin
 from .gira_gateway_window import GatewayWindow, scanned
 from .gira_gateway_window import gateway_window as gateway_window
-from .test_gira_dali_clicks import _queued_plugin
 
 SCAN = M.SIEMENS_DALI_SCAN_BUS.removesuffix("…")
 SEARCH = M.GIRA_DALI_SEARCH_FULL.removesuffix("…")

@@ -27,7 +27,7 @@ from xknxeditor.app.plugins.catalog.alternative import (
     AlternativeCatalogClient,
     AlternativeSettings,
 )
-from xknxeditor.app.plugins.catalog.tests.test_alternative import index, large_index
+from xknxeditor.app.plugins.catalog.tests.alternative_support import index, large_index
 
 
 @pytest.mark.parametrize("width", [360, 1600])
@@ -151,7 +151,7 @@ def test_a_downloaded_product_database_is_converted_on_the_worker(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from xknxeditor.app.plugins.catalog.service import CatalogService
-    from xknxeditor.app.plugins.catalog.tests.test_alternative import vd_entry
+    from xknxeditor.app.plugins.catalog.tests.alternative_support import vd_entry
 
     workers: list[int] = []
 
@@ -218,7 +218,7 @@ def test_a_product_database_password_is_asked_for_and_the_download_kept(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from xknxeditor.app.plugins.catalog.service import CatalogService
-    from xknxeditor.app.plugins.catalog.tests.test_alternative import vd_entry
+    from xknxeditor.app.plugins.catalog.tests.alternative_support import vd_entry
     from xknxeditor.prod.errors import PasswordRequired
 
     known: list[bool] = [False]
@@ -266,7 +266,7 @@ def test_without_a_password_dialog_the_refusal_is_shown(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from xknxeditor.app.plugins.catalog.service import CatalogService
-    from xknxeditor.app.plugins.catalog.tests.test_alternative import vd_entry
+    from xknxeditor.app.plugins.catalog.tests.alternative_support import vd_entry
     from xknxeditor.prod.errors import PasswordRequired
 
     def convert(data: bytes, **_: object) -> bytes:

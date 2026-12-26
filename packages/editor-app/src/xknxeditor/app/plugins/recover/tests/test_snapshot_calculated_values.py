@@ -6,7 +6,7 @@ import threading
 from types import SimpleNamespace
 
 from xknxeditor.app.plugins.recover.service import RecoverService
-from xknxeditor.app.plugins.recover.tests.test_service import _FakeAPI, _FakeProject
+from xknxeditor.app.plugins.recover.tests.service_support import _FakeAPI, _FakeProject
 from xknxeditor.catalog.core.products import ProductFacts
 from xknxeditor.prod.application import parse_application_xml
 from xknxeditor.recover import (

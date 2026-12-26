@@ -10,12 +10,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from editor_gui.strings import get_locale, set_locale
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from editor_mcp.tools import health
+from xknxeditor.app.i18n import get_locale, set_locale
 from xknxeditor.app.plugins.health.service import (
     CHECK_NO_DATAPOINT_TYPE,
     CHECK_NO_VALUE_SOURCE,

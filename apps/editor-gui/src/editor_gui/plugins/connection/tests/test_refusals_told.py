@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
-from editor_mcp.tests.test_server import _build_ctx
+from editor_mcp.tests.server_support import _build_ctx
 from editor_mcp.tools.connection import not_started
 from xknx.exceptions import ConfirmationError
 from xknx.io.connection import ConnectionType

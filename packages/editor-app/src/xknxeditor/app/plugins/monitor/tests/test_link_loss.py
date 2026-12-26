@@ -24,7 +24,7 @@ from xknxeditor.app.plugins.monitor.service import (
     MonitorKind,
     MonitorService,
 )
-from xknxeditor.app.plugins.monitor.tests.test_service import FakeXknx, _raw
+from xknxeditor.app.plugins.monitor.tests.service_support import FakeXknx, _raw
 from xknxeditor.app.plugins.monitor.xmlio import export_xml, import_xml
 
 START = RecordKind.START

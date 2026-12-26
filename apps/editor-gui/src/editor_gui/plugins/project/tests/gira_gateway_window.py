@@ -20,6 +20,9 @@ from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
 from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.gira_gateway_support import (
+    synthetic_application,
+)
 from xknxeditor.dali.gira_gateway import GiraGatewayBusState
 from xknxeditor.dali.gira_gateway_model import (
     CHANNEL_ENABLED,
@@ -40,8 +43,6 @@ from xknxeditor.dali.gira_gateway_model import (
     set_effects,
     set_scene_member,
 )
-
-from .test_gira_gateway import synthetic_application
 
 # Set anew by every change: the project's stamp and the revision of the download.
 STAMP = {721, 722, 723, 65015}

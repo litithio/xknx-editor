@@ -243,9 +243,7 @@ def changed_settings(folder: Path, by: str) -> dict[str, Any]:
     writable = sorted(k for k, s in editor.settings.items() if s.set is not None)
     if by == "mcp":
         from editor_mcp.server import build_server
-        from editor_mcp.tests.test_server import (
-            _build_ctx,  # pyright: ignore[reportPrivateUsage]
-        )
+        from editor_mcp.tests.server_support import _build_ctx
         from fastmcp import Client
 
         from xknxeditor.app.settings_model import SettingsModel

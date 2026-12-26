@@ -9,7 +9,7 @@ from typing import Any, cast
 import pytest
 
 from xknxeditor.app.device import ComObject, Device
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _project_with_device,
 )
 from xknxeditor.app.plugins.project.service import ProjectService

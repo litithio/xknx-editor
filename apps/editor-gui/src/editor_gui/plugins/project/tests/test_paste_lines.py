@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_extended_copy import _plugin
+from editor_gui.plugins.project.tests.extended_copy_support import _plugin
 from xknxeditor.app.plugins.project.medium_text import medium_error_text
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.paste import (

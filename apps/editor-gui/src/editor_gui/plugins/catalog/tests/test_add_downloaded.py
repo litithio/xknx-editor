@@ -15,7 +15,7 @@ import pytest
 
 from editor_gui.plugins.catalog.plugin import CatalogPlugin
 from editor_gui.plugins.catalog.ui import panel as panel_module
-from editor_gui.plugins.project.tests.test_device_config_copy_paste import (
+from editor_gui.plugins.project.tests.device_config_copy_paste_support import (
     _APP_ID,
     _fixture,
 )

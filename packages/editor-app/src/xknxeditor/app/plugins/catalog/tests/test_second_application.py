@@ -10,7 +10,7 @@ from typing import Any, cast
 import pytest
 
 import xknxeditor.app.programming as programming
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _project_with_device,
 )
 from xknxeditor.app.plugins.connection.service import (

@@ -3,7 +3,9 @@
 import ast
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
+from textwrap import dedent
 
 import pytest
 
@@ -21,6 +23,28 @@ def _sources(root: Path) -> list[Path]:
     )
 
 
+def _imports(tree: ast.AST) -> Iterator[tuple[int, str]]:
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                yield node.lineno, alias.name
+        elif isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                yield node.lineno, f"{node.module or ''}.{alias.name}"
+        elif (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and "import " in node.value
+        ):
+            # Some tests pass a Python script to a separate interpreter.
+            try:
+                script = ast.parse(dedent(node.value))
+            except SyntaxError:
+                continue
+            for _, name in _imports(script):
+                yield node.lineno, name
+
+
 @pytest.mark.parametrize(
     ("root", "blocked"),
     [
@@ -29,21 +53,13 @@ def _sources(root: Path) -> list[Path]:
     ],
 )
 def test_editor_imports(root: Path, blocked: tuple[str, ...]) -> None:
-    """Check type-only imports as well as modules imported when the package loads."""
+    """Check the same boundaries in tests, type annotations and runtime imports."""
     modules: list[str] = []
+    src = root.parents[1] if root == _APP else root.parent
+    for path in sorted(src.parent.rglob("*.py")):
+        for line, name in _imports(ast.parse(path.read_bytes())):
+            assert name.partition(".")[0] not in blocked, f"{path}:{line}: {name}"
     for path in _sources(root):
-        for node in ast.walk(ast.parse(path.read_bytes())):
-            if isinstance(node, ast.Import):
-                imports = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom) and not node.level:
-                imports = [node.module or ""]
-            else:
-                continue
-            for name in imports:
-                assert name.partition(".")[0] not in blocked, (
-                    f"{path}:{node.lineno}: {name}"
-                )
-        src = root.parents[1] if root == _APP else root.parent
         modules.append(
             ".".join(path.relative_to(src).with_suffix("").parts).removesuffix(
                 ".__init__"
@@ -67,7 +83,23 @@ for name in sys.stdin.read().splitlines():
     )
 
 
+def _check_test_imports() -> None:
+    # Helpers belong in support modules so pytest only collects tests in their own file.
+    for tree in (_ROOT / "packages", _ROOT / "apps"):
+        for path in tree.rglob("*.py"):
+            if "tests" not in path.parts and path.name != "conftest.py":
+                continue
+            source = path.read_bytes()
+            if b"test_" not in source:
+                continue
+            for line, name in _imports(ast.parse(source)):
+                assert not any(part.startswith("test_") for part in name.split(".")), (
+                    f"{path}:{line}: import helpers from a support module instead of {name}"
+                )
+
+
 def test_core_imports() -> None:
+    _check_test_imports()
     forbidden = ("editor_gui", "editor_mcp", "imgui_bundle", "xknxeditor.app")
     for package in (_ROOT / "packages").glob("*/src/xknxeditor"):
         if package == _APP.parent:

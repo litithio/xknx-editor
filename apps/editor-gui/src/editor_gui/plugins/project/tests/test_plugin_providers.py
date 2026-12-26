@@ -15,10 +15,12 @@ from xknxeditor.app.plugin_providers import (
     provider_for,
 )
 from xknxeditor.app.plugin_providers.powertool import PROVIDER
+from xknxeditor.app.plugins.project.tests.powertool_support import (
+    current,
+    native_project,
+)
 from xknxeditor.download.errors import UnsupportedProcedureError
 from xknxeditor.vendor.powertool import BLOB_NAME
-
-from .test_powertool import current, native_project
 
 
 def test_shared_mapping_uses_plugin_identity_and_keeps_profile_gate(

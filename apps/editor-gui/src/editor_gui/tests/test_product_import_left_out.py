@@ -18,10 +18,10 @@ from xknxeditor.prod import vd
 from xknxeditor.prod.openknx import monolithic_to_knxprod
 from xknxeditor.prod.vd import LeftOut, ProductWithoutProgram
 
-from .test_product_import import _App, _send, _Server, _write
-from .test_product_import import app as app
-from .test_product_import import server as server
-from .test_product_import import surroundings as surroundings
+from .product_import_support import _App, _send, _Server, _write
+from .product_import_support import app as app
+from .product_import_support import server as server
+from .product_import_support import surroundings as surroundings
 
 # pyright: reportPrivateUsage=false
 

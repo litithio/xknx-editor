@@ -9,13 +9,16 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_extended_copy_preview import add_supply
 from fastmcp import Client
 from xknx.telegram import IndividualAddress
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from editor_mcp.tests.server_support import _build, _build_ctx, _data
+from editor_mcp.tests.structure_support import _device, _error, _needs_fixture
 from xknxeditor.app.plugins.project.messages import S as PROJECT_S
+from xknxeditor.app.plugins.project.tests.extended_copy_preview_support import (
+    add_supply,
+)
 from xknxeditor.dali import DaliBusState
 from xknxeditor.dali.model import (
     GROUP_SINGLE,
@@ -29,25 +32,6 @@ from xknxeditor.dali.model import (
 from xknxeditor.download.errors import MasterResetRefused, RestartUnconfirmed
 from xknxeditor.download.master_reset import MasterResetResult
 from xknxeditor.proj.core.medium import MEDIUM_RF, MEDIUM_TP
-
-_needs_fixture = pytest.mark.skipif(
-    not _FIXTURE.exists(), reason="knxprod fixture missing"
-)
-
-
-async def _error(client: Client, tool: str, match: str, **args: Any) -> None:
-    with pytest.raises(Exception, match=match):
-        await client.call_tool(tool, args)
-
-
-async def _device(client: Client) -> int:
-    await _data(client, "catalog_import_product", path=str(_FIXTURE))
-    product = (await _data(client, "catalog_list_products"))["items"][0]
-    return (
-        await _data(
-            client, "project_add_device", product_ref_id=product["product_ref_id"]
-        )
-    )["node_id"]
 
 
 def _done(result: Any = None) -> Future[Any]:

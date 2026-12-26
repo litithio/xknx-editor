@@ -24,7 +24,7 @@ from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.proj.core.paste import Allocation
 
 from ._clicks import Clicks
-from .test_move_to_menus import _frames
+from .move_to_menus_support import _frames
 
 if TYPE_CHECKING:
     from xknxeditor.proj.core.service import GroupRangeInfo

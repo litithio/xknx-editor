@@ -15,7 +15,7 @@ from editor_gui.plugins.project.ui.project_info import ProjectInfoPanel
 from editor_gui.widgets.tests.screen import Screen
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _project_with_device,
 )
 from xknxeditor.app.plugins.logger.service import LogService

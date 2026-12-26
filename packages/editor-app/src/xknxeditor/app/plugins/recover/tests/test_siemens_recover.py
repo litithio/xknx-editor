@@ -18,7 +18,7 @@ from xknxeditor.app.plugin_blob_readers.siemens_dali.encoder import (
 )
 from xknxeditor.app.plugins.recover import dali, siemens
 from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
-from xknxeditor.app.plugins.recover.tests.test_dali_recover import (
+from xknxeditor.app.plugins.recover.tests.dali_recover_support import (
     _application,
     _project,
     _recovered,

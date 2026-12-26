@@ -1214,7 +1214,7 @@ def test_device_info_does_not_follow_a_project_switch(switch: str) -> None:
 
 
 def test_project_plugin_wires_the_operations_service(tmp_path: Path) -> None:
-    from editor_mcp.tests.test_server import _build_ctx
+    from editor_mcp.tests.server_support import _build_ctx
 
     api = _build_ctx(tmp_path).api
     operations = api.operations = OperationsService(api)

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fastmcp import Client
 
-from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.server_support import _FIXTURE, _build, _data
 from xknxeditor.app.plugins.health.service import HealthService
 
 

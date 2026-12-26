@@ -20,8 +20,8 @@ from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.app.plugins.project.service import ProjectService
 
 from ._clicks import Clicks
-from .test_buildings_actions import _device
-from .test_move_to_menus import _frames
+from .buildings_actions_support import _device
+from .move_to_menus_support import _frames
 
 
 @pytest.fixture

@@ -15,7 +15,7 @@ from typing import Any
 from unittest.mock import Mock, patch
 
 from editor_gui.plugins.cockpit.service import CockpitService
-from editor_mcp.tests.test_server import _build_ctx  # pyright: ignore[reportPrivateUsage]
+from editor_mcp.tests.server_support import _build_ctx  # pyright: ignore[reportPrivateUsage]
 from editor_mcp.tools import health
 
 from xknxeditor.app.plugins.health.service import HealthService

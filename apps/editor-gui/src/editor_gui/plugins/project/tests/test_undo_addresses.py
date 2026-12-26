@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_device_reuse import (
+from editor_gui.plugins.project.tests.device_reuse_support import (
     _APP_ID,
     _fixture,
     _walk,
@@ -20,7 +20,7 @@ from editor_gui.widgets.toasts import log_toast
 from xknxeditor.app.device import Device, device_label
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _project_with_device,
 )
 from xknxeditor.app.plugins.connection.messages import S as CONNECTION_S

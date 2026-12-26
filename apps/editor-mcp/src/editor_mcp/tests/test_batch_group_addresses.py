@@ -6,13 +6,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_duplicate_group_addresses import (
+from fastmcp import Client
+
+from editor_mcp.tests.server_support import _build, _data
+from xknxeditor.app.plugins.project.tests.duplicate_group_addresses_support import (
     make_duplicate,
     make_group_address,
 )
-from fastmcp import Client
-
-from editor_mcp.tests.test_server import _build, _data
 
 
 async def _errors(client: Client, *params: dict[str, Any]) -> list[str]:

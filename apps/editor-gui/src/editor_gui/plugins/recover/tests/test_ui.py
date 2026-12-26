@@ -14,7 +14,7 @@ from editor_gui.plugins.recover.strings import S
 from editor_gui.plugins.recover.ui import RecoverPanel
 from xknxeditor.app.plugins.recover.matching import OnlineVersion
 from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
-from xknxeditor.app.plugins.recover.tests.test_matching import (
+from xknxeditor.app.plugins.recover.tests.matching_support import (
     Catalog,
     identify,
     master_data,

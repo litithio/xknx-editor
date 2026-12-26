@@ -12,12 +12,12 @@ from fastmcp import Client
 
 from editor_mcp.context import _redact_args
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
 from xknxeditor.app.plugins.catalog.alternative import (
     AlternativeCatalogClient,
     AlternativeSettings,
 )
-from xknxeditor.app.plugins.catalog.tests.test_alternative import index
+from xknxeditor.app.plugins.catalog.tests.alternative_support import index
 
 
 async def test_search_import_settings_and_annotations(
@@ -113,8 +113,8 @@ async def test_a_product_database_is_converted_and_imported(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     import xknxeditor.prod.vd as vd
-    from xknxeditor.app.plugins.catalog.tests.test_alternative import vd_entry
-    from xknxeditor.app.plugins.catalog.tests.test_vd_import import _vd_zip
+    from xknxeditor.app.plugins.catalog.tests.alternative_support import vd_entry
+    from xknxeditor.app.plugins.catalog.tests.vd_import_support import _vd_zip
 
     monkeypatch.setattr(
         "xknxeditor.app.settings.config_dir", lambda: tmp_path / "settings"

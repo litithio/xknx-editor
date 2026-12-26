@@ -18,10 +18,7 @@ from imgui_bundle import imgui
 from xknx import XKNX
 
 from editor_gui.plugins.project.plugin import ProjectPlugin
-from editor_gui.plugins.project.tests.test_abb_ibus import (
-    APP,
-    FakeDevice,
-)
+from editor_gui.plugins.project.tests.abb_ibus_support import APP
 from editor_gui.plugins.project.ui import abb_ibus as tab
 from editor_gui.widgets.tabs import forget_shown_tab_bars
 from xknxeditor.app.concurrency import MainThreadExecutor
@@ -33,6 +30,7 @@ from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.program_queue import QueueItem
 from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.abb_ibus_support import FakeDevice
 from xknxeditor.vendor.ibus.bus import Bus
 from xknxeditor.vendor.ibus.model import Label, PageState, ParamValue, Row
 

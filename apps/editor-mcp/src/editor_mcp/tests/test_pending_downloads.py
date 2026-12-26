@@ -3,11 +3,13 @@
 from pathlib import Path
 
 import pytest
-from editor_gui.plugins.project.tests.test_device_resolution import _project_with_device
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_mcp.tests.test_server import _FIXTURE, _build, _data
+from editor_mcp.tests.server_support import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.project.tests.device_resolution_support import (
+    _project_with_device,
+)
 
 
 async def test_pending_filter_health_and_device_details(tmp_path: Path) -> None:

@@ -12,15 +12,7 @@ from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.code_page import PROJECT_CODE_PAGES, code_page_text
 from xknxeditor.app.plugins.project.service import ProjectService
-from xknxeditor.prod.application import parse_application_xml
-
-
-def _fixture() -> Path:
-    for parent in Path(__file__).resolve().parents:
-        candidate = parent / "packages" / "prod" / "tests" / "fixtures"
-        if candidate.exists():
-            return candidate / "calculations_application.xml"
-    raise FileNotFoundError("calculations_application.xml")
+from xknxeditor.app.plugins.project.tests.code_page_support import add_text_device
 
 
 @pytest.fixture
@@ -29,20 +21,6 @@ def project(tmp_path: Path) -> ProjectService:
     proj.set_logger(Logger(LogService(), "project"))
     proj.new(tmp_path / "p.xknx")
     return proj
-
-
-def add_text_device(project: ProjectService) -> int:
-    # An application that encodes its text parameters with the project's codepage.
-    xml = _fixture().read_text(encoding="utf-8")
-    xml = xml.replace(
-        "</Static>",
-        '<Options TextParameterEncodingSelector="UseProjectCodePage" /></Static>',
-        1,
-    )
-    app = parse_application_xml(xml.encode(), "M-00FA")[0]
-    node_id = project.add_device("P-1", "HP-1", "Calc", app, address=5)
-    assert node_id is not None
-    return node_id
 
 
 def test_devices_follow_the_project_code_page(project: ProjectService) -> None:

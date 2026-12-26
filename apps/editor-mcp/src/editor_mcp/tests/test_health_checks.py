@@ -10,7 +10,6 @@ import io
 from pathlib import Path
 
 import pytest
-from editor_gui.plugins.project.tests.test_outgrown_tables import make_site
 from fastmcp import Client
 from xknx.cemi import CEMIFrame, CEMILData, CEMIMessageCode
 from xknx.dpt import DPTBinary
@@ -18,9 +17,9 @@ from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueWrite
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_security_tables_full import _server
-from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from editor_mcp.tests.security_tables_full_support import _server
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _project_with_device,
 )
 from xknxeditor.app.plugins.health.messages import S
@@ -31,6 +30,7 @@ from xknxeditor.app.plugins.project.tests._couplers import (
     segment_of,
     write_products,
 )
+from xknxeditor.app.plugins.project.tests.outgrown_tables_support import make_site
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")
 

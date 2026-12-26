@@ -15,7 +15,7 @@ from editor_gui import file_dialogs
 from editor_gui.plugins.health import HealthPlugin
 from editor_gui.plugins.health.strings import S
 from editor_gui.plugins.health.ui import HealthPanel
-from editor_gui.plugins.project.tests.test_application_change import _setup
+from editor_gui.plugins.project.tests.application_change_support import _setup
 from xknxeditor.app.csv_file import separator
 from xknxeditor.app.plugins.base import API_VERSION, PluginAPI
 from xknxeditor.app.plugins.connection.service import ConnectionService

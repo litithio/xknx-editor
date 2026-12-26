@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 from unittest.mock import patch
 
 import pytest
@@ -12,22 +11,10 @@ from xknx.io.gateway_scanner import GatewayDescriptor
 from xknx.telegram import IndividualAddress
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _FIXTURE, _build, _build_ctx, _data
+from editor_mcp.tests.segments_support import _line
+from editor_mcp.tests.server_support import _FIXTURE, _build, _build_ctx, _data
 from xknxeditor.app.plugins.connection import controller
 from xknxeditor.app.plugins.project.messages import S as PROJECT_S
-
-
-async def _line(client: Client, address: str) -> dict[str, Any]:
-    """The line "1.1" as project_topology lists it."""
-    area_number, line_number = (int(part) for part in address.split("."))
-    areas = (await _data(client, "project_topology"))["items"]
-    return next(
-        line
-        for area in areas
-        if area["area_number"] == area_number
-        for line in area["lines"]
-        if line["line_number"] == line_number
-    )
 
 
 async def test_segments_are_added_renamed_and_removed(tmp_path: Path) -> None:

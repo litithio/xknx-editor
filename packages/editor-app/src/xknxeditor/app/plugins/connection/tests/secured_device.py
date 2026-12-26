@@ -21,7 +21,7 @@ from xknx.telegram.apci import (
     SecureAPDU,
 )
 
-from packages.download.tests.test_extended_properties import ExtendedDevice
+from packages.download.tests.extended_properties_support import ExtendedDevice
 from xknxeditor.app.plugins.connection.tests.simulated_device import SimulatedDevice
 from xknxeditor.download.data_secure import SYNC_REQ_SCF, SecureProgrammingError
 

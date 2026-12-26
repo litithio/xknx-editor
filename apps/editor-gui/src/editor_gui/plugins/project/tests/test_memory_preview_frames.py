@@ -13,7 +13,7 @@ import pytest
 from imgui_bundle import imgui
 from sqlalchemy import event
 
-from editor_gui.plugins.project.tests.test_application_change import _setup
+from editor_gui.plugins.project.tests.application_change_support import _setup
 from editor_gui.plugins.project.ui.memory_preview import MemoryPreviewWindow
 from xknxeditor.app.device import Device
 from xknxeditor.app.memory_read import preview_segments

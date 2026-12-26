@@ -21,7 +21,7 @@ from editor_gui.plugins.cockpit.service import CockpitService
 from editor_gui.plugins.health import HealthPlugin
 from editor_gui.plugins.monitor import MonitorPlugin
 from editor_gui.plugins.monitor import plugin as monitor_plugin
-from editor_gui.plugins.project.tests.test_application_change import _setup
+from editor_gui.plugins.project.tests.application_change_support import _setup
 from xknxeditor.app import settings
 from xknxeditor.app.plugins.base import API_VERSION, PluginAPI
 from xknxeditor.app.plugins.connection.service import ConnectionService

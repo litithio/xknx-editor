@@ -20,7 +20,7 @@ from xknxeditor.app.plugins.monitor.formatting import (
 from xknxeditor.app.plugins.monitor.messages import S
 from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
 from xknxeditor.app.plugins.monitor.service import MonitorKind, MonitorService
-from xknxeditor.app.plugins.monitor.tests.test_service import FakeConnection
+from xknxeditor.app.plugins.monitor.tests.service_support import FakeConnection
 
 _TP1 = encode_tp1(source=0x1101, destination=0x0A03, group=True, tpdu=b"\x00\x81")
 _RF = encode_rf(source=0x1101, destination=0x0A03, group=True, tpdu=b"\x00\x81")

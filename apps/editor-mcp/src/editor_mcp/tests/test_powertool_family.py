@@ -1,12 +1,18 @@
 """Family profiles expose the same editing and transaction semantics over MCP."""
 
 import pytest
-from editor_gui.plugins.project.tests.test_powertool import assert_current_blob, current
-from editor_gui.plugins.project.tests.test_powertool_family import CASES, family_project
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.powertool_family_support import (
+    CASES,
+    family_project,
+)
+from xknxeditor.app.plugins.project.tests.powertool_support import (
+    assert_current_blob,
+    current,
+)
 from xknxeditor.vendor.powertool import BLOB_NAME
 
 

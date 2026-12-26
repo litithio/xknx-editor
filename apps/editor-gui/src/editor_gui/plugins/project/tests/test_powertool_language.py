@@ -5,10 +5,12 @@ import pytest
 from xknxeditor.app import i18n, languages
 from xknxeditor.app.plugin_blob_readers.powertool import read, read_family
 from xknxeditor.app.plugin_providers.powertool import PROVIDER
+from xknxeditor.app.plugins.project.tests.powertool_support import (
+    current,
+    native_project,
+)
 from xknxeditor.vendor.powertool.family import FamilyConfig
 from xknxeditor.vendor.powertool.native import default, dump
-
-from .test_powertool import current, native_project
 
 
 def test_product_language_and_interface_language(monkeypatch):

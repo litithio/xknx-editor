@@ -15,20 +15,19 @@ import pytest
 from editor_gui import file_dialogs
 from editor_gui.plugins.project.strings import S
 from editor_gui.strings import get_locale, set_locale
-from packages.vendor.tests.test_mdt_firmware import metadata_archive
+from packages.vendor.tests.mdt_firmware_support import metadata_archive
 from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.app.plugins.project.program_queue import OperationState
-from xknxeditor.vendor.mdt.firmware import FirmwareInfo
-
-from ._mdt_firmware_bus import (
+from xknxeditor.app.plugins.project.tests._mdt_firmware_bus import (
     ADDRESS,
-    OTHER_ADDRESS,
     FirmwareEditor,
-    FirmwareWindow,
     application,
     firmware_editor,
     not_a_read,
 )
+from xknxeditor.vendor.mdt.firmware import FirmwareInfo
+
+from ._mdt_firmware_bus import OTHER_ADDRESS, FirmwareWindow
 
 INSTALLED = f"{S.MDT_FIRMWARE_INSTALLED}: "
 

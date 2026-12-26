@@ -8,7 +8,7 @@ import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
-from editor_mcp.tests.test_server import _build, _data
+from editor_mcp.tests.server_support import _build, _data
 from xknxeditor.app.plugins.project.tests._replaced_file import (
     HOW,
     not_on_windows,

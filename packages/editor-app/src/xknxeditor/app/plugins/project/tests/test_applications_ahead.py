@@ -23,7 +23,7 @@ from xknxeditor.app.plugins.project.applications_ahead import (
     applications_by_use,
 )
 from xknxeditor.app.plugins.project.service import ProjectService
-from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+from xknxeditor.app.plugins.project.tests.device_snapshots_support import (
     _project,
     _service,
 )

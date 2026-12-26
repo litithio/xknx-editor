@@ -36,8 +36,8 @@ from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.scope import DownloadScope, PartialDownload
 from xknxeditor.proj import ProjectPasswordRequired
 
-from .test_bulk_undo import proj as proj
-from .test_duplicate_group_addresses import _telling
+from .bulk_undo_support import proj as proj
+from .duplicate_group_addresses_support import _telling
 
 # pyright: reportPrivateUsage=false
 

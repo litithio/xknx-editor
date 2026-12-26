@@ -12,11 +12,11 @@ import pytest
 
 from packages.vendor.tests.carel_fixtures import OBJECTS, product, synthetic
 from xknxeditor.app.plugins.project.service_mixins.carel import parameter_keys
-from xknxeditor.app.plugins.project.tests.test_carel import imported
-from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
+from xknxeditor.app.plugins.project.tests.carel_support import imported
+from xknxeditor.app.plugins.project.tests.smarttouch_support import project_with
 from xknxeditor.app.plugins.recover import carel
 from xknxeditor.app.plugins.recover.service import _search_hooks
-from xknxeditor.app.plugins.recover.tests.test_smarttouch_recover import (
+from xknxeditor.app.plugins.recover.tests.smarttouch_recover_support import (
     FakeDevice,
     _add,
     _read_back,

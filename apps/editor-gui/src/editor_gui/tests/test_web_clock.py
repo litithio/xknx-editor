@@ -28,7 +28,7 @@ from editor_gui.widgets.animation import animation_time
 from xknxeditor.app.plugins.connection.busmonitor import build_busmon_ind, encode_tp1
 from xknxeditor.app.plugins.connection.service import BusmonitorState, ConnectionService
 from xknxeditor.app.plugins.monitor.service import MonitorKind
-from xknxeditor.app.plugins.monitor.tests.test_service import _raw as telegram_cemi
+from xknxeditor.app.plugins.monitor.tests.service_support import _raw as telegram_cemi
 
 
 class _App:

@@ -42,7 +42,7 @@ from xknxeditor.app.plugins.health.service import (
     check_name,
     group_findings,
 )
-from xknxeditor.app.plugins.health.tests.test_service import (
+from xknxeditor.app.plugins.health.tests.service_support import (
     _ComObject,
     _Device,
     _Ga,

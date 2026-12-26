@@ -26,6 +26,7 @@ from xknxeditor.app.plugins.project.program_queue import (
     ProgramQueue,
     QueueItem,
 )
+from xknxeditor.app.plugins.project.tests.gira_dali_support import _PanelFakeProgrammer
 from xknxeditor.app.tests.gira_bus import (
     FIRST_ERROR,
     RELEASE_ERROR,
@@ -37,7 +38,6 @@ from xknxeditor.dali.gira_commissioning import reset_evgs
 
 from .gira_dali_window import GiraWindow
 from .gira_dali_window import gira_window as gira_window
-from .test_gira_dali import _PanelFakeProgrammer
 
 
 def _run(

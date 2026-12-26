@@ -45,8 +45,8 @@ from xknxeditor.app.plugins.project.messages import S as PROJECT_S
 from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.download.timeouts import BusTimeouts, bus_timeouts, set_bus_timeouts
 
-from .test_interrupted import _real_service_plugin, _tunnelling_server
-from .test_usb_connection import _DEVICE as _USB_DEVICE
+from .interrupted_support import _real_service_plugin, _tunnelling_server
+from .usb_connection_support import _DEVICE as _USB_DEVICE
 
 _ACTUATOR = Device(node_id=1, name="Actuator", app=None, individual_address="1.1.9")
 _GROUP_WRITE = Telegram(

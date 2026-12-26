@@ -10,8 +10,8 @@ import pytest
 from fastmcp import Client
 
 import xknxeditor.prod.vd as vd
-from editor_mcp.tests.test_server import _FIXTURE, _build, _data
-from xknxeditor.app.plugins.catalog.tests.test_vd_import import _vd_zip
+from editor_mcp.tests.server_support import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.catalog.tests.vd_import_support import _vd_zip
 from xknxeditor.prod.vd import LeftOut, ProductWithoutProgram
 
 # pyright: reportPrivateUsage=false

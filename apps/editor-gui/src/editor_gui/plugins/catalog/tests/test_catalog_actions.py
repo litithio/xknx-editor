@@ -21,7 +21,7 @@ from xknxeditor.app.plugins.catalog.online_catalog import (
     OnlineCatalogItem,
 )
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
     _fixture,
     _project_with_device,
 )
@@ -29,8 +29,8 @@ from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.service import ProjectService
 
+from .local_rows_support import context as context
 from .online_rows import _rows
-from .test_local_rows import context as context
 
 # Open the selected product's confirmation as its context menu does.
 # pyright: reportPrivateUsage=false

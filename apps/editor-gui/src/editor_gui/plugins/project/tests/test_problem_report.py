@@ -13,7 +13,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
-from editor_mcp.tests.test_server import _build_ctx, _build_project_plugin
+from editor_mcp.tests.server_support import _build_ctx
 from imgui_bundle import imgui
 
 from editor_gui import web
@@ -23,6 +23,7 @@ from editor_gui.plugins.project.strings import S
 from editor_gui.plugins.project.ui import problem_report as dialog_ui
 from editor_gui.plugins.project.ui import program_queue as panel_ui
 from editor_gui.strings import set_locale
+from editor_gui.tests.mcp.server_support import _build_project_plugin
 from editor_gui.widgets.tabs import forget_shown_tab_bars
 from xknxeditor.app import feedback
 from xknxeditor.app.plugins.connection.service import EndedBusOperation

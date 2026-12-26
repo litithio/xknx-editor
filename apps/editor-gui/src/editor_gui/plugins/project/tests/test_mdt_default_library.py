@@ -5,27 +5,13 @@ from zipfile import ZipFile
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_mdt_dca import mdt_project
+from editor_gui.plugins.project.tests.mdt_dca_support import mdt_project
+from xknxeditor.app.plugins.project.tests.mdt_default_library_support import (
+    without_attached_app,
+)
 from xknxeditor.proj import export_knxproj
 
 __all__ = ["mdt_project"]
-
-
-def without_attached_app(project):
-    row = project._svc.project(project._pid)
-    output = BytesIO()
-    with (
-        ZipFile(BytesIO(row.imported_project_files)) as source,
-        ZipFile(output, "w") as target,
-    ):
-        raw = source.read("UserFiles/M0083-A0041.etsapp")
-        for name in source.namelist():
-            if not name.endswith("M0083-A0041.etsapp"):
-                target.writestr(name, source.read(name))
-    row.imported_project_files = output.getvalue()
-    project._svc._state(project._pid).session.commit()
-    project._bump(structural=False)
-    return raw
 
 
 def test_resource_import_preserves_configuration_and_survives_export(

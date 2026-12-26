@@ -8,25 +8,30 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_bulk_undo import (
+from fastmcp import Client
+
+from editor_mcp.tests.security_tables_full_support import _server
+from editor_mcp.tests.server_support import _data
+from xknxeditor.app.device_info import serial_to_project
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
+    _project_with_device,
+)
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.bulk_undo_support import (
     _interface,
     _join_group,
     _secure_pair,
 )
-from editor_gui.plugins.project.tests.test_keeping_secured import (
+from xknxeditor.app.plugins.project.tests.keeping_secured_support import (
     device_without_product_data,
 )
-from editor_gui.plugins.project.tests.test_sending_address import _addresses, _output
-from editor_gui.plugins.project.tests.test_tunnel_group_addresses import with_tunnels
-from fastmcp import Client
-
-from editor_mcp.tests.test_security_tables_full import _server
-from editor_mcp.tests.test_server import _data
-from xknxeditor.app.device_info import serial_to_project
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
-    _project_with_device,
+from xknxeditor.app.plugins.project.tests.sending_address_support import (
+    _addresses,
+    _output,
 )
-from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.tunnel_group_addresses_support import (
+    with_tunnels,
+)
 from xknxeditor.proj.core.fdsk import Fdsk
 
 _SERIAL = bytes.fromhex("00FA12345678")

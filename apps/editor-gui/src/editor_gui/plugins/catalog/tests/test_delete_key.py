@@ -13,7 +13,7 @@ from imgui_bundle import imgui
 from editor_gui.plugins.catalog.ui import panel as panel_module
 from editor_gui.plugins.catalog.ui.panel import CatalogPanel
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import _fixture
 from xknxeditor.catalog import ProductSummary
 
 

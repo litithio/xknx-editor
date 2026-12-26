@@ -5,10 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import current, links
-from editor_gui.plugins.project.tests.test_rcp_create import fresh_project
-from packages.vendor.tests.test_rcp_recovery import Memory, sample
+from packages.vendor.tests.rcp_recovery_support import Memory, sample
 from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+from xknxeditor.app.plugins.project.tests.busch_jaeger_rcp_support import current, links
+from xknxeditor.app.plugins.project.tests.rcp_create_support import fresh_project
 from xknxeditor.app.plugins.recover.service import RecoverService
 from xknxeditor.vendor.rcp.recovery_snapshot import Snapshot
 from xknxeditor.vendor.rcp.tables import Address, Association, Object, format_tables

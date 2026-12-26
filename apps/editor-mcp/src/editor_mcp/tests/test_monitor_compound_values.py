@@ -5,87 +5,30 @@ Nothing reaches a bus: the way through another program's connection is replaced 
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.widgets import dpt_value
-from editor_gui.widgets.dpt_value import DptValueInput
-from fastmcp import Client
 from xknx.cemi import CEMIFrame, CEMILData, CEMIMessageCode
-from xknx.dpt.dpt import DPTComplex
 from xknx.dpt.payload import DPTArray, DPTBinary
 from xknx.telegram import GroupAddress, IndividualAddress, Telegram
 from xknx.telegram.apci import GroupValueRead, GroupValueWrite
 
 from editor_mcp.context import McpContext, ProjectBusyError
-from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
-from editor_mcp.tools import monitor
-from xknxeditor.app import local_time
-from xknxeditor.app.dpt_fields import CompoundField, compound_type
+from editor_mcp.tests.monitor_compound_values_support import (
+    ADDRESS,
+    Editor,
+    Payload,
+    _fields,
+    _values,
+)
+from editor_mcp.tests.monitor_compound_values_support import editor as editor
+from editor_mcp.tests.server_support import _data
+from xknxeditor.app.dpt_fields import compound_type
 from xknxeditor.app.dpt_formats import DptFormat, SubtypeFormat
 from xknxeditor.app.plugins.connection.write_guard import set_protected
-from xknxeditor.app.plugins.monitor import formatting
 from xknxeditor.app.plugins.monitor.records import MonitorRecord, RecordKind
-from xknxeditor.app.plugins.monitor.service import LiveValue, MonitorKind
-from xknxeditor.app.regional import RegionalFormat
-
-Payload = DPTBinary | DPTArray
-ADDRESS = "1/2/3"
-
-
-class Editor:
-    """The MCP server of an editor whose telegrams end in :attr:`sent`."""
-
-    def __init__(self, ctx: McpContext, client: Client) -> None:
-        self.ctx = ctx
-        self.client = client
-        self.sent: list[tuple[str, Payload]] = []
-        ctx.monitor.elsewhere_available = lambda: True
-        ctx.monitor.send_elsewhere = self._send
-
-    def _send(self, address: str, apci: Any) -> bool:
-        self.sent.append((address, getattr(apci, "value", None)))
-        return True
-
-    async def send(self, value: Any, dpt: str | None = None) -> Payload:
-        self.sent.clear()
-        result = await _data(
-            self.client, "monitor_send_write", address=ADDRESS, value=value, dpt=dpt
-        )
-        assert result == {"status": "queued", "address": ADDRESS}
-        [(address, payload)] = self.sent
-        assert address == ADDRESS
-        return payload
-
-    async def refused(self, value: Any, dpt: str | None = None) -> str:
-        self.sent.clear()
-        with pytest.raises(Exception) as error:
-            await _data(
-                self.client, "monitor_send_write", address=ADDRESS, value=value, dpt=dpt
-            )
-        assert self.sent == []
-        return str(error.value)
-
-    def seen(self, payload: Payload) -> None:
-        """A device wrote ``payload``."""
-        self.ctx.monitor._values[ADDRESS] = LiveValue(payload, datetime.now(), "Write")
-
-
-@pytest.fixture
-async def editor(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> AsyncIterator[Editor]:
-    german = RegionalFormat(decimal=",", group=".", short_date="dd.MM.yyyy")
-    for module in (monitor, formatting, local_time):
-        monkeypatch.setattr(module, "regional_format", lambda: german)
-    ctx = _build_ctx(tmp_path)
-    async with Client(build_server(ctx)) as client:
-        yield Editor(ctx, client)
-
+from xknxeditor.app.plugins.monitor.service import MonitorKind
 
 # --- Sending ---------------------------------------------------------------------------------
 
@@ -234,90 +177,6 @@ async def test_the_refusal_tells_every_field(editor: Editor, value: str) -> None
 
 
 # --- The same as in the window ---------------------------------------------------------------
-
-
-def _types() -> list[str]:
-    return [
-        f"DPT-{t.dpt_main_number}"
-        if t.dpt_sub_number is None
-        else f"DPST-{t.dpt_main_number}-{t.dpt_sub_number}"
-        for t in DPTComplex.dpt_class_tree()
-        if issubclass(t, DPTComplex) and t.dpt_main_number is not None
-    ]
-
-
-def _fields(dpt: str) -> list[CompoundField]:
-    compound = compound_type(dpt, {})
-    assert compound is not None
-    return compound.fields
-
-
-def _values(item: CompoundField) -> list[Any]:
-    """Values of ``item``: the smallest, one between and the largest, or each option."""
-    if item.kind == "enum":
-        return [item.options[0], item.options[len(item.options) // 2], item.options[-1]]
-    if item.kind in ("boolean", "switch"):
-        return [False, True, True]
-    low, high = item.minimum, item.maximum
-    assert low is not None and high is not None
-    if item.kind == "float":
-        return [low, 0.5 if low <= 0.5 <= high else (low + high) / 2, high]
-    middle = int((low + high) // 2)
-    step = int(item.resolution or 1)
-    return [int(low), middle - middle % step, int(high)]
-
-
-def _entered(dpt: str, values: dict[str, Any]) -> tuple[Payload | None, str]:
-    """What the window sends when ``values`` are entered there, and its message."""
-    window = DptValueInput("value")
-    assert window.can_write(dpt, {})
-    editor = window._editor
-    assert isinstance(editor, dpt_value._Fields)
-    for item in editor.fields:
-        value = values.get(item.name)
-        if item.kind == "enum":
-            item.selected = item.choices.index(value)
-        elif item.kind == "switch":
-            item.selected = [None, False, True].index(value)
-        elif item.kind == "boolean":
-            item.checked = value
-        else:
-            item.text = "" if value is None else str(value)
-    return window.payload(), window.error
-
-
-@pytest.mark.parametrize("dpt", _types())
-async def test_every_compound_type_is_sent_as_from_the_window(
-    editor: Editor, monkeypatch: pytest.MonkeyPatch, dpt: str
-) -> None:
-    monkeypatch.setattr(dpt_value, "regional_format", RegionalFormat)
-    fields = _fields(dpt)
-    cases = [{f.name: _values(f)[place] for f in fields} for place in range(3)]
-    # Everything that can be not valid left out, all together and one by one.
-    optional = [f.name for f in fields if f.can_be_not_valid and f.default is None]
-    for names in ([*optional], *([name] for name in optional)):
-        cases.append({**cases[1], **dict.fromkeys(names)})
-    sent = 0
-    for values in cases:
-        expected, _error = _entered(dpt, values)
-        given = {name: value for name, value in values.items() if value is not None}
-        if expected is None:
-            await editor.refused(given, dpt)
-            continue
-        sent += 1
-        assert await editor.send(given, dpt) == expected
-        # Read back, it has the same form, and is the same value when it is sent again.
-        editor.seen(expected)
-        latest = await _data(editor.client, "monitor_latest", address=ADDRESS, dpt=dpt)
-        assert set(latest["fields"]) == {f.name for f in fields}
-        for item in fields:
-            value, read = values[item.name], latest["fields"][item.name]
-            if item.kind == "float" and value is not None:
-                assert read == pytest.approx(value, rel=1e-2, abs=0.1)
-            else:
-                assert read == value
-        assert await editor.send(latest["fields"], dpt) == expected
-    assert sent
 
 
 def test_a_main_type_is_written_as_its_subtype_in_the_master_data() -> None:

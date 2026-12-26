@@ -13,8 +13,11 @@ from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.health.service import Finding, HealthService, Severity
 from xknxeditor.app.plugins.project.commissioning import LOADED_PARTS
 from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.device_resolution_support import (
+    _project_with_device,
+)
 
-from .test_device_resolution import _open, _project_with_device
+from .device_resolution_support import _open
 
 
 @pytest.fixture

@@ -216,7 +216,7 @@ def test_the_operations_panel_shows_the_question(at_address: bool) -> None:
 def test_takeover_cannot_restart_a_download_in_a_reopened_project(
     tmp_path: Path,
 ) -> None:
-    from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
         _project_with_device,
     )
 
@@ -276,7 +276,7 @@ def _taken_over(project: Any, device: Any, **how: Any) -> list[QueueItem]:
 
 @pytest.fixture
 def project(tmp_path: Path) -> Iterator[Any]:
-    from xknxeditor.app.plugins.catalog.tests.test_delete_product import (
+    from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
         _project_with_device,
     )
 

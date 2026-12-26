@@ -20,7 +20,6 @@ from xknx.cemi.cemi_frame import (
 )
 from xknx.cemi.const import CEMIMessageCode
 from xknx.dpt import DPTBinary
-from xknx.io.knxip_interface import KNXIPInterface
 from xknx.profile.const import ResourceDevicePropertyId, ResourceObjectType
 from xknx.telegram import GroupAddress, IndividualAddress, apci, tpci
 
@@ -28,34 +27,16 @@ from editor_gui import main
 from editor_gui.plugins.connection.plugin import (
     ConnectionPlugin,
 )
+from editor_gui.plugins.connection.tests.write_guard_support import (
+    _DEVICE,
+    _frame,
+    _interface,
+)
 from xknxeditor.app import settings as app_settings
-from xknxeditor.app.plugins.connection.interface import ObservableKNXIPInterface
 from xknxeditor.app.plugins.connection.messages import S
 from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.app.plugins.connection.tests.editor_session import editor_session
 from xknxeditor.app.plugins.connection.write_guard import BusWritesBlocked, is_bus_write
-
-_DEVICE = IndividualAddress("1.1.5")
-
-
-def _frame(payload: apci.APCI | None, transport: tpci.TPCI | None = None) -> CEMIFrame:
-    destination = (
-        GroupAddress("1/2/3")
-        if isinstance(
-            payload,
-            apci.GroupValueRead | apci.GroupValueWrite | apci.GroupValueResponse,
-        )
-        else _DEVICE
-    )
-    return CEMIFrame(
-        code=CEMIMessageCode.L_DATA_REQ,
-        data=CEMILData(
-            src_addr=IndividualAddress("0.0.0"),
-            dst_addr=destination,
-            tpci=transport or tpci.TDataIndividual(),
-            payload=payload,
-        ),
-    )
 
 
 @pytest.mark.parametrize(
@@ -115,22 +96,6 @@ def test_local_property_reads_pass_and_writes_do_not() -> None:
     )
     assert not is_bus_write(read)
     assert is_bus_write(write)
-
-
-def _interface(
-    blocked: list[bool], monkeypatch: pytest.MonkeyPatch
-) -> tuple[Any, list[CEMIFrame]]:
-    sent: list[CEMIFrame] = []
-
-    async def _send(_self: Any, cemi: CEMIFrame) -> None:
-        sent.append(cemi)
-
-    monkeypatch.setattr(KNXIPInterface, "send_cemi", _send)
-    interface = cast(Any, object.__new__(ObservableKNXIPInterface))
-    interface._raw_cemi_callback = None
-    interface._sent_cemi_callback = None
-    interface._writes_blocked = lambda: blocked[0]
-    return interface, sent
 
 
 def test_the_interface_refuses_writes_only_while_blocked(

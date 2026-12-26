@@ -15,7 +15,7 @@ import pytest
 from sqlalchemy.engine import Engine
 
 from xknxeditor.app.plugins.project.service import BuildCancelled
-from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+from xknxeditor.app.plugins.project.tests.device_snapshots_support import (
     _project,
     _service,
 )

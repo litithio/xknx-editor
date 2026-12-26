@@ -15,7 +15,7 @@ from xknxeditor.app.device import Device
 from xknxeditor.app.plugin_params import PluginMapping
 from xknxeditor.app.plugin_providers import busch_jaeger_rcp, gira_lkext
 from xknxeditor.app.plugins.project.service import ProjectService
-from xknxeditor.app.plugins.project.tests.test_device_snapshots import (
+from xknxeditor.app.plugins.project.tests.device_snapshots_support import (
     _project,
     _service,
 )

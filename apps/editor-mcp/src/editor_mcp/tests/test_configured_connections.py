@@ -8,27 +8,13 @@ from pathlib import Path
 import pytest
 from fastmcp import Client
 
-from editor_mcp.context import McpContext
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.configured_connections_support import _ctx
+from editor_mcp.tests.server_support import _data
 from xknxeditor.app.plugins.connection.configured import (
     ConfiguredConnection,
     export_xml,
 )
-from xknxeditor.app.plugins.connection.session import ConnectionSession
-
-
-def _ctx(tmp_path: Path) -> tuple[McpContext, list[int]]:
-    """Count saves made by the in-memory connection session."""
-    saves: list[int] = []
-
-    class Session(ConnectionSession):
-        def save_settings(self) -> None:
-            saves.append(len(self.controller.configured_connections))
-
-    ctx = _build_ctx(tmp_path)
-    ctx.live_connection = Session(ctx.api).controller
-    return ctx, saves
 
 
 async def test_add_change_and_delete(tmp_path: Path) -> None:

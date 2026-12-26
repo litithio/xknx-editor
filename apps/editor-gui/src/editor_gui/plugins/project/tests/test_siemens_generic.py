@@ -40,7 +40,7 @@ def test_siemens_operations_parse_the_stored_xml_once(monkeypatch):
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from packages.vendor.tests.test_siemens_generic_download import (
+    from packages.vendor.tests.siemens_generic_download_support import (
         DESCRIPTION_ID,
         application_xml,
         description_xml,

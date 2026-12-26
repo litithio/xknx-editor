@@ -14,8 +14,8 @@ from unittest.mock import Mock
 
 import pytest
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
-from editor_mcp.tests.test_structure import _device, _needs_fixture
+from editor_mcp.tests.server_support import _build_ctx, _data
+from editor_mcp.tests.structure_support import _device, _needs_fixture
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from xknx import XKNX
@@ -45,7 +45,7 @@ from xknxeditor.app.plugins.connection.xknx_server import KNXIPTunnellingServer
 from xknxeditor.app.plugins.monitor.records import RecordKind
 from xknxeditor.app.plugins.monitor.service import MonitorKind
 
-from .test_connection_window import _Link, _Network
+from .connection_window_support import _Link, _Network
 
 # pyright: reportPrivateUsage=false
 

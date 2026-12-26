@@ -6,7 +6,12 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests._light import (
+from fastmcp import Client
+
+from editor_mcp.tests.function_suggestions_support import _button, _listen_only, _ref
+from editor_mcp.tests.server_support import _FIXTURE, _build, _data
+from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._light import (
     BRIGHTNESS,
     DIM_STEPS,
     DIM_SWITCHING,
@@ -15,12 +20,9 @@ from editor_gui.plugins.project.tests._light import (
     make_blind,
     make_dimming,
 )
-from editor_gui.plugins.project.tests.test_device_config_copy_paste import _com_object
-from fastmcp import Client
-
-from editor_mcp.tests.test_function_suggestions import _button, _listen_only, _ref
-from editor_mcp.tests.test_server import _FIXTURE, _build, _data
-from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.device_config_copy_paste_support import (
+    _com_object,
+)
 from xknxeditor.proj.core.function_preview import FunctionRequest
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")

@@ -15,7 +15,7 @@ from xknxeditor.proj.core.medium import MEDIUM_TP
 from xknxeditor.proj.core.paste import PasteOptions
 from xknxeditor.proj.core.service import SpaceInfo
 
-from .test_paste_told import _NO_CURRENT_LINE, _NO_FREE_ADDRESS, _paste, _space
+from .paste_told_support import _NO_CURRENT_LINE, _NO_FREE_ADDRESS, _paste, _space
 
 
 @pytest.fixture

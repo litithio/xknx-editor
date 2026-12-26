@@ -15,7 +15,7 @@ from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.project_model import build_project_model
 from xknxeditor.app.plugins.project.service import BuildCancelled, ProjectService
-from xknxeditor.app.plugins.project.tests.test_module_instance_objects import (
+from xknxeditor.app.plugins.project.tests.module_instance_objects_support import (
     _XML,
     APP,
     INSTANCE,

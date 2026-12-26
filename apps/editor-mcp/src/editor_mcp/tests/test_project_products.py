@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from editor_gui.plugins.catalog.tests._catalog_window import BLACK, OLD, WHITE
-from editor_gui.plugins.catalog.tests.test_project_products import project_archive
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.catalog.tests._catalog_window import BLACK, OLD, WHITE
+from xknxeditor.app.plugins.catalog.tests.project_products_support import (
+    project_archive,
+)
 
 
 async def test_a_projects_power_supply_is_listed_and_added(tmp_path: Path) -> None:

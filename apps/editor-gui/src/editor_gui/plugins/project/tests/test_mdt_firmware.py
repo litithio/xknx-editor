@@ -7,7 +7,7 @@ import pytest
 
 from editor_gui.plugins.project.plugin import ProjectPlugin
 from editor_gui.plugins.project.ui.mdt_firmware import MdtFirmwarePanel
-from packages.vendor.tests.test_mdt_firmware import metadata_archive
+from packages.vendor.tests.mdt_firmware_support import metadata_archive
 from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
@@ -17,10 +17,8 @@ from xknxeditor.app.plugins.project.operations_service import (
 )
 from xknxeditor.app.plugins.project.program_queue import ProgramQueue
 from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests.mdt_firmware_support import INFO
 from xknxeditor.app.programming_mdt import read_firmware_version
-from xknxeditor.vendor.mdt.firmware import FirmwareInfo
-
-INFO = FirmwareInfo(131, "1.2.3", bytes(8) + b"\xff\x00", bytes(6), b"\x08\x83")
 
 
 @pytest.fixture
@@ -437,7 +435,7 @@ async def test_firmware_wire_requests_with_bus_writes_blocked(
     from xknx.exceptions import ManagementConnectionError
     from xknx.telegram import IndividualAddress, Telegram, apci, tpci
 
-    from packages.vendor.tests.test_mdt_firmware import (
+    from packages.vendor.tests.mdt_firmware_support import (
         PropertyTransport,
         bsl_info,
         packets,
@@ -568,7 +566,7 @@ def test_firmware_comparison_status_and_catalog_invalidation(
 ):
     from dataclasses import replace
 
-    from packages.vendor.tests.test_mdt_firmware import bsl_info
+    from packages.vendor.tests.mdt_firmware_support import bsl_info
 
     project, device = firmware_project
     device.order_number = "AKD-0424R.02"
@@ -588,7 +586,7 @@ async def test_live_led_controller_identity_replies(monkeypatch):
     from xknx.cemi.cemi_frame import CEMIFrame
     from xknx.telegram import IndividualAddress, Telegram, apci
 
-    from packages.vendor.tests.test_mdt_firmware import PropertyTransport
+    from packages.vendor.tests.mdt_firmware_support import PropertyTransport
     from xknxeditor.app import programming_mdt
     from xknxeditor.vendor.mdt.firmware import bundled_catalog
 

@@ -5,9 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from editor_mcp.tests.test_evaluate_result import (
-    evaluate as evaluate,
-)
+from editor_mcp.tests.evaluate_result_support import evaluate as evaluate
 from editor_mcp.tools.connection import preflight_differences
 from xknxeditor.app.plugins.project.preflight_names import (
     Differences,

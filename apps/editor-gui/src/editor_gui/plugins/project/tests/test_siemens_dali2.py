@@ -8,34 +8,20 @@ from imgui_bundle import imgui
 
 from editor_gui.plugins.project.ui.siemens_dali2 import SiemensDali2Panel
 from xknxeditor.app.dali_lamps import LampNumbers
+from xknxeditor.app.plugins.project.tests.siemens_dali2_support import APP, inventory
 from xknxeditor.app.programming_siemens_dali2 import prepare_operation
 from xknxeditor.dali.siemens_dali2 import (
     ColorTemperatureState,
-    Device,
     GearState,
-    Instance,
     RgbwState,
-    Scan,
     line_count,
     uses_legacy_identification,
 )
-
-APP = "M-0001_A-9A1C-30-B1F5"
 
 
 def device():
     return SimpleNamespace(
         node_id=3, app=SimpleNamespace(id=APP), individual_address="1.1.20"
-    )
-
-
-def inventory(sensors=False, line=0):
-    return Scan(
-        line,
-        sensors,
-        1,
-        (Device(7, 0x123456, 0, 2, (6, 8), 24, (Instance(3, 4, 12),)),),
-        b"\x08\x01",
     )
 
 

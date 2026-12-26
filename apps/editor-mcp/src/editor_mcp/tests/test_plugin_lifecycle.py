@@ -5,10 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import socket
-import subprocess
-import sys
 import threading
-import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,21 +16,11 @@ import pytest
 
 from editor_mcp import plugin
 from editor_mcp.settings import McpSettings
+from editor_mcp.tests.plugin_lifecycle_support import _wait
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.ports import PortInUseError
 from xknxeditor.app.runtime import RuntimeHooks, build_runtime
 from xknxeditor.prod import MasterData
-
-
-def test_the_editor_does_not_import_fastmcp_to_start() -> None:
-    code = (
-        "import sys, editor_gui.main; "
-        "print(sorted(m for m in ('fastmcp', 'mcp', 'uvicorn') if m in sys.modules))"
-    )
-    result = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True, check=True
-    )
-    assert result.stdout.strip() == "[]"
 
 
 async def _app(scope: Any, receive: Any, send: Any) -> None:
@@ -57,13 +44,6 @@ def _plugin(monkeypatch: pytest.MonkeyPatch, built: threading.Event) -> Any:
         cast(Any, None),
         cast(Any, None),
     )
-
-
-def _wait(condition: Any, timeout: float = 10.0) -> None:
-    end = time.monotonic() + timeout
-    while not condition():
-        assert time.monotonic() < end, "timed out"
-        time.sleep(0.01)
 
 
 def test_runtime_starts_and_stops_the_server(tmp_path: Path) -> None:

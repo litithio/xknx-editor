@@ -25,9 +25,10 @@ from xknxeditor.app.integrations.home_assistant.service import (
 )
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.app.plugins.project.service_mixins.group_links import GroupAddressUse
+from xknxeditor.app.plugins.project.tests.tunnel_group_addresses_support import _FIRST
 
-from .test_tunnel_group_addresses import _FIRST, _Site
-from .test_tunnel_group_addresses import site as site
+from .tunnel_group_addresses_support import _Site
+from .tunnel_group_addresses_support import site as site
 
 _SWITCH = "###ga_only_without_link"
 _NAMES = ("One", "Two", "Three", "Four")

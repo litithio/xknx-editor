@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_delete_product import _fixture
+from xknxeditor.app.plugins.catalog.tests.delete_product_support import _fixture
 from xknxeditor.prod import Archive
 
 

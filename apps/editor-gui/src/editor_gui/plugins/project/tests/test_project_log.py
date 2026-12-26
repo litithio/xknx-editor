@@ -12,7 +12,7 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui.plugins.project.strings import S
-from editor_gui.plugins.project.tests.test_application_change import _setup
+from editor_gui.plugins.project.tests.application_change_support import _setup
 from editor_gui.plugins.project.ui import project_log
 from editor_gui.plugins.project.ui.project_log import ProjectLogPanel, _trace_assembly
 from xknxeditor.app.plugins.project.service import ProjectTrace

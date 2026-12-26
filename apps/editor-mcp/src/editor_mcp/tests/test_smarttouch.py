@@ -8,8 +8,8 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
-from xknxeditor.app.plugins.project.tests.test_smarttouch import synthetic_app
+from editor_mcp.tests.server_support import _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.smarttouch_support import synthetic_app
 
 _TOOLS = {
     "project_smarttouch": (True, False),
@@ -346,7 +346,7 @@ async def test_item_parameters_read_and_set(panel_server) -> None:
 
 
 async def test_other_devices_are_refused(tmp_path: Path) -> None:
-    from editor_mcp.tests.test_server import _FIXTURE
+    from editor_mcp.tests.server_support import _FIXTURE
 
     if not _FIXTURE.exists():
         pytest.skip("knxprod fixture missing")
@@ -505,8 +505,8 @@ async def test_batch_copies_and_places(panel_server) -> None:
 
 @pytest.fixture
 def family_server(request, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    from editor_gui.plugins.project.tests.test_smarttouch_families import (
-        _application,  # pyright: ignore[reportPrivateUsage]
+    from xknxeditor.app.plugins.project.tests.smarttouch_families_support import (
+        _application,
     )
 
     app = _application(request.param)

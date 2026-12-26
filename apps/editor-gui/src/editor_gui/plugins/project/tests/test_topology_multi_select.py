@@ -17,7 +17,7 @@ from editor_gui.plugins.project.ui.topology import Area, Line, Segment, Topology
 from xknxeditor.app.device import Device, UnloadedDevice
 
 from ._clicks import Clicks
-from .test_menu_separators import _SEPARATOR, _Menu
+from .menu_separators_support import _SEPARATOR, _Menu
 
 
 @pytest.fixture

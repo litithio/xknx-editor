@@ -5,43 +5,27 @@ from types import SimpleNamespace
 
 import pytest
 
-from editor_gui.plugins.project.tests.test_busch_jaeger_rcp import (
-    EXPECTED,
-    current,
-    links,
-    rcp_project,
-)
+from editor_gui.plugins.project.tests.busch_jaeger_rcp_support import EXPECTED
 from editor_gui.plugins.project.ui.plugin_files import PluginFilesPanel
 from packages.vendor.tests.rcp_fixtures import (
     NIGHT,
     SWITCH,
     SWITCH_STATUS,
-    document,
-    panel_root,
     system_b_download,
 )
 from xknxeditor.app.plugin_providers import busch_jaeger_rcp as rcp
+from xknxeditor.app.plugins.project.tests.busch_jaeger_rcp_support import (
+    current,
+    links,
+)
+from xknxeditor.app.plugins.project.tests.rcp_exchange_support import (
+    exchange_project,
+    raw_project,
+)
 from xknxeditor.vendor.powertool.nrbf import Record, write_document
 from xknxeditor.vendor.rcp import project as rcp_project_module
 from xknxeditor.vendor.rcp import reader as rcp_reader
 from xknxeditor.vendor.rcp.project import Project, packaged
-
-
-def raw_project(code: int = 9) -> bytes:
-    root = panel_root()
-    root.members.update(version=3, code=code)
-    root.library = f"PDB_{'6136' if code == 9 else '6936'}_100C_101, Version=1.0.2.0, Culture=neutral, PublicKeyToken=null"
-    graph = document(root)
-    graph.libraries[2] = root.library
-    return write_document(graph)
-
-
-def exchange_project(tmp_path, monkeypatch, service=None):
-    proj, nid = rcp_project(tmp_path, monkeypatch, service)
-    proj.persist_device_blob(
-        current(proj, nid), rcp.STORED_BLOB_NAME, system_b_download(raw_project())
-    )
-    return proj, nid
 
 
 def test_importing_a_project_file_and_showing_it_reads_it_once(tmp_path, monkeypatch):

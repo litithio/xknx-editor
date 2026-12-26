@@ -4,30 +4,19 @@ parameters, the group objects' flags, data point types and links, and the import
 import pytest
 
 from packages.vendor.tests.carel_fixtures import product, synthetic
-from packages.vendor.tests.test_carel import PLANT_2CF, PLANT_2CT
+from packages.vendor.tests.carel_support import PLANT_2CF
 from xknxeditor.app.plugins.project.service_mixins.carel import CarelConfirmation
-from xknxeditor.app.plugins.project.tests.test_smarttouch import project_with
+from xknxeditor.app.plugins.project.tests.carel_support import carel as carel
+from xknxeditor.app.plugins.project.tests.carel_support import (
+    com_object,
+    device,
+    imported,
+)
+from xknxeditor.app.plugins.project.tests.smarttouch_support import project_with
 from xknxeditor.vendor.carel import rules
 from xknxeditor.vendor.carel.blob import BLOB_NAME, decode
 
 APP = synthetic().program.id
-
-
-@pytest.fixture
-def carel(tmp_path, monkeypatch):
-    proj, node_id = project_with(tmp_path, monkeypatch, synthetic())
-    yield proj, node_id
-    proj.close()
-
-
-def device(proj, node_id):
-    found = proj.find_device_by_node_id(node_id)
-    assert found is not None
-    return found
-
-
-def com_object(proj, node_id, number):
-    return next(co for co in device(proj, node_id).com_objects if co.number == number)
 
 
 def value(proj, node_id, name):
@@ -35,10 +24,6 @@ def value(proj, node_id, name):
 
     current = device(proj, node_id)
     return current.get_param_value(carel_keys(current)[name])
-
-
-def imported(proj, node_id, crosstable=1):
-    assert proj.carel_import(node_id, PLANT_2CF, PLANT_2CT, crosstable) == 3
 
 
 def test_a_gateway_is_recognized(carel):

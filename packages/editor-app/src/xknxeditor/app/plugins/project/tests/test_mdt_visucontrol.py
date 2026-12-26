@@ -13,6 +13,11 @@ import pytest
 
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.app.plugins.project.service_mixins import mdt
+from xknxeditor.app.plugins.project.tests.mdt_service_support import (
+    add_application_device,
+    add_device,
+)
+from xknxeditor.app.plugins.project.tests.mdt_service_support import project as project
 from xknxeditor.app.plugins.project.tests.mdt_visucontrol import (
     APP_ID,
     BLOB_SIZE,
@@ -20,11 +25,6 @@ from xknxeditor.app.plugins.project.tests.mdt_visucontrol import (
     item,
     visucontrol_application,
 )
-from xknxeditor.app.plugins.project.tests.test_mdt_service import (
-    add_application_device,
-    add_device,
-)
-from xknxeditor.app.plugins.project.tests.test_mdt_service import project as project
 from xknxeditor.vendor.mdt.visucontrol import Configuration, pack_json
 
 

@@ -10,7 +10,7 @@ import pytest
 from fastmcp import Client, FastMCP
 
 from editor_mcp.context import make_tool, tool_annotations
-from editor_mcp.tests.test_server import _build, _build_ctx
+from editor_mcp.tests.server_support import _build, _build_ctx
 
 # A few tools of each kind, as the client sees them: (read only, destructive, open world).
 _EXPECTED = {

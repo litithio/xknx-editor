@@ -25,12 +25,12 @@ from xknxeditor.app.plugins.connection.service import ConnectionState
 from xknxeditor.app.plugins.connection.tests.led_bus import LedBus, no_pauses
 from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
+from xknxeditor.app.plugins.project.tests.identification_stop_support import _WAIT
 from xknxeditor.download.scope import DownloadScope
 
 from ._clicks import Clicks
 from .gira_dali_window import imgui_screen
-from .test_identification_disconnect import _CLOSINGS, _Monitor, _Online
-from .test_identification_stop import _WAIT
+from .identification_disconnect_support import _CLOSINGS, _Monitor, _Online
 
 _FIRST = "1.1.30"
 

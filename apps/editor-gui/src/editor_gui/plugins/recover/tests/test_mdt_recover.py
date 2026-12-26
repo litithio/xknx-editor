@@ -4,18 +4,17 @@ from types import SimpleNamespace
 import pytest
 from xknx.profile.const import ResourceObjectType
 
-from editor_gui.plugins.project.tests import test_mdt_dca
+from editor_gui.plugins.project.tests import mdt_dca_support as test_mdt_dca
 from xknxeditor.app.plugins.recover.mdt import (
     addin_reader,
     editable_parameter_refs,
     parameter_candidates,
 )
 from xknxeditor.app.plugins.recover.service import RecoverEntry, RecoverService
+from xknxeditor.app.plugins.recover.tests.mdt_recover_support import _entry, _recovered
 from xknxeditor.download import build_image
 from xknxeditor.download.tables import Association
 from xknxeditor.recover import (
-    RecoveredDevice,
-    RecoveredParameters,
     RecoveryEffort,
     devices_from_snapshot,
     recover_parameters,
@@ -31,33 +30,6 @@ from xknxeditor.vendor.mdt import encode_symbol
 from xknxeditor.vendor.mdt.symbols import recovered_symbol_entries
 
 mdt_project = test_mdt_dca.mdt_project
-
-
-def _recovered(device, *, values=None, entries=None):
-    return RecoveredDevice(
-        address="1.1.50",
-        application_id=device.app.id,
-        device_address=0x1132,
-        group_addresses=[],
-        links=[],
-        group_objects={},
-        parameters=RecoveredParameters(values=values or {}, unknown=[]),
-        addin_data=entries or {},
-    )
-
-
-def _entry(project, device, recovered):
-    product = next(
-        p for p in project._catalog.get_products() if p.application_id == device.app.id
-    )
-    return RecoverEntry(
-        address=recovered.address,
-        mask_version=0x07B0,
-        application=device.app,
-        product_ref_id=product.product_ref_id,
-        hardware2program_ref_id=product.hardware2program_ref_id,
-        recovered=recovered,
-    )
 
 
 def _service(project):

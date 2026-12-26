@@ -8,8 +8,8 @@ from typing import Any
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_connection_usb import _UsbConnection
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.connection_usb_support import _UsbConnection
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app.plugins.connection.service import ConnectionState
 
 

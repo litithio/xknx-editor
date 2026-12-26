@@ -10,17 +10,11 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
-    _as_coupler,
-    _two_lines,
-    _with_filter_table,
-)
-from editor_gui.plugins.project.tests.test_tunnel_group_addresses import with_tunnels
 from fastmcp import Client
 
 from editor_mcp.context import ProjectBusyError
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from editor_mcp.tools import home_assistant as tools
 from xknxeditor.app.integrations.home_assistant.service import (
     CREATED_BY,
@@ -32,6 +26,14 @@ from xknxeditor.app.plugins.project.tests._replaced_file import (
     HOW,
     not_on_windows,
     take_file,
+)
+from xknxeditor.app.plugins.project.tests.filter_table_unloaded_devices_support import (
+    _as_coupler,
+    _two_lines,
+    _with_filter_table,
+)
+from xknxeditor.app.plugins.project.tests.tunnel_group_addresses_support import (
+    with_tunnels,
 )
 
 

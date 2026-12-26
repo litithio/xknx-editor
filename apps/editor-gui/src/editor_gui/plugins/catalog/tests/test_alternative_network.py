@@ -19,14 +19,14 @@ from editor_gui.plugins.catalog.strings import S
 from editor_gui.plugins.catalog.ui.alternative import AlternativeCatalogPanel
 from xknxeditor.app.plugins.catalog import alternative as alt
 from xknxeditor.app.plugins.catalog.service import CatalogService
-from xknxeditor.app.plugins.catalog.tests.test_alternative import client, index
-from xknxeditor.app.plugins.catalog.tests.test_alternative import (
+from xknxeditor.app.plugins.catalog.tests._catalog_window import OLD, WHITE, knxprod
+from xknxeditor.app.plugins.catalog.tests.alternative_support import client, index
+from xknxeditor.app.plugins.catalog.tests.alternative_support import (
     isolated_settings as isolated_settings,
 )
 from xknxeditor.app.settings import load_settings
 
 from ._bad_server import WEB_PAGE
-from ._catalog_window import OLD, WHITE, knxprod
 
 Reply = Callable[[httpx.Request], httpx.Response]
 

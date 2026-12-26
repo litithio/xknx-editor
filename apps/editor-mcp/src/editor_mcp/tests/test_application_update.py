@@ -9,15 +9,15 @@ import pytest
 from fastmcp import Client
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build, _build_ctx, _data
-from xknxeditor.app.plugins.project.tests.test_application_update_defaults import (
+from editor_mcp.tests.server_support import _build, _build_ctx, _data
+from xknxeditor.app.plugins.project.tests.application_update_defaults_support import (
     NEW,
     OLD,
     STORED,
     project_with_device,
     ref,
 )
-from xknxeditor.app.plugins.project.tests.test_application_update_loads import (
+from xknxeditor.app.plugins.project.tests.application_update_loads_support import (
     DEVICES,
     count_loads,
     fill_project,

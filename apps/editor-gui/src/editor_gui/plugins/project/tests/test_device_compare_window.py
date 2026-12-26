@@ -16,17 +16,13 @@ from typing import Any
 import pytest
 from editor_mcp.context import McpContext
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import (
-    _FIXTURE,
-    _build_ctx,
-    _build_project_plugin,
-    _data,
-)
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
 from fastmcp import Client
 from imgui_bundle import imgui
 
 from editor_gui.plugins.project.ui import device_compare
 from editor_gui.plugins.project.ui.device_compare import DeviceComparePanel
+from editor_gui.tests.mcp.server_support import _build_project_plugin
 from xknxeditor.app.parameter_search import value_display
 from xknxeditor.app.plugins.project.device_diff import (
     DeviceDiffResult,

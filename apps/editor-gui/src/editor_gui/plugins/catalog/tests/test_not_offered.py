@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.server_support import _build_ctx, _data
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from imgui_bundle import imgui

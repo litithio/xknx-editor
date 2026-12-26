@@ -17,8 +17,8 @@ from fastmcp.exceptions import ToolError
 from xknx.telegram import IndividualAddress
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_operations import _devices
-from editor_mcp.tests.test_server import _FIXTURE, _build_ctx, _data
+from editor_mcp.tests.operations_support import _devices
+from editor_mcp.tests.server_support import _FIXTURE, _build_ctx, _data
 from editor_mcp.tools.connection import (
     await_operation,
     finished,
@@ -331,7 +331,7 @@ def test_send_progress_without_a_context_is_a_noop() -> None:
 def test_timeout_after_a_successful_download_does_not_claim_cancellation(
     tmp_path: Path,
 ) -> None:
-    from editor_mcp.tests.test_server import _hold_project_lock
+    from editor_mcp.tests.server_support import _hold_project_lock
     from editor_mcp.tools.connection import wait_for_operation
     from xknxeditor.app.plugins.project.program_queue import (
         OperationState,

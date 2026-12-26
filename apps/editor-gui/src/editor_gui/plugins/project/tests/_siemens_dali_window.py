@@ -30,11 +30,8 @@ from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.program_queue import QueueItem
 from xknxeditor.app.plugins.project.service import ProjectService
+from xknxeditor.app.plugins.project.tests._siemens_dali_window import MODERN
 
-CLASSIC = "M-0001_A-9837-11-0000"
-CLASSIC_TWIN = "M-0001_A-9834-11-0000"
-LEGACY = "M-0001_A-9A1C-01-33CF"
-MODERN = "M-0001_A-9A1C-30-B1F5"
 MODERN_SINGLE = "M-0001_A-9A1B-02-ABCD"
 
 _Rect = tuple[float, float, float, float]

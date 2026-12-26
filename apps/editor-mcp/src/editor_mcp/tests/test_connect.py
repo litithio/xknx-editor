@@ -11,8 +11,8 @@ from fastmcp.exceptions import ToolError
 from xknx.io.connection import ConnectionConfig, ConnectionType
 
 from editor_mcp.server import build_server
-from editor_mcp.tests.test_connection_usb import _DEVICE
-from editor_mcp.tests.test_server import _build_ctx, _data
+from editor_mcp.tests.connection_usb_support import _DEVICE
+from editor_mcp.tests.server_support import _build_ctx, _data
 from xknxeditor.app import settings as app_settings
 from xknxeditor.app.plugins.connection.configured import ConfiguredConnection
 from xknxeditor.app.plugins.connection.service import ConnectionState, LinkInfo

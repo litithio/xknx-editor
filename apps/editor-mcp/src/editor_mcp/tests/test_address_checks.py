@@ -7,15 +7,15 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from editor_gui.plugins.project.tests.test_duplicate_group_addresses import (
+from fastmcp import Client
+
+from editor_mcp.tests.project_tools_support import _device, _error, _server
+from editor_mcp.tests.server_support import _FIXTURE, _data
+from xknxeditor.app.plugins.project.messages import S
+from xknxeditor.app.plugins.project.tests.duplicate_group_addresses_support import (
     make_duplicate,
     make_group_address,
 )
-from fastmcp import Client
-
-from editor_mcp.tests.test_project_tools import _device, _error, _server
-from editor_mcp.tests.test_server import _FIXTURE, _data
-from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.proj.core.addressing import GroupAddressStyle
 
 pytestmark = pytest.mark.skipif(not _FIXTURE.exists(), reason="knxprod fixture missing")

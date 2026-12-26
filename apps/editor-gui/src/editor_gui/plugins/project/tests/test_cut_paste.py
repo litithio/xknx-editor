@@ -29,7 +29,7 @@ from xknxeditor.proj.core.addressing import GroupAddressStyle
 from xknxeditor.proj.core.paste import PasteOptions
 
 from ._clicks import Clicks
-from .test_buildings_actions import _device
+from .buildings_actions_support import _device
 
 
 @pytest.fixture(autouse=True)
