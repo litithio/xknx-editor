@@ -225,7 +225,7 @@ class LifecycleMixin(Declared):
             result = self._save_project_dialog.result()
             self._save_project_dialog = None
             if result:
-                result = str(with_ending(result, ".xknx"))
+                result = file_dialogs.renamed(result, with_ending(result, ".xknx"))
                 self._maybe_overwrite_then(
                     result,
                     lambda r=result: self._do_new_project(r),
@@ -239,7 +239,7 @@ class LifecycleMixin(Declared):
                 # Not asked first whether to replace a file.
                 self._refuse_save_as(result)
             elif result:
-                result = str(with_ending(result, ".xknx"))
+                result = file_dialogs.renamed(result, with_ending(result, ".xknx"))
                 self._maybe_overwrite_then(
                     result,
                     lambda r=result, s=session: self._run_short(
@@ -305,7 +305,7 @@ class LifecycleMixin(Declared):
                 # Not asked first whether to replace a file.
                 self._refuse_export(result)
             elif result:
-                dest = str(with_ending(result, ".knxproj"))
+                dest = file_dialogs.renamed(result, with_ending(result, ".knxproj"))
                 # Ask about MyKnx certificate signing before running the export.
                 self._maybe_overwrite_then(
                     dest,
@@ -325,7 +325,9 @@ class LifecycleMixin(Declared):
                 self._refuse_export(result)
             elif result:
                 as_csv = self._ga_export_options.get("format") == "csv"
-                result = str(with_ending(result, ".csv" if as_csv else ".xml"))
+                result = file_dialogs.renamed(
+                    result, with_ending(result, ".csv" if as_csv else ".xml")
+                )
                 self._maybe_overwrite_then(
                     result,
                     lambda r=result, s=session: self._do_export_ga_export(r, s),
@@ -370,7 +372,7 @@ class LifecycleMixin(Declared):
             source = self._import_knxproj_source
             self._import_knxproj_source = None
             if result and source is not None:
-                result = str(with_ending(result, ".xknx"))
+                result = file_dialogs.renamed(result, with_ending(result, ".xknx"))
                 self._maybe_overwrite_then(
                     result,
                     lambda r=result, s=source: self._do_import_knxproj(s, r),
@@ -385,7 +387,7 @@ class LifecycleMixin(Declared):
             source = self._import_ga_export_source
             self._import_ga_export_source = None
             if result and source is not None:
-                result = str(with_ending(result, ".xknx"))
+                result = file_dialogs.renamed(result, with_ending(result, ".xknx"))
                 self._maybe_overwrite_then(
                     result,
                     lambda r=result, s=source: self._do_import_ga_export(s, r),

@@ -2473,6 +2473,10 @@ class MenuStrings:
         return _("Download started: {name}")
 
     @property
+    def WEB_DOWNLOAD_FAILED(self) -> str:
+        return _("{name} was saved, but cannot be downloaded: {error}")
+
+    @property
     def WEB_CHOOSE_FILE(self) -> str:
         return _("Choose File…")
 

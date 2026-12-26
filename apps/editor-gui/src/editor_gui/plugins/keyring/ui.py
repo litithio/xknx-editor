@@ -233,9 +233,10 @@ class KeyringPanel:
             try:
                 if session is None or self._export_project is None:
                     self._service.export(Path(path), self._export_password)
-                elif not self._export_project(
-                    Path(path), self._export_password, session
-                ):
+                    file_dialogs.saved(path)
+                elif self._export_project(Path(path), self._export_password, session):
+                    file_dialogs.saved(path)
+                else:
                     self._refuse_export(path)
                 self._end_export()
                 imgui.close_current_popup()
