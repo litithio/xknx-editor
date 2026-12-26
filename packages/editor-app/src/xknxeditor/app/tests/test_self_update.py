@@ -15,7 +15,13 @@ import pytest
 from xknxeditor.app import self_update
 from xknxeditor.app.update_check import ReleaseAsset
 
-_ISS = Path(__file__).resolve().parents[3] / "packaging" / "windows" / "xknx-editor.iss"
+_ISS = (
+    Path(__file__).resolve().parents[6]
+    / "apps/editor-gui"
+    / "packaging"
+    / "windows"
+    / "xknx-editor.iss"
+)
 _PAYLOAD = b"installer bytes" * 1000
 
 

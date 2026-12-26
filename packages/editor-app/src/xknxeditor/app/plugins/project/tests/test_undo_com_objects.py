@@ -16,7 +16,7 @@ from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project.service import ProjectService
 
 _PRODUCT = (
-    Path(__file__).resolve().parents[7]
+    Path(__file__).resolve().parents[8]
     / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
 )
 _APP_ID = "M-0008_A-7072-21-5CC3-O000A"

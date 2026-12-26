@@ -24,7 +24,7 @@ _GA_EXPORT = """<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 </GroupAddress-Export>"""
 
 _KNXPROJ = (
-    Path(__file__).resolve().parents[7]
+    Path(__file__).resolve().parents[8]
     / "packages/proj/tests/fixtures/xknx_test_project_no_password.knxproj"
 )
 

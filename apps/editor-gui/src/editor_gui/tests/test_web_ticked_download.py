@@ -19,7 +19,7 @@ import pytest
 from imgui_bundle import portable_file_dialogs as pfd
 from starlette.testclient import TestClient
 
-import xknxeditor.app as editor_gui
+import editor_gui
 from editor_gui import file_dialogs, web
 from editor_gui.plugins.keyring.ui import KeyringPanel
 from editor_gui.plugins.monitor.table import TelegramView

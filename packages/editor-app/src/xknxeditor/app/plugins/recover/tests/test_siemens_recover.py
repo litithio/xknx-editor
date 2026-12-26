@@ -27,7 +27,11 @@ from xknxeditor.proj import export_knxproj, import_knxproj
 from xknxeditor.recover import devices_from_snapshot, snapshots_json
 
 NS = "{http://www.siemens.com/knx/N141_21_Parameters}"
-FIXTURE = Path(__file__).parents[5] / "tests/fixtures/siemens_n141_blob_para.dat"
+FIXTURE = (
+    Path(__file__).parents[8]
+    / "apps/editor-gui"
+    / "tests/fixtures/siemens_n141_blob_para.dat"
+)
 
 
 class Programmer:

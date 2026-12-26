@@ -51,7 +51,7 @@ from xknxeditor.prod import MasterData
 T = TypeVar("T")
 
 _FIXTURE = (
-    Path(__file__).parents[7]
+    Path(__file__).parents[5]
     / "packages/prod/tests/fixtures/gira_2gang_button_interface.knxprod"
 )
 
@@ -87,7 +87,6 @@ def _build_ctx(tmp_path: Path) -> McpContext:
         run_on_ui=run_on_ui,
         live_connection=None,
         monitor=rt.monitor,
-        home_assistant=rt.home_assistant,
         keyring=rt.keyring,
         backups=rt.backups,
         recover=rt.recover,
@@ -2154,7 +2153,7 @@ async def test_network_statistics_aggregates(tmp_path: Path) -> None:
 
 
 _KNXPROJ = (
-    Path(__file__).parents[7]
+    Path(__file__).parents[5]
     / "packages/proj/tests/fixtures/xknx_test_project_no_password.knxproj"
 )
 

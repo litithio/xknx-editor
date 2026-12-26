@@ -187,3 +187,22 @@ def test_package_logs_reach_the_log_file() -> None:
     text = disk.getvalue()
     assert "add product to workset failed: HTTP 422" in text
     assert "plugin=project" in text
+
+
+def test_editor_warnings_reach_stderr_but_not_the_panel(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Without a root handler Python writes warnings to stderr, captured by the packaged app.
+    root = logging.getLogger()
+    monkeypatch.setattr(root, "handlers", [])
+    LogService()
+    service = LogService()
+    logging.getLogger("xknxeditor.app.instances").warning("editor registry not written")
+    assert capsys.readouterr().err == "editor registry not written\n"
+
+    stream = io.StringIO()
+    root.addHandler(logging.StreamHandler(stream))
+    for name in ("xknxeditor.app.plugins.connection.ip_server", "editor_mcp.server"):
+        logging.getLogger(name).warning("server warning")
+    assert stream.getvalue() == "server warning\n" * 2
+    assert not service.get_records()

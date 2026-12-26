@@ -13,10 +13,10 @@ def __getattr__(name: str) -> Any:
     from importlib import import_module
 
     modules = {
-        "LoggerPlugin": "plugin",
-        "LogRecord": "service",
-        "LogService": "service",
+        "LoggerPlugin": "editor_gui.plugins.logger.plugin",
+        "LogRecord": "xknxeditor.app.plugins.logger.service",
+        "LogService": "xknxeditor.app.plugins.logger.service",
     }
     if name not in modules:
         raise AttributeError(name)
-    return getattr(import_module(f"{__name__}.{modules[name]}"), name)
+    return getattr(import_module(modules[name]), name)

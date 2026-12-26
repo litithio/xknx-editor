@@ -54,7 +54,7 @@ _PACKAGE_LABELS: dict[str, str] = {
 # interface takes reports, the individual address it turned out to have), and the rest of xknx from
 # warnings on (a frame the interface did not confirm, a lost tunnel) - its debug output has every bus
 # frame. Then the errors the app went on after: while drawing, in an edit on a worker, in work
-# another thread handed over, and while storing what came from the bus. Not all of ``editor_gui``:
+# another thread handed over, and while storing what came from the bus. Not all editor logs:
 # some of its warnings are for developers only.
 _BRIDGED_LOGGERS: tuple[tuple[str, int], ...] = (
     ("xknxeditor", logging.DEBUG),
@@ -88,6 +88,18 @@ class _TeeStream:
     def flush(self) -> None:
         for stream in self._streams:
             stream.flush()
+
+
+class _EditorHandler(logging.Handler):
+    """Send editor diagnostics to the root logger, bypassing the library bridge."""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        root = logging.getLogger()
+        if root.isEnabledFor(record.levelno):
+            root.handle(record)
+
+
+_EDITOR_HANDLER = _EditorHandler()
 
 
 class _StdlibBridgeHandler(logging.Handler):
@@ -264,6 +276,11 @@ class LogService:
         """
         for name, level in _BRIDGED_LOGGERS:
             self._bridge_logger(logging.getLogger(name), level)
+
+        # Only the explicitly bridged editor loggers above belong in the panel.
+        app = logging.getLogger("xknxeditor.app")
+        app.propagate = False
+        app.addHandler(_EDITOR_HANDLER)
 
     def log_frames(self) -> None:
         """Log every frame sent to and received from the KNX interface too, raw, as it is

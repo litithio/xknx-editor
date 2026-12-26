@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-import xknxeditor.app as editor_gui
+import xknxeditor.app
 from xknxeditor.app import device_snapshot
 
 
@@ -29,5 +29,5 @@ def test_a_frozen_build_uses_the_stored_fingerprint(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (tmp_path / device_snapshot.BUNDLED_FINGERPRINT).write_text("f" * 64 + "\n")
-    monkeypatch.setattr(editor_gui, "__file__", str(tmp_path / "__init__.pyc"))
+    monkeypatch.setattr(xknxeditor.app, "__file__", str(tmp_path / "__init__.pyc"))
     assert device_snapshot.code_fingerprint() == "f" * 64

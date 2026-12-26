@@ -4,14 +4,12 @@ integration replaced by a link that answers like it)."""
 from __future__ import annotations
 
 import threading
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from editor_gui import host
-from editor_gui.host import HostOptions
 from editor_gui.plugins.project.tests.test_filter_table_unloaded_devices import (
     _as_coupler,
     _two_lines,
@@ -76,13 +74,6 @@ class _Link:
                 }
             )
         return True
-
-
-@pytest.fixture(autouse=True)
-def inside_home_assistant() -> Iterator[None]:
-    host.set_current(HostOptions(home_assistant=True))
-    yield
-    host.set_current(HostOptions())
 
 
 def _server(
@@ -251,11 +242,8 @@ async def test_home_assistants_xknxproject_and_the_formats_written(
     assert len(link.projects) == 1
 
 
-async def test_outside_home_assistant_the_tools_refuse(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    mcp, _service, _link = _server(tmp_path, monkeypatch)
-    host.set_current(HostOptions())
+async def test_outside_home_assistant_the_tools_refuse(tmp_path: Path) -> None:
+    mcp = build_server(_build_ctx(tmp_path))
     async with Client(mcp) as client:
         with pytest.raises(Exception, match="does not run inside Home Assistant"):
             await client.call_tool("home_assistant_status", {})
@@ -1132,10 +1120,13 @@ async def test_the_group_addresses_a_tunnel_lacks(
         link.connected = False
         with pytest.raises(Exception, match="not connected"):
             await client.call_tool(tool, tunnel)
-        host.set_current(HostOptions())
+    project.close()
+    ctx = _build_ctx(tmp_path)
+    ctx.api.project.open(lines.path)
+    async with Client(build_server(ctx)) as client:
         with pytest.raises(Exception, match="not run inside Home Assistant"):
             await client.call_tool(tool, tunnel)
-    project.close()
+    ctx.api.project.close()
 
 
 def _reconnects(link: _Link, kind: str) -> Callable[[dict[str, Any]], bool]:

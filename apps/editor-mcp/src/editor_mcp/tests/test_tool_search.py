@@ -58,7 +58,7 @@ async def test_the_settings_name_the_size_of_each_mode(
             for tool in await client.list_tools()
         )
     assert size / 4000 == pytest.approx(DISCOVERY_TOKENS[mode], rel=0.15, abs=0.7), (
-        "correct DISCOVERY_TOKENS in plugins/mcp/plugin.py"
+        "correct DISCOVERY_TOKENS in editor_mcp/plugin.py"
     )
 
 

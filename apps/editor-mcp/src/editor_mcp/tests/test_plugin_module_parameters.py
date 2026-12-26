@@ -11,7 +11,11 @@ from xknxeditor.prod import parse_application_xml
 
 
 async def test_unset_module_field_edit_read_only_and_undo(tmp_path, monkeypatch):
-    fixture = Path(__file__).parents[5] / "tests/fixtures/dali_module_parameters.xml"
+    fixture = (
+        Path(__file__).parents[5]
+        / "apps/editor-gui"
+        / "tests/fixtures/dali_module_parameters.xml"
+    )
     app = parse_application_xml(fixture.read_bytes(), "M-0083")[0]
     ctx = _build_ctx(tmp_path)
     project = ctx.api.project

@@ -53,7 +53,7 @@ from xknxeditor.prod import parse_application_xml
 from xknxeditor.vendor.powertool.nrbf import Record
 from xknxeditor.vendor.rcp.project import Project
 
-FIXTURES = Path(__file__).parents[5] / "tests/fixtures"
+FIXTURES = Path(__file__).parents[5] / "apps/editor-gui" / "tests/fixtures"
 
 # A display line of the made-up sensor, with fields of every kind.
 LINE = "element:110"

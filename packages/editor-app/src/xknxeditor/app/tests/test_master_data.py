@@ -274,7 +274,7 @@ import time
 from http.client import IncompleteRead
 from pathlib import Path
 
-from editor_gui import master_data
+from xknxeditor.app import master_data
 from xknxeditor.app.dpt_formats import cached_master_names
 
 fetches = []

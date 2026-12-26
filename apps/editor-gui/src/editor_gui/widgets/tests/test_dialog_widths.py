@@ -5,7 +5,7 @@ import ast
 from collections.abc import Iterator
 from pathlib import Path
 
-import xknxeditor.app as editor_gui
+import editor_gui
 
 _ROOT = Path(editor_gui.__file__).parent
 
