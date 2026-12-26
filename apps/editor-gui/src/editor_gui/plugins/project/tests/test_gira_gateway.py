@@ -46,7 +46,10 @@ def synthetic_application(
     conditional_object: bool = False,
     dummy_page: bool = False,
 ) -> Application:
-    app_id = f"M-0008_A-{profile.application_number:04X}-{profile.version:02X}-1234"
+    manufacturer = f"M-{profile.manufacturer:04X}"
+    app_id = (
+        f"{manufacturer}_A-{profile.application_number:04X}-{profile.version:02X}-1234"
+    )
 
     def reference(n: int) -> str:
         return f"{app_id}_P-{n}_R-{n}"
@@ -124,7 +127,7 @@ def synthetic_application(
         for n in defaults
         if n not in (700, 1100, 1300, 735, 65046)
     )
-    xml = f'''<KNX xmlns="http://knx.org/xml/project/20"><ManufacturerData><Manufacturer RefId="M-0008"><ApplicationPrograms>
+    xml = f'''<KNX xmlns="http://knx.org/xml/project/20"><ManufacturerData><Manufacturer RefId="{manufacturer}"><ApplicationPrograms>
       <ApplicationProgram Id="{app_id}" ApplicationNumber="{profile.application_number}" ApplicationVersion="{profile.version}" ProgramType="ApplicationProgram" MaskVersion="MV-{profile.mask_version:04X}" Name="Test" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="en-US" DynamicTableManagement="false" Linkable="false" MinEtsVersion="5.0">
       <Static><Code><AbsoluteSegment Id="{app_id}_AS-0000" Name="Data" Address="0" Size="12" /></Code>
       <ParameterTypes><ParameterType Id="{app_id}_PT-N" Name="Number"><TypeNumber SizeInBit="32" Type="unsignedInt" minInclusive="0" maxInclusive="4294967295" /></ParameterType><ParameterType Id="{app_id}_PT-T" Name="Text"><TypeText SizeInBit="160" /></ParameterType></ParameterTypes>
@@ -149,7 +152,7 @@ def synthetic_application(
             "</ParameterTypes>",
             f'<ParameterType Id="{app_id}_PT-D" Name="Page"><TypeNone /></ParameterType></ParameterTypes>',
         )
-    return parse_application_xml(xml.encode(), "M-0008")[0]
+    return parse_application_xml(xml.encode(), manufacturer)[0]
 
 
 def add_device(project: ProjectService) -> Device:
@@ -252,6 +255,39 @@ def test_manufacturer_xml_restores_values_associations_and_undo(
     assert configuration(restored) == before
     assert not project.get_links_for_com_object(co.db_id)
     assert not restored.get_visible_com_objects()[0].flags.transmit
+
+
+def test_hager_gateway_is_edited_and_exports_its_own_manufacturer(
+    project: ProjectService,
+) -> None:
+    from dataclasses import replace
+
+    from editor_gui.gira_gateway import export_xml, import_xml
+    from xknxeditor.dali.gira_xml import parse, serialize
+    from xknxeditor.dali.profiles import gira_gateway_profile
+
+    hager = gira_gateway_profile("M-0009_A-C020-11-FB62-O000A")
+    assert hager is not None
+    node_id = project.add_device(
+        "P-1", "HP-1", "TYA670W", synthetic_application(profile=hager)
+    )
+    device = project.find_device_by_node_id(node_id)
+    assert device is not None
+    edit_configuration(project, device, action="parameters", parameters={1303: "30"})
+    values = configuration(device)
+    # The fade time is stored in hidden parameters, which only the profile works out.
+    assert values[1303] == "30" and values[1313] != "256"
+    document = parse(export_xml(project, device))
+    assert (document.manufacturer, document.application, document.version) == (
+        9,
+        0xC020,
+        0x11,
+    )
+    edit_configuration(project, device, action="parameters", parameters={1303: "5"})
+    import_xml(project, device, serialize(document))
+    assert configuration(device) == values
+    with pytest.raises(ValueError, match="does not match"):
+        import_xml(project, device, serialize(replace(document, manufacturer=8)))
 
 
 @pytest.mark.parametrize("conflict_from_link", [False, True])
@@ -844,6 +880,7 @@ def test_native_page_dispatch_leaves_siblings_disabled() -> None:
     assert native_pages("M-0008_A-C00D-12-1234") is native_pages(APP)
     assert native_pages("M-0008_A-C00C-13-1234") is native_pages(APP)
     assert native_pages("M-0008_A-C020-11-1234") is native_pages(APP)
+    assert native_pages("M-0009_A-C020-11-1234") is native_pages(APP)
     for application in (None, "M-0008_A-C00D-21-1234", "M-0008_A-C00C-12-1234"):
         assert native_pages(application) is None
 
@@ -888,7 +925,7 @@ def test_scene_readback_shows_colour_only_for_tunable_white(
             imgui.end_frame()
     finally:
         imgui.destroy_context(ctx)
-    colour = ui.S.E64_KEEP_COLOR if kelvin == RETAIN_COLOUR else f"{kelvin} K"
+    colour = ui.M.E64_KEEP_COLOR if kelvin == RETAIN_COLOUR else f"{kelvin} K"
     expected = "1: 80" + (f", {colour}" if profile.tunable_white else "")
     assert [text for text in texts if text.startswith("1: 80")] == [expected] * 2
 
@@ -997,6 +1034,7 @@ def test_r3_xml_roundtrip_preserves_emergency_scenes_effects_and_links(project) 
 def test_r3_panel_hides_unavailable_controls(project, monkeypatch) -> None:
     from imgui_bundle import imgui
 
+    from editor_gui.plugins.project.messages import S as M
     from editor_gui.plugins.project.strings import S
     from editor_gui.plugins.project.ui import gira_gateway as ui
 
@@ -1026,7 +1064,7 @@ def test_r3_panel_hides_unavailable_controls(project, monkeypatch) -> None:
             imgui.end()
             imgui.end_frame()
         assert not panel._state(device).error
-        assert not any(S.E64_COLOR_TEMPERATURE in label for label in labels)
+        assert not any(M.E64_COLOR_TEMPERATURE in label for label in labels)
         assert S.GIRA_GATEWAY_SAVE_COLOUR not in labels
     finally:
         imgui.destroy_context(ctx)
@@ -1429,7 +1467,7 @@ def test_report_includes_empty_effect_steps_and_scene_calls(
     project: ProjectService,
 ) -> None:
     from editor_gui.gira_gateway import export_report
-    from editor_gui.plugins.project.strings import S
+    from editor_gui.plugins.project.messages import S as M
     from xknxeditor.dali.gira_gateway_model import (
         GiraGatewayEffectStep,
         GiraGatewayEffectValue,
@@ -1461,7 +1499,7 @@ def test_report_includes_empty_effect_steps_and_scene_calls(
     assert "04:35.6" in report and "2, 13" in report
     assert "Field 601011</td><td>7" in report
     assert "Field 21716</td><td>3" in report
-    assert S.E64_KEEP_COLOR in report and "900 K" not in report
+    assert M.E64_KEEP_COLOR in report and "900 K" not in report
     overview = export_report(project, device, overview=True)
     assert "04:35.6" not in overview
 
