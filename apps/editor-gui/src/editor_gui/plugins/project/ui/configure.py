@@ -15,6 +15,7 @@ from editor_gui.device import ComObject, Device, device_label
 from editor_gui.device_info import (
     application_program_label,
     application_version_text,
+    device_app_version,
     parse_serial_text,
     serial_from_project,
     serial_text,
@@ -72,7 +73,6 @@ from xknxeditor.dali.profiles import (
     siemens_dali2_line_count,
 )
 from xknxeditor.download.scope import DownloadScope
-from xknxeditor.prod.app_id import parse_app_id
 from xknxeditor.prod.parser_v2.ui import UiNode
 from xknxeditor.proj.core.ip_settings import (
     ASSIGN_AUTO,
@@ -1373,7 +1373,7 @@ class ConfigurePanel:
             # Before the choice: the question opens in the next frame, so the Enter that chose
             # the program does not answer it too.
             self._render_change_confirm(device, targets)
-            current = self._current_app_version(device)
+            current = device_app_version(device)
             label = (
                 application_program_label(device.app.name, current)
                 if current is not None
@@ -1470,7 +1470,7 @@ class ConfigurePanel:
         manufacturer = (
             info.manufacturer_name if info and info.manufacturer_name else None
         )
-        app_version = self._current_app_version(device)
+        app_version = device_app_version(device)
         product = (
             self._find_product(info.product_ref_id)
             if info is not None and self._find_product is not None
@@ -1826,18 +1826,6 @@ class ConfigurePanel:
             _log.warning("manual lookup failed", order=order_number, error=str(exc))
         finally:
             self._manual_busy = False
-
-    def _current_app_version(self, device: Device) -> int | None:
-        """The application program version parsed from the app id (``...-26-...`` -> 38), else the
-        application's own version. ``device.app.version`` is the KNX XML schema version instead."""
-        if device.app is None:
-            return None
-        parsed = parse_app_id(device.app.id)
-        return (
-            parsed.version
-            if parsed is not None
-            else device.app.facts.application_version
-        )
 
     def _ui_derived_tables(
         self, ui_nodes: list[UiNode]

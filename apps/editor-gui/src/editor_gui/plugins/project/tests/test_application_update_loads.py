@@ -18,6 +18,7 @@ from xknxeditor.prod.application import Application
 from xknxeditor.prod.registry import ApplicationFacts
 
 _NS = 'xmlns="http://knx.org/xml/project/20"'
+OEM = 4
 # Hardware number -> its programs: (application number, version, ReplacesVersions).
 _PROGRAMS = {
     1: ((1, 1, ""), (1, 2, "1"), (1, 3, "1 2"), (1, 4, "3")),
@@ -25,6 +26,8 @@ _PROGRAMS = {
     2: ((2, 1, ""),),
     # A newer version that replaces none, and another application that names version 1.
     3: ((3, 1, ""), (3, 2, ""), (4, 5, "1")),
+    # An OEM product: the ids of its programs end with the manufacturer who made them.
+    OEM: ((5, 17, ""), (5, 64, "17")),
 }
 # Device name -> its hardware, application number and version, and the version it updates to.
 DEVICES = {
@@ -34,11 +37,13 @@ DEVICES = {
     "Newest version": (1, 1, 4, None),
     "Only version": (2, 2, 1, None),
     "Newer version that does not replace it": (3, 3, 1, None),
+    "OEM product": (OEM, 5, 17, 64),
 }
 
 
 def _application_id(number: int, version: int) -> str:
-    return f"M-00FA_A-{number:04X}-{version:02X}-0000"
+    made_by = "-O00FB" if number == 5 else ""
+    return f"M-00FA_A-{number:04X}-{version:02X}-0000{made_by}"
 
 
 def _program_id(hardware: int, number: int, version: int) -> str:
