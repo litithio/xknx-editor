@@ -1557,7 +1557,179 @@ async def held(exe: list[str], work: Path) -> None:
   NOTES["log"] = window.noise()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile, once, reacts, held)}
+async def tabbed(exe: list[str], work: Path) -> None:
+  """Keys and clicks right after Ctrl+S, then Tab: is the text stored, late or never? And without Ctrl+S."""
+  import ctypes
+  import random
+
+  file = work / "Tab.xknx"
+  window = App(exe, work / "home", web=False)
+  window.start()
+  async with window.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+  await asyncio.sleep(2)
+  window.stop()
+  user = ctypes.windll.user32
+  user.FindWindowW.restype = ctypes.c_void_p
+  user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+  rng = random.Random(int(os.environ.get("XKNX_SEED", "1")))
+  window.start(str(file))
+  await name_of(window)
+  await asyncio.sleep(3)
+
+  async def both(c: object) -> tuple[str, str]:
+    d = (await good(c, "project_list_devices"))["items"][0]  # type: ignore[index]
+    d = await good(c, "project_get_device", node_id=d["node_id"])
+    return d["name"], d["description"]  # type: ignore[index,return-value]
+
+  def hit(key: int, down: float = 0.01) -> None:
+    user.keybd_event(key, 0, 0, 0)
+    time.sleep(down)
+    user.keybd_event(key, 0, 2, 0)
+
+  def write(word: str, gap: float) -> None:
+    for letter in word:
+      hit(ord(letter.upper()))
+      time.sleep(gap)
+
+  def save() -> None:
+    user.keybd_event(0x11, 0, 0, 0)
+    time.sleep(0.02)
+    hit(0x53, 0.03)
+    time.sleep(0.01)
+    user.keybd_event(0x11, 0, 2, 0)
+
+  def fresh(word: str) -> None:
+    click(955, 88)
+    press(0x11, 0x41)
+    write(word, 0.03)
+    time.sleep(0.3)
+
+  def button(x: int, y: int) -> None:
+    user.SetCursorPos(x - 2, y + 1)
+    time.sleep(0.02)
+    user.SetCursorPos(x, y)
+    time.sleep(0.02)
+    user.mouse_event(2, 0, 0, 0, 0)
+    time.sleep(0.05)
+    user.mouse_event(4, 0, 0, 0, 0)
+
+  async with window.client() as c:
+    # Where the description is
+    place = 0
+    for y in range(104, 260, 8):
+      click(955, y)
+      press(0x11, 0x41)
+      write("probe", 0.03)
+      press(0x09)
+      time.sleep(0.6)
+      if (await both(c))[1] == "probe":
+        place = y
+        break
+      press(0x1B)
+    check("the description field was found", bool(place), place)
+    screenshot(work / "found.png")
+    wrong: dict[str, list] = {}
+    rounds: dict[str, int] = {}
+    end = time.time() + 720
+    nr = 0
+    while time.time() < end and nr < 900:
+      nr += 1
+      kind = ("letters after Ctrl+S", "letters, control", "click after Ctrl+S", "click, control")[nr % 4]
+      if kind.startswith("click") and not place:
+        continue
+      gap = rng.choice((0.0, 0.01, 0.03, 0.08))
+      word = f"r{nr}"
+      # Another description than the round before
+      click(955, place)
+      press(0x11, 0x41)
+      write("old", 0.03)
+      press(0x09)
+      fresh(word)
+      want = [word, "old"]
+      if kind.startswith("letters"):
+        if "control" not in kind:
+          save()
+        time.sleep(gap)
+        write("abcdefgh", gap)
+        want[0] += "abcdefgh"
+      elif kind == "Ctrl+S twice":
+        save()
+        time.sleep(gap)
+        write("abc", gap)
+        save()
+        write("defgh", gap)
+        want[0] += "abcdefgh"
+      elif kind.startswith("click"):
+        if "control" not in kind:
+          save()
+        time.sleep(rng.random() * 0.15)
+        button(955, place)
+        time.sleep(0.02)
+        press(0x11, 0x41)
+        write("new", gap)
+        want[1] = "new"
+      else:
+        opening = asyncio.create_task(call(c, "project_open", path=str(work / "none.xknx")))
+        await asyncio.sleep(rng.random() * 0.03)
+
+        def meanwhile(kind: str = kind, gap: float = gap) -> None:
+          if kind.startswith("letters"):
+            write("abcdefgh", gap)
+          else:
+            time.sleep(rng.random() * 0.1)
+            button(955, place)
+            time.sleep(0.02)
+            press(0x11, 0x41)
+            write("new", gap)
+
+        await asyncio.to_thread(meanwhile)
+        if kind.startswith("letters"):
+          want[0] += "abcdefgh"
+        else:
+          want[1] = "new"
+        answer = await opening
+        if not failed(answer):
+          check(f"{nr}: the switch fails", False, answer)
+      time.sleep(0.5)
+      press(0x09)
+      time.sleep(0.6)
+      got = list(await both(c))
+      rounds[kind] = rounds.get(kind, 0) + 1
+      if got != want:
+        lost_at = round(time.time(), 2)
+        screenshot(work / f"wrong-{nr}.png")
+        time.sleep(2)
+        later = list(await both(c))
+        press(0x09)
+        time.sleep(0.8)
+        again = list(await both(c))
+        wrong.setdefault(kind, []).append({"round": nr, "gap": gap, "want": want, "got": got, "2 s later": later, "after another Tab": again, "at": lost_at})
+    for kind, count in rounds.items():
+      check(f"{kind}: {count} rounds", not wrong.get(kind), wrong.get(kind, [])[:8])
+  NOTES["rounds"] = rounds
+  # Closed after Ctrl+S and more letters, at once or a moment later
+  results: dict[str, list] = {}
+  for nr in range(12):
+    word, pause = f"z{nr}", (0.0, 0.1, 0.2, 0.4)[nr % 4]
+    fresh(word)
+    save()
+    write("abcdef", 0.0)
+    time.sleep(pause)
+    hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
+    user.PostMessageW(hwnd, 0x10, 0, 0)
+    assert window.process
+    with contextlib.suppress(subprocess.TimeoutExpired):
+      window.process.wait(20)
+    window.start(str(file))
+    results.setdefault(str(pause), []).append((await name_of(window)) == word + "abcdef")
+    await asyncio.sleep(3)
+  NOTES["closed after a pause"] = results
+  window.stop()
+  NOTES["log"] = window.noise()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed, minimized, restore, meanwhile, once, reacts, held, tabbed)}
 
 
 def main() -> int:

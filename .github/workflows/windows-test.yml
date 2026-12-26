@@ -85,14 +85,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [held, typed, minimized]
-        run: [a, b]
-        exclude:
-          - {scenario: typed, run: b}
-          - {scenario: minimized, run: b}
+        scenario: [tabbed]
+        run: [a, b, c, d, e, f]
     env:
       PYTHONUTF8: "1"
-      XKNX_SEED: ${{ matrix.run == 'a' && '1' || '2' }}
+      XKNX_SEED: ${{ strategy.job-index }}
+      XKNX_STATE_TRACE: C:\state.txt
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.0.1
@@ -134,7 +132,7 @@ jobs:
           name: result-${{ matrix.scenario }}-${{ matrix.run }}
           retention-days: 7
           path: |
-            C:\state.txt
+            C:\state*
             C:\work\*.json
             C:\work\*.md
             C:\work\**\*.png

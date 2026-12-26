@@ -924,6 +924,9 @@ def _main() -> None:
         enable_web_mode(runner_params, options)
     else:
         draw_while_minimized(runner_params)
+        from editor_gui.app.state_trace import trace
+
+        trace(runner_params)
     feedback.context = feedback.ReportContext(
         browser=web.active_hub is not None, home_assistant=host.home_assistant()
     )
