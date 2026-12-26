@@ -837,7 +837,155 @@ async def ctrlc(exe: list[str], work: Path) -> None:
     tray.kill()
 
 
-SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc)}
+def press(*keys: int) -> None:
+  """Keys together, as a hand does it (the first ones are held)."""
+  import ctypes
+
+  for k in keys:
+    ctypes.windll.user32.keybd_event(k, 0, 0, 0)
+    time.sleep(0.04)
+  for k in reversed(keys):
+    ctypes.windll.user32.keybd_event(k, 0, 2, 0)
+    time.sleep(0.04)
+
+
+def click(x: int, y: int) -> None:
+  import ctypes
+
+  ctypes.windll.user32.SetCursorPos(x, y)
+  time.sleep(0.3)
+  ctypes.windll.user32.mouse_event(2, 0, 0, 0, 0)
+  time.sleep(0.1)
+  ctypes.windll.user32.mouse_event(4, 0, 0, 0, 0)
+  time.sleep(0.3)
+
+
+async def name_of(app: App) -> str:
+  async with app.client() as c:
+    for _ in range(60):
+      status = await call(c, "project_status")
+      if isinstance(status, dict) and status.get("open"):
+        break
+      await asyncio.sleep(0.5)
+    devices = await good(c, "project_list_devices")
+    return devices["items"][0]["name"]  # type: ignore[index]
+
+
+async def typed(exe: list[str], work: Path) -> None:
+  """A device name is typed into its field, and the editor is ended without leaving the field."""
+  import ctypes
+
+  file = work / "Getippt.xknx"
+  ctrl, alt, a, f4, esc, tab, key_s = 0x11, 0x12, 0x41, 0x73, 0x1B, 0x09, 0x53
+  window = App(exe, work / "home", web=False)
+  window.start()
+  async with window.client() as c:
+    await good(c, "project_import_knxproj", source=str(PROJECT), dest=str(file))
+  await asyncio.sleep(2)
+  window.stop()
+  user = ctypes.windll.user32
+  user.FindWindowW.restype = ctypes.c_void_p
+  user.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+  user.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+  expected = ""
+  for nr, case in enumerate(("tab", "close button", "alt+f4", "ctrl+s, then close button", "ctrl+s, more text, close button", "minimized, then closed", "escape, then close button", "clicked into the field only")):
+    window.start(str(file))
+    before = await name_of(window)
+    check(f"typed {nr}: name before", before == expected, (before, expected))
+    await asyncio.sleep(3)
+    word = f"case{nr}"
+    click(955, 88)
+    if nr != 7:
+      press(ctrl, a)
+      for letter in word:
+        press(ord(letter.upper()))
+    if case == "tab":
+      press(tab)
+    if case.startswith("ctrl+s"):
+      press(ctrl, key_s)
+      time.sleep(1)
+      stored = await name_of(window)
+      check(f"typed {nr}: stored right after Ctrl+S", stored == word, stored)
+    if "more text" in case:
+      word += "xy"
+      press(ord("X"))
+      press(ord("Y"))
+    screenshot(work / f"typed-{nr}.png")
+    if case.startswith("escape"):
+      press(esc)
+    elif nr != 7:
+      expected = word
+    hwnd = user.FindWindowW(None, next(iter(windows_of(window.pid)), None))
+    if case.startswith("minimized"):
+      user.ShowWindow(hwnd, 6)
+      time.sleep(2)
+    began = time.time()
+    if case == "alt+f4":
+      press(alt, f4)
+    else:
+      user.PostMessageW(hwnd, 0x10, 0, 0)
+    assert window.process
+    try:
+      code: object = window.process.wait(20)
+    except subprocess.TimeoutExpired:
+      code = "still running"
+      screenshot(work / f"typed-{nr}-hangs.png")
+      window.kill()
+    check(f"typed {nr} ({case}): ends", code == 0, (code, round(time.time() - began, 1)))
+  window.start(str(file))
+  check("typed: last name", (last := await name_of(window)) == expected, (last, expected))
+  window.stop()
+
+  # The browser UI, ended with Ctrl+C in its terminal while the field is in use
+  import httpx
+  import websockets
+
+  web = App(exe, work / "home")
+  for nr in range(4):
+    web.start(str(file))
+    await name_of(web)
+    at = f"127.0.0.1:{web.port + 1}"
+    async with httpx.AsyncClient(base_url=f"http://{at}") as h:
+      await h.post("/login", data={"password": PASSWORD}, headers={"Origin": f"http://{at}"})
+      cookie = "; ".join(f"{k}={v}" for k, v in h.cookies.items())
+    async with websockets.connect(f"ws://{at}/ws", additional_headers={"Cookie": cookie}, origin=f"http://{at}", max_size=None) as ws:
+
+      async def drain(ws=ws) -> None:  # noqa: ANN001
+        with contextlib.suppress(Exception):
+          while True:
+            await ws.recv()
+
+      reading = asyncio.create_task(drain())
+
+      async def send(*events: dict, ws=ws) -> None:  # noqa: ANN001
+        for e in events:
+          await ws.send(json.dumps([e]))
+          await asyncio.sleep(0.15)
+
+      await send({"t": "size", "w": 1024, "h": 745, "r": 1, "z": 1})
+      await asyncio.sleep(3)
+      word = f"web{nr}"
+      await send({"t": "move", "x": 955, "y": 65}, {"t": "button", "b": 0, "d": True}, {"t": "button", "b": 0, "d": False})
+      await send({"t": "mods", "c": True, "s": False, "a": False, "m": False}, {"t": "key", "code": "KeyA", "d": True}, {"t": "key", "code": "KeyA", "d": False}, {"t": "mods", "c": False, "s": False, "a": False, "m": False})
+      await send({"t": "text", "s": word})
+      if nr == 0:
+        await send({"t": "key", "code": "Tab", "d": True}, {"t": "key", "code": "Tab", "d": False})
+        await asyncio.sleep(1)
+        check("web control: name stored with Tab", (got := await name_of(web)) == word, got)
+      if nr == 3:
+        reading.cancel()
+        await ws.close()
+        await asyncio.sleep(1)
+      code, seconds = web.stop(ctrl_c=True)
+      reading.cancel()
+    check(f"web {nr}: ends", code == 0 and seconds < 15, (code, seconds))
+    web.start(str(file))
+    check(f"web {nr}: typed name is there after Ctrl+C{' with the page closed' if nr == 3 else ''}", (got := await name_of(web)) == word, got)
+    web.stop(ctrl_c=True)
+  NOTES["log"] = window.noise()
+
+
+SCENARIOS = {f.__name__: f for f in (flow, window, nogl, crash, locked, paths, two, installer, ctrlc, typed)}
 
 
 def main() -> int:

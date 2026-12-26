@@ -84,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [installer, ctrlc]
+        scenario: [typed, ctrlc, window, flow]
     env:
       PYTHONUTF8: "1"
     steps:
@@ -122,9 +122,9 @@ jobs:
           }
           uv run --no-sync python windows_test/run.py $s $exe C:\work
           exit $LASTEXITCODE
-      - name: Test of the fix
-        if: always() && matrix.scenario == 'ctrlc'
-        run: uv run --no-sync pytest -q apps/editor-gui/src/editor_gui/tests/test_windows_console.py apps/editor-gui/src/editor_gui/tests/test_web_clock.py apps/editor-gui/src/editor_gui/tests/test_tray.py
+      - name: Tests of the pull requests
+        if: always() && matrix.scenario == 'typed'
+        run: uv run --no-sync pytest -q -n 4 apps/editor-gui/src/editor_gui/tests/test_close_while_typing.py apps/editor-gui/src/editor_gui/tests/test_save_shortcut.py apps/editor-gui/src/editor_gui/tests/test_can_run_background.py apps/editor-gui/src/editor_gui/tests/test_windows_console.py apps/editor-gui/src/editor_gui/tests/test_web_clock.py packages/proj/tests/test_buildings_reads.py apps/editor-gui/src/editor_gui/plugins/project/tests/test_buildings_actions.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
