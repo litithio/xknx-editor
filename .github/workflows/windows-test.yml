@@ -11,60 +11,21 @@ permissions:
   actions: read
 
 jobs:
-  package:
-    name: Package (${{ matrix.scenario }})
-    runs-on: windows-latest
-    timeout-minutes: 40
+  tests:
+    name: Merged state (${{ matrix.os }}, ${{ matrix.part }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        scenario: [minimized]
-    env:
-      PYTHONUTF8: "1"
+        os: [ubuntu-latest]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.0.1
         with:
           enable-cache: true
-      - run: uv sync --all-packages
-      - name: The package of an earlier run
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run download 51933780063 -R ${{ github.repository }} -n packages -D packages-built
-      - name: Long paths off, as on a normal PC
-        shell: pwsh
-        run: |
-          Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem LongPathsEnabled | Format-List LongPathsEnabled
-          Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem LongPathsEnabled 0
-      - name: Classic console windows, so the test can close them
-        shell: pwsh
-        run: |
-          New-Item -Path 'HKCU:\Console\%%Startup' -Force | Out-Null
-          foreach ($n in "DelegationConsole","DelegationTerminal") { Set-ItemProperty 'HKCU:\Console\%%Startup' $n "{B23D10C0-E52E-411E-9D5B-C09FDF709C7D}" }
-      - name: Run
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $s = "${{ matrix.scenario }}"
-          $zip = if ($s -eq "nogl") { "portable.zip" } else { "portable-softwaregl.zip" }
-          Expand-Archive "packages-built\$zip" -DestinationPath C:\app
-          $exe = "C:\app\XKNX-Editor\XKNX-Editor.exe"
-          if ($s -eq "installer") {
-            gh release download xknx-editor-v0.18.0 -R XKNX/xknx-editor -p XKNX-Editor-windows-installer-x64.exe -D C:\old
-            $exe = "C:\old\XKNX-Editor-windows-installer-x64.exe|$PWD\packages-built\XKNX-Editor-windows-installer-x64.exe"
-          }
-          uv run --no-sync python windows_test/run.py $s $exe C:\work
-          exit $LASTEXITCODE
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: result-${{ matrix.scenario }}
-          retention-days: 7
-          path: |
-            C:\work\*.json
-            C:\work\*.md
-            C:\work\**\*.png
-            C:\work\**\Logs\*.log
-
+      - run: uv sync
+      - run: >-
+          uv run pytest -n auto -q --tb=short
+          --splits 6 --group ${{ matrix.part }} --splitting-algorithm least_duration
