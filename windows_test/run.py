@@ -852,6 +852,9 @@ def press(*keys: int) -> None:
 def click(x: int, y: int) -> None:
   import ctypes
 
+  # Moves as a hand does: without any movement Windows tells the window no new position.
+  ctypes.windll.user32.SetCursorPos(x - 3, y + 2)
+  time.sleep(0.1)
   ctypes.windll.user32.SetCursorPos(x, y)
   time.sleep(0.3)
   ctypes.windll.user32.mouse_event(2, 0, 0, 0, 0)
@@ -1345,7 +1348,7 @@ async def reacts(exe: list[str], work: Path) -> None:
   await name_of(window)
   await asyncio.sleep(3)
   lost = 0
-  end = time.time() + 900
+  end = time.time() + 700
   for nr in range(200):
     if lost >= 3 or time.time() > end:
       break
