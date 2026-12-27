@@ -4,7 +4,7 @@ name: Windows test
 # disturbs it. No bus, only the sample files of the repository. Not meant for a pull request.
 on:
   push:
-    branches: [windows-1638b]
+    branches: [windows-0190-release]
 
 permissions:
   contents: read
@@ -12,83 +12,50 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    name: Fetch the published files
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        id: setup-python
-        with:
-          python-version: "3.13"
-      - run: echo "UV_PYTHON=${{ steps.setup-python.outputs.python-path }}" >> "$GITHUB_ENV"
-        shell: bash
-      - uses: astral-sh/setup-uv@v10.0.1
-        with:
-          enable-cache: true
-      - run: uv sync --all-packages
-      - name: Prebuild ETS export helpers
-        continue-on-error: true
-        run: uv run python scripts/build_ets_helpers.py
-      - name: Package with PyInstaller
-        working-directory: apps/editor-gui
-        run: uv run --package xknxeditor-gui --with pyinstaller --with typer pyinstaller --noconfirm --clean xknx-editor.spec
-      - name: Overlay python.org's official OpenSSL into the bundle
-        shell: pwsh
-        working-directory: apps/editor-gui
-        run: |
-          $ErrorActionPreference = "Stop"
-          $pyver = (uv run --package xknxeditor-gui python -c "import platform;print(platform.python_version())").Trim()
-          $embed = "python-$pyver-embed-amd64.zip"
-          curl.exe -fL -o $embed "https://www.python.org/ftp/python/$pyver/$embed"
-          Expand-Archive -Force $embed -DestinationPath embed_openssl
-          foreach ($n in "libcrypto-3.dll","libssl-3.dll") { Copy-Item "embed_openssl\$n" "dist\XKNX-Editor\_internal\$n" -Force }
-      - name: Bundle Mesa software OpenGL
-        shell: pwsh
-        working-directory: apps/editor-gui
+      - name: Download and compare with GitHub's checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $ErrorActionPreference = "Stop"
-          $rel = Invoke-RestMethod "https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest" -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "xknx-editor-ci" }
-          $asset = $rel.assets | Where-Object { $_.name -match "release-mingw\.7z$" } | Select-Object -First 1
-          if (-not $asset) { throw "no release-mingw.7z asset in mesa-dist-win latest release" }
-          curl.exe -fL -o mesa.7z $asset.browser_download_url
-          7z x mesa.7z -omesa_extract | Out-Null
-          $og = Get-ChildItem mesa_extract -Recurse -Filter opengl32.dll | Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1
-          New-Item -ItemType Directory -Force -Path mesa | Out-Null
-          foreach ($n in "opengl32.dll","libgallium_wgl.dll") { Copy-Item (Join-Path $og.DirectoryName $n) "mesa\" -Force }
-      - name: Build installer
-        shell: pwsh
-        working-directory: apps/editor-gui
-        run: ./packaging/windows/build_installer.ps1 -Arch x64 -SourceDir dist\XKNX-Editor -MesaDir mesa -OutputDir .
-      - name: Pack
-        shell: pwsh
-        working-directory: apps/editor-gui
-        run: |
-          Compress-Archive -Path dist\XKNX-Editor -DestinationPath portable.zip
-          Copy-Item "mesa\*.dll","packaging\windows\software_gl.marker" "dist\XKNX-Editor\" -Force
-          Compress-Archive -Path dist\XKNX-Editor -DestinationPath portable-softwaregl.zip
+          set -euo pipefail
+          gh release download xknx-editor-v0.19.0 -R XKNX/xknx-editor -p 'XKNX-Editor-windows-*'
+          gh release view xknx-editor-v0.19.0 -R XKNX/xknx-editor --json assets --jq '.assets[] | select(.name | startswith("XKNX-Editor-windows-")) | (.digest | ltrimstr("sha256:")) + "  " + .name' > sums
+          cat sums
+          test "$(wc -l < sums)" -eq 5
+          sha256sum -c sums
+          mv XKNX-Editor-windows-portable-x64.zip portable.zip
+          mv XKNX-Editor-windows-portable-x64-softwaregl.zip portable-softwaregl.zip
+          mv XKNX-Editor-windows-portable-arm64.zip portable-arm64.zip
       - uses: actions/upload-artifact@v7
         with:
           name: packages
           retention-days: 3
           if-no-files-found: error
+          compression-level: 0
           path: |
-            apps/editor-gui/portable.zip
-            apps/editor-gui/portable-softwaregl.zip
-            apps/editor-gui/XKNX-Editor-windows-installer-x64.exe
+            portable.zip
+            portable-softwaregl.zip
+            portable-arm64.zip
+            XKNX-Editor-windows-installer-x64.exe
 
   package:
     needs: build
     name: Package (${{ matrix.scenario }}, ${{ matrix.run }})
-    runs-on: windows-latest
+    runs-on: ${{ matrix.run == 'arm64' && 'windows-11-arm' || 'windows-latest' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        scenario: [flow, window, crash, ctrlc, typed, minimized, held, installer]
+        scenario: [flow, window, crash, ctrlc, typed, minimized, installer, two, once, meanwhile, nogl]
         run: [a]
+        include:
+          - { scenario: flow, run: plain }
+          - { scenario: flow, run: arm64 }
     env:
       PYTHONUTF8: "1"
+      UV_PYTHON: cpython-3.13-windows-x86_64-none
       XKNX_SEED: ${{ strategy.job-index }}
     steps:
       - uses: actions/checkout@v7
@@ -116,7 +83,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $s = "${{ matrix.scenario }}"
-          $zip = if ($s -eq "nogl") { "portable.zip" } else { "portable-softwaregl.zip" }
+          $r = "${{ matrix.run }}"
+          $zip = if ($r -eq "arm64") { "portable-arm64.zip" } elseif ($r -eq "plain" -or $s -eq "nogl") { "portable.zip" } else { "portable-softwaregl.zip" }
           Expand-Archive "packages-built\$zip" -DestinationPath C:\app
           $exe = "C:\app\XKNX-Editor\XKNX-Editor.exe"
           if ($s -eq "installer") {
