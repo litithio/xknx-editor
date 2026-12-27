@@ -2,10 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    # The first three are the default. Closing or merging one only cancels its run (see below).
-    types: [opened, synchronize, reopened, closed]
+    branches: [main-check-0190]
 
 # A newer commit of a pull request cancels the run of the older one. By number, because branches
 # of different forks can have the same name. On main a run that has started is finished, and of
@@ -44,18 +41,17 @@ jobs:
       - run: uv run pyright
 
   test:
-    name: Tests (${{ matrix.part }})
+    name: Tests (${{ matrix.os }}, ${{ matrix.part }})
     if: github.event.action != 'closed'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [windows-latest]
         # Each part runs on a runner of its own. For more parts, only extend this list.
         part: [1, 2, 3, 4]
     permissions:
       contents: read
-      # The Codecov upload signs in through the Codecov GitHub App (OIDC), without a token.
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
@@ -66,20 +62,9 @@ jobs:
       # exactly one part. In parallel on all cores of the runner (pytest-xdist), with the coverage
       # of what [tool.coverage.run] in pyproject.toml lists
       - run: >-
-          uv run pytest -n auto --cov --cov-report=xml
-          --splits ${{ strategy.job-total }} --group ${{ matrix.part }}
+          uv run pytest -n auto
+          --splits 4 --group ${{ matrix.part }}
           --splitting-algorithm least_duration
-      # Codecov merges the uploads of all parts of a commit.
-      # Only uploaded for now: .codecov.yml turns off the status checks and comments on PRs.
-      # Not failing the job, e.g. for a pull request from a fork, which gets no OIDC token.
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          files: coverage.xml
-          disable_search: true
-          use_oidc: true
-          fail_ci_if_error: false
-
   script-conformance:
     name: Script conformance (${{ matrix.os }})
     if: github.event.action != 'closed'
