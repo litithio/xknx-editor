@@ -4,7 +4,7 @@ name: Windows test
 # disturbs it. No bus, only the sample files of the repository. Not meant for a pull request.
 on:
   push:
-    branches: [windows-1638b]
+    branches: [windows-0190]
 
 permissions:
   contents: read
