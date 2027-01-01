@@ -7494,3 +7494,6 @@ msgstr "{needed} из {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (ток блока питания неизвестен)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Конфигурацию плагина производителя можно загрузить только полной загрузкой."

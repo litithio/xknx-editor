@@ -7493,3 +7493,6 @@ msgstr "{needed} z {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (prąd zasilacza nieznany)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Konfigurację wtyczki producenta można załadować tylko przez pełne programowanie."

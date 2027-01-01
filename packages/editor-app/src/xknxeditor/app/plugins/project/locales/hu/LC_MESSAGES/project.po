@@ -7409,3 +7409,6 @@ msgstr "{needed} / {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (a tápegység árama ismeretlen)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "A gyártó beépülő moduljának konfigurációja csak teljes programozással tölthető be."

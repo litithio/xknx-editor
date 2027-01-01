@@ -559,6 +559,7 @@ def _test_plugin(
             find_device_by_node_id=lambda _n: device,
             group_communication_for=lambda _d: None,
             download_parts=lambda _n, scope: PartialDownload(scope),
+            allows_scope=lambda _d, _scope: True,
             download_ip_config=lambda _d, _parts: None,
         ),
     )

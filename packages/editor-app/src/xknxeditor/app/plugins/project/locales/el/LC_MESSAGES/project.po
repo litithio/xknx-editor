@@ -7384,3 +7384,6 @@ msgstr "{needed} από {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (άγνωστο ρεύμα τροφοδοτικού)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Μια διαμόρφωση του plugin του κατασκευαστή μπορεί να φορτωθεί μόνο με πλήρη φόρτιση."

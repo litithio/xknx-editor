@@ -7387,3 +7387,6 @@ msgstr "{needed} nga {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (rryma e ushqyesit e panjohur)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Një konfigurim i plugin-it të prodhuesit mund të ngarkohet vetëm me një programim të plotë."

@@ -7381,3 +7381,6 @@ msgstr "{needed} / {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (virtalähteen virta tuntematon)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Valmistajan laajennuksen määritys voidaan ladata vain täydellä latauksella."

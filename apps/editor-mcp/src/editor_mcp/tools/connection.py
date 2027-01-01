@@ -57,6 +57,7 @@ if TYPE_CHECKING:
     from xknxeditor.download.ip_secure import IpSecureConfig
     from xknxeditor.download.master_reset import MasterResetResult
     from xknxeditor.download.preflight import ByteRange, PreflightReport, SegmentDiff
+    from xknxeditor.download.scope import DownloadScope
 
 # Download scopes (schema enum); maps to xknxeditor.download.scope.DownloadScope in _resolve_scope.
 Scope = Literal[
@@ -720,6 +721,27 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             lambda: ctx.api.project.group_communication_for(device)
         )
         return group_communication
+
+    def _require_allowed_scope(
+        device: Device, requested: DownloadScope, resolved: DownloadScope
+    ) -> None:
+        """Refuse a scope the device does not take, e.g. a part of one that is only loaded as a
+        whole; ``resolved`` is what ``requested`` loads now."""
+
+        def allowed() -> tuple[DownloadScope, ...]:
+            project = ctx.api.project
+            if project.allows_scope(device, resolved):
+                return ()
+            capabilities = project.plugin_capabilities(device)
+            return capabilities.download_scopes if capabilities is not None else ()
+
+        if scopes := ctx.run_locked(allowed):
+            here = f" (here {resolved.name})" if resolved is not requested else ""
+            raise ToolError(
+                f"device {device.node_id} does not take scope {requested.name}{here}: its "
+                "configuration from the manufacturer's plugin allows: "
+                + ", ".join(s.name for s in scopes)
+            )
 
     def _certificate_error(node_id: int) -> ToolError:
         return ToolError(
@@ -1496,8 +1518,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         ``state`` "failed" with the reason in ``message`` when it was refused at once (e.g.
         another download of the device waits or runs already). ``left_out``: the linked devices
         that cannot be programmed, [{node_id, device_address, name, reason}], reason
-        "no_product_data", "no_application" (nothing to program) or "no_address"
-        (project_set_individual_address)."""
+        "no_product_data", "no_application" (nothing to program), "no_address"
+        (project_set_individual_address) or "only_full_download" (with PARTIAL: its configuration
+        from the manufacturer's plugin is only loaded as a whole, and it needs less than that.
+        Use FULL for it if the user wants everything written)."""
         from xknxeditor.app.plugins.connection.messages import S as CONNECTION_S
         from xknxeditor.app.plugins.project.program_queue import ORIGIN_MCP
         from xknxeditor.download.scope import DownloadScope
@@ -1528,10 +1552,19 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             linked = project.linked_devices(ids, pending_only=pending_only)
             if linked is None:
                 raise ToolError("the project is busy; try again")
+            reasons = {
+                device.node_id: device.obstacle
+                or (
+                    "only_full_download"
+                    if device.full_only and scope == "PARTIAL"
+                    else None
+                )
+                for device in linked
+            }
             items = [
                 queue(device.node_id, DownloadScope[scope], origin=ORIGIN_MCP)
                 for device in linked
-                if device.obstacle is None
+                if reasons[device.node_id] is None
             ]
             return {
                 "scope": scope,
@@ -1553,10 +1586,10 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                         "node_id": device.node_id,
                         "device_address": device.individual_address or None,
                         "name": device.name,
-                        "reason": device.obstacle,
+                        "reason": reasons[device.node_id],
                     }
                     for device in linked
-                    if device.obstacle is not None
+                    if reasons[device.node_id] is not None
                 ],
             }
 
@@ -1623,6 +1656,11 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
           for a download of the application. OVERWRITE_INDIVIDUAL_ADDRESS writes it to the device
           currently answering at ``current_address`` (required), switching it to programming mode
           remotely.
+
+        A device programmed from a configuration of its manufacturer's plugin takes only the scopes
+        in download_scopes of project_plugin_capabilities, usually FULL, and those of the address.
+        Any other, also one PARTIAL resolved to, fails before anything is sent, and the error names
+        the allowed ones. Ask the user before you use FULL instead, as it writes more.
 
         A device of another type than the project's (its mask version does not fit the application)
         is not loaded or unloaded: the call fails with the mask version that answered and the
@@ -1721,6 +1759,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         nid = device.node_id
         parts = ctx.run_locked(lambda: ctx.api.project.download_parts(nid, requested))
         resolved = parts.scope
+        _require_allowed_scope(device, requested, resolved)
         if resolved.name == "OVERWRITE_INDIVIDUAL_ADDRESS" and not current_address:
             raise ToolError("OVERWRITE_INDIVIDUAL_ADDRESS needs current_address")
         if use_serial_number:
@@ -1913,7 +1952,8 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         Reads the live device point-to-point and diffs it against the generated image. Needs an open
         connection and the device answering at its project individual address — a device that does not
         respond (e.g. a virgin/unprogrammed one) fails, so skip this and program a NEW device directly
-        with scope FULL. ``scope`` defaults to FULL; the individual-address scopes are rejected.
+        with scope FULL. ``scope`` defaults to FULL; the individual-address scopes are rejected,
+        and so is one the device does not take (see connection_program_device).
         ``timeout`` in seconds: it reads about as much as the download writes, so a large application
         through an interface with short frames takes minutes, like its download. A preview that does
         not end in time is canceled and frees the bus; nothing was written. It runs in the
@@ -2004,6 +2044,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         resolved = parts.scope
         if resolved.individual_address_only:
             raise ToolError("an individual address download cannot be evaluated")
+        _require_allowed_scope(device, requested, resolved)
         from xknxeditor.app.plugins.project.preflight_names import (
             TestedProject,
             explain,

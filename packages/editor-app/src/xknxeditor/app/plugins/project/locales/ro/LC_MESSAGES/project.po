@@ -7520,3 +7520,6 @@ msgstr "{needed} din {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (curentul sursei de alimentare necunoscut)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "O configurație a plugin-ului producătorului poate fi încărcată doar printr-o programare completă."

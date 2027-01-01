@@ -7265,3 +7265,6 @@ msgstr "{needed} / {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed}（電源の電流は不明）"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "メーカーのプラグインの設定は、完全ダウンロードでのみ読み込めます。"

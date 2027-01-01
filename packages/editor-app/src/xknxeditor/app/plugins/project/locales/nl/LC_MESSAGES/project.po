@@ -7415,3 +7415,6 @@ msgstr "{needed} van {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (stroom van de voeding onbekend)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Een configuratie van de plug-in van de fabrikant kan alleen met een volledige download worden geladen."

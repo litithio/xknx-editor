@@ -7264,3 +7264,6 @@ msgstr "{needed} / {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed}（电源电流未知）"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "厂家插件的配置只能通过完整下载加载。"

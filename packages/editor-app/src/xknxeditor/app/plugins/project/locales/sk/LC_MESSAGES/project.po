@@ -7520,3 +7520,6 @@ msgstr "{needed} z {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (prúd napájacieho zdroja neznámy)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Konfiguráciu pluginu výrobcu možno nahrať iba úplným nahratím."

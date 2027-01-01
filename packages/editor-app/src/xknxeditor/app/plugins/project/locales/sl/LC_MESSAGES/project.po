@@ -7632,3 +7632,6 @@ msgstr "{needed} od {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (tok napajalnika neznan)"
+
+msgid "A configuration of the manufacturer's plugin can only be loaded with a full download."
+msgstr "Konfiguracijo vtičnika proizvajalca je mogoče naložiti samo s popolnim programiranjem."
