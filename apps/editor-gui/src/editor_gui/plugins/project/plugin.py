@@ -29,6 +29,7 @@ from editor_gui.plugins.project.ui.configure import (
     ProgramRequest,
     edit_being_stored,
     leave_text_field,
+    tool_tab_label,
 )
 from editor_gui.plugins.project.ui.device_certificate import (
     CertificateState,
@@ -113,6 +114,7 @@ from xknxeditor.app.plugins.project.function_search import FunctionSearcher
 from xknxeditor.app.plugins.project.ga_name_template import (
     render_name_template,
 )
+from xknxeditor.app.plugins.project.manufacturer_tool import ToolTab, tool_tabs
 from xknxeditor.app.plugins.project.medium_text import medium_error_text
 from xknxeditor.app.plugins.project.messages import S as M
 from xknxeditor.app.plugins.project.operation_text import scope_label
@@ -464,19 +466,7 @@ class ProjectPlugin(ParamEdits):
                 exists=lambda ga_id: api.project.get_group_address(ga_id) is not None,
                 link=self._link_dropped,
             ),
-            render_dali=self._render_dali_tab,
-            render_gira_dali=self._render_gira_dali_tab,
-            render_siemens_dali=self._render_siemens_dali_tab,
-            render_abb_ibus=self._render_abb_ibus_tab,
-            render_carel=self._render_carel_tab,
-            render_griesser=self._render_griesser_tab,
-            render_griesser_jax=self._render_griesser_jax_tab,
-            render_beg_dali=self._render_beg_dali_tab,
-            integration_tabs=lambda device: (
-                self.integration_tabs(device)
-                if self.integration_tabs is not None
-                else ()
-            ),
+            device_tabs=self._device_tabs,
             render_plugin_params=self._render_plugin_params_tab,
             has_plugin_params=lambda d: (
                 self._has_plugin_configuration(d) or api.project.has_mdt_firmware(d)
@@ -1606,6 +1596,30 @@ class ProjectPlugin(ParamEdits):
     def _master_reset_device(self, device: "Device", erase_code: int) -> None:
         """DESTRUCTIVE: master-reset the device (factory reset etc.) over the bus."""
         self.operations.enqueue_action(device.node_id, "reset", erase_code=erase_code)
+
+    def _device_tabs(self, device: "Device") -> "list[DeviceTab]":
+        """The tabs of the manufacturers' tools for a device, then those of the integrations."""
+        renders = {
+            ToolTab.DALI: self._render_dali_tab,
+            ToolTab.SIEMENS_DALI: self._render_siemens_dali_tab,
+            ToolTab.ABB_IBUS: self._render_abb_ibus_tab,
+            ToolTab.CAREL: self._render_carel_tab,
+            ToolTab.GRIESSER: self._render_griesser_tab,
+            ToolTab.GRIESSER_JAX: self._render_griesser_jax_tab,
+            ToolTab.BEG_DALI: self._render_beg_dali_tab,
+            ToolTab.GIRA_DALI: self._render_gira_dali_tab,
+        }
+        # The keys are part of the tabs' ids, which have to stay the same.
+        tabs: list[DeviceTab] = [
+            (tool_tab_label(tab), tab.name.lower(), renders[tab])
+            for tab in tool_tabs(device)
+        ]
+        if self.integration_tabs is not None:
+            tabs += [
+                (label, f"integration_{key}", render)
+                for label, key, render in self.integration_tabs(device)
+            ]
+        return tabs
 
     @functools.cached_property
     def _dali_panel(self) -> "DaliCommissioningPanel":
