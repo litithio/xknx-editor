@@ -7387,3 +7387,9 @@ msgstr "{needed} nga {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (rryma e ushqyesit e panjohur)"
+
+msgid "Groups not written: the gateway has these ECGs of the project at other short addresses: {addresses}. Program the short addresses first."
+msgstr "Grupet nuk u shkruan: porta i ka këta ECG të projektit në adresa të tjera të shkurtra: {addresses}. Programoni më parë adresat e shkurtra."
+
+msgid "Groups not written: the gateway does not know these ECGs of the project: {addresses}. Scan the bus and sync it to the project, then check the groups, names and single devices."
+msgstr "Grupet nuk u shkruan: porta nuk i njeh këta ECG të projektit: {addresses}. Skanoni busin dhe sinkronizojeni me projektin, pastaj kontrolloni grupet, emrat dhe pajisjet e vetme."

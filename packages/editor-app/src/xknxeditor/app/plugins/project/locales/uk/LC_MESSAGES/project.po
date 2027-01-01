@@ -7494,3 +7494,9 @@ msgstr "{needed} з {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (струм блока живлення невідомий)"
+
+msgid "Groups not written: the gateway has these ECGs of the project at other short addresses: {addresses}. Program the short addresses first."
+msgstr "Групи не записано: у шлюзі ці ЕПРА проєкту мають інші короткі адреси: {addresses}. Спочатку запрограмуйте короткі адреси."
+
+msgid "Groups not written: the gateway does not know these ECGs of the project: {addresses}. Scan the bus and sync it to the project, then check the groups, names and single devices."
+msgstr "Групи не записано: шлюз не знає цих ЕПРА проєкту: {addresses}. Проскануйте шину та синхронізуйте її з проєктом, потім перевірте групи, назви та окремі пристрої."

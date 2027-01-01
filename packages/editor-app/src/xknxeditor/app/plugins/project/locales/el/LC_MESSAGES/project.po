@@ -7384,3 +7384,9 @@ msgstr "{needed} από {supplied}"
 
 msgid "{needed} (current of the power supply unknown)"
 msgstr "{needed} (άγνωστο ρεύμα τροφοδοτικού)"
+
+msgid "Groups not written: the gateway has these ECGs of the project at other short addresses: {addresses}. Program the short addresses first."
+msgstr "Οι ομάδες δεν γράφτηκαν: η πύλη έχει αυτά τα στραγγαλιστικά του έργου σε άλλες σύντομες διευθύνσεις: {addresses}. Προγραμματίστε πρώτα τις σύντομες διευθύνσεις."
+
+msgid "Groups not written: the gateway does not know these ECGs of the project: {addresses}. Scan the bus and sync it to the project, then check the groups, names and single devices."
+msgstr "Οι ομάδες δεν γράφτηκαν: η πύλη δεν γνωρίζει αυτά τα στραγγαλιστικά του έργου: {addresses}. Σαρώστε το δίαυλο και συγχρονίστε τον με το έργο, έπειτα ελέγξτε τις ομάδες, τα ονόματα και τις μεμονωμένες συσκευές."
