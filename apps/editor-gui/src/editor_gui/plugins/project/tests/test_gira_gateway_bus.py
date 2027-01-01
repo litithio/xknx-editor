@@ -40,11 +40,11 @@ EFFECT_START = S.E64_START + "###effect_start"
 
 # The question of each action that writes, and the command it sends.
 WRITES = {
-    SEARCH: (S.GIRA_DALI_CONFIRM_SEARCH_FULL, "search"),
+    SEARCH: (M.GIRA_DALI_CONFIRM_SEARCH_FULL, "search"),
     ADDRESSES: (S.GIRA_GATEWAY_CONFIRM_ADDRESSES, "program"),
     GROUPS: (S.DALI_CONFIRM_GROUPS, "program"),
-    CLEAR: (S.GIRA_DALI_CONFIRM_DELETE_GROUPS, "clear_groups"),
-    RESET: (S.GIRA_DALI_CONFIRM_RESET_EVGS, "reset"),
+    CLEAR: (M.GIRA_DALI_CONFIRM_DELETE_GROUPS, "clear_groups"),
+    RESET: (M.GIRA_DALI_CONFIRM_RESET_EVGS, "reset"),
     SCENES: (S.DALI_CONFIRM_SCENES, "write_scene"),
 }
 
@@ -422,14 +422,14 @@ def test_a_gateway_removed_meanwhile_does_not_block_the_window(
 
 # --- tests of ECGs, groups, scenes and effects -------------------------------------------------
 
-_ON, _OFF, _READ = M.DALI_SWITCH_ON, M.DALI_SWITCH_OFF, S.GIRA_DALI_READ_LIVE_STATE
+_ON, _OFF, _READ = M.DALI_SWITCH_ON, M.DALI_SWITCH_OFF, M.GIRA_DALI_READ_LIVE_STATE
 
 
 @pytest.mark.parametrize(
     ("button", "command"),
     [
         (IDENTIFY, ("identify", (2,))),
-        (S.GIRA_DALI_EMERGENCY_IDENT + "###test-emergency_identify5", None),
+        (M.GIRA_DALI_EMERGENCY_IDENT + "###test-emergency_identify5", None),
         (_ON + "###test-switch1", ("switch", 2, True)),
         (_OFF + "###test-switch0", ("switch", 2, False)),
         (M.E64_BRIGHTNESS + "###test-brightness87", ("brightness", 2, 87)),
@@ -480,8 +480,8 @@ async def test_a_test_button_sends_its_own_command(
 
 def test_dimming_needs_a_session_that_stops_it(window: GatewayWindow) -> None:
     for button in (
-        S.GIRA_DALI_DIM_UP + "###group_dim9",
-        S.GIRA_DALI_DIM_DOWN + "###group_dim1",
+        M.GIRA_DALI_DIM_UP + "###group_dim9",
+        M.GIRA_DALI_DIM_DOWN + "###group_dim1",
     ):
         window.do(button)
         assert "Start the test session first" in window.messages

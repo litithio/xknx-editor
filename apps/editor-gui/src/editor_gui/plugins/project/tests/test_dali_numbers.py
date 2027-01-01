@@ -65,8 +65,8 @@ def _channel(kind: GiraChannelType) -> dict[str, Send]:
     return {
         M.DALI_SWITCH_ON: _switch(kind, True),
         M.DALI_SWITCH_OFF: _switch(kind, False),
-        S.GIRA_DALI_DIM_UP: _dim(kind, GiraDimmDirection.UP, True),
-        S.GIRA_DALI_DIM_DOWN: _dim(kind, GiraDimmDirection.DOWN, True),
+        M.GIRA_DALI_DIM_UP: _dim(kind, GiraDimmDirection.UP, True),
+        M.GIRA_DALI_DIM_DOWN: _dim(kind, GiraDimmDirection.DOWN, True),
         M.DALI_STOP: _dim(kind, GiraDimmDirection.UP, False),
     }
 
@@ -82,7 +82,7 @@ _FIELDS: dict[str, tuple[str, str, range, dict[str, Send]]] = {
             M.DALI_STOP: _identify("ecg", False),
             M.DALI_SWITCH_ON: lambda g, n: switch_evg(g, n, True, line=1),
             M.DALI_SWITCH_OFF: lambda g, n: switch_evg(g, n, False, line=1),
-            S.GIRA_DALI_EMERGENCY_IDENT: _identify("emergency", True),
+            M.GIRA_DALI_EMERGENCY_IDENT: _identify("emergency", True),
             f"{M.DALI_STOP}##em_stop": _identify("emergency", False),
         },
     ),
