@@ -50,7 +50,7 @@ An integration can supply a `program_socket` factory on `GuiIntegration` that ta
 - A new dependency must have musllinux wheels for Home Assistant's Python (x86_64 and aarch64): the editor is installed there without building.
 - Do NOT `set_assets_folder` to a dir without `fonts/`, or the default font breaks.
 - All user-facing strings must be defined in each plugin's `strings.py` (or the `src/editor_gui/strings/` package for app-wide strings, `widgets/strings.py` for shared widgets) for i18n support
-- Start a worker thread the user would miss when the app exits (an import, an export, a backup) with `xknxeditor.app.running_tasks.start` (or `running` around the work, `run_background` does it): exiting asks about it first and then cancels it or waits for it.
+- Start a worker thread the user would miss when the app exits (an import, an export, a backup) with `xknxeditor.app.running_tasks.start` (or `running` around the work, `run_background` does it): exiting asks about it first and then cancels it or waits for it. Work whose result a later frame takes runs with `running_tasks.start_result`, which returns a `Future` (with a `label`, exiting knows it too).
 - Panels hold their own internal state; shared state is accessed via dependency-injected callbacks
 - A view that reads the whole project only to tell something (Health, Device Overview, monitor names, status bar) follows an edit through `PluginAPI.late_view` (`late_views.py`): one per frame, after the frame that shows the edit, keeping its old content until then. What an action uses (an export, a value sent, an edit) is read anew when it runs
 - Catalog stores immutable templates; project stores device instances with overrides
