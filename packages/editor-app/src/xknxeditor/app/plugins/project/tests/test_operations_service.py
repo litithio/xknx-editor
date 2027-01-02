@@ -428,15 +428,22 @@ _ACTIONS: dict[str, tuple[dict[str, Any], str]] = {
     "read_plugin_memory": ({"request": Mock()}, "read_memory"),
 }
 
+# The changes that do not stop a waiting action.
+_ALLOWED = {
+    "restart": ("application", "save as"),
+    "reset": ("application", "save as"),
+    "siemens_dca": ("save as",),
+}
+
 
 @pytest.mark.parametrize(
     ("kind", "change"),
     [
         (kind, change)
         for kind in _ACTIONS
-        for change in ("address", "no address", "application", "project")
-        # These act on the device at the address, whatever its application is.
-        if change != "application" or kind not in ("restart", "reset")
+        for change in ("address", "no address", "application", "save as", "project")
+        # What these still do is in test_a_waiting_action_still_reaches_the_same_device.
+        if change not in _ALLOWED.get(kind, ())
     ],
 )
 def test_a_waiting_action_never_goes_to_another_device(kind: str, change: str) -> None:
@@ -455,6 +462,8 @@ def test_a_waiting_action_never_goes_to_another_device(kind: str, change: str) -
             device.individual_address = ""
         case "application":
             device.app = SimpleNamespace(id="other")
+        case "save as":
+            project.generation = 2
         case _:
             project.download_generation += 1
     connection.busy_for_queue.return_value = False
@@ -470,13 +479,7 @@ def test_a_waiting_action_never_goes_to_another_device(kind: str, change: str) -
 
 @pytest.mark.parametrize(
     ("kind", "change"),
-    [
-        ("restart", "application"),
-        ("reset", "application"),
-        ("restart", "save as"),
-        ("reset", "save as"),
-        ("siemens_dca", "save as"),
-    ],
+    [(kind, change) for kind, changes in _ALLOWED.items() for change in changes],
 )
 def test_a_waiting_action_still_reaches_the_same_device(kind: str, change: str) -> None:
     service, project, connection = _setup()

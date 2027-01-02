@@ -106,6 +106,7 @@ from xknxeditor.app.plugins.base import Logger, PanelDefinition, PluginAPI
 from xknxeditor.app.plugins.connection.messages import S as CONNECTION_M
 from xknxeditor.app.plugins.health.service import HealthService
 from xknxeditor.app.plugins.project.bulk_edits import LinkResult, NotLinked
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.extended_copy import (
     ExtendedCopyOptions,
 )
@@ -124,7 +125,6 @@ from xknxeditor.app.plugins.project.paste import (
     paste_error_text,
 )
 from xknxeditor.app.plugins.project.program_queue import (
-    DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -267,10 +267,10 @@ class ProjectPlugin(ParamEdits):
         self._preflight_result = PreflightResultWindow()
         self._read_device_dialog = ReadDeviceDialog(self._request_device_info)
         # The device the dialog asks about.
-        self._read_device_target: DownloadTarget | None = None
+        self._read_device_target: DeviceTarget | None = None
         # The device a certificate is asked for, while the dialog is open.
         self._certificate_device: Device | None = None
-        self._certificate_target: DownloadTarget | None = None
+        self._certificate_target: DeviceTarget | None = None
         self._certificate_dialog = DeviceCertificateDialog(
             self._add_certificate, api.project.remove_device_certificate
         )
@@ -2078,7 +2078,7 @@ class ProjectPlugin(ParamEdits):
         if device is None:
             return
         label = f"{device.individual_address or ''} {device.name}".strip()
-        self._read_device_target = DownloadTarget.capture(self._api.project, device)
+        self._read_device_target = DeviceTarget.capture(self._api.project, device)
         self._read_device_dialog.open(node_id, label)
 
     def _open_compare(self, node_id: int) -> None:
@@ -2698,7 +2698,7 @@ class ProjectPlugin(ParamEdits):
 
         parts = self._api.project.download_parts(device.node_id, request.scope)
         scope = parts.scope
-        target = DownloadTarget.capture(self._api.project, device)
+        target = DeviceTarget.capture(self._api.project, device)
         use_serial = request.use_serial_number or (
             scope is DownloadScope.FULL and self._api.connection.use_serial_number
         )
@@ -2763,7 +2763,7 @@ class ProjectPlugin(ParamEdits):
             self.operations.program_queue.enqueue(
                 QueueItem(
                     node_id=item.node_id,
-                    download_target=DownloadTarget.capture(self._api.project, device),
+                    download_target=DeviceTarget.capture(self._api.project, device),
                     address=item.address,
                     name=item.name,
                     scope=item.scope,
@@ -2790,11 +2790,11 @@ class ProjectPlugin(ParamEdits):
         then: Callable[[], None] | None = None,
         plain: Callable[[], None] | None = None,
         on_dont_ask: Callable[[bool], None] | None = None,
-        target: DownloadTarget | None = None,
+        target: DeviceTarget | None = None,
     ) -> None:
         """The certificate dialog for ``device``, with the certificate the project holds for it."""
         # The certificate is only stored for this device of this project.
-        self._certificate_target = target or DownloadTarget.capture(
+        self._certificate_target = target or DeviceTarget.capture(
             self._api.project, device
         )
         self._certificate_device = device
@@ -2925,12 +2925,12 @@ class ProjectPlugin(ParamEdits):
         self,
         device: "Device",
         then: Callable[[], None] | None = None,
-        target: DownloadTarget | None = None,
+        target: DeviceTarget | None = None,
     ) -> None:
         """Deactivate the device's secure commissioning, after confirming what it changes when its
         group addresses are affected; ``then`` runs once it is done."""
         impact = self._api.project.secure_commissioning_impact(device)
-        asked_for = target or DownloadTarget.capture(self._api.project, device)
+        asked_for = target or DeviceTarget.capture(self._api.project, device)
 
         def deactivate() -> None:
             if not asked_for.matches(self._api.project):
@@ -2966,7 +2966,7 @@ class ProjectPlugin(ParamEdits):
         they lose with it, if any."""
         project = self._api.project
         lost = project.secure_tunnelling_impact(device)
-        asked_for = DownloadTarget.capture(project, device)
+        asked_for = DeviceTarget.capture(project, device)
 
         def deactivate() -> None:
             if not asked_for.matches(project):
@@ -3126,7 +3126,7 @@ class ProjectPlugin(ParamEdits):
                 name=device.name,
                 scope=parts.scope,
                 medium_config=parts.medium_config,
-                download_target=DownloadTarget.capture(self._api.project, device),
+                download_target=DeviceTarget.capture(self._api.project, device),
                 test=True,
                 on_ended=functools.partial(self._on_test_ended, label),
             )

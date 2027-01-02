@@ -31,6 +31,7 @@ def ibus_sessions(run: Callable[..., Any], **options: Any) -> AbbIbusSessions:
     """The sessions of a project without devices, with an open connection."""
     project: Any = SimpleNamespace(
         generation=1,
+        download_generation=1,
         dali_lamps=LampNumbers(),
         find_device_by_node_id=lambda _node_id: None,
     )

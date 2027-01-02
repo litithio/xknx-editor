@@ -23,11 +23,11 @@ from xknxeditor.app.plugins.base import Logger
 from xknxeditor.app.plugins.catalog.service import CatalogService
 from xknxeditor.app.plugins.logger.service import LogService
 from xknxeditor.app.plugins.project import program_queue
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.online_runner import OnlineButtonRunner
 from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.program_queue import (
-    DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -115,7 +115,7 @@ class _Editor:
             name="Calc",
             scope=None,
             script=ScriptRun(button),
-            download_target=DownloadTarget.capture(self.project, device),
+            download_target=DeviceTarget.capture(self.project, device),
         )
         self.queue.enqueue(item)
         return item

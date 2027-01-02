@@ -62,19 +62,25 @@ def test_service_sections_render_without_bus_access(width):
         imgui.destroy_context(context)
 
 
-@pytest.mark.parametrize("changed", ["generation", "address", "data", "app"])
+@pytest.mark.parametrize(
+    "changed", ["generation", "device", "address", "data", "app", "no app"]
+)
 def test_queued_plan_rejects_changed_target(changed):
     target = device()
     current = device()
-    project = SimpleNamespace(generation=1)
+    project = SimpleNamespace(generation=1, download_generation=1)
     operation = GuardedDaliOperation(project, target, DATA, 1, AsyncMock())
     operation.validate_device(current)
     if changed == "generation":
         project.generation = 2
     elif changed == "address":
         current.individual_address = "1.1.2"
+    elif changed == "device":
+        current.node_id += 1
     elif changed == "app":
         current.app.id = "other"
+    elif changed == "no app":
+        current.app = None
     else:
         current.binary_data[0].data = b"changed"
     with pytest.raises(ValueError, match="changed"):
@@ -121,6 +127,7 @@ async def test_written_section_is_verified_before_dirty_flags_are_cleared(monkey
     )
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         find_device_by_node_id=lambda _: target,
         apply_e64pro_readback=Mock(),
     )
@@ -137,6 +144,7 @@ async def test_bus_callback_saves_when_tab_is_hidden_and_rejects_newer_data():
     target = device()
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         find_device_by_node_id=lambda _: target,
         apply_e64pro_readback=Mock(),
     )
@@ -204,6 +212,7 @@ async def test_template_group_selection_uses_shared_plan_without_saving(monkeypa
     original = target.binary_data[0].data
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         find_device_by_node_id=lambda _: target,
         apply_e64pro_readback=Mock(),
     )
@@ -312,7 +321,7 @@ async def test_group_selection_does_not_restrict_other_actions(action, section):
     queued = []
     view.start(
         target,
-        SimpleNamespace(generation=1),
+        SimpleNamespace(generation=1, download_generation=1),
         lambda *args: queued.append(args),
         action,
     )
@@ -362,6 +371,7 @@ def test_complete_configuration_commits_ecg_assignments_and_guards_newer_edits(
     saved = []
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         find_device_by_node_id=lambda _: target,
         persist_dali_backup=lambda current, name, payload, **kwargs: saved.append(
             payload

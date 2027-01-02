@@ -230,6 +230,7 @@ async def test_replacement_refreshes_physical_inventory_and_preserves_settings(
         commissioner.connection.read_table.assert_not_awaited()
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         find_device_by_node_id=lambda _: device,
         persist_dali_backup=Mock(),
     )
@@ -245,6 +246,7 @@ async def test_replacement_completion_rejects_newer_project(changed):
     current, _, _ = fixture()
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         find_device_by_node_id=lambda _: current,
         persist_dali_backup=Mock(),
     )
@@ -282,6 +284,7 @@ async def test_panel_replacement_keeps_guard_and_saves_when_hidden(changed):
     current, _, _ = fixture(0, 1)
     project = SimpleNamespace(
         generation=1,
+        download_generation=1,
         dali_lamps=LampNumbers(),
         find_device_by_node_id=lambda _: current,
         persist_dali_backup=Mock(),

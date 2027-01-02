@@ -17,10 +17,10 @@ import pytest
 from imgui_bundle import imgui
 
 from editor_gui.plugins.project.ui import program_queue as ui
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.operations_service import OperationsService
 from xknxeditor.app.plugins.project.program_queue import (
-    DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -40,7 +40,7 @@ def _item(**fields: Any) -> QueueItem:
     item = QueueItem(
         node_id=7,
         address="1.0.58",
-        download_target=DownloadTarget(1, 7, "1.0.58", None),
+        download_target=DeviceTarget(1, 7, "1.0.58", None),
         name="IP-Interface",
         scope=DownloadScope.FULL,
         **fields,
@@ -158,7 +158,7 @@ def test_a_taken_over_serial_number_is_recorded_and_the_download_queued_again() 
     (again,) = queued
     assert (again.node_id, again.scope, again.origin) == (7, DownloadScope.FULL, "MCP")
     assert again.serial_number == _FOUND
-    assert again.download_target == DownloadTarget(1, 7, "1.0.58", None)
+    assert again.download_target == DeviceTarget(1, 7, "1.0.58", None)
     recorded.clear()
     # a download that did not go by serial number does not start to
     queued.clear()
@@ -278,7 +278,7 @@ def _taken_over(project: Any, device: Any, **how: Any) -> list[QueueItem]:
         device.individual_address,
         device.name,
         DownloadScope.FULL,
-        download_target=DownloadTarget.capture(project, device),
+        download_target=DeviceTarget.capture(project, device),
     )
     item.generation = project.download_generation
     plugin._program_again_with(item, _FOUND, has_address=True, **how)

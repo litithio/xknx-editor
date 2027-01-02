@@ -24,9 +24,9 @@ from xknxeditor.app.device_info import (
     size_text,
 )
 from xknxeditor.app.plugins.project.device_info_view import Toned, device_info_sections
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.program_queue import (
-    DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -319,7 +319,7 @@ def test_another_serial_number_is_marked(
             name="A",
             scope=None,
             device_info=False,
-            download_target=DownloadTarget.capture(project, device),
+            download_target=DeviceTarget.capture(project, device),
         )
         operations._on_operation_finished(  # pyright: ignore[reportPrivateUsage]
             item,
@@ -365,7 +365,7 @@ def test_another_application_names_the_one_of_the_project(tmp_path: Path) -> Non
             name="A",
             scope=None,
             device_info=False,
-            download_target=DownloadTarget.capture(project, device),
+            download_target=DeviceTarget.capture(project, device),
         )
         OperationsService(api)._on_operation_finished(  # pyright: ignore[reportPrivateUsage]
             item,

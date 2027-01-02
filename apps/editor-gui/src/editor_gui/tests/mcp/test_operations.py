@@ -24,8 +24,8 @@ from fastmcp.exceptions import ToolError
 
 from editor_gui.tests.mcp.operations_support import _setup
 from editor_gui.tests.mcp.server_support import _build_project_plugin
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.program_queue import (
-    DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -824,7 +824,7 @@ async def test_queued_edit_origin(
                         "1.1.5",
                         "Button",
                         DownloadScope.FULL,
-                        download_target=DownloadTarget.capture(
+                        download_target=DeviceTarget.capture(
                             project, project.devices[0]
                         ),
                     )

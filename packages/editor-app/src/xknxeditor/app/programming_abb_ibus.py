@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.vendor.ibus import (
     clear_descriptions,
     description_files,
@@ -30,9 +31,6 @@ from xknxeditor.vendor.ibus.model import (
     Value,
     Values,
 )
-
-# Project generation, node id, application id and individual address.
-Target = tuple[int, int, str, str]
 
 if TYPE_CHECKING:
     from xknxeditor.app.dali_lamps import LampNumbers
@@ -93,24 +91,18 @@ class GuardedOperation:
     """An operation bound to its project and device while the connection is set up."""
 
     project: ProjectService
-    target: Target
+    target: DeviceTarget
+    # ``project.generation``, as Save As also ends what the tab was doing.
+    generation: int
     execute: Callable[[Programmer], Awaitable[PageState | Report | None]]
 
     def validate_device(self, device: Device) -> None:
         from xknxeditor.app.plugins.project.abb_ibus.strings import S
 
-        generation, node_id, app_id, address = self.target
-        current = self.project.find_device_by_node_id(node_id)
         if (
-            self.project.generation != generation
-            or current is None
-            or any(
-                d.node_id != node_id
-                or d.individual_address != address
-                or d.app is None
-                or d.app.id != app_id
-                for d in (device, current)
-            )
+            self.project.generation != self.generation
+            or DeviceTarget.capture(self.project, device) != self.target
+            or not self.target.matches(self.project)
         ):
             raise ValueError(S.DEVICE_CHANGED)
 

@@ -13,7 +13,7 @@ from xknx.telegram import IndividualAddress
 from xknxeditor.app.plugins.connection.service import ConnectionService
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.program_queue import (
-    DownloadTarget,
+    DeviceTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -171,7 +171,7 @@ def test_dedupe_updates_scope_no_duplicate() -> None:
     assert h.queue.queued[0].scope is DownloadScope.PARAMETERS
     assert h.queue.queued[0].medium_config
     other = _item(2)
-    other.download_target = DownloadTarget(2, 2, "1.1.2", None)
+    other.download_target = DeviceTarget(2, 2, "1.1.2", None)
     h.queue.enqueue(other)
     assert h.queue.queued[1] is other
 

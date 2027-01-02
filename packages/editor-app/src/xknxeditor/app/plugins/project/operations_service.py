@@ -30,6 +30,7 @@ from xknxeditor.app.plugins.project.compare_match import (
     matching_devices,
 )
 from xknxeditor.app.plugins.project.device_info_view import device_info_sections
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.online_runner import OnlineButtonRunner
 from xknxeditor.app.plugins.project.operation_text import (
@@ -44,7 +45,6 @@ from xknxeditor.app.plugins.project.problem_report import (
 )
 from xknxeditor.app.plugins.project.program_queue import (
     BusAction,
-    DownloadTarget,
     OperationState,
     ProgramQueue,
     QueueItem,
@@ -213,7 +213,7 @@ class OperationsService:
         self._waiting: deque[Callable[[], None]] = deque()
         self.button_runner = ButtonRunner(api.project, Logger(api.log, "project"))
         self._generic_memory_items: dict[
-            int, tuple[tuple[int, str, str | None], QueueItem]
+            int, tuple[tuple[int, DeviceTarget], QueueItem]
         ] = {}
         self.generic_memory_revision = 0
         self._online_runner = OnlineButtonRunner(
@@ -403,7 +403,7 @@ class OperationsService:
             name=device.name,
             scope=None,
             script=ScriptRun(button),
-            download_target=DownloadTarget.capture(self._api.project, device),
+            download_target=DeviceTarget.capture(self._api.project, device),
             origin=origin,
             ended=Future() if origin is not None else None,
         )
@@ -851,12 +851,9 @@ class OperationsService:
             4 if location.relative else None,
         )
 
-    def _generic_memory_owner(self, device: "Device") -> tuple[int, str, str | None]:
-        return (
-            self._api.project.generation,
-            device.individual_address,
-            device.app.id if device.app else None,
-        )
+    def _generic_memory_owner(self, device: "Device") -> tuple[int, DeviceTarget]:
+        project = self._api.project
+        return project.generation, DeviceTarget.capture(project, device)
 
     def queue_plugin_memory_read(
         self, node_id: int, *, origin: str | None = None
@@ -924,7 +921,7 @@ class OperationsService:
         parts = self._api.project.download_parts(device.node_id, scope)
         item = QueueItem(
             node_id=device.node_id,
-            download_target=DownloadTarget.capture(self._api.project, device),
+            download_target=DeviceTarget.capture(self._api.project, device),
             address=device.individual_address or "",
             name=device.name,
             scope=parts.scope,
@@ -1010,7 +1007,7 @@ class OperationsService:
             scope=None,
             device_info=group_communication,
             stores_serial_number=stores_serial_number,
-            download_target=DownloadTarget.capture(self._api.project, device),
+            download_target=DeviceTarget.capture(self._api.project, device),
             origin=origin,
             ended=Future(),
         )
@@ -1150,7 +1147,7 @@ class OperationsService:
         scope = item.scope_after_takeover
         again = QueueItem(
             node_id=item.node_id,
-            download_target=DownloadTarget.capture(project, device),
+            download_target=DeviceTarget.capture(project, device),
             address=item.address,
             name=item.name,
             scope=scope,
@@ -1504,7 +1501,7 @@ class OperationsService:
     def _matches_download_target(self, item: QueueItem, device: "Device") -> bool:
         return item.address == (
             device.individual_address or ""
-        ) and item.download_target == DownloadTarget.capture(self._api.project, device)
+        ) and item.download_target == DeviceTarget.capture(self._api.project, device)
 
     def _start_program(self, item: QueueItem) -> "Future[Any] | None":
         """Start one queued operation (see ``_start_queued``); one the connection refused
@@ -1773,7 +1770,7 @@ class OperationsService:
         serial: bytes | None = None,
         mac_address: bytes | None = None,
         *,
-        target: DownloadTarget | None,
+        target: DeviceTarget | None,
         result: object = None,
         tool_key: bytes | None = None,
         ip_secure: "IpSecureConfig | None" = None,
@@ -1836,7 +1833,7 @@ class OperationsService:
         """The project no longer has to know that the download ``item`` runs; not when another
         project is open by now."""
         target = item.download_target
-        if target is not None and target.generation == (
+        if target is not None and target.session == (
             self._api.project.download_generation
         ):
             self._api.project.drop_running_download(item.node_id)

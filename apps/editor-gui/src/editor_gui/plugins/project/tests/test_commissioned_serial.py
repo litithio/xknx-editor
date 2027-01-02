@@ -11,8 +11,8 @@ from typing import Any
 import pytest
 
 from editor_gui.plugins.project.plugin import ProjectPlugin
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.operations_service import OperationsService
-from xknxeditor.app.plugins.project.program_queue import DownloadTarget
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.download.scope import DownloadScope
 
@@ -56,7 +56,7 @@ def _recorded(
     item = SimpleNamespace(
         script=None,
         read_serial=None,
-        download_target=DownloadTarget(1, 7, "1.0.58", None),
+        download_target=DeviceTarget(1, 7, "1.0.58", None),
         action=None,
         device_info=None,
         scope=DownloadScope.FULL,
@@ -135,7 +135,7 @@ def test_a_taken_over_serial_number_queues_the_download_again(at_address: bool) 
     item = SimpleNamespace(
         script=None,
         read_serial=None,
-        download_target=DownloadTarget(1, 7, "1.0.58", None),
+        download_target=DeviceTarget(1, 7, "1.0.58", None),
         generation=1,
         action=None,
         canceled_by_user=False,
@@ -214,7 +214,7 @@ def test_delayed_download_result_only_updates_the_original_project() -> None:
         serial_to_find_ip=lambda n: None,
     )
     plugin._api = SimpleNamespace(project=project)
-    target = DownloadTarget.capture(project, device)  # pyright: ignore[reportArgumentType]
+    target = DeviceTarget.capture(project, device)  # pyright: ignore[reportArgumentType]
     main = MainThreadExecutor()
     lock = threading.RLock()
     bus: Future[Any] = Future()
@@ -301,16 +301,16 @@ def test_certificate_retry_accepts_only_the_serial_added_by_the_dialog() -> None
         "1.0.58",
         "IP",
         DownloadScope.FULL,
-        download_target=DownloadTarget(1, 7, "1.0.58", None),
+        download_target=DeviceTarget(1, 7, "1.0.58", None),
     )
     plugin._ask_certificate(device, item)
     project.download_generation += 1
     assert plugin._add_certificate(code)
     assert not certificates and not info.serial_number
-    item.download_target = DownloadTarget(2, 7, "1.0.58", None)
+    item.download_target = DeviceTarget(2, 7, "1.0.58", None)
     plugin._ask_certificate(device, item)
     assert plugin._add_certificate(code) is None
     callbacks[-1]()
     assert certificates == [code]
-    assert queued[0].download_target == DownloadTarget(2, 7, "1.0.58", None)
+    assert queued[0].download_target == DeviceTarget(2, 7, "1.0.58", None)
     assert queued[0].serial_number is None

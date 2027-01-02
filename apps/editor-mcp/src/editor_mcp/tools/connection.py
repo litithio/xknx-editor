@@ -49,11 +49,12 @@ if TYPE_CHECKING:
     from xknxeditor.app.plugin_providers import PluginCapabilities
     from xknxeditor.app.plugins.connection.controller import ConnectionController
     from xknxeditor.app.plugins.connection.service import ConnectionService
+    from xknxeditor.app.plugins.project.device_target import DeviceTarget
     from xknxeditor.app.plugins.project.preflight_names import (
         Differences,
         TestedProject,
     )
-    from xknxeditor.app.plugins.project.program_queue import DownloadTarget, QueueItem
+    from xknxeditor.app.plugins.project.program_queue import QueueItem
     from xknxeditor.download.ip_secure import IpSecureConfig
     from xknxeditor.download.master_reset import MasterResetResult
     from xknxeditor.download.preflight import ByteRange, PreflightReport, SegmentDiff
@@ -691,16 +692,16 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
 
     def _program_target(
         node_id: int | None, device_address: str | None, *, by_serial: bool = False
-    ) -> tuple[Device, DownloadTarget, bytes | None]:
+    ) -> tuple[Device, DeviceTarget, bytes | None]:
         from xknxeditor.app.device_info import serial_from_project
-        from xknxeditor.app.plugins.project.program_queue import DownloadTarget
+        from xknxeditor.app.plugins.project.device_target import DeviceTarget
 
-        def capture() -> tuple[Device, DownloadTarget, bytes | None]:
+        def capture() -> tuple[Device, DeviceTarget, bytes | None]:
             project = ctx.api.project
             device = require_device(project, node_id, device_address)
             info = project.get_device_info(device.node_id) if by_serial else None
             serial = serial_from_project(info.serial_number) if info else None
-            return device, DownloadTarget.capture(project, device), serial
+            return device, DeviceTarget.capture(project, device), serial
 
         return ctx.run_locked(capture)
 
@@ -731,7 +732,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         )
 
     def _for_target[T](
-        target: DownloadTarget, action: Callable[[], T], *, completed: bool = False
+        target: DeviceTarget, action: Callable[[], T], *, completed: bool = False
     ) -> T:
         """Check the target and start or record the operation in the same project lock."""
         from xknxeditor.app.plugins.project.messages import S
@@ -760,7 +761,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                 lock.release()
 
     def _run_queued(
-        target: DownloadTarget,
+        target: DeviceTarget,
         scope: Any,
         timeout: float,
         address: str | None = None,

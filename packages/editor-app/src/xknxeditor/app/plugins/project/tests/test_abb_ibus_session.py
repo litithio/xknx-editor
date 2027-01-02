@@ -631,6 +631,31 @@ def test_a_session_kept_too_long_reaches_no_other_device(fake, change):
     assert not sessions.of(target).allow_changes
 
 
+@pytest.mark.parametrize("change", ["removed", "device", "application", "no app"])
+def test_an_action_is_refused_when_the_device_it_was_for_is_gone(fake, change):
+    calls = []
+    sessions = ibus_sessions(lambda *args: calls.append(args))
+    asked_for = device()
+    sessions.project.find_device_by_node_id = lambda _node_id: asked_for
+    session = sessions.of(asked_for)
+    session.allow(True)
+    session.run("items", "identify", "0", seen=session.seen)
+    reached = device()
+    calls[-1][1].validate_device(reached)
+    # In the last three the project still has the device, but the connection would reach another.
+    match change:
+        case "removed":
+            sessions.project.find_device_by_node_id = lambda _node_id: None
+        case "device":
+            reached.node_id += 1
+        case "application":
+            reached.app.id = "other"
+        case _:
+            reached.app = None
+    with pytest.raises(ValueError, match="changed"):
+        calls[-1][1].validate_device(reached)
+
+
 def test_what_an_input_does_not_take_is_not_valid(fake):
     calls = []
     session = _session(lambda *args: calls.append(args))

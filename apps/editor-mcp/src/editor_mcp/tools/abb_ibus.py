@@ -31,7 +31,8 @@ if TYPE_CHECKING:
     from fastmcp import FastMCP
 
     from xknxeditor.app.device import Device
-    from xknxeditor.app.programming_abb_ibus import Operation, Target
+    from xknxeditor.app.plugins.project.device_target import DeviceTarget
+    from xknxeditor.app.programming_abb_ibus import Operation
     from xknxeditor.vendor.ibus.model import Device as IbusDevice
 
 
@@ -173,6 +174,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         edits: dict[str, dict[str, Any]] | None = None,
         item: Any = None,
     ) -> dict[str, Any]:
+        from xknxeditor.app.plugins.project.device_target import DeviceTarget
         from xknxeditor.app.programming_abb_ibus import (
             GuardedOperation,
             prepare_operation,
@@ -180,7 +182,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
             with_lamp_numbers,
         )
 
-        def prepare() -> tuple[Device, Operation, Target, GuardedOperation]:
+        def prepare() -> tuple[Device, Operation, DeviceTarget, GuardedOperation]:
             device = require_device(ctx.api.project, node_id, device_address)
             if not device.individual_address:
                 raise ValueError("Device has no individual address")
@@ -195,17 +197,13 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
                 edits=edits,
                 item=item,
             )
-            target = (
-                ctx.api.project.generation,
-                device.node_id,
-                app_id or "",
-                device.individual_address,
-            )
-            lamps = ctx.api.project.dali_lamps
+            project = ctx.api.project
+            target = DeviceTarget.capture(project, device)
+            lamps = project.dali_lamps
             execute = with_lamp_numbers(
                 lamps, device.node_id, operation, lamps.version(device.node_id, channel)
             )
-            guarded = GuardedOperation(ctx.api.project, target, execute)
+            guarded = GuardedOperation(project, target, project.generation, execute)
             return device, operation, target, guarded
 
         device, operation, target, guarded = ctx.run_locked(prepare)
@@ -235,7 +233,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         answer: dict[str, Any] = {
             "node_id": device.node_id,
             # The address the device was reached at, also when the project changed since.
-            "device_address": target[3],
+            "device_address": target.address,
             "page": page,
             "channel": channel,
         }
@@ -244,7 +242,7 @@ def register(mcp: FastMCP, ctx: McpContext) -> None:
         if isinstance(result, Report):
             answer["report"] = {
                 "name": result.name,
-                "text": report_text(result, str, device.name, target[3]),
+                "text": report_text(result, str, device.name, target.address),
             }
         elif result is not None:
             answer |= state_dict(result)

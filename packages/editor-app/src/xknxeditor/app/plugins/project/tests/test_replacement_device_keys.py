@@ -19,8 +19,9 @@ from xknxeditor.app.plugins.connection.service import (
     ConnectionService,
     DeviceCertificateRequired,
 )
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.operations_service import OperationsService
-from xknxeditor.app.plugins.project.program_queue import DownloadTarget, QueueItem
+from xknxeditor.app.plugins.project.program_queue import QueueItem
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.download.scope import DownloadScope
@@ -91,7 +92,7 @@ class _Bench:
             address=device.individual_address or "",
             name=device.name,
             scope=DownloadScope.FULL,
-            download_target=DownloadTarget.capture(self.project, device),
+            download_target=DeviceTarget.capture(self.project, device),
         )
         item.generation = self.project.download_generation
         self.operations._program_again_with(item, _NEW.serial_number)

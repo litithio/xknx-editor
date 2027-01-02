@@ -37,6 +37,7 @@ from xknxeditor.app.plugins.connection.service import (
     EndedBusOperation,
     OperationNotStarted,
 )
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S
 from xknxeditor.app.plugins.project.preflight_names import TestedProject
 from xknxeditor.download.errors import (
@@ -53,37 +54,12 @@ if TYPE_CHECKING:
     import threading
     from typing import Literal
 
-    from xknxeditor.app.device import Device
-    from xknxeditor.app.plugins.project.service import ProjectService
     from xknxeditor.download.scope import DownloadScope
     from xknxeditor.prod.parser_v2.calculation import ChangeSet
     from xknxeditor.prod.parser_v2.ui import UiButton
 
 
 FORCE_STOP_AFTER = 10.0
-
-
-@dataclass(frozen=True)
-class DownloadTarget:
-    """Identity at confirmation. Reads and downloads can update the stored serial number."""
-
-    generation: int
-    node_id: int
-    address: str | None
-    app_id: str | None
-
-    @classmethod
-    def capture(cls, project: ProjectService, device: Device) -> DownloadTarget:
-        return cls(
-            project.download_generation,
-            device.node_id,
-            device.individual_address,
-            device.app.id if device.app else None,
-        )
-
-    def matches(self, project: ProjectService) -> bool:
-        device = project.find_device_by_node_id(self.node_id)
-        return device is not None and self == self.capture(project, device)
 
 
 @dataclass
@@ -267,7 +243,7 @@ class QueueItem:
     # Started by a periodic refresh: it takes no focus, and the history keeps only the
     # device's latest one.
     background: bool = False
-    download_target: DownloadTarget | None = None
+    download_target: DeviceTarget | None = None
     # Called once the operation has ended in any way, also when it never started. Unlike
     # ``ended`` it does not keep a second request for the same operation separate.
     on_ended: Callable[[QueueItem], None] | None = field(

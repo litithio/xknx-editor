@@ -338,7 +338,7 @@ def test_a_device_changed_before_the_answer_is_told(
     )
     monkeypatch.setattr(editor.plugin, "_assignment_labels", lambda *_a: [])
     monkeypatch.setattr(
-        plugin_module.DownloadTarget, "capture", lambda *_a: gone, raising=True
+        plugin_module.DeviceTarget, "capture", lambda *_a: gone, raising=True
     )
     monkeypatch.setattr(
         editor.plugin,

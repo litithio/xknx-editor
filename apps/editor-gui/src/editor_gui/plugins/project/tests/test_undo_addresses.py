@@ -25,8 +25,8 @@ from xknxeditor.app.plugins.catalog.tests.delete_product_support import (
 )
 from xknxeditor.app.plugins.connection.messages import S as CONNECTION_S
 from xknxeditor.app.plugins.logger.service import LogService
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S
-from xknxeditor.app.plugins.project.program_queue import DownloadTarget
 from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.prod.parser_v2.ui import UiParameter
 
@@ -70,7 +70,7 @@ def _addresses(proj: ProjectService) -> list[str]:
     stored = [proj._svc.individual_address(pid, i) or "" for i in _ids(proj)]
     listed = {d.node_id: d for d in proj.devices}
     assert [listed[i].individual_address for i in _ids(proj)] == stored
-    targets = [DownloadTarget.capture(proj, listed[i]) for i in _ids(proj)]
+    targets = [DeviceTarget.capture(proj, listed[i]) for i in _ids(proj)]
     assert [t.address for t in targets] == stored
     assert all(t.matches(proj) for t in targets)
     return stored

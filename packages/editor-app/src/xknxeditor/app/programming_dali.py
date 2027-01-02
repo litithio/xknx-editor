@@ -24,6 +24,7 @@ from xknx.telegram import IndividualAddress
 
 from xknxeditor.app.canceled_operation import CanceledWithHint, gira_lock_hint
 from xknxeditor.app.identifying import Identifies
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.dali import MdtDaliCommissioner, MdtDaliConnection, profile_for
 from xknxeditor.dali.connection import Programmer
 from xknxeditor.dali.gira_model import (
@@ -605,11 +606,8 @@ class GuardedDaliOperation:
         profile = profile_for(self.device.app.id if self.device.app else None)
         if (
             self.project.generation != self.generation
-            or current.node_id != self.device.node_id
-            or current.individual_address != self.device.individual_address
-            or current.app is None
-            or self.device.app is None
-            or current.app.id != self.device.app.id
+            or DeviceTarget.capture(self.project, current)
+            != DeviceTarget.capture(self.project, self.device)
             or profile is None
         ):
             raise ValueError(S.E64_CONFIGURATION_CHANGED)

@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from xknxeditor.app.dali_lamps import LampNumbers
 from xknxeditor.app.device import Device
 from xknxeditor.app.plugins.project.abb_ibus.strings import S, label
+from xknxeditor.app.plugins.project.device_target import DeviceTarget
 from xknxeditor.app.plugins.project.messages import S as PROJECT
 from xknxeditor.app.plugins.project.program_queue import OperationState, QueueItem
 from xknxeditor.app.plugins.project.tab_blocks import InputValue
@@ -141,12 +142,8 @@ class AbbIbusSession:
         self._versions: dict[int, int] = {}
         # Only this device of this project gets what the session sends: a session kept beyond a
         # change of either is refused.
-        self._target = (
-            sessions.project.generation,
-            device.node_id,
-            device.app.id if device.app else "",
-            device.individual_address,
-        )
+        self._target = DeviceTarget.capture(sessions.project, device)
+        self._generation = sessions.project.generation
         self.device = device
         # Another number whenever a row, an item or the channel may stand for something else. A
         # user interface hands back the one its page was drawn with, so that a late click cannot
@@ -550,7 +547,9 @@ class AbbIbusSession:
         try:
             self._operation = self._sessions.run(
                 device,
-                GuardedOperation(self._sessions.project, self._target, execute),
+                GuardedOperation(
+                    self._sessions.project, self._target, self._generation, execute
+                ),
                 text,
                 functools.partial(self._ended, run),
                 operation.writes,
@@ -591,8 +590,8 @@ class AbbIbusSessions:
     connection_open: Callable[[], bool]
     clock: Callable[[], float] = time.monotonic
     _for: int | None = None
-    _sessions: dict[tuple[int, str, str], AbbIbusSession] = field(
-        default_factory=dict[tuple[int, str, str], AbbIbusSession]
+    _sessions: dict[DeviceTarget, AbbIbusSession] = field(
+        default_factory=dict[DeviceTarget, AbbIbusSession]
     )
     _numbers: Iterator[int] = field(default_factory=lambda: itertools.count(1))
 
@@ -614,16 +613,12 @@ class AbbIbusSessions:
         if generation != self._for:
             self._sessions.clear()
             self._for = generation
-        key = (
-            device.node_id,
-            device.app.id if device.app else "",
-            device.individual_address,
-        )
-        session = self._sessions.get(key)
+        target = DeviceTarget.capture(self.project, device)
+        session = self._sessions.get(target)
         if session is None:
-            for other in [k for k in self._sessions if k[0] == device.node_id]:
+            for other in [k for k in self._sessions if k.node_id == device.node_id]:
                 self._sessions.pop(other).allow(False)
-            session = self._sessions[key] = AbbIbusSession(self, device)
+            session = self._sessions[target] = AbbIbusSession(self, device)
         session.device = device
         return session
 
