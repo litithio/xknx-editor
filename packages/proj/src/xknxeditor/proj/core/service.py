@@ -1467,6 +1467,10 @@ class GroupAddressInUseError(ValueError):
         self.name = name
 
 
+class NoFreeGroupAddressError(ValueError):
+    """The installation has no free group address left, or not as many in a row as asked for."""
+
+
 class GroupMoveRefusal(StrEnum):
     """Why a group address or a group cannot go to another place or get another number."""
 
@@ -9415,7 +9419,7 @@ class ProjectService:
         )
         address = free_block(used, start, count, self._style(state))
         if address is None:
-            raise ValueError(
+            raise NoFreeGroupAddressError(
                 "no free group address available"
                 if count == 1
                 else f"no {count} free group addresses in a row available"
