@@ -11,7 +11,6 @@ from weakref import WeakKeyDictionary
 from imgui_bundle import imgui
 
 from editor_gui import file_dialogs
-from editor_gui.theme import status_color
 from editor_gui.widgets.checkbox import checkbox, checkbox_text_indent
 from editor_gui.widgets.combo import combo
 from editor_gui.widgets.dialog import (
@@ -25,6 +24,7 @@ from editor_gui.widgets.flow import button_width, same_line_if_fits
 from editor_gui.widgets.number_field import number_field
 from editor_gui.widgets.tables import begin_data_table, data_table_headers
 from editor_gui.widgets.tabs import begin_tab_bar
+from editor_gui.widgets.wrapping import dimmed_text, status_text
 from xknxeditor.app.device import Device
 from xknxeditor.app.plugins.project.abb_ibus.session import (
     AbbIbusSession,
@@ -69,16 +69,6 @@ class _Shown:
     typed_numbers: dict[Hashable, str] = field(default_factory=dict[Hashable, str])
     asking_changes: bool = False
     saving: _Saving = field(default_factory=_Saving)
-
-
-def _wrapped(text: str, color: imgui.ImVec4) -> None:
-    imgui.push_style_color(imgui.Col_.text, color)
-    imgui.text_wrapped(text)
-    imgui.pop_style_color()
-
-
-def _hint(text: str) -> None:
-    _wrapped(text, imgui.get_style_color_vec4(imgui.Col_.text_disabled))
 
 
 def input_widget(
@@ -157,7 +147,7 @@ class AbbIbusPanel:
             self._load_descriptions()
             session.update()
             tab = tab_view(session, connected=connected)
-            _hint(tab.about)
+            dimmed_text(tab.about)
             self._descriptions(tab)
             imgui.begin_disabled(tab.busy)
             if len(tab.channels) > 1:
@@ -174,9 +164,9 @@ class AbbIbusPanel:
             imgui.end_disabled()
             for notice in tab.notices:
                 if notice.kind == "hint":
-                    _hint(notice.text)
+                    dimmed_text(notice.text)
                 else:
-                    _wrapped(notice.text, status_color(notice.kind))
+                    status_text(notice.text, notice.kind)
             self._save_report(session)
             self._ask_changes(session)
             self._confirm(session)
@@ -212,8 +202,8 @@ class AbbIbusPanel:
         loader = self._loader
         if not tab.descriptions_needed:
             return
-        _wrapped(tab.descriptions_needed, status_color("warning"))
-        _hint(S.DESCRIPTIONS_HINT)
+        status_text(tab.descriptions_needed, "warning")
+        dimmed_text(S.DESCRIPTIONS_HINT)
         imgui.begin_disabled(self._choosing is not None or loader.reading)
         if imgui.button(S.LOAD_DESCRIPTIONS):
             loader.message = ""
@@ -222,9 +212,9 @@ class AbbIbusPanel:
             )
         imgui.end_disabled()
         if loader.reading:
-            _hint(S.READING_DESCRIPTIONS)
+            dimmed_text(S.READING_DESCRIPTIONS)
         elif loader.message:
-            _wrapped(loader.message, status_color("error" if loader.failed else "info"))
+            status_text(loader.message, "error" if loader.failed else "info")
 
     def _save_report(self, session: AbbIbusSession) -> None:
         """Ask where to save a report read, and save it as text."""
@@ -252,7 +242,7 @@ class AbbIbusPanel:
                     saving.failed = False
             saving.text = ""
         if saving.message:
-            _wrapped(saving.message, status_color("error" if saving.failed else "info"))
+            status_text(saving.message, "error" if saving.failed else "info")
 
     def _ask_changes(self, session: AbbIbusSession) -> None:
         title = f"{S.ALLOW_CHANGES}###abb_ibus_allow"
@@ -347,9 +337,9 @@ class AbbIbusPanel:
         )
         imgui.end_disabled()
         if page.hint:
-            _hint(page.hint)
+            dimmed_text(page.hint)
         for note in page.notes:
-            _wrapped(note, status_color("warning"))
+            status_text(note, "warning")
         for block in page.blocks:
             imgui.separator_text(block.title)
             if block.kind == "values":
@@ -399,7 +389,7 @@ class AbbIbusPanel:
             imgui.end_table()
         if table.selection:
             if table.selected is None:
-                _hint(table.selection)
+                dimmed_text(table.selection)
             else:
                 imgui.text(table.selection)
         for action in table.actions:

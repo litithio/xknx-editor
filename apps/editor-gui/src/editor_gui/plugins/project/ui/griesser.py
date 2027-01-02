@@ -7,13 +7,13 @@ from typing import TYPE_CHECKING
 
 from imgui_bundle import imgui
 
-from editor_gui.theme import status_color
 from editor_gui.widgets.combo import begin_combo, combo_entry, end_combo
 from editor_gui.widgets.tables import (
     begin_data_table,
     columns_width,
     data_table_headers,
 )
+from editor_gui.widgets.wrapping import status_text
 from xknxeditor.app.plugins.project.griesser.session import (
     GriesserSession,
     GriesserSessions,
@@ -97,9 +97,7 @@ class GriesserPanel:
                 if notice.kind == "hint":
                     imgui.text_wrapped(notice.text)
                     continue
-                imgui.push_style_color(imgui.Col_.text, status_color(notice.kind))
-                imgui.text_wrapped(notice.text)
-                imgui.pop_style_color()
+                status_text(notice.text, notice.kind)
             for table in view.blocks:
                 self._table(session, table)
         finally:
