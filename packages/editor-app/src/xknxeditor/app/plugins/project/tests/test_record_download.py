@@ -8,6 +8,7 @@ import zipfile
 from collections.abc import Callable, Iterator
 from contextlib import closing
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 from unittest.mock import MagicMock
 
@@ -24,6 +25,12 @@ from xknxeditor.app.plugins.project.service import ProjectService
 from xknxeditor.app.plugins.project.service_mixins import downloads
 from xknxeditor.download.download import DownloadResult
 from xknxeditor.proj.core.fdsk import Fdsk
+
+
+def _item(node_id: int) -> Any:
+    """The queue's entry of a download to a device that is still the same."""
+    target = SimpleNamespace(matches=lambda _project: True)
+    return SimpleNamespace(node_id=node_id, download_target=target)
 
 
 def _record(scope: str, serial: bytes | None = None) -> MagicMock:
@@ -157,7 +164,6 @@ def test_a_partial_download_with_the_ip_settings_marks_them_loaded() -> None:
 
 
 def _parts(**loaded: bool):
-    from types import SimpleNamespace
 
     from xknxeditor.download.scope import DownloadScope
 
@@ -344,7 +350,6 @@ def test_a_serial_number_taken_over_is_that_of_another_device(
 ) -> None:
     """The secured device in programming mode replaces the project's: recorded before the second
     attempt, which then finds the serial number it expects."""
-    from types import SimpleNamespace
 
     from xknxeditor.app.plugins.project.operations_service import OperationsService
 
@@ -410,9 +415,11 @@ def test_a_master_reset_takes_its_part_of_the_device(
 def test_an_unload_by_a_factory_reset_keeps_the_keys_until_it_is_confirmed(
     loaded: tuple[ProjectService, Any], confirmed: bool
 ) -> None:
-    from types import SimpleNamespace
 
-    from xknxeditor.app.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.operations_service import (
+        OperationsService,
+        StartedDownload,
+    )
     from xknxeditor.download.download import DownloadResult
     from xknxeditor.proj.core.fdsk import Fdsk
 
@@ -430,12 +437,11 @@ def test_an_unload_by_a_factory_reset_keeps_the_keys_until_it_is_confirmed(
     operations: Any = OperationsService.__new__(OperationsService)
     operations._api = SimpleNamespace(project=service)
     operations._record_commissioning(
-        node,
-        "unload_all",
+        _item(node),
+        StartedDownload("unload_all"),
         DownloadResult(
             secured=True, factory_reset=confirmed, reset_unconfirmed=not confirmed
         ),
-        target=SimpleNamespace(matches=lambda project: True),
     )
 
     # Either way everything has to be loaded again.
@@ -773,9 +779,11 @@ def test_the_tool_key_of_a_replacement_stays_with_its_serial_number(
 ) -> None:
     """The loaded keys go with the serial number a download records (see ``loaded_keys``), so the
     key it wrote is noted after that number."""
-    from types import SimpleNamespace
 
-    from xknxeditor.app.plugins.project.operations_service import OperationsService
+    from xknxeditor.app.plugins.project.operations_service import (
+        OperationsService,
+        StartedDownload,
+    )
     from xknxeditor.download.download import DownloadResult
 
     service, device = loaded
@@ -788,15 +796,13 @@ def test_the_tool_key_of_a_replacement_stays_with_its_serial_number(
     operations._api = SimpleNamespace(project=service)
     operations._find_ip_after_download = lambda _node_id: None
     operations._record_commissioning(
-        device.node_id,
-        "full",
+        _item(device.node_id),
+        StartedDownload("full", tool_key=keys.tool_key),
         DownloadResult(
             serial_number=b"\x00\xfa\x09\x09\x09\x09",
             tool_key_loaded=True,
             secured=True,
         ),
-        target=SimpleNamespace(matches=lambda project: True),
-        tool_key=keys.tool_key,
     )
     after = service.device_keys(device)
     assert after is not None and after.loaded_tool_key == keys.tool_key is not None
