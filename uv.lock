@@ -2490,6 +2490,7 @@ dev = [
 
 [package.dev-dependencies]
 desktop = [
+    { name = "babel" },
     { name = "pyinstaller" },
     { name = "typer" },
 ]
@@ -2538,6 +2539,7 @@ provides-extras = ["dev"]
 
 [package.metadata.requires-dev]
 desktop = [
+    { name = "babel", specifier = ">=2.17" },
     { name = "pyinstaller", specifier = ">=6" },
     { name = "typer" },
 ]
@@ -2598,6 +2600,9 @@ dev = [
     { name = "structlog" },
     { name = "xmlschema" },
 ]
+translations = [
+    { name = "babel" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -2630,6 +2635,7 @@ dev = [
     { name = "structlog", specifier = ">=24.0.0" },
     { name = "xmlschema", specifier = ">=3.0" },
 ]
+translations = [{ name = "babel", specifier = ">=2.17" }]
 
 [[package]]
 name = "xknxeditor-namespaces"
